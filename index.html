@@ -39,7 +39,7 @@
       --glass-bg-subtle: rgba(255, 255, 255, 0.52);
       --glass-border: rgba(255, 255, 255, 0.92);
       --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow-active: 0 36px 90px rgba(76, 29, 149, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --glass-shadow-active: 0 36px 90px rgba(76, 29, 206, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.98);
       --input-bg: rgba(255, 255, 255, 0.82);
       --input-border: rgba(196, 181, 253, 0.75);
       --bar-track: rgba(126, 34, 206, 0.12);
@@ -164,50 +164,47 @@
       background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
       box-shadow: 0 8px 22px rgba(126, 34, 206, 0.28);
     }
-    .tab-pill.is-active::after {
-      content: "";
-      position: absolute;
-      left: 22%;
-      right: 22%;
-      bottom: -5px;
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #7e22ce, #2563eb);
-    }
 
-    /* === PANEL JUDUL HIERARKI (DROPDOWN + FILTER BAR) === */
-    .hierarchy-bar {
-      position: relative;
-      z-index: 35;
-      background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong);
-      backdrop-filter: blur(24px) saturate(170%);
-      -webkit-backdrop-filter: blur(24px) saturate(170%);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
+    /* === DROPDOWN LEVEL PERENCANAAN (GLOBAL HEADER) === */
     .dd-trigger {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 14px;
+      padding: 5px 14px 5px 10px;
       border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(126, 34, 206, 0.14), rgba(37, 99, 235, 0.14));
-      border: 1px solid var(--input-border);
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.13), rgba(37, 99, 235, 0.12));
+      border: 1px solid rgba(196, 181, 253, 0.65);
       color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .dd-trigger:hover {
       border-color: var(--accent-primary);
-      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.16);
+      box-shadow: 0 6px 18px rgba(126, 34, 206, 0.16);
+    }
+    .dd-icon-ring {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(126, 34, 206, 0.22);
+      color: #7e22ce;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .dd-icon-ring {
+      background: rgba(30, 27, 56, 0.85);
+      color: #c084fc;
+      border-color: rgba(192, 132, 252, 0.35);
     }
     .dd-menu {
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
-      min-width: 245px;
+      min-width: 238px;
       padding: 6px;
       border-radius: 20px;
       background: var(--glass-bg-strong);
@@ -219,7 +216,7 @@
       transform: translateY(-6px) scale(0.98);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 60;
+      z-index: 70;
     }
     .dd-menu.open {
       opacity: 1;
@@ -241,14 +238,22 @@
       transition: background 0.18s ease, color 0.18s ease;
       text-align: left;
     }
-    .dd-item:hover {
-      background: var(--accent-soft);
-      color: var(--text-primary);
-    }
+    .dd-item:hover { background: var(--accent-soft); color: var(--text-primary); }
     .dd-item.is-selected {
       background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
       color: #ffffff;
       font-weight: 600;
+    }
+
+    /* === PANEL JUDUL LOKAL (TUJUAN) === */
+    .local-header-bar {
+      position: relative;
+      z-index: 30;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     /* === KINETIC STAGE (DOM PERSISTENT + CRITICALLY DAMPED LERP) === */
@@ -381,7 +386,7 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- PANEL JUDUL UTAMA (NAVBAR) -->
+  <!-- PANEL JUDUL GLOBAL (ATAS) -->
   <header class="sticky top-3 z-40 px-4 sm:px-6">
     <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -394,52 +399,20 @@
           <span id="syncStatusText" class="text-[11px] block" style="color: var(--text-muted);">Mode Demo • Siap Sync</span>
         </div>
 
-        <div class="hidden md:flex items-center gap-1 ml-2 pl-3 border-l border-purple-500/15" role="tablist" aria-label="Navigasi Tab">
-          <button type="button" class="tab-pill is-active" aria-selected="true">
-            <i class="fa-solid fa-layer-group text-[11px]"></i>
-            <span>Tujuan</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="syncBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer" title="Sinkronkan data dari Google Sheets">
-          <i id="syncIcon" class="fa-solid fa-rotate"></i>
-          <span class="hidden sm:inline">Sync</span>
-        </button>
-
-        <div class="glass-subtle rounded-full px-3 py-1.5 text-xs flex items-center gap-2" title="Estimasi kuota lokal">
-          <span id="quotaDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Kuota: <strong id="quotaText">1500</strong></span>
-        </div>
-
-        <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 bg-gradient-to-br from-purple-600 to-blue-600">
-          <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
-        </div>
-
-        <button id="btnThemeToggle" type="button" class="btn-secondary-glass px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer">
-          <i id="iconTheme" class="fa-solid fa-moon text-purple-600"></i>
-          <span id="labelTheme" class="hidden sm:inline">Obsidian Glass</span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10 flex flex-col gap-3">
-    <!-- PANEL JUDUL BARU TAB TUJUAN (MENU DROPDOWN + PENCARIAN & FILTER) -->
-    <section class="hierarchy-bar rounded-[24px] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="relative" id="hierarchyDropdownWrap">
+        <!-- Dropdown Level Perencanaan di Panel Global -->
+        <div class="relative ml-1 pl-3 border-l border-purple-500/15" id="hierarchyDropdownWrap">
           <button id="hierarchyDdBtn" type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="listbox">
-            <i id="hierarchyIcon" class="fa-solid fa-bullseye text-purple-600 dark:text-purple-300"></i>
-            <span class="leading-tight text-left">
-              <span class="block text-[9px] uppercase tracking-wider opacity-70">Level Perencanaan</span>
-              <span id="hierarchyLabel" class="font-display text-xs font-bold">Tujuan</span>
+            <span class="dd-icon-ring">
+              <i id="hierarchyIcon" class="fa-solid fa-bullseye"></i>
             </span>
-            <i class="fa-solid fa-chevron-down text-[10px] opacity-75 ml-1"></i>
+            <span class="leading-tight text-left">
+              <span class="block text-[9px] font-semibold uppercase tracking-[0.08em]" style="color: var(--text-muted);">Level Perencanaan</span>
+              <span id="hierarchyLabel" class="font-display text-xs font-bold block">Tujuan</span>
+            </span>
+            <i class="fa-solid fa-chevron-down text-[11px] opacity-70 ml-1"></i>
           </button>
 
-          <select id="hierarchySelect" class="sr-only" aria-label="Pilih Level Hierarki">
+          <select id="hierarchySelect" class="sr-only" aria-label="Pilih Level Perencanaan">
             <option value="Tujuan" selected>Tujuan</option>
             <option value="Sasaran">Sasaran</option>
             <option value="Urusan">Urusan</option>
@@ -449,7 +422,7 @@
             <option value="Sub Kegiatan">Sub Kegiatan</option>
           </select>
 
-          <div id="hierarchyMenu" class="dd-menu" role="listbox" aria-label="Menu Hierarki">
+          <div id="hierarchyMenu" class="dd-menu" role="listbox" aria-label="Menu Level Perencanaan">
             <button type="button" class="dd-item is-selected" data-value="Tujuan" data-icon="fa-bullseye">
               <span><i class="fa-solid fa-bullseye mr-2 w-4 text-center"></i>Tujuan</span>
               <span class="text-[10px] opacity-75">L1</span>
@@ -480,13 +453,45 @@
             </button>
           </div>
         </div>
+      </div>
 
-        <div class="hidden sm:block leading-tight">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="syncBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer" title="Sinkronkan data dari Google Sheets">
+          <i id="syncIcon" class="fa-solid fa-rotate"></i>
+          <span class="hidden sm:inline">Sync</span>
+        </button>
+
+        <div class="glass-subtle rounded-full px-3 py-1.5 text-xs flex items-center gap-2" title="Estimasi kuota lokal">
+          <span id="quotaDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Kuota: <strong id="quotaText">1500</strong></span>
+        </div>
+
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 bg-gradient-to-br from-purple-600 to-blue-600">
+          <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
+        </div>
+
+        <button id="btnThemeToggle" type="button" class="btn-secondary-glass px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+          <i id="iconTheme" class="fa-solid fa-moon text-purple-600"></i>
+          <span id="labelTheme" class="hidden sm:inline">Obsidian Glass</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10 flex flex-col gap-3">
+    <!-- PANEL JUDUL LOKAL (TAB TUJUAN + SEMUA INDIKATOR & FILTER) -->
+    <section class="local-header-bar rounded-[24px] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="tab-pill is-active py-1.5 px-3.5 text-[11px]">
+          <i id="localTabIcon" class="fa-solid fa-bullseye"></i>
+          <span id="activeStageLevelText">Tab Tujuan</span>
+        </span>
+        <div class="leading-tight">
           <h1 id="panelHeadingTitle" class="font-display font-bold text-sm sm:text-base">
             Evaluasi <span class="text-gradient">Tujuan</span>
           </h1>
           <p id="panelHeadingDesc" class="text-[11px]" style="color: var(--text-muted);">
-            Spotlight glass carousel • Filter misi, status &amp; pencarian real-time
+            Spotlight glass carousel • Pencarian, filter misi &amp; status
           </p>
         </div>
       </div>
@@ -494,7 +499,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass text-[11px] absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60"></i>
-          <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full pl-8 pr-3.5 py-1.5 text-xs w-48 sm:w-60" />
+          <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full pl-8 pr-3.5 py-1.5 text-xs w-44 sm:w-56" />
         </div>
 
         <select id="misiFilter" class="glass-input rounded-full px-3 py-1.5 text-xs cursor-pointer">
@@ -518,29 +523,27 @@
         <button id="clearFiltersBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="Reset pencarian & filter">
           <i class="fa-solid fa-filter-circle-xmark"></i>
         </button>
+
+        <div class="h-5 w-px bg-purple-500/20 hidden sm:block mx-0.5"></div>
+
+        <span class="badge-glass px-3 py-1 rounded-full text-xs font-semibold">
+          <strong id="totalCountText">6</strong> <span id="totalUnitLabel">Tujuan</span>
+        </span>
+        <span class="badge-glass px-3 py-1 rounded-full text-xs font-semibold">
+          Rata-rata: <strong id="avgScoreText">-</strong>
+        </span>
       </div>
     </section>
 
     <!-- STAGE CAROUSEL -->
     <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-3 pb-2">
-        <div class="flex items-center gap-2">
-          <span class="tab-pill is-active py-1.5 px-3.5 text-[11px]">
-            <i class="fa-solid fa-layer-group"></i>
-            <span id="activeStageLevelText">Tab Aktif: Tujuan</span>
-          </span>
-          <span class="text-xs font-medium hidden sm:inline" style="color: var(--text-muted);">
-            Tarik/geser bebas, klik card samping, atau pakai panah
-          </span>
-        </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span class="badge-glass px-3 py-1 rounded-full font-semibold">
-            <strong id="totalCountText">6</strong> Tujuan
-          </span>
-          <span class="badge-glass px-3 py-1 rounded-full font-semibold">
-            Rata-rata: <strong id="avgScoreText">-</strong>
-          </span>
-        </div>
+        <span class="text-xs font-medium" style="color: var(--text-muted);">
+          Tarik/geser bebas, klik card samping, atau pakai panah
+        </span>
+        <span id="activeLevelHint" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full glass-subtle" style="color: var(--text-secondary);">
+          Mode: Tujuan
+        </span>
       </div>
 
       <div id="stageWrap" class="stage-wrap" aria-label="Spotlight Carousel Kartu Tujuan">
@@ -693,6 +696,8 @@
     const quotaDot = document.getElementById('quotaDot');
     const avgScoreText = document.getElementById('avgScoreText');
     const totalCountText = document.getElementById('totalCountText');
+    const totalUnitLabel = document.getElementById('totalUnitLabel');
+    const activeLevelHint = document.getElementById('activeLevelHint');
     const syncStatusText = document.getElementById('syncStatusText');
     const syncIcon = document.getElementById('syncIcon');
     const toast = document.getElementById('toast');
@@ -705,12 +710,13 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    /* === DROPDOWN HIERARKI === */
+    /* === DROPDOWN LEVEL PERENCANAAN (GLOBAL) === */
     const hierarchyDdBtn = document.getElementById('hierarchyDdBtn');
     const hierarchyMenu = document.getElementById('hierarchyMenu');
     const hierarchySelect = document.getElementById('hierarchySelect');
     const hierarchyLabel = document.getElementById('hierarchyLabel');
     const hierarchyIcon = document.getElementById('hierarchyIcon');
+    const localTabIcon = document.getElementById('localTabIcon');
     const panelHeadingTitle = document.getElementById('panelHeadingTitle');
     const panelHeadingDesc = document.getElementById('panelHeadingDesc');
     const activeStageLevelText = document.getElementById('activeStageLevelText');
@@ -719,17 +725,21 @@
       activeHierarchyLevel = value;
       hierarchySelect.value = value;
       hierarchyLabel.textContent = value;
-      hierarchyIcon.className = `fa-solid ${iconClass} text-purple-600 dark:text-purple-300`;
+      hierarchyIcon.className = `fa-solid ${iconClass}`;
+      localTabIcon.className = `fa-solid ${iconClass}`;
       panelHeadingTitle.innerHTML = `Evaluasi <span class="text-gradient">${value}</span>`;
-      activeStageLevelText.textContent = `Tab Aktif: ${value}`;
+      activeStageLevelText.textContent = `Tab ${value}`;
+      totalUnitLabel.textContent = value;
+      activeLevelHint.textContent = `Mode: ${value}`;
       panelHeadingDesc.textContent = value === 'Tujuan'
-        ? 'Spotlight glass carousel • Filter misi, status & pencarian real-time'
-        : `Mode tampilan ${value} dipilih • Menampilkan kartu referensi & evaluasi AI`;
+        ? 'Spotlight glass carousel • Pencarian, filter misi & status'
+        : `Referensi ${value} aktif • Pencarian, filter misi & status`;
 
       hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => {
         btn.classList.toggle('is-selected', btn.dataset.value === value);
       });
-      if (notify) showToast(`Level aktif: ${value}`);
+      syncIndicatorsAndCounter(getFilteredList());
+      if (notify) showToast(`Level perencanaan aktif: ${value}`);
     }
 
     hierarchyDdBtn.addEventListener('click', e => {
