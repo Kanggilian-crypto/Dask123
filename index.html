@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dask — Evaluasi 6 Tujuan (Glassmorphism & AI Bar)</title>
+  <title>Dask — Evaluasi 6 Tujuan (1 Baris Glassmorphism & AI Bar)</title>
   <link rel="icon" type="image/png" href="Logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,7 +79,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Orbs */
     .ambient-canvas { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
     .orb { position: absolute; border-radius: 9999px; filter: blur(85px); opacity: 0.95; will-change: transform; }
     .orb-1 { width: 48vw; height: 48vw; max-width: 620px; max-height: 620px; top: -10%; left: -8%; background: radial-gradient(circle, var(--bg-gradient-1) 0%, transparent 70%); animation: floatOrbOne 18s ease-in-out infinite alternate; }
@@ -90,7 +89,6 @@
     @keyframes floatOrbTwo { 0% { transform: translate(0, 0) scale(1.05); } 100% { transform: translate(-7vw, 8vh) scale(0.94); } }
     @keyframes floatOrbThree { 0% { transform: translate(0, 0) scale(0.96); } 100% { transform: translate(5vw, -6vh) scale(1.1); } }
 
-    /* Glass Surfaces */
     .glass-nav {
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px) saturate(165%);
@@ -127,7 +125,6 @@
       border: 1px solid var(--glass-border);
     }
 
-    /* Cursor Spotlight */
     .spotlight-card::before {
       content: "";
       position: absolute;
@@ -178,15 +175,29 @@
     }
     .glass-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.14); }
 
-    /* Scroll Reveal */
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Baris Tunggal (1 Baris Horizontal) */
+    .single-row-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 6px 2px 18px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(126, 34, 206, 0.35) transparent;
     }
-    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+    .single-row-track::-webkit-scrollbar { height: 8px; }
+    .single-row-track::-webkit-scrollbar-thumb {
+      background: rgba(126, 34, 206, 0.32);
+      border-radius: 999px;
+    }
+    .single-row-card {
+      flex: 0 0 280px;
+      width: 280px;
+      scroll-snap-align: start;
+    }
 
-    /* Horizontal Bar Chart for AI Score */
     .bar-track {
       height: 8px;
       border-radius: 999px;
@@ -199,7 +210,6 @@
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Hover Tooltip */
     .ai-tooltip {
       display: none;
       position: fixed;
@@ -218,7 +228,6 @@
     }
     .ai-tooltip.show { display: block; }
 
-    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -230,7 +239,6 @@
     }
     .drawer-backdrop.open { display: flex; }
 
-    /* Toast */
     .toast-glass {
       position: fixed;
       bottom: 20px;
@@ -245,10 +253,7 @@
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .toast-glass.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast-glass.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body class="selection:bg-purple-600 selection:text-white">
@@ -260,7 +265,7 @@
 
   <!-- Sticky Glass Navbar -->
   <header class="sticky top-4 z-40 px-4 sm:px-6">
-    <nav class="glass-nav max-w-7xl mx-auto rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-sm">
           <img src="Logo.png" alt="Logo" class="w-full h-full object-contain p-1" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
@@ -301,33 +306,40 @@
     </nav>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-6">
-    <!-- Compact Glass Header Banner -->
-    <section class="glass-panel rounded-[26px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 reveal-item">
+  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-5">
+    <!-- Header Banner -->
+    <section class="glass-panel rounded-[26px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="space-y-1">
         <span class="badge-glass px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
           <i class="fa-solid fa-sparkles text-[10px]"></i>
-          <span>Hierarki Perencanaan • 6 Tujuan</span>
+          <span>1 Baris Horizontal • Sumber Gambar Kolom <code>Image</code></span>
         </span>
         <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
           Peta Kesesuaian <span class="text-gradient">Tujuan &amp; Misi AI</span>
         </h1>
         <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-          Arahkan kursor ke <strong>grafik baris skor AI</strong> untuk memunculkan <em>popup</em> alasan, atau klik <strong>Simulasi</strong> untuk menguji perkiraan skor &amp; menyimpan skenario.
+          Semua kartu tampil dalam <strong>1 baris</strong> (geser horizontal bila layar sempit). Arahkan kursor ke <strong>grafik baris skor AI</strong> untuk melihat alasan.
         </p>
       </div>
+
       <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted);">
+        <button id="scrollLeftBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" title="Geser ke kiri">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="scrollRightBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" title="Geser ke kanan">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
         <span class="glass-subtle px-3 py-2 rounded-2xl">
-          <strong id="totalCountText" style="color: var(--text-primary);">6</strong> Tujuan Aktif
+          <strong id="totalCountText" style="color: var(--text-primary);">6</strong> Tujuan
         </span>
         <span class="glass-subtle px-3 py-2 rounded-2xl">
-          <strong id="avgScoreText" class="text-gradient">90%</strong> Rata-rata Skor
+          <strong id="avgScoreText" class="text-gradient">90%</strong> Rata-rata
         </span>
       </div>
     </section>
 
-    <!-- 4-Column Compact Glass Cards Grid -->
-    <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></section>
+    <!-- Single-Row Cards Track -->
+    <section id="cardsRow" class="single-row-track" aria-label="Daftar Kartu Tujuan 1 Baris"></section>
   </main>
 
   <!-- Hover Popup Tooltip -->
@@ -338,7 +350,7 @@
     <div id="tooltipBody" style="color: var(--text-primary);"></div>
   </div>
 
-  <!-- Slide-over Glass Drawer for Simulation -->
+  <!-- Slide-over Glass Drawer -->
   <aside id="drawerBackdrop" class="drawer-backdrop">
     <div class="glass-panel w-full max-w-md h-full p-6 overflow-y-auto flex flex-col gap-4 rounded-l-[28px]">
       <div class="flex items-center justify-between pb-3 border-b border-purple-500/15">
@@ -387,7 +399,7 @@
   <script>
     const APPS_SCRIPT_WEB_APP_URL =
       "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
-    const API_TOKEN = ""; // Isi jika backend Anda mengaktifkan API_TOKEN
+    const API_TOKEN = "";
 
     const INITIAL_QUOTA = { limit: 1500, used: 120, remaining: 1380 };
 
@@ -460,7 +472,6 @@
       }
     ];
 
-    // Theme Toggle
     const htmlEl = document.documentElement;
     const btnThemeToggle = document.getElementById('btnThemeToggle');
     const iconTheme = document.getElementById('iconTheme');
@@ -485,7 +496,7 @@
     let quota = { ...INITIAL_QUOTA };
     let activeKode = null;
 
-    const cardsGrid = document.getElementById('cardsGrid');
+    const cardsRow = document.getElementById('cardsRow');
     const tooltip = document.getElementById('aiTooltip');
     const tooltipBody = document.getElementById('tooltipBody');
     const searchInput = document.getElementById('searchInput');
@@ -504,6 +515,21 @@
       toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // Mendukung URL Google Drive (open?id=, file/d/, uc?), path lokal, maupun data URI
+    function resolveImageUrl(raw, kode) {
+      const val = String(raw || '').trim();
+      if (!val) return `Tujuan_Images/${kode}.Image.jpg`;
+      if (val.startsWith('data:image/')) return val;
+
+      const driveMatch =
+        val.match(/\/d\/([a-zA-Z0-9_-]{10,})/) ||
+        val.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      if (driveMatch && val.includes('drive.google.com')) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w800`;
+      }
+      return val;
     }
 
     function fallbackSvg(kode) {
@@ -565,17 +591,17 @@
         return okSt && okTx;
       });
 
-      cardsGrid.innerHTML = list.map(item => {
+      cardsRow.innerHTML = list.map(item => {
         const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : 0;
         const scoreText = hasScore ? `${pct}%` : 'N/A';
         const disabled = sisa <= 0 || item.Status_AI === 'ANTRI';
-        const imgSrc = item.Image || `Tujuan_Images/${item.Kode}.Image.jpg`;
+        const imgSrc = resolveImageUrl(item.Image, item.Kode);
 
         return `
-          <article class="glass-card spotlight-card rounded-[24px] flex flex-col reveal-item is-visible">
-            <div class="relative h-28 overflow-hidden bg-slate-900/10">
-              <img src="${imgSrc}" alt="Tujuan ${item.Kode}" class="w-full h-full object-cover" onerror="this.src='${fallbackSvg(item.Kode)}'" />
+          <article class="single-row-card glass-card spotlight-card rounded-[24px] flex flex-col">
+            <div class="relative h-32 overflow-hidden bg-slate-900/10 shrink-0">
+              <img src="${imgSrc}" alt="Tujuan ${item.Kode}" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='${fallbackSvg(item.Kode)}'" />
               <span class="absolute top-2.5 right-2.5 badge-glass px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
                 Misi #${item.Kode_Misi || '-'}
               </span>
@@ -673,7 +699,7 @@
         if (data.quota) quota = data.quota;
         syncStatusText.textContent = 'Terhubung • Google Sheets';
         renderCards();
-        if (!silent) showToast('Data berhasil disinkronkan dari Sheets.');
+        if (!silent) showToast('Data & kolom Image berhasil disinkronkan.');
       } catch (err) {
         syncStatusText.textContent = 'Fallback Lokal • Cek Akses GAS';
         if (!silent) showToast('Gagal sync GAS: ' + err.message);
@@ -780,6 +806,9 @@
       }
       document.getElementById('drawerBackdrop').classList.remove('open');
     }
+
+    document.getElementById('scrollLeftBtn').addEventListener('click', () => cardsRow.scrollBy({ left: -320, behavior: 'smooth' }));
+    document.getElementById('scrollRightBtn').addEventListener('click', () => cardsRow.scrollBy({ left: 320, behavior: 'smooth' }));
 
     document.getElementById('simScoreRange').addEventListener('input', e => {
       document.getElementById('simScoreVal').textContent = `${e.target.value}%`;
