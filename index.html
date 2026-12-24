@@ -784,7 +784,7 @@
         const goal = isDragging ? dragBasePos : targetPos;
 
         // Critically damped lerp: halus tanpa pantulan bolak-balik
-        const ease = isDragging ? 0.28 : 0.11;
+        const ease = isDragging ? 0.28 : 0.15;
         const diff = goal - currentPos;
         currentPos += Math.abs(diff) < 0.001 ? diff : diff * ease;
 
