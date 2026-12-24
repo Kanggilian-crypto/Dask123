@@ -141,6 +141,7 @@
       color: var(--text-primary);
       backdrop-filter: blur(12px);
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .glass-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.14); }
 
@@ -172,6 +173,82 @@
       height: 3px;
       border-radius: 999px;
       background: linear-gradient(90deg, #7e22ce, #2563eb);
+    }
+
+    /* === PANEL JUDUL HIERARKI (DROPDOWN + FILTER BAR) === */
+    .hierarchy-bar {
+      position: relative;
+      z-index: 35;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.14), rgba(37, 99, 235, 0.14));
+      border: 1px solid var(--input-border);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dd-trigger:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.16);
+    }
+    .dd-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 245px;
+      padding: 6px;
+      border-radius: 20px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-active);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 60;
+    }
+    .dd-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .dd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+      text-align: left;
+    }
+    .dd-item:hover {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+    .dd-item.is-selected {
+      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 600;
     }
 
     /* === KINETIC STAGE (DOM PERSISTENT + CRITICALLY DAMPED LERP) === */
@@ -304,6 +381,7 @@
     <div class="orb orb-3"></div>
   </div>
 
+  <!-- PANEL JUDUL UTAMA (NAVBAR) -->
   <header class="sticky top-3 z-40 px-4 sm:px-6">
     <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -325,24 +403,6 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full px-3.5 py-1.5 text-xs w-44 sm:w-52" />
-        <select id="misiFilter" class="glass-input rounded-full px-3 py-1.5 text-xs">
-          <option value="ALL">Semua Misi</option>
-          <option value="1">Misi ke-1</option>
-          <option value="2">Misi ke-2</option>
-          <option value="3">Misi ke-3</option>
-          <option value="4">Misi ke-4</option>
-          <option value="5">Misi ke-5</option>
-        </select>
-        <select id="statusFilter" class="glass-input rounded-full px-3 py-1.5 text-xs">
-          <option value="ALL">Semua Status</option>
-          <option value="SELESAI">SELESAI / DONE</option>
-          <option value="SIAP">SIAP</option>
-          <option value="ANTRI">ANTRI</option>
-          <option value="GAGAL">GAGAL</option>
-          <option value="KUOTA_HABIS">KUOTA_HABIS</option>
-        </select>
-
         <button id="syncBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer" title="Sinkronkan data dari Google Sheets">
           <i id="syncIcon" class="fa-solid fa-rotate"></i>
           <span class="hidden sm:inline">Sync</span>
@@ -365,13 +425,109 @@
     </nav>
   </header>
 
-  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10">
+  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10 flex flex-col gap-3">
+    <!-- PANEL JUDUL BARU TAB TUJUAN (MENU DROPDOWN + PENCARIAN & FILTER) -->
+    <section class="hierarchy-bar rounded-[24px] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="relative" id="hierarchyDropdownWrap">
+          <button id="hierarchyDdBtn" type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="listbox">
+            <i id="hierarchyIcon" class="fa-solid fa-bullseye text-purple-600 dark:text-purple-300"></i>
+            <span class="leading-tight text-left">
+              <span class="block text-[9px] uppercase tracking-wider opacity-70">Level Perencanaan</span>
+              <span id="hierarchyLabel" class="font-display text-xs font-bold">Tujuan</span>
+            </span>
+            <i class="fa-solid fa-chevron-down text-[10px] opacity-75 ml-1"></i>
+          </button>
+
+          <select id="hierarchySelect" class="sr-only" aria-label="Pilih Level Hierarki">
+            <option value="Tujuan" selected>Tujuan</option>
+            <option value="Sasaran">Sasaran</option>
+            <option value="Urusan">Urusan</option>
+            <option value="Bidang Urusan">Bidang Urusan</option>
+            <option value="Program">Program</option>
+            <option value="Kegiatan">Kegiatan</option>
+            <option value="Sub Kegiatan">Sub Kegiatan</option>
+          </select>
+
+          <div id="hierarchyMenu" class="dd-menu" role="listbox" aria-label="Menu Hierarki">
+            <button type="button" class="dd-item is-selected" data-value="Tujuan" data-icon="fa-bullseye">
+              <span><i class="fa-solid fa-bullseye mr-2 w-4 text-center"></i>Tujuan</span>
+              <span class="text-[10px] opacity-75">L1</span>
+            </button>
+            <button type="button" class="dd-item" data-value="Sasaran" data-icon="fa-crosshairs">
+              <span><i class="fa-solid fa-crosshairs mr-2 w-4 text-center"></i>Sasaran</span>
+              <span class="text-[10px] opacity-75">L2</span>
+            </button>
+            <button type="button" class="dd-item" data-value="Urusan" data-icon="fa-landmark">
+              <span><i class="fa-solid fa-landmark mr-2 w-4 text-center"></i>Urusan</span>
+              <span class="text-[10px] opacity-75">L3</span>
+            </button>
+            <button type="button" class="dd-item" data-value="Bidang Urusan" data-icon="fa-sitemap">
+              <span><i class="fa-solid fa-sitemap mr-2 w-4 text-center"></i>Bidang Urusan</span>
+              <span class="text-[10px] opacity-75">L4</span>
+            </button>
+            <button type="button" class="dd-item" data-value="Program" data-icon="fa-cubes">
+              <span><i class="fa-solid fa-cubes mr-2 w-4 text-center"></i>Program</span>
+              <span class="text-[10px] opacity-75">L5</span>
+            </button>
+            <button type="button" class="dd-item" data-value="Kegiatan" data-icon="fa-list-check">
+              <span><i class="fa-solid fa-list-check mr-2 w-4 text-center"></i>Kegiatan</span>
+              <span class="text-[10px] opacity-75">L6</span>
+            </button>
+            <button type="button" class="dd-item" data-value="Sub Kegiatan" data-icon="fa-diagram-project">
+              <span><i class="fa-solid fa-diagram-project mr-2 w-4 text-center"></i>Sub Kegiatan</span>
+              <span class="text-[10px] opacity-75">L7</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hidden sm:block leading-tight">
+          <h1 id="panelHeadingTitle" class="font-display font-bold text-sm sm:text-base">
+            Evaluasi <span class="text-gradient">Tujuan</span>
+          </h1>
+          <p id="panelHeadingDesc" class="text-[11px]" style="color: var(--text-muted);">
+            Spotlight glass carousel • Filter misi, status &amp; pencarian real-time
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass text-[11px] absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60"></i>
+          <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full pl-8 pr-3.5 py-1.5 text-xs w-48 sm:w-60" />
+        </div>
+
+        <select id="misiFilter" class="glass-input rounded-full px-3 py-1.5 text-xs cursor-pointer">
+          <option value="ALL">Semua Misi</option>
+          <option value="1">Misi ke-1</option>
+          <option value="2">Misi ke-2</option>
+          <option value="3">Misi ke-3</option>
+          <option value="4">Misi ke-4</option>
+          <option value="5">Misi ke-5</option>
+        </select>
+
+        <select id="statusFilter" class="glass-input rounded-full px-3 py-1.5 text-xs cursor-pointer">
+          <option value="ALL">Semua Status</option>
+          <option value="SELESAI">SELESAI / DONE</option>
+          <option value="SIAP">SIAP</option>
+          <option value="ANTRI">ANTRI</option>
+          <option value="GAGAL">GAGAL</option>
+          <option value="KUOTA_HABIS">KUOTA_HABIS</option>
+        </select>
+
+        <button id="clearFiltersBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="Reset pencarian & filter">
+          <i class="fa-solid fa-filter-circle-xmark"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE CAROUSEL -->
     <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-3 pb-2">
         <div class="flex items-center gap-2">
           <span class="tab-pill is-active py-1.5 px-3.5 text-[11px]">
             <i class="fa-solid fa-layer-group"></i>
-            <span>Tab Aktif: Tujuan</span>
+            <span id="activeStageLevelText">Tab Aktif: Tujuan</span>
           </span>
           <span class="text-xs font-medium hidden sm:inline" style="color: var(--text-muted);">
             Tarik/geser bebas, klik card samping, atau pakai panah
@@ -511,6 +667,7 @@
     const simOverrides = {};
     let quota = { ...INITIAL_QUOTA };
     let activeKode = null;
+    let activeHierarchyLevel = 'Tujuan';
 
     let currentPos = 0;
     let targetPos = 0;
@@ -547,6 +704,55 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
+
+    /* === DROPDOWN HIERARKI === */
+    const hierarchyDdBtn = document.getElementById('hierarchyDdBtn');
+    const hierarchyMenu = document.getElementById('hierarchyMenu');
+    const hierarchySelect = document.getElementById('hierarchySelect');
+    const hierarchyLabel = document.getElementById('hierarchyLabel');
+    const hierarchyIcon = document.getElementById('hierarchyIcon');
+    const panelHeadingTitle = document.getElementById('panelHeadingTitle');
+    const panelHeadingDesc = document.getElementById('panelHeadingDesc');
+    const activeStageLevelText = document.getElementById('activeStageLevelText');
+
+    function setHierarchyLevel(value, iconClass = 'fa-bullseye', notify = true) {
+      activeHierarchyLevel = value;
+      hierarchySelect.value = value;
+      hierarchyLabel.textContent = value;
+      hierarchyIcon.className = `fa-solid ${iconClass} text-purple-600 dark:text-purple-300`;
+      panelHeadingTitle.innerHTML = `Evaluasi <span class="text-gradient">${value}</span>`;
+      activeStageLevelText.textContent = `Tab Aktif: ${value}`;
+      panelHeadingDesc.textContent = value === 'Tujuan'
+        ? 'Spotlight glass carousel • Filter misi, status & pencarian real-time'
+        : `Mode tampilan ${value} dipilih • Menampilkan kartu referensi & evaluasi AI`;
+
+      hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.value === value);
+      });
+      if (notify) showToast(`Level aktif: ${value}`);
+    }
+
+    hierarchyDdBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !hierarchyMenu.classList.contains('open');
+      hierarchyMenu.classList.toggle('open', open);
+      hierarchyDdBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setHierarchyLevel(btn.dataset.value, btn.dataset.icon, true);
+        hierarchyMenu.classList.remove('open');
+        hierarchyDdBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#hierarchyDropdownWrap')) {
+        hierarchyMenu.classList.remove('open');
+        hierarchyDdBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     function normalizeText(v) { return String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
     function normalizeStatus(st) {
@@ -654,7 +860,7 @@
       }
       const activeIdx = Math.max(0, Math.min(list.length - 1, Math.round(targetPos)));
       const activeItem = list[activeIdx];
-      cardCounterTextEl.textContent = `Card ${activeIdx + 1} dari ${list.length} • Aktif: # Tujuan ${activeItem.Kode}`;
+      cardCounterTextEl.textContent = `Card ${activeIdx + 1} dari ${list.length} • Aktif: # ${activeHierarchyLevel} ${activeItem.Kode}`;
       cardIndicatorsEl.innerHTML = list.map((item, idx) => `
         <button type="button" onclick="goToIndex(${idx}, ${list.length})" class="indicator-pill ${idx === activeIdx ? 'active' : ''}">
           <span>${idx + 1}</span>
@@ -782,18 +988,13 @@
       const total = list.length;
       if (total > 0) {
         const goal = isDragging ? dragBasePos : targetPos;
-
-        // Critically damped lerp: halus tanpa pantulan bolak-balik
-        const ease = isDragging ? 0.28 : 0.15;
+        const ease = isDragging ? 0.28 : 0.11;
         const diff = goal - currentPos;
         currentPos += Math.abs(diff) < 0.001 ? diff : diff * ease;
 
-        // Tilt hanya aktif saat kartu sudah berhenti di tengah
         const isSettled = !isDragging && Math.abs(targetPos - currentPos) < 0.02;
-        const desiredTiltX = isSettled ? targetTiltX : 0;
-        const desiredTiltY = isSettled ? targetTiltY : 0;
-        tiltX += (desiredTiltX - tiltX) * 0.08;
-        tiltY += (desiredTiltY - tiltY) * 0.08;
+        tiltX += ((isSettled ? targetTiltX : 0) - tiltX) * 0.08;
+        tiltY += ((isSettled ? targetTiltY : 0) - tiltY) * 0.08;
 
         const isMobile = window.innerWidth < 768;
         const spreadX = isMobile ? 76 : 66;
@@ -913,7 +1114,7 @@
       if (!base) return;
       const eff = getEffectiveItem(base);
       const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
-      document.getElementById('drawerTitle').textContent = `Simulasi # Tujuan ${base.Kode}`;
+      document.getElementById('drawerTitle').textContent = `Simulasi # ${activeHierarchyLevel} ${base.Kode}`;
       document.getElementById('drawerMeta').textContent = `${eff.Misi}: ${eff.Tujuan}`;
       document.getElementById('simScoreRange').value = pct;
       document.getElementById('simScoreVal').textContent = `${pct}%`;
@@ -932,7 +1133,7 @@
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'evaluate', level: 'Tujuan', kode: item.Kode, token: API_TOKEN || undefined })
+          body: JSON.stringify({ action: 'evaluate', level: activeHierarchyLevel, kode: item.Kode, token: API_TOKEN || undefined })
         });
         const data = await res.json();
         if (data && data.ok) {
@@ -947,7 +1148,7 @@
             saveEvalHashes(evalHashes);
           }
           if (data.quota) quota = data.quota;
-          showToast(`Evaluasi Tujuan #${item.Kode} selesai.`);
+          showToast(`Evaluasi ${activeHierarchyLevel} #${item.Kode} selesai.`);
         } else {
           item.Status_AI = 'GAGAL';
           item.alasan_AI = (data && data.message) || 'Gagal evaluasi AI.';
@@ -987,9 +1188,9 @@
         await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'save_scenario', level: 'Tujuan', kode: activeKode, skor, alasan, actor: 'web-kinetic' })
+          body: JSON.stringify({ action: 'save_scenario', level: activeHierarchyLevel, kode: activeKode, skor, alasan, actor: 'web-kinetic' })
         });
-        showToast(`Skenario Tujuan #${activeKode} tersimpan.`);
+        showToast(`Skenario ${activeHierarchyLevel} #${activeKode} tersimpan.`);
       } catch (_) { showToast('Tersimpan lokal.'); }
       document.getElementById('drawerBackdrop').classList.remove('open');
     });
@@ -1013,7 +1214,7 @@
       if (item) { item._forceUnlock = true; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; }
       document.getElementById('drawerBackdrop').classList.remove('open');
       renderStage(true);
-      showToast(`Kunci evaluasi Tujuan #${activeKode} dibuka.`);
+      showToast(`Kunci evaluasi #${activeKode} dibuka.`);
     });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
 
@@ -1022,6 +1223,13 @@
     searchInput.addEventListener('input', onFilterChange);
     misiFilter.addEventListener('change', onFilterChange);
     statusFilter.addEventListener('change', onFilterChange);
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      misiFilter.value = 'ALL';
+      statusFilter.value = 'ALL';
+      onFilterChange();
+      showToast('Filter direset.');
+    });
 
     renderStage(true);
     requestAnimationFrame(animateFrame);
