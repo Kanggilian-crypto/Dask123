@@ -208,9 +208,14 @@
       border-radius: 999px;
     }
     .single-row-card {
-      flex: 0 0 280px;
-      width: 280px;
+      flex: 0 0 296px;
+      width: 296px;
       scroll-snap-align: start;
+    }
+
+    .misi-box {
+      border-left: 3px solid var(--accent-primary);
+      background: var(--accent-soft);
     }
 
     .bar-track {
@@ -292,7 +297,15 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <input id="searchInput" type="search" placeholder="Cari tujuan / indikator..." class="glass-input rounded-full px-3.5 py-1.5 text-xs w-44 sm:w-52" />
+        <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full px-3.5 py-1.5 text-xs w-44 sm:w-52" />
+        <select id="misiFilter" class="glass-input rounded-full px-3 py-1.5 text-xs">
+          <option value="ALL">Semua Misi</option>
+          <option value="1">Misi ke-1</option>
+          <option value="2">Misi ke-2</option>
+          <option value="3">Misi ke-3</option>
+          <option value="4">Misi ke-4</option>
+          <option value="5">Misi ke-5</option>
+        </select>
         <select id="statusFilter" class="glass-input rounded-full px-3 py-1.5 text-xs">
           <option value="ALL">Semua Status</option>
           <option value="SELESAI">SELESAI / DONE</option>
@@ -313,7 +326,7 @@
         </div>
 
         <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 bg-gradient-to-br from-purple-600 to-blue-600">
-          <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='Beranda.jpg';" />
+          <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='Beranda.jpeg';" />
         </div>
 
         <button id="btnThemeToggle" type="button" class="btn-secondary-glass px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer">
@@ -340,7 +353,7 @@
             Peta Kesesuaian Tujuan &amp; Misi AI
           </h1>
           <p class="text-xs sm:text-sm text-white/85 max-w-2xl">
-            Semua kartu tampil dalam <strong>1 baris</strong> (geser horizontal bila layar sempit). Arahkan kursor ke <strong>grafik baris skor AI</strong> untuk melihat alasan.
+            Setiap kartu menampilkan <strong>penanda Misi ke-#</strong> dan <strong>narasi Misi</strong> tepat di atas Tujuan. Arahkan kursor ke <strong>grafik baris skor AI</strong> untuk melihat alasan.
           </p>
         </div>
 
@@ -423,13 +436,90 @@
 
     const INITIAL_QUOTA = { limit: 1500, used: 120, remaining: 1380 };
 
+    const MISI_NARASI = {
+      "1": "Mewujudkan masyarakat yang religius, berbudaya, dan berdaya saing sosial.",
+      "2": "Meningkatkan kualitas sumber daya manusia yang unggul dan inklusif.",
+      "3": "Memperkuat birokrasi yang adaptif, transparan, dan melayani.",
+      "4": "Mempercepat pemerataan infrastruktur wilayah dan konektivitas.",
+      "5": "Mendorong pertumbuhan ekonomi daerah berbasis potensi lokal."
+    };
+
+    const INDIKATOR_NARASI = {
+      "1": "Indeks Ketentraman dan Ketertiban Umum (kondusivitas sosial, kerukunan, dan penguatan nilai budaya).",
+      "2": "Indeks Pembangunan Manusia (IPM), kualitas layanan pendidikan, dan akses kesehatan dasar.",
+      "3": "Indeks Kualitas Keluarga dan ketahanan sosial rumah tangga.",
+      "4": "Indeks Pembangunan Gender (IPG) dan kesetaraan akses pembangunan.",
+      "5": "Tingkat literasi masyarakat dan peningkatan kapasitas sumber daya manusia.",
+      "6": "Indeks Reformasi Birokrasi, tata kelola pemerintahan bersih, konektivitas, ekonomi, dan IKLH."
+    };
+
     const FALLBACK_TUJUAN_DATA = [
-      { Kode: 1, Kode_Misi: "1", Misi: "Mewujudkan masyarakat yang religius, berbudaya, dan berdaya saing sosial.", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", Indikator: "Indeks Ketentraman dan Ketertiban Umum", skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi kerukunan dan penguatan nilai sosial-budaya; indikator ketertiban umum relevan.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "1. Image.jpeg" },
-      { Kode: 2, Kode_Misi: "2", Misi: "Meningkatkan kualitas sumber daya manusia yang unggul dan inklusif.", Tujuan: "Meningkatkan Aksesibilitas Serta Kualitas Pendidikan Dan Kesehatan", Indikator: "IPM, Indeks Kualitas Keluarga, Indeks Pembangunan Gender, Literasi Masyarakat", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "2. Image.jpeg" },
-      { Kode: 3, Kode_Misi: "3", Misi: "Memperkuat birokrasi yang adaptif, transparan, dan melayani.", Tujuan: "Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif Dan Kolaboratif", Indikator: "Indeks Reformasi Birokrasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "3. Image.jpeg" },
-      { Kode: 4, Kode_Misi: "4", Misi: "Mempercepat pemerataan infrastruktur wilayah dan konektivitas.", Tujuan: "Meningkatkan Kualitas Infrastruktur Dasar Dan Konektivitas", Indikator: "Indeks Konektivitas & Kondisi Jalan Mantap", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "4. Image.jpeg" },
-      { Kode: 5, Kode_Misi: "5", Misi: "Mendorong pertumbuhan ekonomi daerah berbasis potensi lokal.", Tujuan: "Meningkatkan Kesejahteraan Masyarakat Melalui Produktivitas Sektor Unggulan Daerah", Indikator: "Laju Pertumbuhan Ekonomi & PDRB Per Kapita", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "5. Image.jpeg" },
-      { Kode: 6, Kode_Misi: "5", Misi: "Mendorong pertumbuhan ekonomi daerah berbasis potensi lokal.", Tujuan: "Resiliensi Terhadap Bencana Dan Perubahan Iklim Serta Meningkatkan Kualitas Lingkungan Hidup", Indikator: "IKLH & Indeks Risiko Bencana", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "6. Image.jpeg" }
+      {
+        Kode: 1, Kode_Misi: "1",
+        Misi: MISI_NARASI["1"],
+        Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila",
+        Indikator: "Indeks Ketentraman dan Ketertiban Umum (kerukunan, nilai keagamaan, budaya, dan Pancasila).",
+        skor_kesesuaian: 0.90,
+        alasan_AI: "Selaras kuat dengan misi kerukunan dan penguatan nilai sosial-budaya; indikator ketertiban umum relevan.",
+        Status_AI: "SELESAI",
+        Tgl_Analisis: "24/12/2026 22:13",
+        Image: "1. Image.jpeg"
+      },
+      {
+        Kode: 2, Kode_Misi: "2",
+        Misi: MISI_NARASI["2"],
+        Tujuan: "Meningkatkan Aksesibilitas Serta Kualitas Pendidikan Dan Kesehatan",
+        Indikator: "IPM, Indeks Kualitas Keluarga, Indeks Pembangunan Gender, serta tingkat literasi masyarakat.",
+        skor_kesesuaian: null,
+        alasan_AI: "Belum dievaluasi AI.",
+        Status_AI: "SIAP",
+        Tgl_Analisis: "-",
+        Image: "2. Image.jpeg"
+      },
+      {
+        Kode: 3, Kode_Misi: "3",
+        Misi: MISI_NARASI["3"],
+        Tujuan: "Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif Dan Kolaboratif",
+        Indikator: "Indeks Reformasi Birokrasi, transparansi layanan publik, dan kolaborasi lintas perangkat daerah.",
+        skor_kesesuaian: null,
+        alasan_AI: "Belum dievaluasi AI.",
+        Status_AI: "SIAP",
+        Tgl_Analisis: "-",
+        Image: "3. Image.jpeg"
+      },
+      {
+        Kode: 4, Kode_Misi: "4",
+        Misi: MISI_NARASI["4"],
+        Tujuan: "Meningkatkan Kualitas Infrastruktur Dasar Dan Konektivitas",
+        Indikator: "Indeks Konektivitas wilayah dan persentase kondisi jalan mantap antar-kecamatan/desa.",
+        skor_kesesuaian: null,
+        alasan_AI: "Belum dievaluasi AI.",
+        Status_AI: "SIAP",
+        Tgl_Analisis: "-",
+        Image: "4. Image.jpeg"
+      },
+      {
+        Kode: 5, Kode_Misi: "5",
+        Misi: MISI_NARASI["5"],
+        Tujuan: "Meningkatkan Kesejahteraan Masyarakat Melalui Produktivitas Sektor Unggulan Daerah",
+        Indikator: "Laju Pertumbuhan Ekonomi daerah dan PDRB per kapita berbasis komoditas unggulan.",
+        skor_kesesuaian: null,
+        alasan_AI: "Belum dievaluasi AI.",
+        Status_AI: "SIAP",
+        Tgl_Analisis: "-",
+        Image: "5. Image.jpeg"
+      },
+      {
+        Kode: 6, Kode_Misi: "5",
+        Misi: MISI_NARASI["5"],
+        Tujuan: "Resiliensi Terhadap Bencana Dan Perubahan Iklim Serta Meningkatkan Kualitas Lingkungan Hidup",
+        Indikator: "Indeks Kualitas Lingkungan Hidup (IKLH) dan Indeks Risiko Bencana daerah.",
+        skor_kesesuaian: null,
+        alasan_AI: "Belum dievaluasi AI.",
+        Status_AI: "SIAP",
+        Tgl_Analisis: "-",
+        Image: "6. Image.jpeg"
+      }
     ];
 
     const htmlEl = document.documentElement;
@@ -460,6 +550,7 @@
     const tooltip = document.getElementById('aiTooltip');
     const tooltipBody = document.getElementById('tooltipBody');
     const searchInput = document.getElementById('searchInput');
+    const misiFilter = document.getElementById('misiFilter');
     const statusFilter = document.getElementById('statusFilter');
     const quotaText = document.getElementById('quotaText');
     const quotaDot = document.getElementById('quotaDot');
@@ -475,6 +566,27 @@
       toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function formatMisiNarasi(raw, kodeMisi) {
+      const text = String(raw || '').trim();
+      if (text && text !== '-') return text;
+      return MISI_NARASI[String(kodeMisi || '').trim()] || 'Narasi misi pembangunan daerah.';
+    }
+
+    function formatIndikatorNarasi(raw, kode) {
+      const text = String(raw || '').trim();
+      const fallback = FALLBACK_TUJUAN_DATA.find(d => String(d.Kode) === String(kode));
+      const defaultNarasi = fallback ? fallback.Indikator : 'Indikator kinerja pembangunan daerah.';
+
+      if (!text || text === '-') return defaultNarasi;
+
+      const tokens = text.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
+      const allNumeric = tokens.length > 0 && tokens.every(t => /^\d+$/.test(t));
+      if (allNumeric) {
+        return tokens.map(t => INDIKATOR_NARASI[t] || `Indikator ke-${t}`).join(' • ');
+      }
+      return text;
     }
 
     function normalizeRepoImage(raw, kode) {
@@ -522,9 +634,11 @@
     function getEffectiveItem(item) {
       const sim = simOverrides[String(item.Kode)];
       const statusNorm = normalizeStatus(item.Status_AI);
+      const misiNarasi = formatMisiNarasi(item.Misi, item.Kode_Misi);
+      const indikatorNarasi = formatIndikatorNarasi(item.Indikator, item.Kode);
       return sim
-        ? { ...item, Status_AI: statusNorm, skor_kesesuaian: sim.skor, alasan_AI: sim.alasan, isSim: true }
-        : { ...item, Status_AI: statusNorm, isSim: false };
+        ? { ...item, Misi: misiNarasi, Indikator: indikatorNarasi, Status_AI: statusNorm, skor_kesesuaian: sim.skor, alasan_AI: sim.alasan, isSim: true }
+        : { ...item, Misi: misiNarasi, Indikator: indikatorNarasi, Status_AI: statusNorm, isSim: false };
     }
 
     function barGradient(score) {
@@ -561,17 +675,22 @@
 
     function renderCards() {
       const q = searchInput.value.trim().toLowerCase();
+      const misiSel = misiFilter.value;
       const st = statusFilter.value;
       const sisa = typeof quota.remaining === 'number'
         ? Math.max(0, quota.remaining)
         : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
 
       const list = tujuanData.map(getEffectiveItem).filter(item => {
+        const okMisi = misiSel === 'ALL' || String(item.Kode_Misi || '').trim() === misiSel;
         const okSt = st === 'ALL' || item.Status_AI === st;
-        const okTx = !q || `tujuan ${item.Kode}`.includes(q) ||
+        const okTx = !q ||
+          `tujuan ${item.Kode}`.includes(q) ||
+          `misi ${item.Kode_Misi}`.includes(q) ||
+          String(item.Misi || '').toLowerCase().includes(q) ||
           String(item.Tujuan || '').toLowerCase().includes(q) ||
           String(item.Indikator || '').toLowerCase().includes(q);
-        return okSt && okTx;
+        return okMisi && okSt && okTx;
       });
 
       cardsRow.innerHTML = list.map(item => {
@@ -580,6 +699,7 @@
         const scoreText = hasScore ? `${pct}%` : 'N/A';
         const disabled = sisa <= 0 || item.Status_AI === 'ANTRI';
         const imgSrc = normalizeRepoImage(item.Image, item.Kode);
+        const misiLabel = item.Kode_Misi ? `Misi ke-${item.Kode_Misi}` : 'Misi -';
 
         return `
           <article class="single-row-card glass-card spotlight-card rounded-[24px] flex flex-col">
@@ -594,7 +714,7 @@
                 onerror="handleImgError(this)"
               />
               <span class="absolute top-2.5 right-2.5 badge-glass px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
-                Misi #${item.Kode_Misi || '-'}
+                <i class="fa-solid fa-flag mr-1 text-[9px]"></i>${misiLabel}
               </span>
             </div>
 
@@ -602,6 +722,13 @@
               <div class="flex items-center justify-between gap-2">
                 <h2 class="font-display font-bold text-sm"># Tujuan ${item.Kode}</h2>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${statusClasses(item.Status_AI)}">${item.Status_AI || 'SIAP'}</span>
+              </div>
+
+              <div class="misi-box rounded-xl px-2.5 py-2" title="${item.Misi}">
+                <div class="text-[10px] font-semibold uppercase tracking-wide mb-0.5" style="color: var(--accent-primary);">
+                  ${misiLabel}
+                </div>
+                <p class="text-[11px] leading-snug line-clamp-2" style="color: var(--text-primary);">${item.Misi}</p>
               </div>
 
               <p class="text-xs leading-relaxed line-clamp-3" style="color: var(--text-secondary);">${item.Tujuan}</p>
@@ -621,8 +748,8 @@
               </div>
 
               ${item.isSim ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 w-fit">Simulasi Lokal</span>` : ''}
-              <div class="text-[11px] line-clamp-2 mt-auto pt-1 border-t border-purple-500/10" style="color: var(--text-muted);">
-                ${item.Indikator || '-'}
+              <div class="text-[11px] leading-snug line-clamp-3 mt-auto pt-1.5 border-t border-purple-500/10" style="color: var(--text-muted);" title="${item.Indikator}">
+                <strong style="color: var(--text-secondary);">Indikator:</strong> ${item.Indikator}
               </div>
             </div>
 
@@ -692,13 +819,15 @@
           const prev = prevByKode.get(String(item.Kode));
           const rawImg = String(item.Image || '').trim();
           const finalImg = rawImg || (prev && prev.Image) || `${item.Kode}. Image.jpeg`;
-          return { ...item, Image: finalImg };
+          const misi = formatMisiNarasi(item.Misi, item.Kode_Misi);
+          const indikator = formatIndikatorNarasi(item.Indikator, item.Kode);
+          return { ...item, Image: finalImg, Misi: misi, Indikator: indikator };
         });
 
         if (data.quota) quota = data.quota;
         syncStatusText.textContent = 'Terhubung • Google Sheets';
         renderCards();
-        if (!silent) showToast('Data & kolom Image berhasil disinkronkan.');
+        if (!silent) showToast('Data, Misi, Indikator & Image berhasil disinkronkan.');
       } catch (err) {
         syncStatusText.textContent = 'Fallback Lokal • Cek Akses GAS';
         if (!silent) showToast('Gagal sync GAS: ' + err.message);
@@ -715,7 +844,7 @@
       const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
 
       document.getElementById('drawerTitle').textContent = `Simulasi # Tujuan ${base.Kode}`;
-      document.getElementById('drawerMeta').textContent = base.Misi ? `Misi #${base.Kode_Misi}: ${base.Misi}` : `Misi #${base.Kode_Misi}`;
+      document.getElementById('drawerMeta').textContent = `Misi ke-${base.Kode_Misi}: ${eff.Misi}`;
       document.getElementById('simScoreRange').value = pct;
       document.getElementById('simScoreVal').textContent = `${pct}%`;
       document.getElementById('simReasonInput').value = eff.alasan_AI || '';
@@ -842,6 +971,7 @@
 
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
     searchInput.addEventListener('input', renderCards);
+    misiFilter.addEventListener('change', renderCards);
     statusFilter.addEventListener('change', renderCards);
 
     renderCards();
