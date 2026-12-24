@@ -353,7 +353,7 @@
             Peta Kesesuaian Tujuan &amp; Misi AI
           </h1>
           <p class="text-xs sm:text-sm text-white/85 max-w-2xl">
-            Tombol <strong>Evaluasi AI</strong> otomatis nonaktif setelah selesai dinilai dan aktif kembali bila ada perubahan pada Misi, Tujuan, atau Indikator.
+            Tombol <strong>Evaluasi AI</strong> tetap nonaktif setelah selesai dinilai dan hanya aktif kembali bila ada perubahan narasi Misi, Tujuan, atau Indikator.
           </p>
         </div>
 
@@ -423,6 +423,9 @@
         <button id="triggerAiDrawerBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
           Evaluasi AI
         </button>
+        <button id="unlockEvalBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
+          Buka Kunci Evaluasi
+        </button>
       </div>
     </div>
   </aside>
@@ -433,7 +436,7 @@
     const APPS_SCRIPT_WEB_APP_URL =
       "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
-    const EVAL_HASH_STORAGE_KEY = "dask_eval_hashes_v1";
+    const EVAL_HASH_STORAGE_KEY = "dask_eval_hashes_v2";
 
     const INITIAL_QUOTA = { limit: 1500, used: 120, remaining: 1380 };
 
@@ -557,37 +560,6 @@
     }
 
     let evalHashes = loadEvalHashes();
-
-    function computeContentHash(item) {
-      const payload = [
-        String(item.Kode ?? '').trim(),
-        String(item.Kode_Misi ?? '').trim(),
-        formatMisiNarasi(item.Misi, item.Kode_Misi).trim(),
-        String(item.Tujuan ?? '').trim(),
-        formatIndikatorNarasi(item.Indikator, item.Kode).trim()
-      ].join('||');
-
-      let h = 2166136261;
-      for (let i = 0; i < payload.length; i++) {
-        h ^= payload.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16);
-    }
-
-    function seedInitialHashesIfNeeded() {
-      let changed = false;
-      tujuanData.forEach(item => {
-        const key = String(item.Kode);
-        const st = normalizeStatus(item.Status_AI);
-        if (st === 'SELESAI' && !evalHashes[key]) {
-          evalHashes[key] = computeContentHash(item);
-          changed = true;
-        }
-      });
-      if (changed) saveEvalHashes(evalHashes);
-    }
-
     let tujuanData = FALLBACK_TUJUAN_DATA.map(d => ({ ...d }));
     const simOverrides = {};
     let quota = { ...INITIAL_QUOTA };
@@ -615,6 +587,10 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
+    function normalizeText(val) {
+      return String(val || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
     function formatMisiNarasi(raw, kodeMisi) {
       const text = String(raw || '').trim();
       if (text && text !== '-') return text;
@@ -634,6 +610,42 @@
         return tokens.map(t => INDIKATOR_NARASI[t] || `Indikator ke-${t}`).join(' • ');
       }
       return text;
+    }
+
+    function computeContentHash(item) {
+      const payload = [
+        String(item.Kode ?? '').trim(),
+        String(item.Kode_Misi ?? '').trim(),
+        normalizeText(formatMisiNarasi(item.Misi, item.Kode_Misi)),
+        normalizeText(item.Tujuan),
+        normalizeText(formatIndikatorNarasi(item.Indikator, item.Kode))
+      ].join('||');
+
+      let h = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        h ^= payload.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function normalizeStatus(st) {
+      const up = String(st || 'SIAP').trim().toUpperCase();
+      return up === 'DONE' ? 'SELESAI' : up;
+    }
+
+    function seedHashesFromData(items) {
+      let changed = false;
+      items.forEach(item => {
+        const key = String(item.Kode);
+        const st = normalizeStatus(item.Status_AI);
+        const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
+        if (st === 'SELESAI' && hasScore && !evalHashes[key]) {
+          evalHashes[key] = computeContentHash(item);
+          changed = true;
+        }
+      });
+      if (changed) saveEvalHashes(evalHashes);
     }
 
     function normalizeRepoImage(raw, kode) {
@@ -673,11 +685,6 @@
       img.src = fallbackSvg(kode);
     }
 
-    function normalizeStatus(st) {
-      const up = String(st || 'SIAP').trim().toUpperCase();
-      return up === 'DONE' ? 'SELESAI' : up;
-    }
-
     function getEffectiveItem(item) {
       const sim = simOverrides[String(item.Kode)];
       const statusNorm = normalizeStatus(item.Status_AI);
@@ -685,8 +692,10 @@
       const indikatorNarasi = formatIndikatorNarasi(item.Indikator, item.Kode);
       const currentHash = computeContentHash({ ...item, Misi: misiNarasi, Indikator: indikatorNarasi });
       const savedHash = evalHashes[String(item.Kode)];
+      const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
+
       const hasContentChanged = Boolean(savedHash && savedHash !== currentHash);
-      const isAlreadyEvaluated = statusNorm === 'SELESAI' && !hasContentChanged;
+      const isAlreadyEvaluated = statusNorm === 'SELESAI' && hasScore && !hasContentChanged;
 
       return sim
         ? {
@@ -909,16 +918,19 @@
           const finalImg = rawImg || (prev && prev.Image) || `${item.Kode}. Image.jpeg`;
           const misi = formatMisiNarasi(item.Misi, item.Kode_Misi);
           const indikator = formatIndikatorNarasi(item.Indikator, item.Kode);
-          const mapped = { ...item, Image: finalImg, Misi: misi, Indikator: indikator };
-
-          const key = String(item.Kode);
-          if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && !evalHashes[key]) {
-            evalHashes[key] = computeContentHash(mapped);
-          }
-          return mapped;
+          const skorNum = (item.skor_kesesuaian === null || item.skor_kesesuaian === undefined || item.skor_kesesuaian === '')
+            ? null
+            : Number(item.skor_kesesuaian);
+          return {
+            ...item,
+            Image: finalImg,
+            Misi: misi,
+            Indikator: indikator,
+            skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum
+          };
         });
 
-        saveEvalHashes(evalHashes);
+        seedHashesFromData(tujuanData);
         if (data.quota) quota = data.quota;
         syncStatusText.textContent = 'Terhubung • Google Sheets';
         renderCards();
@@ -929,21 +941,6 @@
       } finally {
         syncIcon.classList.remove('fa-spin');
       }
-    }
-
-    function openDrawer(kode) {
-      activeKode = String(kode);
-      const base = tujuanData.find(d => String(d.Kode) === activeKode);
-      if (!base) return;
-      const eff = getEffectiveItem(base);
-      const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
-
-      document.getElementById('drawerTitle').textContent = `Simulasi # Tujuan ${base.Kode}`;
-      document.getElementById('drawerMeta').textContent = `Misi ke-${base.Kode_Misi}: ${eff.Misi}`;
-      document.getElementById('simScoreRange').value = pct;
-      document.getElementById('simScoreVal').textContent = `${pct}%`;
-      document.getElementById('simReasonInput').value = eff.alasan_AI || '';
-      document.getElementById('drawerBackdrop').classList.add('open');
     }
 
     function syncDrawerAiButtonState(kode) {
@@ -959,6 +956,22 @@
       btn.classList.toggle('opacity-45', disabled);
       btn.classList.toggle('cursor-not-allowed', disabled);
       btn.textContent = eff.isAlreadyEvaluated ? 'Sudah Dinilai' : (eff.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI');
+    }
+
+    function openDrawer(kode) {
+      activeKode = String(kode);
+      const base = tujuanData.find(d => String(d.Kode) === activeKode);
+      if (!base) return;
+      const eff = getEffectiveItem(base);
+      const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
+
+      document.getElementById('drawerTitle').textContent = `Simulasi # Tujuan ${base.Kode}`;
+      document.getElementById('drawerMeta').textContent = `Misi ke-${base.Kode_Misi}: ${eff.Misi}`;
+      document.getElementById('simScoreRange').value = pct;
+      document.getElementById('simScoreVal').textContent = `${pct}%`;
+      document.getElementById('simReasonInput').value = eff.alasan_AI || '';
+      syncDrawerAiButtonState(activeKode);
+      document.getElementById('drawerBackdrop').classList.add('open');
     }
 
     async function evaluateAI(kode) {
@@ -1001,7 +1014,7 @@
           item.Status_AI = normalizeStatus(data.Status_AI || 'SELESAI');
           item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleString();
           delete simOverrides[String(item.Kode)];
-          if (item.Status_AI === 'SELESAI') {
+          if (item.Status_AI === 'SELESAI' && typeof item.skor_kesesuaian === 'number') {
             evalHashes[String(item.Kode)] = computeContentHash(item);
             saveEvalHashes(evalHashes);
           }
@@ -1086,22 +1099,28 @@
       document.getElementById('drawerBackdrop').classList.remove('open');
       evaluateAI(kode);
     });
+    document.getElementById('unlockEvalBtn').addEventListener('click', () => {
+      if (activeKode === null) return;
+      delete evalHashes[activeKode];
+      saveEvalHashes(evalHashes);
+      const item = tujuanData.find(d => String(d.Kode) === activeKode);
+      if (item && normalizeStatus(item.Status_AI) === 'SELESAI') {
+        item.Status_AI = 'SIAP';
+      }
+      syncDrawerAiButtonState(activeKode);
+      renderCards();
+      showToast(`Kunci evaluasi Tujuan #${activeKode} dibuka.`);
+    });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => {
       document.getElementById('drawerBackdrop').classList.remove('open');
     });
-
-    const origOpenDrawer = openDrawer;
-    openDrawer = function(kode) {
-      origOpenDrawer(kode);
-      syncDrawerAiButtonState(kode);
-    };
 
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
     searchInput.addEventListener('input', renderCards);
     misiFilter.addEventListener('change', renderCards);
     statusFilter.addEventListener('change', renderCards);
 
-    seedInitialHashesIfNeeded();
+    seedHashesFromData(tujuanData);
     renderCards();
     syncFromBackend(true);
   </script>
