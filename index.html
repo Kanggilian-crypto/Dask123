@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dask — Evaluasi 6 Tujuan (1 Baris Glassmorphism & AI Bar)</title>
+  <title>Dask — Evaluasi Tujuan (Spotlight Carousel Glassmorphism)</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,13 +34,13 @@
       --accent-primary: #7e22ce;
       --accent-secondary: #2563eb;
       --accent-soft: rgba(126, 34, 206, 0.11);
-      --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-bg-strong: rgba(255, 255, 255, 0.80);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.45);
-      --glass-border: rgba(255, 255, 255, 0.88);
-      --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow-hover: 0 26px 56px rgba(76, 29, 149, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      --input-bg: rgba(255, 255, 255, 0.76);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --glass-shadow-active: 0 32px 76px rgba(76, 29, 149, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --input-bg: rgba(255, 255, 255, 0.78);
       --input-border: rgba(196, 181, 253, 0.75);
       --spotlight-color: rgba(126, 34, 206, 0.13);
       --bar-track: rgba(126, 34, 206, 0.12);
@@ -57,13 +57,13 @@
       --accent-primary: #c084fc;
       --accent-secondary: #60a5fa;
       --accent-soft: rgba(192, 132, 252, 0.16);
-      --glass-bg: rgba(22, 22, 34, 0.60);
-      --glass-bg-strong: rgba(28, 28, 44, 0.84);
-      --glass-bg-subtle: rgba(30, 30, 46, 0.46);
-      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-bg: rgba(22, 22, 34, 0.64);
+      --glass-bg-strong: rgba(28, 28, 44, 0.86);
+      --glass-bg-subtle: rgba(30, 30, 46, 0.50);
+      --glass-border: rgba(255, 255, 255, 0.16);
       --glass-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow-hover: 0 28px 64px rgba(126, 34, 206, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-      --input-bg: rgba(15, 15, 24, 0.68);
+      --glass-shadow-active: 0 36px 84px rgba(126, 34, 206, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      --input-bg: rgba(15, 15, 24, 0.70);
       --input-border: rgba(192, 132, 252, 0.28);
       --spotlight-color: rgba(192, 132, 252, 0.18);
       --bar-track: rgba(255, 255, 255, 0.12);
@@ -103,41 +103,12 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
-    .glass-card {
-      position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      overflow: hidden;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-    .glass-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--glass-shadow-hover);
-      border-color: var(--accent-primary);
-    }
     .glass-subtle {
       background: var(--glass-bg-subtle);
       backdrop-filter: blur(14px) saturate(140%);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       border: 1px solid var(--glass-border);
     }
-
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .spotlight-card:hover::before { opacity: 1; }
-    .spotlight-card > * { position: relative; z-index: 1; }
 
     .text-gradient {
       background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
@@ -186,62 +157,152 @@
       background-position: center;
     }
 
-    .avatar-foto {
-      object-fit: cover;
-      object-position: center 15%;
-    }
+    .avatar-foto { object-fit: cover; object-position: center 15%; }
 
-    .single-row-track {
+    /* === SPOTLIGHT CAROUSEL (1 BESAR DI TENGAH, KIRI & KANAN KECIL) === */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 555px;
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      gap: 16px;
-      overflow-x: auto;
-      padding: 6px 2px 18px;
-      scroll-snap-type: x proximity;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(126, 34, 206, 0.35) transparent;
-    }
-    .single-row-track::-webkit-scrollbar { height: 8px; }
-    .single-row-track::-webkit-scrollbar-thumb {
-      background: rgba(126, 34, 206, 0.32);
-      border-radius: 999px;
-    }
-    .single-row-card {
-      flex: 0 0 296px;
-      width: 296px;
-      scroll-snap-align: start;
-    }
-
-    .misi-box {
-      border-left: 3px solid var(--accent-primary);
-      background: var(--accent-soft);
-    }
-
-    .bar-track {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bar-track);
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
+      padding: 18px 0 28px;
+      user-select: none;
     }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .stage-card {
+      position: absolute;
+      width: min(560px, 88vw);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--glass-shadow);
+      transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease,
+        filter 0.38s ease,
+        box-shadow 0.4s ease,
+        border-color 0.35s ease;
+      will-change: transform, opacity;
+    }
+
+    .stage-card.is-center {
+      z-index: 30;
+      transform: translateX(0) scale(1);
+      opacity: 1;
+      filter: none;
+      border-color: var(--accent-primary);
+      box-shadow: var(--glass-shadow-active);
+    }
+
+    .stage-card.is-left {
+      z-index: 20;
+      transform: translateX(-76%) scale(0.74);
+      opacity: 0.72;
+      filter: blur(0.4px) saturate(0.85);
+      cursor: pointer;
+    }
+    .stage-card.is-left:hover {
+      opacity: 0.92;
+      transform: translateX(-74%) scale(0.77);
+    }
+
+    .stage-card.is-right {
+      z-index: 20;
+      transform: translateX(76%) scale(0.74);
+      opacity: 0.72;
+      filter: blur(0.4px) saturate(0.85);
+      cursor: pointer;
+    }
+    .stage-card.is-right:hover {
+      opacity: 0.92;
+      transform: translateX(74%) scale(0.77);
+    }
+
+    .stage-card.is-far-left {
+      z-index: 10;
+      transform: translateX(-138%) scale(0.56);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .stage-card.is-far-right {
+      z-index: 10;
+      transform: translateX(138%) scale(0.56);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .stage-card.is-hidden {
+      z-index: 0;
+      transform: translateX(0) scale(0.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .stage-wrap { min-height: 575px; }
+      .stage-card.is-left { transform: translateX(-86%) scale(0.68); opacity: 0.45; }
+      .stage-card.is-right { transform: translateX(86%) scale(0.68); opacity: 0.45; }
+    }
+
+    .stage-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .stage-nav-btn.prev { left: 10px; }
+    .stage-nav-btn.next { right: 10px; }
+
+    .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); }
+    .bar-track { height: 9px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .indicator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .indicator-pill.active {
+      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28);
     }
 
     .ai-tooltip {
       display: none;
       position: fixed;
       z-index: 95;
-      width: min(330px, calc(100vw - 24px));
+      width: min(340px, calc(100vw - 24px));
       background: var(--glass-bg-strong);
       backdrop-filter: blur(20px) saturate(165%);
       -webkit-backdrop-filter: blur(20px) saturate(165%);
       border: 1px solid var(--accent-primary);
       border-radius: 18px;
       padding: 12px 14px;
-      box-shadow: var(--glass-shadow-hover);
+      box-shadow: var(--glass-shadow-active);
       pointer-events: none;
       font-size: 12px;
       line-height: 1.45;
@@ -320,9 +381,9 @@
           <span class="hidden sm:inline">Sync</span>
         </button>
 
-        <div class="glass-subtle rounded-full px-3 py-1.5 text-xs flex items-center gap-2" title="Pantauan kuota harian (reset 00:00 PT)">
+        <div class="glass-subtle rounded-full px-3 py-1.5 text-xs flex items-center gap-2" title="Pantauan kuota harian">
           <span id="quotaDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Kuota: <strong id="quotaText">1380</strong></span>
+          <span>Kuota: <strong id="quotaText">1500</strong></span>
         </div>
 
         <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 bg-gradient-to-br from-purple-600 to-blue-600">
@@ -337,7 +398,7 @@
     </nav>
   </header>
 
-  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-5">
+  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-7 pb-14 space-y-5">
     <section class="glass-panel rounded-[26px] overflow-hidden">
       <div class="beranda-banner p-5 sm:p-7 flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
         <div class="space-y-1.5">
@@ -346,35 +407,51 @@
               <img src="Foto.png" alt="Adi Sadedy" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/20 backdrop-blur-md border border-white/30">
-              1 Baris Horizontal • Perencanaan Daerah
+              Spotlight Carousel • Klik Kiri/Kanan untuk Fokus
             </span>
           </div>
           <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight drop-shadow-sm">
             Peta Kesesuaian Tujuan &amp; Misi AI
           </h1>
           <p class="text-xs sm:text-sm text-white/85 max-w-2xl">
-            Tombol <strong>Evaluasi AI</strong> tetap nonaktif setelah selesai dinilai dan hanya aktif kembali bila ada perubahan narasi Misi, Tujuan, atau Indikator.
+            Satu card aktif tampil besar di tengah; card kiri/kanan mengecil dan otomatis membesar saat diklik.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <button id="scrollLeftBtn" type="button" class="px-3 py-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white cursor-pointer" title="Geser ke kiri">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-          <button id="scrollRightBtn" type="button" class="px-3 py-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white cursor-pointer" title="Geser ke kanan">
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
           <span class="px-3 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25">
             <strong id="totalCountText">6</strong> Tujuan
           </span>
           <span class="px-3 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25">
-            <strong id="avgScoreText">90%</strong> Rata-rata
+            <strong id="avgScoreText">-</strong> Rata-rata
           </span>
         </div>
       </div>
     </section>
 
-    <section id="cardsRow" class="single-row-track" aria-label="Daftar Kartu Tujuan 1 Baris"></section>
+    <!-- STAGE 1 CARD BESAR DI TENGAH + KIRI/KANAN KECIL -->
+    <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-5">
+      <div id="stageWrap" class="stage-wrap" aria-label="Spotlight Carousel Kartu Tujuan">
+        <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Card sebelumnya">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div id="stageCards" class="relative w-full h-[530px] sm:h-[510px] flex items-center justify-center"></div>
+        <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Card berikutnya">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- INDIKATOR JUMLAH CARD & CARD AKTIF -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-3 pt-2 border-t border-purple-500/15">
+        <div id="cardCounterText" class="text-xs font-semibold" style="color: var(--text-secondary);">
+          Card 1 dari 6 • Aktif: # Tujuan 1
+        </div>
+        <div id="cardIndicators" class="flex flex-wrap items-center justify-center gap-2"></div>
+        <div class="text-[11px]" style="color: var(--text-muted);">
+          Gunakan panah <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">→</kbd> atau klik card samping
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="aiTooltip" class="ai-tooltip" role="tooltip">
@@ -436,94 +513,16 @@
     const APPS_SCRIPT_WEB_APP_URL =
       "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
-    const EVAL_HASH_STORAGE_KEY = "dask_eval_hashes_v2";
-
-    const INITIAL_QUOTA = { limit: 1500, used: 120, remaining: 1380 };
-
-    const MISI_NARASI = {
-      "1": "Mewujudkan masyarakat yang religius, berbudaya, dan berdaya saing sosial.",
-      "2": "Meningkatkan kualitas sumber daya manusia yang unggul dan inklusif.",
-      "3": "Memperkuat birokrasi yang adaptif, transparan, dan melayani.",
-      "4": "Mempercepat pemerataan infrastruktur wilayah dan konektivitas.",
-      "5": "Mendorong pertumbuhan ekonomi daerah berbasis potensi lokal."
-    };
-
-    const INDIKATOR_NARASI = {
-      "1": "Indeks Ketentraman dan Ketertiban Umum (kondusivitas sosial, kerukunan, dan penguatan nilai budaya).",
-      "2": "Indeks Pembangunan Manusia (IPM), kualitas layanan pendidikan, dan akses kesehatan dasar.",
-      "3": "Indeks Kualitas Keluarga dan ketahanan sosial rumah tangga.",
-      "4": "Indeks Pembangunan Gender (IPG) dan kesetaraan akses pembangunan.",
-      "5": "Tingkat literasi masyarakat dan peningkatan kapasitas sumber daya manusia.",
-      "6": "Indeks Reformasi Birokrasi, tata kelola pemerintahan bersih, konektivitas, ekonomi, dan IKLH."
-    };
+    const EVAL_HASH_STORAGE_KEY = "dask_eval_hashes_v3";
+    const INITIAL_QUOTA = { limit: 1500, used: 0, remaining: 1500 };
 
     const FALLBACK_TUJUAN_DATA = [
-      {
-        Kode: 1, Kode_Misi: "1",
-        Misi: MISI_NARASI["1"],
-        Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila",
-        Indikator: "Indeks Ketentraman dan Ketertiban Umum (kerukunan, nilai keagamaan, budaya, dan Pancasila).",
-        skor_kesesuaian: 0.90,
-        alasan_AI: "Selaras kuat dengan misi kerukunan dan penguatan nilai sosial-budaya; indikator ketertiban umum relevan.",
-        Status_AI: "SELESAI",
-        Tgl_Analisis: "24/12/2026 22:13",
-        Image: "1. Image.jpeg"
-      },
-      {
-        Kode: 2, Kode_Misi: "2",
-        Misi: MISI_NARASI["2"],
-        Tujuan: "Meningkatkan Aksesibilitas Serta Kualitas Pendidikan Dan Kesehatan",
-        Indikator: "IPM, Indeks Kualitas Keluarga, Indeks Pembangunan Gender, serta tingkat literasi masyarakat.",
-        skor_kesesuaian: null,
-        alasan_AI: "Belum dievaluasi AI.",
-        Status_AI: "SIAP",
-        Tgl_Analisis: "-",
-        Image: "2. Image.jpeg"
-      },
-      {
-        Kode: 3, Kode_Misi: "3",
-        Misi: MISI_NARASI["3"],
-        Tujuan: "Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif Dan Kolaboratif",
-        Indikator: "Indeks Reformasi Birokrasi, transparansi layanan publik, dan kolaborasi lintas perangkat daerah.",
-        skor_kesesuaian: null,
-        alasan_AI: "Belum dievaluasi AI.",
-        Status_AI: "SIAP",
-        Tgl_Analisis: "-",
-        Image: "3. Image.jpeg"
-      },
-      {
-        Kode: 4, Kode_Misi: "4",
-        Misi: MISI_NARASI["4"],
-        Tujuan: "Meningkatkan Kualitas Infrastruktur Dasar Dan Konektivitas",
-        Indikator: "Indeks Konektivitas wilayah dan persentase kondisi jalan mantap antar-kecamatan/desa.",
-        skor_kesesuaian: null,
-        alasan_AI: "Belum dievaluasi AI.",
-        Status_AI: "SIAP",
-        Tgl_Analisis: "-",
-        Image: "4. Image.jpeg"
-      },
-      {
-        Kode: 5, Kode_Misi: "5",
-        Misi: MISI_NARASI["5"],
-        Tujuan: "Meningkatkan Kesejahteraan Masyarakat Melalui Produktivitas Sektor Unggulan Daerah",
-        Indikator: "Laju Pertumbuhan Ekonomi daerah dan PDRB per kapita berbasis komoditas unggulan.",
-        skor_kesesuaian: null,
-        alasan_AI: "Belum dievaluasi AI.",
-        Status_AI: "SIAP",
-        Tgl_Analisis: "-",
-        Image: "5. Image.jpeg"
-      },
-      {
-        Kode: 6, Kode_Misi: "5",
-        Misi: MISI_NARASI["5"],
-        Tujuan: "Resiliensi Terhadap Bencana Dan Perubahan Iklim Serta Meningkatkan Kualitas Lingkungan Hidup",
-        Indikator: "Indeks Kualitas Lingkungan Hidup (IKLH) dan Indeks Risiko Bencana daerah.",
-        skor_kesesuaian: null,
-        alasan_AI: "Belum dievaluasi AI.",
-        Status_AI: "SIAP",
-        Tgl_Analisis: "-",
-        Image: "6. Image.jpeg"
-      }
+      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", Indikator: "Indeks Ketentraman dan Ketertiban Umum", skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "Tujuan_Images/1. Image.jpeg" },
+      { Kode: 2, Kode_Misi: "2", Misi: "Misi ke-2", Tujuan: "Meningkatkan Aksesibilitas Serta Kualitas Pendidikan Dan Kesehatan", Indikator: "IPM, Indeks Kualitas Keluarga, IPG, Literasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/2. Image.jpeg" },
+      { Kode: 3, Kode_Misi: "3", Misi: "Misi ke-3", Tujuan: "Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif Dan Kolaboratif", Indikator: "Indeks Reformasi Birokrasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/3. Image.jpeg" },
+      { Kode: 4, Kode_Misi: "4", Misi: "Misi ke-4", Tujuan: "Meningkatkan Kualitas Infrastruktur Dasar Dan Konektivitas", Indikator: "Indeks Konektivitas & Jalan Mantap", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/4.Image.123101.jpg" },
+      { Kode: 5, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Meningkatkan Kesejahteraan Masyarakat Melalui Produktivitas Sektor Unggulan Daerah", Indikator: "Laju Pertumbuhan Ekonomi & PDRB", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/5.Image.123336.jpg" },
+      { Kode: 6, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Resiliensi Terhadap Bencana Dan Perubahan Iklim Serta Meningkatkan Kualitas Lingkungan Hidup", Indikator: "IKLH & Indeks Risiko Bencana", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/6.Image.123559.jpg" }
     ];
 
     const htmlEl = document.documentElement;
@@ -546,26 +545,22 @@
     btnThemeToggle.addEventListener('click', () => applyTheme(htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
 
     function loadEvalHashes() {
-      try {
-        return JSON.parse(localStorage.getItem(EVAL_HASH_STORAGE_KEY) || '{}') || {};
-      } catch (_) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(EVAL_HASH_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
     }
-
     function saveEvalHashes(map) {
-      try {
-        localStorage.setItem(EVAL_HASH_STORAGE_KEY, JSON.stringify(map));
-      } catch (_) {}
+      try { localStorage.setItem(EVAL_HASH_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
     }
 
     let evalHashes = loadEvalHashes();
     let tujuanData = FALLBACK_TUJUAN_DATA.map(d => ({ ...d }));
     const simOverrides = {};
     let quota = { ...INITIAL_QUOTA };
+    let activeIndex = 0;
     let activeKode = null;
 
-    const cardsRow = document.getElementById('cardsRow');
+    const stageCardsEl = document.getElementById('stageCards');
+    const cardIndicatorsEl = document.getElementById('cardIndicators');
+    const cardCounterTextEl = document.getElementById('cardCounterText');
     const tooltip = document.getElementById('aiTooltip');
     const tooltipBody = document.getElementById('tooltipBody');
     const searchInput = document.getElementById('searchInput');
@@ -587,159 +582,43 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    function normalizeText(val) {
-      return String(val || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    }
-
-    function formatMisiNarasi(raw, kodeMisi) {
-      const text = String(raw || '').trim();
-      if (text && text !== '-') return text;
-      return MISI_NARASI[String(kodeMisi || '').trim()] || 'Narasi misi pembangunan daerah.';
-    }
-
-    function formatIndikatorNarasi(raw, kode) {
-      const text = String(raw || '').trim();
-      const fallback = FALLBACK_TUJUAN_DATA.find(d => String(d.Kode) === String(kode));
-      const defaultNarasi = fallback ? fallback.Indikator : 'Indikator kinerja pembangunan daerah.';
-
-      if (!text || text === '-') return defaultNarasi;
-
-      const tokens = text.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
-      const allNumeric = tokens.length > 0 && tokens.every(t => /^\d+$/.test(t));
-      if (allNumeric) {
-        return tokens.map(t => INDIKATOR_NARASI[t] || `Indikator ke-${t}`).join(' • ');
-      }
-      return text;
-    }
-
-    function computeContentHash(item) {
-      const payload = [
-        String(item.Kode ?? '').trim(),
-        String(item.Kode_Misi ?? '').trim(),
-        normalizeText(formatMisiNarasi(item.Misi, item.Kode_Misi)),
-        normalizeText(item.Tujuan),
-        normalizeText(formatIndikatorNarasi(item.Indikator, item.Kode))
-      ].join('||');
-
-      let h = 2166136261;
-      for (let i = 0; i < payload.length; i++) {
-        h ^= payload.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16);
-    }
-
+    function normalizeText(v) { return String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
     function normalizeStatus(st) {
       const up = String(st || 'SIAP').trim().toUpperCase();
       return up === 'DONE' ? 'SELESAI' : up;
     }
-
-    function seedHashesFromData(items) {
-      let changed = false;
-      items.forEach(item => {
-        const key = String(item.Kode);
-        const st = normalizeStatus(item.Status_AI);
-        const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
-        if (st === 'SELESAI' && hasScore && !evalHashes[key]) {
-          evalHashes[key] = computeContentHash(item);
-          changed = true;
-        }
-      });
-      if (changed) saveEvalHashes(evalHashes);
+    function computeContentHash(item) {
+      return [item.Kode, item.Kode_Misi, normalizeText(item.Misi), normalizeText(item.Tujuan), normalizeText(item.Indikator)]
+        .join('||').split('').reduce((h, ch) => ((h ^ ch.charCodeAt(0)) * 16777619) >>> 0, 2166136261).toString(16);
     }
 
     function normalizeRepoImage(raw, kode) {
       const val = String(raw || '').trim();
-      const localDefault = `${kode}. Image.jpeg`;
-      if (!val) return encodeURI(localDefault);
-      if (val.startsWith('data:image/')) return val;
-
-      const driveMatch =
-        val.match(/\/d\/([a-zA-Z0-9_-]{10,})/) ||
-        val.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
-      if (driveMatch && val.includes('drive.google.com')) {
-        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w800`;
-      }
-
-      if (/^https?:\/\//i.test(val)) return val;
-      const clean = val.replace(/^(\.\/|Tujuan_Images\/)/i, '');
-      return encodeURI(clean || localDefault);
-    }
-
-    function fallbackSvg(kode) {
-      const svg = encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7e22ce" stop-opacity="0.25"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.25"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="18" font-weight="600">Tujuan ${kode}</text></svg>`
-      );
-      return `data:image/svg+xml,${svg}`;
+      if (!val) return encodeURI(`Tujuan_Images/${kode}. Image.jpeg`);
+      if (val.startsWith('data:image/') || /^https?:\/\//i.test(val)) return val;
+      return encodeURI(val.replace(/^\.\//, ''));
     }
 
     function handleImgError(img) {
       const kode = img.dataset.kode;
-      const tried = Number(img.dataset.tried || '0');
-      if (tried === 0) {
-        img.dataset.tried = '1';
-        img.src = encodeURI(`${kode}. Image.jpeg`);
-        return;
-      }
+      const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240"><rect width="100%" height="100%" fill="#7e22ce" fill-opacity="0.16"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="20" font-weight="600">Tujuan ${kode}</text></svg>`);
       img.onerror = null;
-      img.src = fallbackSvg(kode);
+      img.src = `data:image/svg+xml,${svg}`;
     }
 
     function getEffectiveItem(item) {
-    const sim = simOverrides[String(item.Kode)];
-    const statusNorm = normalizeStatus(item.Status_AI);
-    const misiNarasi = formatMisiNarasi(item.Misi, item.Kode_Misi);
-    const indikatorNarasi = formatIndikatorNarasi(item.Indikator, item.Kode);
-    const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
+      const sim = simOverrides[String(item.Kode)];
+      const statusNorm = normalizeStatus(item.Status_AI);
+      const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
+      const currentHash = computeContentHash(item);
+      const savedHash = evalHashes[String(item.Kode)];
+      const hasContentChanged = Boolean(savedHash && savedHash !== currentHash && item._fromBackend === true);
+      const isAlreadyEvaluated = statusNorm === 'SELESAI' && hasScore && !hasContentChanged && !item._forceUnlock;
 
-    const currentHash = computeContentHash({
-      ...item,
-      Misi: misiNarasi,
-      Indikator: indikatorNarasi
-    });
-    const savedHash = evalHashes[String(item.Kode)];
-
-    // Hanya tandai "Ada Perubahan" jika sebelumnya sudah ada hash tersimpan
-    // DAN benar-benar berubah setelah sync / edit, bukan sekadar beda dari fallback awal.
-    const hasContentChanged = Boolean(
-      savedHash &&
-      savedHash !== currentHash &&
-      item._fromBackend === true
-    );
-
-    // Kunci tombol Evaluasi AI jika sudah SELESAI & punya skor,
-    // kecuali ada perubahan konten yang terdeteksi atau dibuka kuncinya.
-    const isAlreadyEvaluated =
-      statusNorm === 'SELESAI' &&
-      hasScore &&
-      !hasContentChanged &&
-      !item._forceUnlock;
-
-    return sim
-      ? {
-          ...item,
-          Misi: misiNarasi,
-          Indikator: indikatorNarasi,
-          Status_AI: statusNorm,
-          skor_kesesuaian: sim.skor,
-          alasan_AI: sim.alasan,
-          isSim: true,
-          currentHash,
-          hasContentChanged,
-          isAlreadyEvaluated
-        }
-      : {
-          ...item,
-          Misi: misiNarasi,
-          Indikator: indikatorNarasi,
-          Status_AI: statusNorm,
-          isSim: false,
-          currentHash,
-          hasContentChanged,
-          isAlreadyEvaluated
-        };
-  }
-
+      return sim
+        ? { ...item, Status_AI: statusNorm, skor_kesesuaian: sim.skor, alasan_AI: sim.alasan, isSim: true, hasContentChanged, isAlreadyEvaluated }
+        : { ...item, Status_AI: statusNorm, isSim: false, hasContentChanged, isAlreadyEvaluated };
+    }
 
     function barGradient(score) {
       if (score === null || score === undefined) return 'rgba(148, 163, 184, 0.35)';
@@ -755,33 +634,11 @@
       return 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/30';
     }
 
-    function updateQuotaAndAvg() {
-      const sisa = typeof quota.remaining === 'number'
-        ? Math.max(0, quota.remaining)
-        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
-
-      quotaText.textContent = sisa;
-      quotaDot.className = `w-2 h-2 rounded-full ${sisa <= 0 ? 'bg-rose-500' : sisa < 50 ? 'bg-amber-500' : 'bg-emerald-500'}`;
-
-      totalCountText.textContent = tujuanData.length;
-      const scored = tujuanData.map(getEffectiveItem).filter(d => typeof d.skor_kesesuaian === 'number' && !Number.isNaN(d.skor_kesesuaian));
-      if (scored.length) {
-        const avg = Math.round((scored.reduce((acc, cur) => acc + cur.skor_kesesuaian, 0) / scored.length) * 100);
-        avgScoreText.textContent = `${avg}%`;
-      } else {
-        avgScoreText.textContent = '-';
-      }
-    }
-
-    function renderCards() {
+    function getFilteredList() {
       const q = searchInput.value.trim().toLowerCase();
       const misiSel = misiFilter.value;
       const st = statusFilter.value;
-      const sisa = typeof quota.remaining === 'number'
-        ? Math.max(0, quota.remaining)
-        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
-
-      const list = tujuanData.map(getEffectiveItem).filter(item => {
+      return tujuanData.map(getEffectiveItem).filter(item => {
         const okMisi = misiSel === 'ALL' || String(item.Kode_Misi || '').trim() === misiSel;
         const okSt = st === 'ALL' || item.Status_AI === st;
         const okTx = !q ||
@@ -792,120 +649,137 @@
           String(item.Indikator || '').toLowerCase().includes(q);
         return okMisi && okSt && okTx;
       });
+    }
 
-      cardsRow.innerHTML = list.map(item => {
+    function updateQuotaAndAvg(list) {
+      const sisa = typeof quota.remaining === 'number'
+        ? Math.max(0, quota.remaining)
+        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
+      quotaText.textContent = sisa;
+      quotaDot.className = `w-2 h-2 rounded-full ${sisa <= 0 ? 'bg-rose-500' : sisa < 50 ? 'bg-amber-500' : 'bg-emerald-500'}`;
+
+      totalCountText.textContent = list.length;
+      const scored = list.filter(d => typeof d.skor_kesesuaian === 'number' && !Number.isNaN(d.skor_kesesuaian));
+      avgScoreText.textContent = scored.length
+        ? `${Math.round((scored.reduce((a, b) => a + b.skor_kesesuaian, 0) / scored.length) * 100)}%`
+        : '-';
+    }
+
+    function goToIndex(idx, total) {
+      if (!total) return;
+      activeIndex = ((idx % total) + total) % total;
+      renderStage();
+    }
+
+    function renderStage() {
+      const list = getFilteredList();
+      updateQuotaAndAvg(list);
+
+      if (!list.length) {
+        stageCardsEl.innerHTML = `<div class="glass-subtle rounded-3xl px-6 py-10 text-center text-sm">Tidak ada card yang cocok dengan filter.</div>`;
+        cardIndicatorsEl.innerHTML = '';
+        cardCounterTextEl.textContent = 'Card 0 dari 0';
+        return;
+      }
+
+      if (activeIndex >= list.length) activeIndex = 0;
+
+      const sisa = typeof quota.remaining === 'number'
+        ? Math.max(0, quota.remaining)
+        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
+
+      stageCardsEl.innerHTML = list.map((item, idx) => {
+        const offset = idx - activeIndex;
+        let posClass = 'is-hidden';
+        if (offset === 0) posClass = 'is-center';
+        else if (offset === -1) posClass = 'is-left';
+        else if (offset === 1) posClass = 'is-right';
+        else if (offset < -1) posClass = 'is-far-left';
+        else if (offset > 1) posClass = 'is-far-right';
+
         const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : 0;
         const scoreText = hasScore ? `${pct}%` : 'N/A';
         const disabled = sisa <= 0 || item.Status_AI === 'ANTRI' || item.isAlreadyEvaluated;
-        const imgSrc = normalizeRepoImage(item.Image, item.Kode);
-        const misiLabel = item.Kode_Misi ? `Misi ke-${item.Kode_Misi}` : 'Misi -';
-
-        let evalBtnLabel = 'Evaluasi AI';
-        let evalBtnTitle = 'Jalankan evaluasi AI';
-        if (item.Status_AI === 'ANTRI') {
-          evalBtnLabel = 'Antri...';
-        } else if (item.isAlreadyEvaluated) {
-          evalBtnLabel = 'Sudah Dinilai';
-          evalBtnTitle = 'Sudah selesai dinilai; aktif kembali jika ada perubahan data';
-        } else if (item.hasContentChanged) {
-          evalBtnLabel = 'Evaluasi Ulang';
-          evalBtnTitle = 'Terdeteksi perubahan narasi — klik untuk evaluasi ulang';
-        }
+        const evalBtnLabel = item.Status_AI === 'ANTRI' ? 'Antri...' : (item.isAlreadyEvaluated ? 'Sudah Dinilai' : (item.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI'));
 
         return `
-          <article class="single-row-card glass-card spotlight-card rounded-[24px] flex flex-col">
-            <div class="relative h-32 overflow-hidden bg-slate-900/10 shrink-0">
-              <img
-                src="${imgSrc}"
-                alt="Tujuan ${item.Kode}"
-                data-kode="${item.Kode}"
-                data-tried="0"
-                class="w-full h-full object-cover"
-                referrerpolicy="no-referrer"
-                onerror="handleImgError(this)"
-              />
-              <span class="absolute top-2.5 right-2.5 badge-glass px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
-                <i class="fa-solid fa-flag mr-1 text-[9px]"></i>${misiLabel}
+          <article class="stage-card ${posClass}" data-idx="${idx}" onclick="if(!this.classList.contains('is-center')) goToIndex(${idx}, ${list.length})">
+            <div class="relative h-44 overflow-hidden bg-slate-900/10">
+              <img src="${normalizeRepoImage(item.Image, item.Kode)}" alt="Tujuan ${item.Kode}" data-kode="${item.Kode}" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
+              <span class="absolute top-3 right-3 badge-glass px-3 py-1 rounded-full text-[11px] font-semibold">
+                <i class="fa-solid fa-flag mr-1"></i>Misi ke-${item.Kode_Misi || '-'}
               </span>
             </div>
 
-            <div class="p-3.5 flex flex-col gap-2.5 flex-1">
+            <div class="p-5 flex flex-col gap-3">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="font-display font-bold text-sm"># Tujuan ${item.Kode}</h2>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${statusClasses(item.Status_AI)}">${item.Status_AI || 'SIAP'}</span>
+                <h2 class="font-display font-bold text-lg"># Tujuan ${item.Kode}</h2>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusClasses(item.Status_AI)}">${item.Status_AI}</span>
               </div>
 
-              <div class="misi-box rounded-xl px-2.5 py-2" title="${item.Misi}">
-                <div class="text-[10px] font-semibold uppercase tracking-wide mb-0.5" style="color: var(--accent-primary);">
-                  ${misiLabel}
-                </div>
-                <p class="text-[11px] leading-snug line-clamp-2" style="color: var(--text-primary);">${item.Misi}</p>
+              <div class="misi-box rounded-xl px-3 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-wide" style="color: var(--accent-primary);">Misi ke-${item.Kode_Misi || '-'}</div>
+                <p class="text-xs leading-snug line-clamp-2">${item.Misi}</p>
               </div>
 
-              <p class="text-xs leading-relaxed line-clamp-3" style="color: var(--text-secondary);">${item.Tujuan}</p>
+              <p class="text-sm leading-relaxed line-clamp-3" style="color: var(--text-secondary);">${item.Tujuan}</p>
 
-              <div class="score-bar-trigger glass-subtle rounded-2xl p-2.5 cursor-help" data-kode="${item.Kode}">
-                <div class="flex items-center justify-between text-[11px] mb-1">
+              <div class="score-bar-trigger glass-subtle rounded-2xl p-3 cursor-help" data-kode="${item.Kode}">
+                <div class="flex items-center justify-between text-xs mb-1.5">
                   <span style="color: var(--text-muted);">Skor AI (Bar)</span>
-                  <strong class="font-display">${scoreText}</strong>
+                  <strong class="font-display text-sm">${scoreText}</strong>
                 </div>
                 <div class="bar-track">
                   <div class="bar-fill" style="width:${pct}%;background:${barGradient(hasScore ? item.skor_kesesuaian : null)}"></div>
                 </div>
-                <div class="flex justify-between text-[10px] mt-1" style="color: var(--text-muted);">
+                <div class="flex justify-between text-[11px] mt-1.5" style="color: var(--text-muted);">
                   <span>${item.Tgl_Analisis || '-'}</span>
-                  <span><i class="fa-regular fa-comment-dots mr-0.5"></i>Hover</span>
+                  <span><i class="fa-regular fa-comment-dots mr-1"></i>Hover alasan AI</span>
                 </div>
               </div>
 
-              <div class="flex flex-wrap gap-1.5">
-                ${item.isSim ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 w-fit">Simulasi Lokal</span>` : ''}
-                ${item.hasContentChanged ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 w-fit">Ada Perubahan</span>` : ''}
-              </div>
-
-              <div class="text-[11px] leading-snug line-clamp-3 mt-auto pt-1.5 border-t border-purple-500/10" style="color: var(--text-muted);" title="${item.Indikator}">
+              <div class="text-xs leading-snug line-clamp-2 pt-1 border-t border-purple-500/10" style="color: var(--text-muted);">
                 <strong style="color: var(--text-secondary);">Indikator:</strong> ${item.Indikator}
               </div>
-            </div>
 
-            <div class="px-3.5 pb-3.5 flex items-center gap-2">
-              <button type="button" onclick="openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2 rounded-xl text-xs font-semibold cursor-pointer">
-                Simulasi
-              </button>
-              <button type="button" title="${evalBtnTitle}" onclick="evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
-                ${evalBtnLabel}
-              </button>
+              <div class="flex items-center gap-2.5 pt-1">
+                <button type="button" onclick="event.stopPropagation(); openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                  Simulasi
+                </button>
+                <button type="button" onclick="event.stopPropagation(); evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap">
+                  ${evalBtnLabel}
+                </button>
+              </div>
             </div>
           </article>
         `;
       }).join('');
 
-      bindSpotlightAndTooltips();
-      updateQuotaAndAvg();
+      const activeItem = list[activeIndex];
+      cardCounterTextEl.textContent = `Card ${activeIndex + 1} dari ${list.length} • Aktif: # Tujuan ${activeItem.Kode}`;
+
+      cardIndicatorsEl.innerHTML = list.map((item, idx) => `
+        <button type="button" onclick="goToIndex(${idx}, ${list.length})" class="indicator-pill ${idx === activeIndex ? 'active' : ''}">
+          <span>${idx + 1}</span>
+          <span class="hidden sm:inline">• T${item.Kode}</span>
+        </button>
+      `).join('');
+
+      bindTooltips(list);
     }
 
-    function bindSpotlightAndTooltips() {
-      document.querySelectorAll('.spotlight-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mouse-x', `${e.clientX - r.left}px`);
-          card.style.setProperty('--mouse-y', `${e.clientY - r.top}px`);
-        });
-      });
-
-      document.querySelectorAll('.score-bar-trigger').forEach(el => {
-        const kode = String(el.dataset.kode);
-        const base = tujuanData.find(d => String(d.Kode) === kode);
-        if (!base) return;
-        const item = getEffectiveItem(base);
-
+    function bindTooltips(list) {
+      const byKode = new Map(list.map(d => [String(d.Kode), d]));
+      document.querySelectorAll('.stage-card.is-center .score-bar-trigger').forEach(el => {
+        const item = byKode.get(String(el.dataset.kode));
+        if (!item) return;
         const move = e => {
-          tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 346, e.clientX + 14))}px`;
-          tooltip.style.top = `${Math.max(10, Math.min(window.innerHeight - 130, e.clientY + 14))}px`;
+          tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 356, e.clientX + 14))}px`;
+          tooltip.style.top = `${Math.max(10, Math.min(window.innerHeight - 140, e.clientY + 14))}px`;
         };
         el.addEventListener('mouseenter', e => {
-          tooltipBody.textContent = `${item.alasan_AI || 'Belum ada alasan AI.'}${item.isSim ? ' (Mode simulasi lokal)' : ''}`;
+          tooltipBody.textContent = item.alasan_AI || 'Belum ada alasan AI.';
           tooltip.classList.add('show');
           move(e);
         });
@@ -924,71 +798,38 @@
         url.searchParams.set('_t', String(Date.now()));
         if (API_TOKEN) url.searchParams.set('token', API_TOKEN);
 
-        const res = await fetch(url.toString(), { method: 'GET' });
+        const res = await fetch(url.toString());
         const data = await res.json();
-        if (!data || !data.ok || !Array.isArray(data.items)) {
-          throw new Error((data && data.message) || 'Respons tidak valid.');
-        }
+        if (!data || !data.ok || !Array.isArray(data.items)) throw new Error('Respons tidak valid.');
 
         const prevByKode = new Map(tujuanData.map(d => [String(d.Kode), d]));
         tujuanData = data.items.map(item => {
-        const prev = prevByKode.get(String(item.Kode));
-        const rawImg = String(item.Image || '').trim();
-        const finalImg = rawImg || (prev && prev.Image) || `${item.Kode}. Image.jpeg`;
-        const misi = formatMisiNarasi(item.Misi, item.Kode_Misi);
-        const indikator = formatIndikatorNarasi(item.Indikator, item.Kode);
-        const skorNum = (item.skor_kesesuaian === null || item.skor_kesesuaian === undefined || item.skor_kesesuaian === '')
-          ? null
-          : Number(item.skor_kesesuaian);
-
-        const mapped = {
-          ...item,
-          Image: finalImg,
-          Misi: misi,
-          Indikator: indikator,
-          skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
-          _fromBackend: true
-        };
-
-        const key = String(mapped.Kode);
-        if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && mapped.skor_kesesuaian !== null) {
-          // Jika belum ada hash atau user baru saja sync data resmi yang sudah selesai,
-          // perbarui hash agar tidak memicu false-positive "Ada Perubahan".
-          if (!evalHashes[key] || (prev && !prev._fromBackend)) {
+          const prev = prevByKode.get(String(item.Kode));
+          const skorNum = (item.skor_kesesuaian === null || item.skor_kesesuaian === undefined || item.skor_kesesuaian === '')
+            ? null : Number(String(item.skor_kesesuaian).replace(',', '.'));
+          const mapped = {
+            ...item,
+            Image: String(item.Image || '').trim() || (prev && prev.Image) || `Tujuan_Images/${item.Kode}. Image.jpeg`,
+            skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
+            _fromBackend: true
+          };
+          const key = String(mapped.Kode);
+          if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && mapped.skor_kesesuaian !== null && (!evalHashes[key] || (prev && !prev._fromBackend))) {
             evalHashes[key] = computeContentHash(mapped);
           }
-        }
-        return mapped;
-      });
-      saveEvalHashes(evalHashes);
-
-
-        seedHashesFromData(tujuanData);
+          return mapped;
+        });
+        saveEvalHashes(evalHashes);
         if (data.quota) quota = data.quota;
         syncStatusText.textContent = 'Terhubung • Google Sheets';
-        renderCards();
-        if (!silent) showToast('Data, Misi, Indikator & Image berhasil disinkronkan.');
+        renderStage();
+        if (!silent) showToast('Data berhasil disinkronkan.');
       } catch (err) {
-        syncStatusText.textContent = 'Fallback Lokal • Cek Akses GAS';
-        if (!silent) showToast('Gagal sync GAS: ' + err.message);
+        syncStatusText.textContent = 'Fallback Lokal • Cek GAS';
+        if (!silent) showToast('Gagal sync: ' + err.message);
       } finally {
         syncIcon.classList.remove('fa-spin');
       }
-    }
-
-    function syncDrawerAiButtonState(kode) {
-      const btn = document.getElementById('triggerAiDrawerBtn');
-      const base = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!base) return;
-      const eff = getEffectiveItem(base);
-      const sisa = typeof quota.remaining === 'number'
-        ? Math.max(0, quota.remaining)
-        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
-      const disabled = sisa <= 0 || eff.Status_AI === 'ANTRI' || eff.isAlreadyEvaluated;
-      btn.disabled = disabled;
-      btn.classList.toggle('opacity-45', disabled);
-      btn.classList.toggle('cursor-not-allowed', disabled);
-      btn.textContent = eff.isAlreadyEvaluated ? 'Sudah Dinilai' : (eff.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI');
     }
 
     function openDrawer(kode) {
@@ -999,53 +840,34 @@
       const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
 
       document.getElementById('drawerTitle').textContent = `Simulasi # Tujuan ${base.Kode}`;
-      document.getElementById('drawerMeta').textContent = `Misi ke-${base.Kode_Misi}: ${eff.Misi}`;
+      document.getElementById('drawerMeta').textContent = `${eff.Misi}: ${eff.Tujuan}`;
       document.getElementById('simScoreRange').value = pct;
       document.getElementById('simScoreVal').textContent = `${pct}%`;
       document.getElementById('simReasonInput').value = eff.alasan_AI || '';
-      syncDrawerAiButtonState(activeKode);
       document.getElementById('drawerBackdrop').classList.add('open');
     }
 
     async function evaluateAI(kode) {
       const item = tujuanData.find(d => String(d.Kode) === String(kode));
       if (!item) return;
-
       const eff = getEffectiveItem(item);
-      if (eff.isAlreadyEvaluated) {
-        showToast(`Tujuan #${item.Kode} sudah dinilai dan belum ada perubahan.`);
-        return;
-      }
-
-      const sisa = typeof quota.remaining === 'number'
-        ? Math.max(0, quota.remaining)
-        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
-
-      if (sisa <= 0) {
-        showToast('Kuota harian AI habis. Tunggu reset 00:00 PT.');
-        return;
-      }
+      if (eff.isAlreadyEvaluated) return showToast(`Tujuan #${item.Kode} sudah dinilai.`);
 
       item.Status_AI = 'ANTRI';
-      renderCards();
-
+      renderStage();
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'evaluate',
-            level: 'Tujuan',
-            kode: item.Kode,
-            token: API_TOKEN || undefined
-          })
+          body: JSON.stringify({ action: 'evaluate', level: 'Tujuan', kode: item.Kode, token: API_TOKEN || undefined })
         });
         const data = await res.json();
         if (data && data.ok) {
-          if (typeof data.skor_kesesuaian === 'number') item.skor_kesesuaian = data.skor_kesesuaian;
-          if (data.alasan_AI) item.alasan_AI = data.alasan_AI;
+          item.skor_kesesuaian = typeof data.skor_kesesuaian === 'number' ? data.skor_kesesuaian : item.skor_kesesuaian;
+          item.alasan_AI = data.alasan_AI || item.alasan_AI;
           item.Status_AI = normalizeStatus(data.Status_AI || 'SELESAI');
           item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleString();
+          item._forceUnlock = false;
           delete simOverrides[String(item.Kode)];
           if (item.Status_AI === 'SELESAI' && typeof item.skor_kesesuaian === 'number') {
             evalHashes[String(item.Kode)] = computeContentHash(item);
@@ -1060,101 +882,74 @@
         }
       } catch (err) {
         item.Status_AI = 'GAGAL';
-        item.alasan_AI = 'Koneksi ke Apps Script gagal: ' + err.message;
+        item.alasan_AI = 'Koneksi gagal: ' + err.message;
         showToast('Koneksi gagal saat evaluasi AI.');
       }
-
-      renderCards();
+      renderStage();
     }
 
-    async function saveScenarioToSheet() {
-      if (activeKode === null) return;
-      const base = tujuanData.find(d => String(d.Kode) === activeKode);
+    document.getElementById('prevCardBtn').addEventListener('click', () => goToIndex(activeIndex - 1, getFilteredList().length));
+    document.getElementById('nextCardBtn').addEventListener('click', () => goToIndex(activeIndex + 1, getFilteredList().length));
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('drawerBackdrop').classList.contains('open')) return;
+      const total = getFilteredList().length;
+      if (e.key === 'ArrowLeft') goToIndex(activeIndex - 1, total);
+      if (e.key === 'ArrowRight') goToIndex(activeIndex + 1, total);
+    });
+
+    document.getElementById('simScoreRange').addEventListener('input', e => { document.getElementById('simScoreVal').textContent = `${e.target.value}%`; });
+    document.getElementById('applySimBtn').addEventListener('click', () => {
+      if (!activeKode) return;
+      simOverrides[activeKode] = { skor: Number(document.getElementById('simScoreRange').value) / 100, alasan: document.getElementById('simReasonInput').value.trim() || 'Simulasi lokal.' };
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      renderStage();
+    });
+    document.getElementById('saveScenarioBtn').addEventListener('click', async () => {
+      if (!activeKode) return;
       const skor = Number(document.getElementById('simScoreRange').value) / 100;
       const alasan = document.getElementById('simReasonInput').value.trim() || 'Simulasi skenario.';
-
       simOverrides[activeKode] = { skor, alasan };
-      renderCards();
-
+      renderStage();
       try {
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+        await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'save_scenario',
-            level: 'Tujuan',
-            kode: base ? base.Kode : activeKode,
-            skor,
-            alasan,
-            actor: 'web-glass-dashboard',
-            token: API_TOKEN || undefined
-          })
+          body: JSON.stringify({ action: 'save_scenario', level: 'Tujuan', kode: activeKode, skor, alasan, actor: 'web-spotlight' })
         });
-        const data = await res.json();
-        if (data && data.ok) {
-          showToast(`Skenario Tujuan #${activeKode} tersimpan ke Simulasi_Log.`);
-        } else {
-          showToast('Tersimpan lokal (GAS menolak/gagal).');
-        }
-      } catch (_) {
-        showToast('Tersimpan lokal (belum terkirim ke GAS).');
-      }
+        showToast(`Skenario Tujuan #${activeKode} tersimpan.`);
+      } catch (_) { showToast('Tersimpan lokal.'); }
       document.getElementById('drawerBackdrop').classList.remove('open');
-    }
-
-    document.getElementById('scrollLeftBtn').addEventListener('click', () => cardsRow.scrollBy({ left: -320, behavior: 'smooth' }));
-    document.getElementById('scrollRightBtn').addEventListener('click', () => cardsRow.scrollBy({ left: 320, behavior: 'smooth' }));
-
-    document.getElementById('simScoreRange').addEventListener('input', e => {
-      document.getElementById('simScoreVal').textContent = `${e.target.value}%`;
     });
-    document.getElementById('applySimBtn').addEventListener('click', () => {
-      if (activeKode === null) return;
-      simOverrides[activeKode] = {
-        skor: Number(document.getElementById('simScoreRange').value) / 100,
-        alasan: document.getElementById('simReasonInput').value.trim() || 'Simulasi lokal.'
-      };
-      document.getElementById('drawerBackdrop').classList.remove('open');
-      showToast('Simulasi lokal diterapkan.');
-      renderCards();
-    });
-    document.getElementById('saveScenarioBtn').addEventListener('click', saveScenarioToSheet);
     document.getElementById('resetSimBtn').addEventListener('click', () => {
-      if (activeKode === null) return;
+      if (!activeKode) return;
       delete simOverrides[activeKode];
       document.getElementById('drawerBackdrop').classList.remove('open');
-      showToast('Kembali ke data resmi.');
-      renderCards();
+      renderStage();
     });
     document.getElementById('triggerAiDrawerBtn').addEventListener('click', () => {
-      if (activeKode === null) return;
+      if (!activeKode) return;
       const kode = activeKode;
       document.getElementById('drawerBackdrop').classList.remove('open');
       evaluateAI(kode);
     });
     document.getElementById('unlockEvalBtn').addEventListener('click', () => {
-      if (activeKode === null) return;
+      if (!activeKode) return;
       delete evalHashes[activeKode];
       saveEvalHashes(evalHashes);
       const item = tujuanData.find(d => String(d.Kode) === activeKode);
-      if (item && normalizeStatus(item.Status_AI) === 'SELESAI') {
-        item.Status_AI = 'SIAP';
-      }
-      syncDrawerAiButtonState(activeKode);
-      renderCards();
+      if (item) { item._forceUnlock = true; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; }
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      renderStage();
       showToast(`Kunci evaluasi Tujuan #${activeKode} dibuka.`);
     });
-    document.getElementById('closeDrawerBtn').addEventListener('click', () => {
-      document.getElementById('drawerBackdrop').classList.remove('open');
-    });
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
 
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
-    searchInput.addEventListener('input', renderCards);
-    misiFilter.addEventListener('change', renderCards);
-    statusFilter.addEventListener('change', renderCards);
+    searchInput.addEventListener('input', () => { activeIndex = 0; renderStage(); });
+    misiFilter.addEventListener('change', () => { activeIndex = 0; renderStage(); });
+    statusFilter.addEventListener('change', () => { activeIndex = 0; renderStage(); });
 
-    seedHashesFromData(tujuanData);
-    renderCards();
+    renderStage();
     syncFromBackend(true);
   </script>
 </body>
