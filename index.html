@@ -686,41 +686,60 @@
     }
 
     function getEffectiveItem(item) {
-      const sim = simOverrides[String(item.Kode)];
-      const statusNorm = normalizeStatus(item.Status_AI);
-      const misiNarasi = formatMisiNarasi(item.Misi, item.Kode_Misi);
-      const indikatorNarasi = formatIndikatorNarasi(item.Indikator, item.Kode);
-      const currentHash = computeContentHash({ ...item, Misi: misiNarasi, Indikator: indikatorNarasi });
-      const savedHash = evalHashes[String(item.Kode)];
-      const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
+    const sim = simOverrides[String(item.Kode)];
+    const statusNorm = normalizeStatus(item.Status_AI);
+    const misiNarasi = formatMisiNarasi(item.Misi, item.Kode_Misi);
+    const indikatorNarasi = formatIndikatorNarasi(item.Indikator, item.Kode);
+    const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
 
-      const hasContentChanged = Boolean(savedHash && savedHash !== currentHash);
-      const isAlreadyEvaluated = statusNorm === 'SELESAI' && hasScore && !hasContentChanged;
+    const currentHash = computeContentHash({
+      ...item,
+      Misi: misiNarasi,
+      Indikator: indikatorNarasi
+    });
+    const savedHash = evalHashes[String(item.Kode)];
 
-      return sim
-        ? {
-            ...item,
-            Misi: misiNarasi,
-            Indikator: indikatorNarasi,
-            Status_AI: statusNorm,
-            skor_kesesuaian: sim.skor,
-            alasan_AI: sim.alasan,
-            isSim: true,
-            currentHash,
-            hasContentChanged,
-            isAlreadyEvaluated
-          }
-        : {
-            ...item,
-            Misi: misiNarasi,
-            Indikator: indikatorNarasi,
-            Status_AI: statusNorm,
-            isSim: false,
-            currentHash,
-            hasContentChanged,
-            isAlreadyEvaluated
-          };
-    }
+    // Hanya tandai "Ada Perubahan" jika sebelumnya sudah ada hash tersimpan
+    // DAN benar-benar berubah setelah sync / edit, bukan sekadar beda dari fallback awal.
+    const hasContentChanged = Boolean(
+      savedHash &&
+      savedHash !== currentHash &&
+      item._fromBackend === true
+    );
+
+    // Kunci tombol Evaluasi AI jika sudah SELESAI & punya skor,
+    // kecuali ada perubahan konten yang terdeteksi atau dibuka kuncinya.
+    const isAlreadyEvaluated =
+      statusNorm === 'SELESAI' &&
+      hasScore &&
+      !hasContentChanged &&
+      !item._forceUnlock;
+
+    return sim
+      ? {
+          ...item,
+          Misi: misiNarasi,
+          Indikator: indikatorNarasi,
+          Status_AI: statusNorm,
+          skor_kesesuaian: sim.skor,
+          alasan_AI: sim.alasan,
+          isSim: true,
+          currentHash,
+          hasContentChanged,
+          isAlreadyEvaluated
+        }
+      : {
+          ...item,
+          Misi: misiNarasi,
+          Indikator: indikatorNarasi,
+          Status_AI: statusNorm,
+          isSim: false,
+          currentHash,
+          hasContentChanged,
+          isAlreadyEvaluated
+        };
+  }
+
 
     function barGradient(score) {
       if (score === null || score === undefined) return 'rgba(148, 163, 184, 0.35)';
