@@ -35,14 +35,13 @@
       --accent-secondary: #2563eb;
       --accent-soft: rgba(126, 34, 206, 0.11);
       --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.84);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.48);
-      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.50);
+      --glass-border: rgba(255, 255, 255, 0.92);
       --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow-active: 0 32px 76px rgba(76, 29, 149, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      --input-bg: rgba(255, 255, 255, 0.78);
+      --glass-shadow-active: 0 34px 82px rgba(76, 29, 149, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --input-bg: rgba(255, 255, 255, 0.80);
       --input-border: rgba(196, 181, 253, 0.75);
-      --spotlight-color: rgba(126, 34, 206, 0.13);
       --bar-track: rgba(126, 34, 206, 0.12);
     }
 
@@ -58,14 +57,13 @@
       --accent-secondary: #60a5fa;
       --accent-soft: rgba(192, 132, 252, 0.16);
       --glass-bg: rgba(22, 22, 34, 0.64);
-      --glass-bg-strong: rgba(28, 28, 44, 0.86);
-      --glass-bg-subtle: rgba(30, 30, 46, 0.50);
+      --glass-bg-strong: rgba(28, 28, 44, 0.88);
+      --glass-bg-subtle: rgba(30, 30, 46, 0.52);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow-active: 0 36px 84px rgba(126, 34, 206, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      --input-bg: rgba(15, 15, 24, 0.70);
+      --glass-shadow-active: 0 38px 88px rgba(126, 34, 206, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      --input-bg: rgba(15, 15, 24, 0.72);
       --input-border: rgba(192, 132, 252, 0.28);
-      --spotlight-color: rgba(192, 132, 252, 0.18);
       --bar-track: rgba(255, 255, 255, 0.12);
     }
 
@@ -146,35 +144,55 @@
     }
     .glass-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.14); }
 
-    .beranda-banner {
-      position: relative;
-      overflow: hidden;
-      background-image:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.72) 100%),
-        url("Beranda.jpeg"),
-        linear-gradient(135deg, #4c1d95 0%, #1d4ed8 100%);
-      background-size: cover;
-      background-position: center;
-    }
-
     .avatar-foto { object-fit: cover; object-position: center 15%; }
 
-    /* === SPOTLIGHT CAROUSEL (1 BESAR DI TENGAH, KIRI & KANAN KECIL) === */
+    /* === PENANDA TAB AKTIF === */
+    .tab-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+    }
+    .tab-pill.is-active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
+      box-shadow: 0 8px 22px rgba(126, 34, 206, 0.28);
+    }
+    .tab-pill.is-active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: -5px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7e22ce, #2563eb);
+    }
+
+    /* === SPOTLIGHT CAROUSEL DENGAN ANIMASI 3D SPRING === */
     .stage-wrap {
       position: relative;
       width: 100%;
-      min-height: 555px;
+      min-height: 550px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 18px 0 28px;
+      perspective: 1400px;
+      padding: 8px 0 16px;
       user-select: none;
+      touch-action: pan-y;
     }
 
     .stage-card {
       position: absolute;
-      width: min(560px, 88vw);
+      width: min(568px, 88vw);
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
@@ -182,18 +200,19 @@
       border-radius: 28px;
       overflow: hidden;
       box-shadow: var(--glass-shadow);
+      transform-style: preserve-3d;
       transition:
-        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.38s ease,
-        filter 0.38s ease,
-        box-shadow 0.4s ease,
+        transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.42s ease,
+        filter 0.42s ease,
+        box-shadow 0.45s ease,
         border-color 0.35s ease;
       will-change: transform, opacity;
     }
 
     .stage-card.is-center {
       z-index: 30;
-      transform: translateX(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
       opacity: 1;
       filter: none;
       border-color: var(--accent-primary);
@@ -202,51 +221,51 @@
 
     .stage-card.is-left {
       z-index: 20;
-      transform: translateX(-76%) scale(0.74);
-      opacity: 0.72;
-      filter: blur(0.4px) saturate(0.85);
+      transform: translate3d(-78%, 10px, -90px) scale(0.73) rotateY(10deg);
+      opacity: 0.70;
+      filter: blur(0.35px) saturate(0.84);
       cursor: pointer;
     }
     .stage-card.is-left:hover {
-      opacity: 0.92;
-      transform: translateX(-74%) scale(0.77);
+      opacity: 0.94;
+      transform: translate3d(-75%, 4px, -60px) scale(0.76) rotateY(6deg);
     }
 
     .stage-card.is-right {
       z-index: 20;
-      transform: translateX(76%) scale(0.74);
-      opacity: 0.72;
-      filter: blur(0.4px) saturate(0.85);
+      transform: translate3d(78%, 10px, -90px) scale(0.73) rotateY(-10deg);
+      opacity: 0.70;
+      filter: blur(0.35px) saturate(0.84);
       cursor: pointer;
     }
     .stage-card.is-right:hover {
-      opacity: 0.92;
-      transform: translateX(74%) scale(0.77);
+      opacity: 0.94;
+      transform: translate3d(75%, 4px, -60px) scale(0.76) rotateY(-6deg);
     }
 
     .stage-card.is-far-left {
       z-index: 10;
-      transform: translateX(-138%) scale(0.56);
+      transform: translate3d(-142%, 18px, -180px) scale(0.54) rotateY(16deg);
       opacity: 0;
       pointer-events: none;
     }
     .stage-card.is-far-right {
       z-index: 10;
-      transform: translateX(138%) scale(0.56);
+      transform: translate3d(142%, 18px, -180px) scale(0.54) rotateY(-16deg);
       opacity: 0;
       pointer-events: none;
     }
     .stage-card.is-hidden {
       z-index: 0;
-      transform: translateX(0) scale(0.45);
+      transform: translate3d(0, 12px, -220px) scale(0.45);
       opacity: 0;
       pointer-events: none;
     }
 
     @media (max-width: 768px) {
-      .stage-wrap { min-height: 575px; }
-      .stage-card.is-left { transform: translateX(-86%) scale(0.68); opacity: 0.45; }
-      .stage-card.is-right { transform: translateX(86%) scale(0.68); opacity: 0.45; }
+      .stage-wrap { min-height: 565px; }
+      .stage-card.is-left { transform: translate3d(-86%, 12px, -80px) scale(0.68) rotateY(8deg); opacity: 0.42; }
+      .stage-card.is-right { transform: translate3d(86%, 12px, -80px) scale(0.68) rotateY(-8deg); opacity: 0.42; }
     }
 
     .stage-nav-btn {
@@ -267,7 +286,7 @@
 
     .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); }
     .bar-track { height: 9px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
     .indicator-pill {
       display: inline-flex;
@@ -281,13 +300,13 @@
       background: var(--glass-bg-subtle);
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .indicator-pill.active {
       background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
       color: #fff;
       border-color: transparent;
-      transform: translateY(-1px);
+      transform: translateY(-2px) scale(1.04);
       box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28);
     }
 
@@ -344,16 +363,23 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <header class="sticky top-4 z-40 px-4 sm:px-6">
-    <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+  <header class="sticky top-3 z-40 px-4 sm:px-6">
+    <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
           <img src="LOGO.png" alt="Logo" class="w-full h-full object-contain p-1" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden w-full h-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-display font-bold text-xs">D</span>
         </div>
         <div class="leading-tight">
-          <span class="font-display font-semibold text-sm block">Dask • Evaluasi Tujuan</span>
+          <span class="font-display font-semibold text-sm block">Dask • Evaluasi AI</span>
           <span id="syncStatusText" class="text-[11px] block" style="color: var(--text-muted);">Mode Demo • Siap Sync</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-1 ml-2 pl-3 border-l border-purple-500/15" role="tablist" aria-label="Navigasi Tab">
+          <button type="button" class="tab-pill is-active" aria-selected="true">
+            <i class="fa-solid fa-layer-group text-[11px]"></i>
+            <span>Tujuan</span>
+          </button>
         </div>
       </div>
 
@@ -381,13 +407,13 @@
           <span class="hidden sm:inline">Sync</span>
         </button>
 
-        <div class="glass-subtle rounded-full px-3 py-1.5 text-xs flex items-center gap-2" title="Pantauan kuota harian">
+        <div class="glass-subtle rounded-full px-3 py-1.5 text-xs flex items-center gap-2" title="Estimasi kuota lokal">
           <span id="quotaDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>Kuota: <strong id="quotaText">1500</strong></span>
         </div>
 
         <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 bg-gradient-to-br from-purple-600 to-blue-600">
-          <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='Beranda.jpeg';" />
+          <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
         </div>
 
         <button id="btnThemeToggle" type="button" class="btn-secondary-glass px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer">
@@ -398,57 +424,47 @@
     </nav>
   </header>
 
-  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-7 pb-14 space-y-5">
-    <section class="glass-panel rounded-[26px] overflow-hidden">
-      <div class="beranda-banner p-5 sm:p-7 flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
-        <div class="space-y-1.5">
-          <div class="flex items-center gap-2.5">
-            <div class="w-11 h-11 rounded-2xl overflow-hidden border-2 border-white/85 shadow-md shrink-0 bg-white/20 backdrop-blur-md">
-              <img src="Foto.png" alt="Adi Sadedy" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/20 backdrop-blur-md border border-white/30">
-              Spotlight Carousel • Klik Kiri/Kanan untuk Fokus
-            </span>
-          </div>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight drop-shadow-sm">
-            Peta Kesesuaian Tujuan &amp; Misi AI
-          </h1>
-          <p class="text-xs sm:text-sm text-white/85 max-w-2xl">
-            Satu card aktif tampil besar di tengah; card kiri/kanan mengecil dan otomatis membesar saat diklik.
-          </p>
+  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10">
+    <!-- STAGE 1 CARD BESAR DI TENGAH + KIRI/KANAN KECIL (TANPA CARD BERANDA) -->
+    <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="tab-pill is-active py-1.5 px-3.5 text-[11px]">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Tab Aktif: Tujuan</span>
+          </span>
+          <span class="text-xs font-medium hidden sm:inline" style="color: var(--text-muted);">
+            Klik card kiri/kanan atau geser untuk memfokuskan
+          </span>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="px-3 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="badge-glass px-3 py-1 rounded-full font-semibold">
             <strong id="totalCountText">6</strong> Tujuan
           </span>
-          <span class="px-3 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25">
-            <strong id="avgScoreText">-</strong> Rata-rata
+          <span class="badge-glass px-3 py-1 rounded-full font-semibold">
+            Rata-rata: <strong id="avgScoreText">-</strong>
           </span>
         </div>
       </div>
-    </section>
 
-    <!-- STAGE 1 CARD BESAR DI TENGAH + KIRI/KANAN KECIL -->
-    <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-5">
       <div id="stageWrap" class="stage-wrap" aria-label="Spotlight Carousel Kartu Tujuan">
         <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Card sebelumnya">
           <i class="fa-solid fa-chevron-left"></i>
         </button>
-        <div id="stageCards" class="relative w-full h-[530px] sm:h-[510px] flex items-center justify-center"></div>
+        <div id="stageCards" class="relative w-full h-[535px] sm:h-[515px] flex items-center justify-center"></div>
         <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Card berikutnya">
           <i class="fa-solid fa-chevron-right"></i>
         </button>
       </div>
 
       <!-- INDIKATOR JUMLAH CARD & CARD AKTIF -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-3 pt-2 border-t border-purple-500/15">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-3 pt-2.5 border-t border-purple-500/15">
         <div id="cardCounterText" class="text-xs font-semibold" style="color: var(--text-secondary);">
           Card 1 dari 6 • Aktif: # Tujuan 1
         </div>
         <div id="cardIndicators" class="flex flex-wrap items-center justify-center gap-2"></div>
         <div class="text-[11px]" style="color: var(--text-muted);">
-          Gunakan panah <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">→</kbd> atau klik card samping
+          Panah <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">→</kbd> atau swipe
         </div>
       </div>
     </section>
@@ -558,6 +574,7 @@
     let activeIndex = 0;
     let activeKode = null;
 
+    const stageWrapEl = document.getElementById('stageWrap');
     const stageCardsEl = document.getElementById('stageCards');
     const cardIndicatorsEl = document.getElementById('cardIndicators');
     const cardCounterTextEl = document.getElementById('cardCounterText');
@@ -601,6 +618,12 @@
 
     function handleImgError(img) {
       const kode = img.dataset.kode;
+      const tried = Number(img.dataset.tried || '0');
+      if (tried === 0) {
+        img.dataset.tried = '1';
+        img.src = encodeURI(`Tujuan_Images/${kode}. Image.jpeg`);
+        return;
+      }
       const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240"><rect width="100%" height="100%" fill="#7e22ce" fill-opacity="0.16"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="20" font-weight="600">Tujuan ${kode}</text></svg>`);
       img.onerror = null;
       img.src = `data:image/svg+xml,${svg}`;
@@ -667,6 +690,7 @@
 
     function goToIndex(idx, total) {
       if (!total) return;
+      tooltip.classList.remove('show');
       activeIndex = ((idx % total) + total) % total;
       renderStage();
     }
@@ -706,7 +730,7 @@
         return `
           <article class="stage-card ${posClass}" data-idx="${idx}" onclick="if(!this.classList.contains('is-center')) goToIndex(${idx}, ${list.length})">
             <div class="relative h-44 overflow-hidden bg-slate-900/10">
-              <img src="${normalizeRepoImage(item.Image, item.Kode)}" alt="Tujuan ${item.Kode}" data-kode="${item.Kode}" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
+              <img src="${normalizeRepoImage(item.Image, item.Kode)}" alt="Tujuan ${item.Kode}" data-kode="${item.Kode}" data-tried="0" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
               <span class="absolute top-3 right-3 badge-glass px-3 py-1 rounded-full text-[11px] font-semibold">
                 <i class="fa-solid fa-flag mr-1"></i>Misi ke-${item.Kode_Misi || '-'}
               </span>
@@ -887,6 +911,16 @@
       }
       renderStage();
     }
+
+    let pointerStartX = 0;
+    stageWrapEl.addEventListener('pointerdown', e => { pointerStartX = e.clientX; });
+    stageWrapEl.addEventListener('pointerup', e => {
+      const dx = e.clientX - pointerStartX;
+      const total = getFilteredList().length;
+      if (Math.abs(dx) > 55 && total > 1) {
+        goToIndex(activeIndex + (dx < 0 ? 1 : -1), total);
+      }
+    });
 
     document.getElementById('prevCardBtn').addEventListener('click', () => goToIndex(activeIndex - 1, getFilteredList().length));
     document.getElementById('nextCardBtn').addEventListener('click', () => goToIndex(activeIndex + 1, getFilteredList().length));
