@@ -132,6 +132,8 @@
 
     .indicator-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px; font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle); color: var(--text-secondary); cursor: pointer; transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
     .indicator-pill.active { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #fff; border-color: transparent; transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28); }
+    .indicator-dot { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45); }
+    .indicator-pill.active .indicator-dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
 
     .ai-tooltip { display: none; position: fixed; z-index: 95; width: min(340px, calc(100vw - 24px)); background: var(--glass-bg-strong); backdrop-filter: blur(20px) saturate(165%); border: 1px solid var(--accent-primary); border-radius: 18px; padding: 12px 14px; box-shadow: var(--glass-shadow-active); pointer-events: none; font-size: 12px; line-height: 1.45; }
     .ai-tooltip.show { display: block; }
@@ -602,6 +604,13 @@
       return 'linear-gradient(90deg, #f59e0b, #d97706)';
     }
 
+    function scoreDotBackground(score) {
+      if (score === null || score === undefined || Number.isNaN(score)) return '#94a3b8';
+      if (score >= 0.8) return '#10b981';
+      if (score >= 0.6) return 'linear-gradient(135deg, #7e22ce, #2563eb)';
+      return '#f59e0b';
+    }
+
     function statusClasses(st) {
       if (st === 'SELESAI') return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/30';
       if (st === 'ANTRI') return 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30';
@@ -639,7 +648,23 @@
       const activeIdx = Math.max(0, Math.min(list.length - 1, Math.round(targetPos)));
       const activeItem = list[activeIdx];
       cardCounterTextEl.textContent = `Card ${activeIdx + 1} dari ${list.length} • Aktif: # ${activeHierarchyLevel} ${activeItem.Kode}`;
-      cardIndicatorsEl.innerHTML = list.map((item, idx) => `<button type="button" onclick="goToIndex(${idx}, ${list.length})" class="indicator-pill ${idx === activeIdx ? 'active' : ''}"><span>${idx + 1}</span><span class="hidden sm:inline">• T${item.Kode}</span></button>`).join('');
+      cardIndicatorsEl.innerHTML = list.map((item, idx) => {
+        const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
+        const scoreLabel = hasScore ? `${Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100)))}%` : 'N/A';
+        const dotBg = scoreDotBackground(hasScore ? item.skor_kesesuaian : null);
+        return `
+          <button
+            type="button"
+            onclick="goToIndex(${idx}, ${list.length})"
+            class="indicator-pill ${idx === activeIdx ? 'active' : ''}"
+            title="Tujuan ${item.Kode} • Skor AI: ${scoreLabel}"
+          >
+            <span class="indicator-dot" style="background: ${dotBg};"></span>
+            <span>${idx + 1}</span>
+            <span class="hidden sm:inline">• ${scoreLabel}</span>
+          </button>
+        `;
+      }).join('');
     }
 
     function rebuildCardsIfNeeded(list) {
