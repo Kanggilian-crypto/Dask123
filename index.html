@@ -117,9 +117,9 @@
 
     .local-header-bar { position: relative; z-index: 30; background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(170%); border: 1px solid var(--glass-border); box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
 
-    .stage-wrap { position: relative; width: 100%; height: clamp(495px, 70dvh, 615px); display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab; }
+    .stage-wrap { position: relative; width: 100%; height: clamp(505px, 71dvh, 625px); display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab; }
     .stage-wrap.is-dragging { cursor: grabbing; }
-    .stage-card { position: absolute; width: min(568px, 90vw); max-height: calc(100% - 8px); overflow-y: auto; background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); border-radius: 26px; box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
+    .stage-card { position: absolute; width: min(576px, 90vw); max-height: calc(100% - 8px); overflow-y: auto; background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); border-radius: 26px; box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
     .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
 
     .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 50; width: 42px; height: 42px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -271,9 +271,9 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <div class="relative flex-1 min-w-[140px] sm:flex-initial">
+        <div class="relative flex-1 min-w-[160px] sm:flex-initial">
           <i class="fa-solid fa-magnifying-glass text-[11px] absolute left-3 top-1/2 -translate-y-1/2 opacity-60"></i>
-          <input id="searchInput" type="search" placeholder="Cari misi, tujuan..." class="glass-input rounded-full pl-8 pr-3 py-1.5 text-xs w-full sm:w-52" />
+          <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full pl-8 pr-3 py-1.5 text-xs w-full sm:w-56" />
         </div>
 
         <button id="openMobileFilterBtn" type="button" class="btn-secondary-glass md:hidden px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
@@ -302,11 +302,6 @@
 
         <button id="clearFiltersBtn" type="button" class="btn-secondary-glass hidden md:inline-flex px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="Reset pencarian & filter">
           <i class="fa-solid fa-filter-circle-xmark"></i>
-        </button>
-
-        <button id="openEditTujuanBtn" type="button" class="btn-primary-glass px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0" title="Edit data Tujuan aktif">
-          <i class="fa-solid fa-pen-to-square"></i>
-          <span>Edit</span>
         </button>
 
         <div class="hidden lg:flex items-center gap-2 pl-1 border-l border-purple-500/20">
@@ -660,8 +655,10 @@
       const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
       const currentHash = computeContentHash(item);
       const savedHash = evalHashes[String(item.Kode)];
-      const hasContentChanged = Boolean(savedHash && savedHash !== currentHash && item._fromBackend === true);
-      const isAlreadyEvaluated = statusNorm === 'SELESAI' && hasScore && !hasContentChanged && !item._forceUnlock;
+      const hasContentChanged = Boolean(
+        item._dirtyByEdit || (savedHash && savedHash !== currentHash && item._fromBackend === true && statusNorm !== 'SELESAI')
+      );
+      const isAlreadyEvaluated = statusNorm === 'SELESAI' && hasScore && !item._forceUnlock && !item._dirtyByEdit;
       return sim
         ? { ...item, Status_AI: statusNorm, skor_kesesuaian: sim.skor, alasan_AI: sim.alasan, isSim: true, hasContentChanged, isAlreadyEvaluated }
         : { ...item, Status_AI: statusNorm, isSim: false, hasContentChanged, isAlreadyEvaluated };
@@ -768,7 +765,9 @@
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : 0;
         const scoreText = hasScore ? `${pct}%` : 'N/A';
         const disabled = sisa <= 0 || item.Status_AI === 'ANTRI' || item.isAlreadyEvaluated;
-        const evalBtnLabel = item.Status_AI === 'ANTRI' ? 'Antri...' : (item.isAlreadyEvaluated ? 'Sudah Dinilai' : (item.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI'));
+        const evalBtnLabel = item.Status_AI === 'ANTRI'
+          ? 'Antri...'
+          : (item.isAlreadyEvaluated ? 'Sudah Dinilai' : (item.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI'));
         const misiNarasi = resolveMisiNarasi(item.Kode_Misi, item.Misi);
         const tujuanNarasi = sanitizeTujuanText(item.Tujuan, misiNarasi);
         const indikatorNarasi = resolveIndikatorNarasi(item.kode_indikator, item.Indikator);
@@ -807,6 +806,10 @@
               </div>
               <div class="flex items-center gap-2 pt-1">
                 <button type="button" onclick="event.stopPropagation(); openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Simulasi</button>
+                <button type="button" onclick="event.stopPropagation(); openEditTujuanModal('${item.Kode}')" class="btn-secondary-glass px-3.5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Edit data Tujuan #${item.Kode}">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <span>Edit</span>
+                </button>
                 <button type="button" onclick="event.stopPropagation(); evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap">${evalBtnLabel}</button>
               </div>
             </div>
@@ -898,9 +901,23 @@
           const kodeInd = parseKodeIndikatorList(item.kode_indikator || (prev && prev.kode_indikator));
           const kodeMisi = String(item.Kode_Misi || '').trim();
           const misiNarasi = resolveMisiNarasi(kodeMisi, item.Misi);
-          const mapped = { ...item, Kode_Misi: kodeMisi, Misi: misiNarasi, Tujuan: sanitizeTujuanText(item.Tujuan, misiNarasi), kode_indikator: kodeInd, Indikator: resolveIndikatorNarasi(kodeInd, item.Indikator), Image: String(item.Image || '').trim() || (prev && prev.Image) || `${item.Kode}. Image.jpeg`, skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum, _fromBackend: true };
+          const mapped = {
+            ...item,
+            Kode_Misi: kodeMisi,
+            Misi: misiNarasi,
+            Tujuan: sanitizeTujuanText(item.Tujuan, misiNarasi),
+            kode_indikator: kodeInd,
+            Indikator: resolveIndikatorNarasi(kodeInd, item.Indikator),
+            Image: String(item.Image || '').trim() || (prev && prev.Image) || `${item.Kode}. Image.jpeg`,
+            skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
+            _fromBackend: true,
+            _dirtyByEdit: false,
+            _forceUnlock: false
+          };
           const key = String(mapped.Kode);
-          if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && mapped.skor_kesesuaian !== null && (!evalHashes[key] || (prev && !prev._fromBackend))) evalHashes[key] = computeContentHash(mapped);
+          if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && mapped.skor_kesesuaian !== null) {
+            evalHashes[key] = computeContentHash(mapped);
+          }
           return mapped;
         });
         saveEvalHashes(evalHashes);
@@ -985,7 +1002,18 @@
       const statusAI = normalizeStatus(prev.Status_AI || 'SIAP');
       const contentChanged = String(prev.Kode_Misi) !== kodeMisi || normalizeText(prev.Tujuan) !== normalizeText(tujuanText) || parseKodeIndikatorList(prev.kode_indikator).join(',') !== kodeIndikatorList.join(',');
 
-      const updated = { ...prev, Kode_Misi: kodeMisi, Misi: resolveMisiNarasi(kodeMisi, prev.Misi), Tujuan: tujuanText, kode_indikator: kodeIndikatorList, Indikator: indikatorNarasi, Status_AI: contentChanged && statusAI === 'SELESAI' ? 'SIAP' : (statusAI || 'SIAP'), _fromBackend: true, _forceUnlock: contentChanged ? true : prev._forceUnlock };
+      const updated = {
+        ...prev,
+        Kode_Misi: kodeMisi,
+        Misi: resolveMisiNarasi(kodeMisi, prev.Misi),
+        Tujuan: tujuanText,
+        kode_indikator: kodeIndikatorList,
+        Indikator: indikatorNarasi,
+        Status_AI: contentChanged && statusAI === 'SELESAI' ? 'SIAP' : (statusAI || 'SIAP'),
+        _fromBackend: true,
+        _dirtyByEdit: contentChanged,
+        _forceUnlock: contentChanged ? true : prev._forceUnlock
+      };
       if (contentChanged) { delete evalHashes[String(targetKode)]; saveEvalHashes(evalHashes); }
       tujuanData[idx] = updated;
       renderStage(true);
@@ -1000,7 +1028,6 @@
       } else { showToast(`Tujuan #${updated.Kode} diperbarui secara lokal.`); }
     });
 
-    document.getElementById('openEditTujuanBtn').addEventListener('click', () => { const list = getFilteredList(); const activeItem = list[Math.max(0, Math.min(list.length - 1, Math.round(targetPos)))]; openEditTujuanModal(activeItem ? activeItem.Kode : null); });
     document.getElementById('cancelEditTujuanBtn').addEventListener('click', () => editBackdrop.classList.remove('open'));
     document.getElementById('closeEditTujuanBtn').addEventListener('click', () => editBackdrop.classList.remove('open'));
     editBackdrop.addEventListener('click', e => { if (e.target === editBackdrop) editBackdrop.classList.remove('open'); });
@@ -1032,7 +1059,7 @@
         if (data && data.ok) {
           item.skor_kesesuaian = typeof data.skor_kesesuaian === 'number' ? data.skor_kesesuaian : item.skor_kesesuaian;
           item.alasan_AI = data.alasan_AI || item.alasan_AI; item.Status_AI = normalizeStatus(data.Status_AI || 'SELESAI');
-          item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleString(); item._forceUnlock = false; delete simOverrides[String(item.Kode)];
+          item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleString(); item._forceUnlock = false; item._dirtyByEdit = false; delete simOverrides[String(item.Kode)];
           if (item.Status_AI === 'SELESAI' && typeof item.skor_kesesuaian === 'number') { evalHashes[String(item.Kode)] = computeContentHash(item); saveEvalHashes(evalHashes); }
           if (data.quota) quota = data.quota;
           showToast(`Evaluasi ${activeHierarchyLevel} #${item.Kode} selesai.`);
@@ -1050,7 +1077,7 @@
     document.getElementById('saveScenarioBtn').addEventListener('click', async () => { if (!activeKode) return; const skor = Number(document.getElementById('simScoreRange').value) / 100; const alasan = document.getElementById('simReasonInput').value.trim() || 'Simulasi skenario.'; simOverrides[activeKode] = { skor, alasan }; renderStage(true); try { await fetch(APPS_SCRIPT_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'save_scenario', level: activeHierarchyLevel, kode: activeKode, skor, alasan, actor: 'web-kinetic' }) }); showToast(`Skenario ${activeHierarchyLevel} #${activeKode} tersimpan.`); } catch (_) { showToast('Tersimpan lokal.'); } document.getElementById('drawerBackdrop').classList.remove('open'); });
     document.getElementById('resetSimBtn').addEventListener('click', () => { if (!activeKode) return; delete simOverrides[activeKode]; document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); });
     document.getElementById('triggerAiDrawerBtn').addEventListener('click', () => { if (!activeKode) return; const kode = activeKode; document.getElementById('drawerBackdrop').classList.remove('open'); evaluateAI(kode); });
-    document.getElementById('unlockEvalBtn').addEventListener('click', () => { if (!activeKode) return; delete evalHashes[activeKode]; saveEvalHashes(evalHashes); const item = tujuanData.find(d => String(d.Kode) === activeKode); if (item) { item._forceUnlock = true; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; } document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); showToast(`Kunci evaluasi #${activeKode} dibuka.`); });
+    document.getElementById('unlockEvalBtn').addEventListener('click', () => { if (!activeKode) return; delete evalHashes[activeKode]; saveEvalHashes(evalHashes); const item = tujuanData.find(d => String(d.Kode) === activeKode); if (item) { item._forceUnlock = true; item._dirtyByEdit = false; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; } document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); showToast(`Kunci evaluasi #${activeKode} dibuka.`); });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
 
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
