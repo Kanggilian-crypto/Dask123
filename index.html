@@ -174,7 +174,7 @@
       background: linear-gradient(90deg, #7e22ce, #2563eb);
     }
 
-    /* === KINETIC STAGE (DOM PERSISTENT + SPRING TERKONTROL) === */
+    /* === KINETIC STAGE (DOM PERSISTENT + CRITICALLY DAMPED LERP) === */
     .stage-wrap {
       position: relative;
       width: 100%;
@@ -642,7 +642,7 @@
       if (!total) return;
       tooltip.classList.remove('show');
       targetPos = Math.max(0, Math.min(total - 1, idx));
-      velocity *= 0.25;
+      velocity = 0;
       syncIndicatorsAndCounter(getFilteredList());
     }
 
@@ -782,50 +782,49 @@
       const total = list.length;
       if (total > 0) {
         const goal = isDragging ? dragBasePos : targetPos;
-        const stiffness = 0.085;
-        const damping = 0.84;
-        const force = (goal - currentPos) * stiffness;
-        velocity = (velocity + force) * damping;
-        currentPos += velocity;
 
-        if (!isDragging && Math.abs(targetPos - currentPos) < 0.0015 && Math.abs(velocity) < 0.0015) {
-          currentPos = targetPos;
-          velocity = 0;
-        }
+        // Critically damped lerp: halus tanpa pantulan bolak-balik
+        const ease = isDragging ? 0.28 : 0.11;
+        const diff = goal - currentPos;
+        currentPos += Math.abs(diff) < 0.001 ? diff : diff * ease;
 
-        tiltX += (targetTiltX - tiltX) * 0.1;
-        tiltY += (targetTiltY - tiltY) * 0.1;
+        // Tilt hanya aktif saat kartu sudah berhenti di tengah
+        const isSettled = !isDragging && Math.abs(targetPos - currentPos) < 0.02;
+        const desiredTiltX = isSettled ? targetTiltX : 0;
+        const desiredTiltY = isSettled ? targetTiltY : 0;
+        tiltX += (desiredTiltX - tiltX) * 0.08;
+        tiltY += (desiredTiltY - tiltY) * 0.08;
 
         const isMobile = window.innerWidth < 768;
-        const spreadX = isMobile ? 78 : 68;
+        const spreadX = isMobile ? 76 : 66;
         const cards = stageCardsEl.querySelectorAll('.stage-card');
 
         cards.forEach((card, idx) => {
           const offset = idx - currentPos;
           const absOff = Math.abs(offset);
 
-          if (absOff > 2.2) {
+          if (absOff > 2.1) {
             card.style.opacity = '0';
             card.style.pointerEvents = 'none';
             card.classList.remove('is-center');
             return;
           }
 
-          const isCenter = absOff < 0.35;
-          const scale = Math.max(0.72, 1 - Math.min(1.5, absOff) * 0.18);
+          const isCenter = absOff < 0.32;
+          const scale = Math.max(0.76, 1 - Math.min(1.4, absOff) * 0.15);
           const translateX = offset * spreadX;
-          const translateZ = -Math.min(140, absOff * 75);
-          const rotY = Math.max(-6, Math.min(6, -offset * 5.5)) + (isCenter ? tiltY : 0);
+          const translateZ = -Math.min(110, absOff * 58);
+          const rotY = Math.max(-4.5, Math.min(4.5, -offset * 4)) + (isCenter ? tiltY : 0);
           const rotX = isCenter ? tiltX : 0;
-          const opacity = absOff > 1.35 ? 0 : Math.max(0.45, 1 - absOff * 0.42);
-          const blur = isCenter ? 0 : Math.min(0.6, absOff * 0.35);
+          const opacity = absOff > 1.35 ? 0 : Math.max(0.5, 1 - absOff * 0.38);
+          const blur = isCenter ? 0 : Math.min(0.45, absOff * 0.28);
 
           card.classList.toggle('is-center', isCenter);
           card.style.zIndex = String(Math.round(40 - absOff * 10));
           card.style.opacity = String(opacity);
-          card.style.filter = blur > 0.04 ? `blur(${blur.toFixed(2)}px) saturate(0.9)` : 'none';
-          card.style.pointerEvents = absOff > 1.15 ? 'none' : 'auto';
-          card.style.transform = `translate3d(${translateX.toFixed(2)}%, ${(absOff * 5).toFixed(1)}px, ${translateZ.toFixed(0)}px) scale(${scale.toFixed(3)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+          card.style.filter = blur > 0.04 ? `blur(${blur.toFixed(2)}px) saturate(0.92)` : 'none';
+          card.style.pointerEvents = absOff > 1.1 ? 'none' : 'auto';
+          card.style.transform = `translate3d(${translateX.toFixed(2)}%, ${(absOff * 4).toFixed(1)}px, ${translateZ.toFixed(0)}px) scale(${scale.toFixed(3)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
         });
       }
       requestAnimationFrame(animateFrame);
@@ -857,10 +856,11 @@
       stageWrapEl.classList.remove('is-dragging');
       const total = getFilteredList().length;
       if (!total) return;
-      const diff = dragBasePos - Math.round(currentPos);
-      let nextIdx = Math.round(currentPos);
-      if (diff > 0.16) nextIdx += 1;
-      else if (diff < -0.16) nextIdx -= 1;
+      const anchor = Math.round(currentPos);
+      const diff = dragBasePos - anchor;
+      let nextIdx = anchor;
+      if (diff > 0.24) nextIdx += 1;
+      else if (diff < -0.24) nextIdx -= 1;
       targetPos = Math.max(0, Math.min(total - 1, nextIdx));
       syncIndicatorsAndCounter(getFilteredList());
     });
