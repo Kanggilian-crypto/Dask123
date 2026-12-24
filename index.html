@@ -932,22 +932,36 @@
 
         const prevByKode = new Map(tujuanData.map(d => [String(d.Kode), d]));
         tujuanData = data.items.map(item => {
-          const prev = prevByKode.get(String(item.Kode));
-          const rawImg = String(item.Image || '').trim();
-          const finalImg = rawImg || (prev && prev.Image) || `${item.Kode}. Image.jpeg`;
-          const misi = formatMisiNarasi(item.Misi, item.Kode_Misi);
-          const indikator = formatIndikatorNarasi(item.Indikator, item.Kode);
-          const skorNum = (item.skor_kesesuaian === null || item.skor_kesesuaian === undefined || item.skor_kesesuaian === '')
-            ? null
-            : Number(item.skor_kesesuaian);
-          return {
-            ...item,
-            Image: finalImg,
-            Misi: misi,
-            Indikator: indikator,
-            skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum
-          };
-        });
+        const prev = prevByKode.get(String(item.Kode));
+        const rawImg = String(item.Image || '').trim();
+        const finalImg = rawImg || (prev && prev.Image) || `${item.Kode}. Image.jpeg`;
+        const misi = formatMisiNarasi(item.Misi, item.Kode_Misi);
+        const indikator = formatIndikatorNarasi(item.Indikator, item.Kode);
+        const skorNum = (item.skor_kesesuaian === null || item.skor_kesesuaian === undefined || item.skor_kesesuaian === '')
+          ? null
+          : Number(item.skor_kesesuaian);
+
+        const mapped = {
+          ...item,
+          Image: finalImg,
+          Misi: misi,
+          Indikator: indikator,
+          skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
+          _fromBackend: true
+        };
+
+        const key = String(mapped.Kode);
+        if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && mapped.skor_kesesuaian !== null) {
+          // Jika belum ada hash atau user baru saja sync data resmi yang sudah selesai,
+          // perbarui hash agar tidak memicu false-positive "Ada Perubahan".
+          if (!evalHashes[key] || (prev && !prev._fromBackend)) {
+            evalHashes[key] = computeContentHash(mapped);
+          }
+        }
+        return mapped;
+      });
+      saveEvalHashes(evalHashes);
+
 
         seedHashesFromData(tujuanData);
         if (data.quota) quota = data.quota;
