@@ -2,7 +2,7 @@
 <html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dask — Evaluasi Tujuan (Kinetic Glass Carousel)</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,13 +34,13 @@
       --accent-primary: #7e22ce;
       --accent-secondary: #2563eb;
       --accent-soft: rgba(126, 34, 206, 0.11);
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.88);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.52);
+      --glass-bg: rgba(255, 255, 255, 0.66);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.56);
       --glass-border: rgba(255, 255, 255, 0.92);
       --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       --glass-shadow-active: 0 36px 90px rgba(76, 29, 149, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      --input-bg: rgba(255, 255, 255, 0.82);
+      --input-bg: rgba(255, 255, 255, 0.86);
       --input-border: rgba(196, 181, 253, 0.75);
       --bar-track: rgba(126, 34, 206, 0.12);
     }
@@ -56,13 +56,13 @@
       --accent-primary: #c084fc;
       --accent-secondary: #60a5fa;
       --accent-soft: rgba(192, 132, 252, 0.16);
-      --glass-bg: rgba(22, 22, 34, 0.64);
-      --glass-bg-strong: rgba(28, 28, 44, 0.90);
-      --glass-bg-subtle: rgba(30, 30, 46, 0.54);
+      --glass-bg: rgba(22, 22, 34, 0.68);
+      --glass-bg-strong: rgba(28, 28, 44, 0.92);
+      --glass-bg-subtle: rgba(30, 30, 46, 0.58);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --glass-shadow-active: 0 40px 96px rgba(126, 34, 206, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      --input-bg: rgba(15, 15, 24, 0.72);
+      --input-bg: rgba(15, 15, 24, 0.76);
       --input-border: rgba(192, 132, 252, 0.28);
       --bar-track: rgba(255, 255, 255, 0.12);
     }
@@ -93,7 +93,7 @@
 
     .text-gradient { background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .badge-glass { background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
-    .btn-primary-glass { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.32); box-shadow: 0 10px 24px rgba(126, 34, 206, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn-primary-glass { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.32); box-shadow: 0 10px 24px rgba(126, 34, 206, 0.25); transition: transform 0.2s ease; }
     .btn-primary-glass:hover:not(:disabled) { transform: translateY(-1px); }
     .btn-secondary-glass { background: var(--glass-bg-strong); color: var(--text-primary); border: 1px solid var(--glass-border); transition: transform 0.2s ease, border-color 0.2s ease; }
     .btn-secondary-glass:hover:not(:disabled) { border-color: var(--accent-primary); }
@@ -103,13 +103,13 @@
 
     .avatar-foto { object-fit: cover; object-position: center 15%; }
 
-    .tab-pill { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600; color: var(--text-secondary); transition: all 0.28s ease; }
+    .tab-pill { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
     .tab-pill.is-active { color: #ffffff; background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); box-shadow: 0 8px 22px rgba(126, 34, 206, 0.28); }
 
-    .dd-trigger { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 10px; border-radius: 9999px; background: linear-gradient(135deg, rgba(126, 34, 206, 0.13), rgba(37, 99, 235, 0.12)); border: 1px solid rgba(196, 181, 253, 0.65); color: var(--text-primary); cursor: pointer; }
-    .dd-icon-ring { width: 28px; height: 28px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(126, 34, 206, 0.22); color: #7e22ce; font-size: 12px; flex-shrink: 0; }
+    .dd-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; border-radius: 9999px; background: linear-gradient(135deg, rgba(126, 34, 206, 0.13), rgba(37, 99, 235, 0.12)); border: 1px solid rgba(196, 181, 253, 0.65); color: var(--text-primary); cursor: pointer; }
+    .dd-icon-ring { width: 26px; height: 26px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(126, 34, 206, 0.22); color: #7e22ce; font-size: 11px; flex-shrink: 0; }
     [data-theme="dark"] .dd-icon-ring { background: rgba(30, 27, 56, 0.85); color: #c084fc; border-color: rgba(192, 132, 252, 0.35); }
-    .dd-menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 238px; padding: 6px; border-radius: 20px; background: var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); z-index: 70; }
+    .dd-menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 228px; padding: 6px; border-radius: 20px; background: var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); z-index: 70; }
     .dd-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
     .dd-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; text-align: left; }
     .dd-item:hover { background: var(--accent-soft); color: var(--text-primary); }
@@ -117,12 +117,12 @@
 
     .local-header-bar { position: relative; z-index: 30; background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(170%); border: 1px solid var(--glass-border); box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
 
-    .stage-wrap { position: relative; width: 100%; height: 575px; display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab; }
+    .stage-wrap { position: relative; width: 100%; height: clamp(495px, 70dvh, 615px); display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab; }
     .stage-wrap.is-dragging { cursor: grabbing; }
-    .stage-card { position: absolute; width: min(568px, 88vw); background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); border-radius: 28px; overflow: hidden; box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
+    .stage-card { position: absolute; width: min(568px, 90vw); max-height: calc(100% - 8px); overflow-y: auto; background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); border-radius: 26px; box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
     .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
 
-    .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 50; width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 50; width: 42px; height: 42px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .stage-nav-btn.prev { left: 10px; }
     .stage-nav-btn.next { right: 10px; }
 
@@ -130,8 +130,9 @@
     .bar-track { height: 9px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
-    .indicator-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px; font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle); color: var(--text-secondary); cursor: pointer; transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
-    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #fff; border-color: transparent; transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28); }
+    .indicator-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-height: 82px; overflow-y: auto; padding: 2px; }
+    .indicator-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9999px; font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle); color: var(--text-secondary); cursor: pointer; transition: all 0.25s ease; }
+    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #fff; border-color: transparent; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28); }
     .indicator-dot { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45); }
     .indicator-pill.active .indicator-dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
 
@@ -141,9 +142,12 @@
     .drawer-backdrop { position: fixed; inset: 0; z-index: 80; display: none; justify-content: flex-end; background: rgba(15, 15, 26, 0.45); backdrop-filter: blur(8px); }
     .drawer-backdrop.open { display: flex; }
 
-    .edit-backdrop { position: fixed; inset: 0; z-index: 88; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 12, 24, 0.55); backdrop-filter: blur(10px); }
+    .filter-sheet-backdrop { position: fixed; inset: 0; z-index: 82; display: none; align-items: flex-end; justify-content: center; background: rgba(10, 12, 24, 0.5); backdrop-filter: blur(8px); }
+    .filter-sheet-backdrop.open { display: flex; }
+
+    .edit-backdrop { position: fixed; inset: 0; z-index: 88; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10, 12, 24, 0.55); backdrop-filter: blur(10px); }
     .edit-backdrop.open { display: flex; }
-    .edit-modal { width: min(660px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 28px; padding: 24px; }
+    .edit-modal { width: min(660px, 100%); max-height: 90dvh; overflow-y: auto; border-radius: 26px; padding: 20px; }
 
     .ms-trigger { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 14px; text-align: left; cursor: pointer; }
     .ms-dropdown { display: none; margin-top: 6px; border-radius: 16px; border: 1px solid var(--input-border); background: var(--glass-bg-strong); max-height: 215px; overflow-y: auto; padding: 6px; }
@@ -151,8 +155,18 @@
     .ms-option { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 11px; font-size: 12px; cursor: pointer; }
     .ms-option:hover { background: var(--accent-soft); }
 
-    .toast-glass { position: fixed; bottom: 20px; right: 20px; z-index: 100; max-width: 360px; padding: 11px 15px; border-radius: 16px; font-size: 12px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
-    .toast-glass.show { opacity: 1; transform: translateY(0); }
+    .toast-glass { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 100; width: min(360px, calc(100vw - 24px)); padding: 11px 15px; border-radius: 16px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .toast-glass.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 640px) {
+      header { padding-left: 10px !important; padding-right: 10px !important; }
+      nav.glass-nav { border-radius: 24px; padding: 8px 12px; }
+      .stage-card { backdrop-filter: blur(10px) saturate(140%); border-radius: 22px; }
+      .stage-nav-btn { width: 36px; height: 36px; }
+      .stage-nav-btn.prev { left: 4px; }
+      .stage-nav-btn.next { right: 4px; }
+      .drawer-backdrop > div { max-width: 100% !important; border-radius: 24px 24px 0 0 !important; height: 86dvh !important; margin-top: auto; }
+    }
   </style>
 </head>
 <body class="selection:bg-purple-600 selection:text-white">
@@ -162,26 +176,26 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <header class="sticky top-3 z-40 px-4 sm:px-6">
-    <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+  <header class="sticky top-2.5 z-40 px-4 sm:px-6">
+    <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
           <img src="LOGO.png" alt="Logo" class="w-full h-full object-contain p-1" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden w-full h-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-display font-bold text-xs">D</span>
         </div>
-        <div class="leading-tight">
+        <div class="leading-tight hidden md:block">
           <span class="font-display font-semibold text-sm block">Dask • Evaluasi AI</span>
           <span id="syncStatusText" class="text-[11px] block" style="color: var(--text-muted);">Mode Demo • Siap Sync</span>
         </div>
 
-        <div class="relative ml-1 pl-3 border-l border-purple-500/15" id="hierarchyDropdownWrap">
+        <div class="relative" id="hierarchyDropdownWrap">
           <button id="hierarchyDdBtn" type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="listbox">
             <span class="dd-icon-ring"><i id="hierarchyIcon" class="fa-solid fa-bullseye"></i></span>
             <span class="leading-tight text-left">
-              <span class="block text-[9px] font-semibold uppercase tracking-[0.08em]" style="color: var(--text-muted);">Level Perencanaan</span>
-              <span id="hierarchyLabel" class="font-display text-xs font-bold block">Tujuan</span>
+              <span class="hidden sm:block text-[9px] font-semibold uppercase tracking-[0.08em]" style="color: var(--text-muted);">Level</span>
+              <span id="hierarchyLabel" class="font-display text-xs font-bold block truncate max-w-[82px] sm:max-w-none">Tujuan</span>
             </span>
-            <i class="fa-solid fa-chevron-down text-[11px] opacity-70 ml-1"></i>
+            <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
           </button>
 
           <select id="hierarchySelect" class="sr-only" aria-label="Pilih Level Perencanaan">
@@ -206,53 +220,69 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="syncBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer" title="Sinkronkan data dari Google Sheets">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="syncBtn" type="button" class="btn-secondary-glass w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer" title="Sinkronkan data dari Google Sheets">
           <i id="syncIcon" class="fa-solid fa-rotate"></i>
           <span class="hidden sm:inline">Sync</span>
         </button>
 
-        <div class="glass-subtle rounded-full px-3 py-1.5 text-xs flex items-center gap-2" title="Estimasi kuota lokal">
+        <div class="glass-subtle rounded-full px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1.5" title="Estimasi kuota lokal">
           <span id="quotaDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Kuota: <strong id="quotaText">1500</strong></span>
+          <span class="hidden sm:inline">Kuota:</span>
+          <strong id="quotaText">1500</strong>
         </div>
 
-        <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 bg-gradient-to-br from-purple-600 to-blue-600">
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 hidden sm:block bg-gradient-to-br from-purple-600 to-blue-600">
           <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
         </div>
 
-        <button id="btnThemeToggle" type="button" class="btn-secondary-glass px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+        <button id="btnThemeToggle" type="button" class="btn-secondary-glass w-8 h-8 sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer" aria-label="Ganti tema">
           <i id="iconTheme" class="fa-solid fa-moon text-purple-600"></i>
-          <span id="labelTheme" class="hidden sm:inline">Obsidian Glass</span>
+          <span id="labelTheme" class="hidden lg:inline">Obsidian Glass</span>
         </button>
       </div>
     </nav>
   </header>
 
-  <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10 flex flex-col gap-3">
-    <section class="local-header-bar rounded-[24px] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="tab-pill is-active py-1.5 px-3.5 text-[11px]">
-          <i id="localTabIcon" class="fa-solid fa-bullseye"></i>
-          <span id="activeStageLevelText">Tab Tujuan</span>
-        </span>
-        <div class="leading-tight">
-          <h1 id="panelHeadingTitle" class="font-display font-bold text-sm sm:text-base">
-            Evaluasi <span class="text-gradient">Tujuan</span>
-          </h1>
-          <p id="panelHeadingDesc" class="text-[11px]" style="color: var(--text-muted);">
-            Spotlight glass carousel • Pencarian, filter misi &amp; status
-          </p>
+  <main class="max-w-[1800px] mx-auto px-3 sm:px-6 pt-2.5 pb-8 flex flex-col gap-2.5 sm:gap-3">
+    <section class="local-header-bar rounded-[22px] sm:rounded-[24px] px-3.5 sm:px-5 py-2.5 sm:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="tab-pill is-active py-1 px-3 text-[11px] shrink-0">
+            <i id="localTabIcon" class="fa-solid fa-bullseye"></i>
+            <span id="activeStageLevelText">Tab Tujuan</span>
+          </span>
+          <div class="leading-tight truncate">
+            <h1 id="panelHeadingTitle" class="font-display font-bold text-sm sm:text-base truncate">
+              Evaluasi <span class="text-gradient">Tujuan</span>
+            </h1>
+            <p id="syncStatusMobile" class="text-[10px] sm:hidden truncate" style="color: var(--text-muted);">Mode Demo • Siap Sync</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 lg:hidden shrink-0">
+          <span class="badge-glass px-2.5 py-1 rounded-full text-[11px] font-semibold">
+            <strong id="totalCountTextMobile">1</strong> <span id="totalUnitLabelMobile">Tujuan</span>
+          </span>
+          <span class="badge-glass px-2.5 py-1 rounded-full text-[11px] font-semibold">
+            <strong id="avgScoreTextMobile">-</strong>
+          </span>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="relative">
-          <i class="fa-solid fa-magnifying-glass text-[11px] absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60"></i>
-          <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full pl-8 pr-3.5 py-1.5 text-xs w-44 sm:w-56" />
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <div class="relative flex-1 min-w-[140px] sm:flex-initial">
+          <i class="fa-solid fa-magnifying-glass text-[11px] absolute left-3 top-1/2 -translate-y-1/2 opacity-60"></i>
+          <input id="searchInput" type="search" placeholder="Cari misi, tujuan..." class="glass-input rounded-full pl-8 pr-3 py-1.5 text-xs w-full sm:w-52" />
         </div>
 
-        <select id="misiFilter" class="glass-input rounded-full px-3 py-1.5 text-xs cursor-pointer">
+        <button id="openMobileFilterBtn" type="button" class="btn-secondary-glass md:hidden px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Filter</span>
+          <span id="mobileFilterBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] bg-purple-600 text-white">0</span>
+        </button>
+
+        <select id="misiFilter" class="glass-input hidden md:inline-block rounded-full px-3 py-1.5 text-xs cursor-pointer">
           <option value="ALL">Semua Misi</option>
           <option value="1">Misi ke-1</option>
           <option value="2">Misi ke-2</option>
@@ -261,7 +291,7 @@
           <option value="5">Misi ke-5</option>
         </select>
 
-        <select id="statusFilter" class="glass-input rounded-full px-3 py-1.5 text-xs cursor-pointer">
+        <select id="statusFilter" class="glass-input hidden md:inline-block rounded-full px-3 py-1.5 text-xs cursor-pointer">
           <option value="ALL">Semua Status</option>
           <option value="SELESAI">SELESAI / DONE</option>
           <option value="SIAP">SIAP</option>
@@ -270,32 +300,32 @@
           <option value="KUOTA_HABIS">KUOTA_HABIS</option>
         </select>
 
-        <button id="clearFiltersBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="Reset pencarian & filter">
+        <button id="clearFiltersBtn" type="button" class="btn-secondary-glass hidden md:inline-flex px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="Reset pencarian & filter">
           <i class="fa-solid fa-filter-circle-xmark"></i>
         </button>
 
-        <button id="openEditTujuanBtn" type="button" class="btn-primary-glass px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Edit data Tujuan aktif">
+        <button id="openEditTujuanBtn" type="button" class="btn-primary-glass px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0" title="Edit data Tujuan aktif">
           <i class="fa-solid fa-pen-to-square"></i>
-          <span>Edit Tujuan</span>
+          <span>Edit</span>
         </button>
 
-        <div class="h-5 w-px bg-purple-500/20 hidden sm:block mx-0.5"></div>
-
-        <span class="badge-glass px-3 py-1 rounded-full text-xs font-semibold">
-          <strong id="totalCountText">6</strong> <span id="totalUnitLabel">Tujuan</span>
-        </span>
-        <span class="badge-glass px-3 py-1 rounded-full text-xs font-semibold">
-          Rata-rata: <strong id="avgScoreText">-</strong>
-        </span>
+        <div class="hidden lg:flex items-center gap-2 pl-1 border-l border-purple-500/20">
+          <span class="badge-glass px-3 py-1 rounded-full text-xs font-semibold">
+            <strong id="totalCountText">1</strong> <span id="totalUnitLabel">Tujuan</span>
+          </span>
+          <span class="badge-glass px-3 py-1 rounded-full text-xs font-semibold">
+            Rata-rata: <strong id="avgScoreText">-</strong>
+          </span>
+        </div>
       </div>
     </section>
 
-    <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-3 pb-2">
-        <span class="text-xs font-medium" style="color: var(--text-muted);">
-          Tarik/geser bebas, klik card samping, atau pakai panah
+    <section class="glass-panel rounded-[24px] sm:rounded-[28px] px-1.5 sm:px-6 pt-2.5 pb-3.5">
+      <div class="flex items-center justify-between gap-2 px-2.5 sm:px-3 pb-1.5">
+        <span class="text-[11px] sm:text-xs font-medium" style="color: var(--text-muted);">
+          Geser kartu • Tap bar skor untuk alasan AI
         </span>
-        <span id="activeLevelHint" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full glass-subtle" style="color: var(--text-secondary);">
+        <span id="activeLevelHint" class="text-[10px] sm:text-[11px] font-medium px-2.5 py-0.5 rounded-full glass-subtle" style="color: var(--text-secondary);">
           Mode: Tujuan
         </span>
       </div>
@@ -310,17 +340,54 @@
         </button>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-3 pt-2.5 border-t border-purple-500/15">
-        <div id="cardCounterText" class="text-xs font-semibold" style="color: var(--text-secondary);">
-          Card 1 dari 6 • Aktif: # Tujuan 1
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 px-2.5 sm:px-3 pt-2.5 border-t border-purple-500/15">
+        <div id="cardCounterText" class="text-[11px] sm:text-xs font-semibold text-center sm:text-left" style="color: var(--text-secondary);">
+          Card 1 dari 1 • Aktif: # Tujuan 1
         </div>
-        <div id="cardIndicators" class="flex flex-wrap items-center justify-center gap-2"></div>
-        <div class="text-[11px]" style="color: var(--text-muted);">
+        <div id="cardIndicators" class="indicator-strip"></div>
+        <div class="hidden sm:block text-[11px]" style="color: var(--text-muted);">
           Panah <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">→</kbd> atau drag
         </div>
       </div>
     </section>
   </main>
+
+  <div id="mobileFilterBackdrop" class="filter-sheet-backdrop md:hidden">
+    <div class="glass-panel w-full rounded-t-[26px] p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between pb-2.5 border-b border-purple-500/15">
+        <h2 class="font-display font-bold text-base">Filter Evaluasi</h2>
+        <button id="closeMobileFilterBtn" type="button" class="btn-secondary-glass w-8 h-8 rounded-full flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div>
+        <label for="misiFilterMobile" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Misi</label>
+        <select id="misiFilterMobile" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs">
+          <option value="ALL">Semua Misi</option>
+          <option value="1">Misi ke-1</option>
+          <option value="2">Misi ke-2</option>
+          <option value="3">Misi ke-3</option>
+          <option value="4">Misi ke-4</option>
+          <option value="5">Misi ke-5</option>
+        </select>
+      </div>
+      <div>
+        <label for="statusFilterMobile" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Status AI</label>
+        <select id="statusFilterMobile" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs">
+          <option value="ALL">Semua Status</option>
+          <option value="SELESAI">SELESAI / DONE</option>
+          <option value="SIAP">SIAP</option>
+          <option value="ANTRI">ANTRI</option>
+          <option value="GAGAL">GAGAL</option>
+          <option value="KUOTA_HABIS">KUOTA_HABIS</option>
+        </select>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="resetMobileFilterBtn" type="button" class="btn-secondary-glass flex-1 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Reset</button>
+        <button id="applyMobileFilterBtn" type="button" class="btn-primary-glass flex-1 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Terapkan</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aiTooltip" class="ai-tooltip" role="tooltip">
     <div class="text-[10px] font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-primary);">
@@ -330,7 +397,7 @@
   </div>
 
   <aside id="drawerBackdrop" class="drawer-backdrop">
-    <div class="glass-panel w-full max-w-md h-full p-6 overflow-y-auto flex flex-col gap-4 rounded-l-[28px]">
+    <div class="glass-panel w-full max-w-md h-full p-5 sm:p-6 overflow-y-auto flex flex-col gap-4 rounded-l-[28px]">
       <div class="flex items-center justify-between pb-3 border-b border-purple-500/15">
         <h2 id="drawerTitle" class="font-display text-lg font-bold">Simulasi Tujuan</h2>
         <button id="closeDrawerBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer">
@@ -351,12 +418,12 @@
         </label>
         <textarea id="simReasonInput" rows="4" class="glass-input w-full rounded-2xl p-3 text-xs"></textarea>
       </div>
-      <div class="flex flex-wrap gap-2 pt-2">
-        <button id="applySimBtn" type="button" class="btn-primary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Terapkan Lokal</button>
-        <button id="saveScenarioBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Simpan ke Sheet</button>
-        <button id="resetSimBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Reset</button>
-        <button id="triggerAiDrawerBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Evaluasi AI</button>
-        <button id="unlockEvalBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Buka Kunci Evaluasi</button>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="applySimBtn" type="button" class="btn-primary-glass py-2.5 rounded-full text-xs font-semibold cursor-pointer">Terapkan Lokal</button>
+        <button id="saveScenarioBtn" type="button" class="btn-secondary-glass py-2.5 rounded-full text-xs font-semibold cursor-pointer">Simpan ke Sheet</button>
+        <button id="resetSimBtn" type="button" class="btn-secondary-glass py-2.5 rounded-full text-xs font-semibold cursor-pointer">Reset</button>
+        <button id="triggerAiDrawerBtn" type="button" class="btn-secondary-glass py-2.5 rounded-full text-xs font-semibold cursor-pointer">Evaluasi AI</button>
+        <button id="unlockEvalBtn" type="button" class="btn-secondary-glass col-span-2 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Buka Kunci Evaluasi</button>
       </div>
     </div>
   </aside>
@@ -365,12 +432,10 @@
     <div class="glass-panel edit-modal flex flex-col gap-4">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-purple-500/15">
         <div>
-          <span class="badge-glass px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">
-            Update • Tabel Tujuan
-          </span>
-          <h2 id="editTujuanTitle" class="font-display text-xl font-bold mt-1">Edit Data Tujuan</h2>
-          <p class="text-xs" style="color: var(--text-muted);">
-            Misi tersimpan sebagai <code>Kode_Misi</code> &amp; Indikator tersimpan sebagai <code>kode_indikator</code>.
+          <span class="badge-glass px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">Update • Tabel Tujuan</span>
+          <h2 id="editTujuanTitle" class="font-display text-lg sm:text-xl font-bold mt-1">Edit Data Tujuan</h2>
+          <p class="text-[11px] sm:text-xs" style="color: var(--text-muted);">
+            Misi tersimpan sebagai <code>Kode_Misi</code> &amp; Indikator sebagai <code>kode_indikator</code>.
           </p>
         </div>
         <button id="closeEditTujuanBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0">
@@ -380,26 +445,17 @@
 
       <form id="editTujuanForm" class="flex flex-col gap-4">
         <input id="editTargetKode" type="hidden" />
-
         <div>
-          <label for="editKodeMisiSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">
-            Misi (Tersimpan: <code>Kode_Misi</code>)
-          </label>
+          <label for="editKodeMisiSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Misi (<code>Kode_Misi</code>)</label>
           <select id="editKodeMisiSelect" required class="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs"></select>
         </div>
-
         <div>
-          <label for="editTujuanText" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">
-            Rumusan Tujuan (Tabel <code>Tujuan</code> • Kolom <code>Tujuan</code>)
-          </label>
+          <label for="editTujuanText" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Rumusan Tujuan</label>
           <textarea id="editTujuanText" rows="3" required class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
         </div>
-
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs font-semibold" style="color: var(--text-secondary);">
-              Indikator Kinerja (Multi-select • Tersimpan: <code>kode_indikator</code>)
-            </label>
+            <label class="block text-xs font-semibold" style="color: var(--text-secondary);">Indikator (Multi-select)</label>
             <span id="selectedIndikatorCodesBadge" class="text-[11px] font-medium" style="color: var(--accent-primary);">-</span>
           </div>
           <button id="indikatorMsBtn" type="button" class="glass-input ms-trigger text-xs" aria-expanded="false">
@@ -409,13 +465,12 @@
           <div id="indikatorMsDropdown" class="ms-dropdown" role="listbox" aria-multiselectable="true"></div>
           <div id="indikatorSelectedChips" class="flex flex-wrap gap-1.5 mt-2"></div>
         </div>
-
-        <div class="flex items-center justify-between gap-3 pt-2 border-t border-purple-500/15">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-purple-500/15">
           <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
             <input id="editSyncSheet" type="checkbox" checked class="accent-purple-600 rounded" />
             <span>Simpan ke Google Sheets</span>
           </label>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center justify-end gap-2">
             <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">Batal</button>
             <button type="submit" class="btn-primary-glass px-5 py-2 rounded-full text-xs font-semibold cursor-pointer">
               <i class="fa-solid fa-floppy-disk mr-1"></i>Update Data
@@ -495,20 +550,32 @@
     const searchInput = document.getElementById('searchInput');
     const misiFilter = document.getElementById('misiFilter');
     const statusFilter = document.getElementById('statusFilter');
+    const misiFilterMobile = document.getElementById('misiFilterMobile');
+    const statusFilterMobile = document.getElementById('statusFilterMobile');
+    const mobileFilterBadge = document.getElementById('mobileFilterBadge');
     const quotaText = document.getElementById('quotaText');
     const quotaDot = document.getElementById('quotaDot');
     const avgScoreText = document.getElementById('avgScoreText');
     const totalCountText = document.getElementById('totalCountText');
     const totalUnitLabel = document.getElementById('totalUnitLabel');
+    const avgScoreTextMobile = document.getElementById('avgScoreTextMobile');
+    const totalCountTextMobile = document.getElementById('totalCountTextMobile');
+    const totalUnitLabelMobile = document.getElementById('totalUnitLabelMobile');
     const activeLevelHint = document.getElementById('activeLevelHint');
     const syncStatusText = document.getElementById('syncStatusText');
+    const syncStatusMobile = document.getElementById('syncStatusMobile');
     const syncIcon = document.getElementById('syncIcon');
     const toast = document.getElementById('toast');
 
     let toastTimer = null;
     function showToast(msg) {
       toast.textContent = msg; toast.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function setSyncStatus(text) {
+      syncStatusText.textContent = text;
+      syncStatusMobile.textContent = text;
     }
 
     const hierarchyDdBtn = document.getElementById('hierarchyDdBtn');
@@ -518,14 +585,14 @@
     const hierarchyIcon = document.getElementById('hierarchyIcon');
     const localTabIcon = document.getElementById('localTabIcon');
     const panelHeadingTitle = document.getElementById('panelHeadingTitle');
-    const panelHeadingDesc = document.getElementById('panelHeadingDesc');
     const activeStageLevelText = document.getElementById('activeStageLevelText');
 
     function setHierarchyLevel(value, iconClass = 'fa-bullseye', notify = true) {
       activeHierarchyLevel = value; hierarchySelect.value = value; hierarchyLabel.textContent = value;
       hierarchyIcon.className = `fa-solid ${iconClass}`; localTabIcon.className = `fa-solid ${iconClass}`;
       panelHeadingTitle.innerHTML = `Evaluasi <span class="text-gradient">${value}</span>`;
-      activeStageLevelText.textContent = `Tab ${value}`; totalUnitLabel.textContent = value; activeLevelHint.textContent = `Mode: ${value}`;
+      activeStageLevelText.textContent = `Tab ${value}`; totalUnitLabel.textContent = value; totalUnitLabelMobile.textContent = value;
+      activeLevelHint.textContent = `Mode: ${value}`;
       hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => btn.classList.toggle('is-selected', btn.dataset.value === value));
       syncIndicatorsAndCounter(getFilteredList());
       if (notify) showToast(`Level perencanaan aktif: ${value}`);
@@ -533,7 +600,10 @@
 
     hierarchyDdBtn.addEventListener('click', e => { e.stopPropagation(); const open = !hierarchyMenu.classList.contains('open'); hierarchyMenu.classList.toggle('open', open); hierarchyDdBtn.setAttribute('aria-expanded', String(open)); });
     hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => btn.addEventListener('click', () => { setHierarchyLevel(btn.dataset.value, btn.dataset.icon, true); hierarchyMenu.classList.remove('open'); hierarchyDdBtn.setAttribute('aria-expanded', 'false'); }));
-    document.addEventListener('click', e => { if (!e.target.closest('#hierarchyDropdownWrap')) { hierarchyMenu.classList.remove('open'); hierarchyDdBtn.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#hierarchyDropdownWrap')) { hierarchyMenu.classList.remove('open'); hierarchyDdBtn.setAttribute('aria-expanded', 'false'); }
+      if (!e.target.closest('.score-bar-trigger') && !e.target.closest('#aiTooltip')) { tooltip.classList.remove('show'); }
+    });
 
     function normalizeText(v) { return String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
     function normalizeStatus(st) { const up = String(st || 'SIAP').trim().toUpperCase(); return up === 'DONE' ? 'SELESAI' : up; }
@@ -618,6 +688,12 @@
       return 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/30';
     }
 
+    function syncFilterBadge() {
+      const activeFilters = (misiFilter.value !== 'ALL' ? 1 : 0) + (statusFilter.value !== 'ALL' ? 1 : 0);
+      mobileFilterBadge.textContent = String(activeFilters);
+      mobileFilterBadge.classList.toggle('hidden', activeFilters === 0);
+    }
+
     function getFilteredList() {
       const q = searchInput.value.trim().toLowerCase();
       const misiSel = misiFilter.value;
@@ -637,8 +713,12 @@
       quotaText.textContent = sisa;
       quotaDot.className = `w-2 h-2 rounded-full ${sisa <= 0 ? 'bg-rose-500' : sisa < 50 ? 'bg-amber-500' : 'bg-emerald-500'}`;
       totalCountText.textContent = list.length;
+      totalCountTextMobile.textContent = list.length;
       const scored = list.filter(d => typeof d.skor_kesesuaian === 'number' && !Number.isNaN(d.skor_kesesuaian));
-      avgScoreText.textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b.skor_kesesuaian, 0) / scored.length) * 100)}%` : '-';
+      const avgStr = scored.length ? `${Math.round((scored.reduce((a, b) => a + b.skor_kesesuaian, 0) / scored.length) * 100)}%` : '-';
+      avgScoreText.textContent = avgStr;
+      avgScoreTextMobile.textContent = avgStr;
+      syncFilterBadge();
     }
 
     function goToIndex(idx, total) { if (!total) return; tooltip.classList.remove('show'); targetPos = Math.max(0, Math.min(total - 1, idx)); velocity = 0; syncIndicatorsAndCounter(getFilteredList()); }
@@ -667,6 +747,14 @@
       }).join('');
     }
 
+    function positionTooltip(clientX, clientY) {
+      const tipW = Math.min(340, window.innerWidth - 24);
+      const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, clientX - tipW / 2));
+      const top = clientY > window.innerHeight * 0.58 ? Math.max(12, clientY - 124) : Math.min(window.innerHeight - 132, clientY + 14);
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
     function rebuildCardsIfNeeded(list) {
       const sisa = typeof quota.remaining === 'number' ? Math.max(0, quota.remaining) : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
       const sig = list.map(i => `${i.Kode}:${i.Status_AI}:${i.skor_kesesuaian}:${i.isAlreadyEvaluated}:${i.hasContentChanged}:${i.Tujuan}:${parseKodeIndikatorList(i.kode_indikator).join(',')}`).join('|');
@@ -687,37 +775,37 @@
 
         return `
           <article class="stage-card" data-idx="${idx}" data-kode="${item.Kode}">
-            <div class="relative h-44 overflow-hidden bg-slate-900/10">
+            <div class="relative h-36 sm:h-44 overflow-hidden bg-slate-900/10 shrink-0">
               <img src="${normalizeRepoImage(item.Image, item.Kode)}" alt="Tujuan ${item.Kode}" data-kode="${item.Kode}" data-tried="0" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
-              <span class="absolute top-3 right-3 badge-glass px-3 py-1 rounded-full text-[11px] font-semibold">
+              <span class="absolute top-3 right-3 badge-glass px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold">
                 <i class="fa-solid fa-flag mr-1"></i>Misi ke-${item.Kode_Misi || '-'}
               </span>
             </div>
-            <div class="p-5 flex flex-col gap-3">
+            <div class="p-4 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="font-display font-bold text-lg"># Tujuan ${item.Kode}</h2>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusClasses(item.Status_AI)}">${item.Status_AI}</span>
+                <h2 class="font-display font-bold text-base sm:text-lg"># Tujuan ${item.Kode}</h2>
+                <span class="text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusClasses(item.Status_AI)}">${item.Status_AI}</span>
               </div>
               <div class="misi-box rounded-xl px-3 py-2">
                 <div class="text-[10px] font-semibold uppercase tracking-wide" style="color: var(--accent-primary);">Misi ke-${item.Kode_Misi || '-'}</div>
                 <p class="text-xs leading-snug line-clamp-2">${misiNarasi}</p>
               </div>
-              <p class="text-sm font-medium leading-relaxed line-clamp-3" style="color: var(--text-primary);">${tujuanNarasi}</p>
-              <div class="score-bar-trigger glass-subtle rounded-2xl p-3 cursor-help" data-kode="${item.Kode}">
+              <p class="text-xs sm:text-sm font-medium leading-relaxed line-clamp-3" style="color: var(--text-primary);">${tujuanNarasi}</p>
+              <div class="score-bar-trigger glass-subtle rounded-2xl p-2.5 sm:p-3 cursor-pointer" data-kode="${item.Kode}">
                 <div class="flex items-center justify-between text-xs mb-1.5">
                   <span style="color: var(--text-muted);">Skor AI (Bar)</span>
                   <strong class="font-display text-sm">${scoreText}</strong>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barGradient(hasScore ? item.skor_kesesuaian : null)}"></div></div>
-                <div class="flex justify-between text-[11px] mt-1.5" style="color: var(--text-muted);">
+                <div class="flex justify-between text-[10px] sm:text-[11px] mt-1.5" style="color: var(--text-muted);">
                   <span>${item.Tgl_Analisis || '-'}</span>
-                  <span><i class="fa-regular fa-comment-dots mr-1"></i>Hover alasan AI</span>
+                  <span><i class="fa-regular fa-comment-dots mr-1"></i>Tap / hover alasan AI</span>
                 </div>
               </div>
               <div class="text-xs leading-snug line-clamp-2 pt-1 border-t border-purple-500/10" style="color: var(--text-muted);">
                 <strong style="color: var(--text-secondary);">Indikator:</strong> ${indikatorNarasi}
               </div>
-              <div class="flex items-center gap-2.5 pt-1">
+              <div class="flex items-center gap-2 pt-1">
                 <button type="button" onclick="event.stopPropagation(); openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Simulasi</button>
                 <button type="button" onclick="event.stopPropagation(); evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap">${evalBtnLabel}</button>
               </div>
@@ -730,16 +818,23 @@
       stageCardsEl.querySelectorAll('.stage-card').forEach(card => {
         const idx = Number(card.dataset.idx);
         card.addEventListener('click', () => { if (dragMoved) return; const activeIdx = Math.max(0, Math.min(list.length - 1, Math.round(currentPos))); if (idx !== activeIdx) goToIndex(idx, list.length); });
-        card.addEventListener('mousemove', e => { if (!card.classList.contains('is-center')) return; const r = card.getBoundingClientRect(); targetTiltY = ((e.clientX - r.left) / r.width - 0.5) * 2.5; targetTiltX = -((e.clientY - r.top) / r.height - 0.5) * 2.2; });
+        card.addEventListener('mousemove', e => { if (!card.classList.contains('is-center') || window.innerWidth < 768) return; const r = card.getBoundingClientRect(); targetTiltY = ((e.clientX - r.left) / r.width - 0.5) * 2.2; targetTiltX = -((e.clientY - r.top) / r.height - 0.5) * 2.0; });
         card.addEventListener('mouseleave', () => { targetTiltX = 0; targetTiltY = 0; });
 
         const barEl = card.querySelector('.score-bar-trigger');
         const item = byKode.get(String(card.dataset.kode));
         if (barEl && item) {
-          const move = e => { tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 356, e.clientX + 14))}px`; tooltip.style.top = `${Math.max(10, Math.min(window.innerHeight - 140, e.clientY + 14))}px`; };
-          barEl.addEventListener('mouseenter', e => { tooltipBody.textContent = item.alasan_AI || 'Belum ada alasan AI.'; tooltip.classList.add('show'); move(e); });
-          barEl.addEventListener('mousemove', move);
+          barEl.addEventListener('mouseenter', e => { tooltipBody.textContent = item.alasan_AI || 'Belum ada alasan AI.'; tooltip.classList.add('show'); positionTooltip(e.clientX, e.clientY); });
+          barEl.addEventListener('mousemove', e => positionTooltip(e.clientX, e.clientY));
           barEl.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+          barEl.addEventListener('click', e => {
+            e.stopPropagation();
+            const same = tooltip.classList.contains('show') && tooltip.dataset.kode === String(item.Kode);
+            tooltip.dataset.kode = String(item.Kode);
+            tooltipBody.textContent = item.alasan_AI || 'Belum ada alasan AI.';
+            tooltip.classList.toggle('show', !same);
+            positionTooltip(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+          });
         }
       });
     }
@@ -756,7 +851,7 @@
         const isSettled = !isDragging && Math.abs(targetPos - currentPos) < 0.02;
         tiltX += ((isSettled ? targetTiltX : 0) - tiltX) * 0.08;
         tiltY += ((isSettled ? targetTiltY : 0) - tiltY) * 0.08;
-        const spreadX = window.innerWidth < 768 ? 76 : 66;
+        const spreadX = window.innerWidth < 640 ? 96 : (window.innerWidth < 768 ? 76 : 66);
         stageCardsEl.querySelectorAll('.stage-card').forEach((card, idx) => {
           const offset = idx - currentPos; const absOff = Math.abs(offset);
           if (absOff > 2.1) { card.style.opacity = '0'; card.style.pointerEvents = 'none'; card.classList.remove('is-center'); return; }
@@ -778,13 +873,13 @@
       requestAnimationFrame(animateFrame);
     }
 
-    stageWrapEl.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos; velocity = 0; tooltip.classList.remove('show'); stageWrapEl.classList.add('is-dragging'); });
-    window.addEventListener('pointermove', e => { if (!isDragging) return; const total = getFilteredList().length; const dx = e.clientX - dragStartX; if (Math.abs(dx) > 6) dragMoved = true; const deltaCards = Math.max(-0.65, Math.min(0.65, -dx / Math.max(260, stageWrapEl.clientWidth * 0.48))); dragBasePos = Math.max(-0.35, Math.min(total - 0.65, Math.round(currentPos) + deltaCards)); });
+    stageWrapEl.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.target.closest('.score-bar-trigger')) return; isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos; velocity = 0; tooltip.classList.remove('show'); stageWrapEl.classList.add('is-dragging'); });
+    window.addEventListener('pointermove', e => { if (!isDragging) return; const total = getFilteredList().length; const dx = e.clientX - dragStartX; if (Math.abs(dx) > 6) dragMoved = true; const deltaCards = Math.max(-0.65, Math.min(0.65, -dx / Math.max(240, stageWrapEl.clientWidth * 0.48))); dragBasePos = Math.max(-0.35, Math.min(total - 0.65, Math.round(currentPos) + deltaCards)); });
     window.addEventListener('pointerup', () => { if (!isDragging) return; isDragging = false; stageWrapEl.classList.remove('is-dragging'); const total = getFilteredList().length; if (!total) return; const anchor = Math.round(currentPos); const diff = dragBasePos - anchor; let nextIdx = anchor; if (diff > 0.24) nextIdx += 1; else if (diff < -0.24) nextIdx -= 1; targetPos = Math.max(0, Math.min(total - 1, nextIdx)); syncIndicatorsAndCounter(getFilteredList()); });
 
     async function syncFromBackend(silent = false) {
       if (!APPS_SCRIPT_WEB_APP_URL) return;
-      syncIcon.classList.add('fa-spin'); syncStatusText.textContent = 'Menyinkronkan...';
+      syncIcon.classList.add('fa-spin'); setSyncStatus('Menyinkronkan...');
       try {
         const url = new URL(APPS_SCRIPT_WEB_APP_URL);
         url.searchParams.set('action', 'get_dashboard');
@@ -794,10 +889,8 @@
         const res = await fetch(url.toString());
         const data = await res.json();
         if (!data || !data.ok || !Array.isArray(data.items)) throw new Error('Respons tidak valid.');
-
         if (Array.isArray(data.misi_list) && data.misi_list.length) misiCatalog = data.misi_list;
         if (Array.isArray(data.indikator_list) && data.indikator_list.length) indikatorCatalog = data.indikator_list;
-
         const prevByKode = new Map(tujuanData.map(d => [String(d.Kode), d]));
         tujuanData = data.items.map(item => {
           const prev = prevByKode.get(String(item.Kode));
@@ -805,30 +898,18 @@
           const kodeInd = parseKodeIndikatorList(item.kode_indikator || (prev && prev.kode_indikator));
           const kodeMisi = String(item.Kode_Misi || '').trim();
           const misiNarasi = resolveMisiNarasi(kodeMisi, item.Misi);
-          const mapped = {
-            ...item,
-            Kode_Misi: kodeMisi,
-            Misi: misiNarasi,
-            Tujuan: sanitizeTujuanText(item.Tujuan, misiNarasi),
-            kode_indikator: kodeInd,
-            Indikator: resolveIndikatorNarasi(kodeInd, item.Indikator),
-            Image: String(item.Image || '').trim() || (prev && prev.Image) || `${item.Kode}. Image.jpeg`,
-            skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
-            _fromBackend: true
-          };
+          const mapped = { ...item, Kode_Misi: kodeMisi, Misi: misiNarasi, Tujuan: sanitizeTujuanText(item.Tujuan, misiNarasi), kode_indikator: kodeInd, Indikator: resolveIndikatorNarasi(kodeInd, item.Indikator), Image: String(item.Image || '').trim() || (prev && prev.Image) || `${item.Kode}. Image.jpeg`, skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum, _fromBackend: true };
           const key = String(mapped.Kode);
-          if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && mapped.skor_kesesuaian !== null && (!evalHashes[key] || (prev && !prev._fromBackend))) {
-            evalHashes[key] = computeContentHash(mapped);
-          }
+          if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && mapped.skor_kesesuaian !== null && (!evalHashes[key] || (prev && !prev._fromBackend))) evalHashes[key] = computeContentHash(mapped);
           return mapped;
         });
         saveEvalHashes(evalHashes);
         if (data.quota) quota = data.quota;
-        syncStatusText.textContent = 'Terhubung • Google Sheets';
+        setSyncStatus('Terhubung • Google Sheets');
         renderStage(true);
         if (!silent) showToast('Data berhasil disinkronkan.');
       } catch (err) {
-        syncStatusText.textContent = 'Fallback Lokal • Cek GAS';
+        setSyncStatus('Fallback Lokal • Cek GAS');
         if (!silent) showToast('Gagal sync: ' + err.message);
       } finally { syncIcon.classList.remove('fa-spin'); }
     }
@@ -904,17 +985,7 @@
       const statusAI = normalizeStatus(prev.Status_AI || 'SIAP');
       const contentChanged = String(prev.Kode_Misi) !== kodeMisi || normalizeText(prev.Tujuan) !== normalizeText(tujuanText) || parseKodeIndikatorList(prev.kode_indikator).join(',') !== kodeIndikatorList.join(',');
 
-      const updated = {
-        ...prev,
-        Kode_Misi: kodeMisi,
-        Misi: resolveMisiNarasi(kodeMisi, prev.Misi),
-        Tujuan: tujuanText,
-        kode_indikator: kodeIndikatorList,
-        Indikator: indikatorNarasi,
-        Status_AI: contentChanged && statusAI === 'SELESAI' ? 'SIAP' : (statusAI || 'SIAP'),
-        _fromBackend: true,
-        _forceUnlock: contentChanged ? true : prev._forceUnlock
-      };
+      const updated = { ...prev, Kode_Misi: kodeMisi, Misi: resolveMisiNarasi(kodeMisi, prev.Misi), Tujuan: tujuanText, kode_indikator: kodeIndikatorList, Indikator: indikatorNarasi, Status_AI: contentChanged && statusAI === 'SELESAI' ? 'SIAP' : (statusAI || 'SIAP'), _fromBackend: true, _forceUnlock: contentChanged ? true : prev._forceUnlock };
       if (contentChanged) { delete evalHashes[String(targetKode)]; saveEvalHashes(evalHashes); }
       tujuanData[idx] = updated;
       renderStage(true);
@@ -922,16 +993,9 @@
 
       if (APPS_SCRIPT_WEB_APP_URL && document.getElementById('editSyncSheet').checked) {
         try {
-          const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
-            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'update_tujuan', level: activeHierarchyLevel, originalKode: updated.Kode, token: API_TOKEN || undefined,
-              item: { Kode: updated.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeIndikatorList, kode_indikator_csv: kodeIndikatorList.join(','), Status_AI: updated.Status_AI }
-            })
-          });
+          const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'update_tujuan', level: activeHierarchyLevel, originalKode: updated.Kode, token: API_TOKEN || undefined, item: { Kode: updated.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeIndikatorList, kode_indikator_csv: kodeIndikatorList.join(','), Status_AI: updated.Status_AI } }) });
           const data = await res.json();
-          if (data && data.ok) showToast(`Tujuan #${updated.Kode} diperbarui ke Sheet.`);
-          else showToast((data && data.message) || 'Update lokal tersimpan; cek GAS.');
+          showToast((data && data.ok) ? `Tujuan #${updated.Kode} diperbarui ke Sheet.` : ((data && data.message) || 'Update lokal tersimpan.'));
         } catch (_) { showToast(`Tujuan #${updated.Kode} diperbarui secara lokal.`); }
       } else { showToast(`Tujuan #${updated.Kode} diperbarui secara lokal.`); }
     });
@@ -940,6 +1004,13 @@
     document.getElementById('cancelEditTujuanBtn').addEventListener('click', () => editBackdrop.classList.remove('open'));
     document.getElementById('closeEditTujuanBtn').addEventListener('click', () => editBackdrop.classList.remove('open'));
     editBackdrop.addEventListener('click', e => { if (e.target === editBackdrop) editBackdrop.classList.remove('open'); });
+
+    const mobileFilterBackdrop = document.getElementById('mobileFilterBackdrop');
+    document.getElementById('openMobileFilterBtn').addEventListener('click', () => { misiFilterMobile.value = misiFilter.value; statusFilterMobile.value = statusFilter.value; mobileFilterBackdrop.classList.add('open'); });
+    document.getElementById('closeMobileFilterBtn').addEventListener('click', () => mobileFilterBackdrop.classList.remove('open'));
+    mobileFilterBackdrop.addEventListener('click', e => { if (e.target === mobileFilterBackdrop) mobileFilterBackdrop.classList.remove('open'); });
+    document.getElementById('applyMobileFilterBtn').addEventListener('click', () => { misiFilter.value = misiFilterMobile.value; statusFilter.value = statusFilterMobile.value; mobileFilterBackdrop.classList.remove('open'); onFilterChange(); });
+    document.getElementById('resetMobileFilterBtn').addEventListener('click', () => { misiFilterMobile.value = 'ALL'; statusFilterMobile.value = 'ALL'; misiFilter.value = 'ALL'; statusFilter.value = 'ALL'; searchInput.value = ''; mobileFilterBackdrop.classList.remove('open'); onFilterChange(); showToast('Filter direset.'); });
 
     function openDrawer(kode) {
       activeKode = String(kode); const base = tujuanData.find(d => String(d.Kode) === activeKode); if (!base) return;
@@ -972,7 +1043,7 @@
 
     document.getElementById('prevCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) - 1, getFilteredList().length));
     document.getElementById('nextCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) + 1, getFilteredList().length));
-    document.addEventListener('keydown', e => { if (document.getElementById('drawerBackdrop').classList.contains('open') || editBackdrop.classList.contains('open')) return; const total = getFilteredList().length; if (e.key === 'ArrowLeft') goToIndex(Math.round(targetPos) - 1, total); if (e.key === 'ArrowRight') goToIndex(Math.round(targetPos) + 1, total); });
+    document.addEventListener('keydown', e => { if (document.getElementById('drawerBackdrop').classList.contains('open') || editBackdrop.classList.contains('open') || mobileFilterBackdrop.classList.contains('open')) return; const total = getFilteredList().length; if (e.key === 'ArrowLeft') goToIndex(Math.round(targetPos) - 1, total); if (e.key === 'ArrowRight') goToIndex(Math.round(targetPos) + 1, total); });
 
     document.getElementById('simScoreRange').addEventListener('input', e => { document.getElementById('simScoreVal').textContent = `${e.target.value}%`; });
     document.getElementById('applySimBtn').addEventListener('click', () => { if (!activeKode) return; simOverrides[activeKode] = { skor: Number(document.getElementById('simScoreRange').value) / 100, alasan: document.getElementById('simReasonInput').value.trim() || 'Simulasi lokal.' }; document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); });
