@@ -87,148 +87,42 @@
     @keyframes floatOrbTwo { 0% { transform: translate(0, 0) scale(1.05); } 100% { transform: translate(-7vw, 8vh) scale(0.94); } }
     @keyframes floatOrbThree { 0% { transform: translate(0, 0) scale(0.96); } 100% { transform: translate(5vw, -6vh) scale(1.1); } }
 
-    .glass-nav {
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-    }
-    .glass-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-    }
-    .glass-subtle {
-      background: var(--glass-bg-subtle);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid var(--glass-border);
-    }
+    .glass-nav { background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+    .glass-panel { background: var(--glass-bg); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+    .glass-subtle { background: var(--glass-bg-subtle); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid var(--glass-border); }
 
-    .text-gradient {
-      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .badge-glass {
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(10px);
-    }
-    .btn-primary-glass {
-      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+    .text-gradient { background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge-glass { background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
+    .btn-primary-glass { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.32); box-shadow: 0 10px 24px rgba(126, 34, 206, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .btn-primary-glass:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn-secondary-glass {
-      background: var(--glass-bg-strong);
-      color: var(--text-primary);
-      border: 1px solid var(--glass-border);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
+    .btn-secondary-glass { background: var(--glass-bg-strong); color: var(--text-primary); border: 1px solid var(--glass-border); transition: transform 0.2s ease, border-color 0.2s ease; }
     .btn-secondary-glass:hover:not(:disabled) { border-color: var(--accent-primary); }
 
-    .glass-input {
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      color: var(--text-primary);
-      backdrop-filter: blur(12px);
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+    .glass-input { background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-primary); backdrop-filter: blur(12px); outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
     .glass-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.14); }
 
     .avatar-foto { object-fit: cover; object-position: center 15%; }
 
-    .tab-pill {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.28s ease;
-    }
-    .tab-pill.is-active {
-      color: #ffffff;
-      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
-      box-shadow: 0 8px 22px rgba(126, 34, 206, 0.28);
-    }
+    .tab-pill { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600; color: var(--text-secondary); transition: all 0.28s ease; }
+    .tab-pill.is-active { color: #ffffff; background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); box-shadow: 0 8px 22px rgba(126, 34, 206, 0.28); }
 
-    .dd-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 5px 14px 5px 10px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(126, 34, 206, 0.13), rgba(37, 99, 235, 0.12));
-      border: 1px solid rgba(196, 181, 253, 0.65);
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .dd-trigger:hover { border-color: var(--accent-primary); box-shadow: 0 6px 18px rgba(126, 34, 206, 0.16); }
-    .dd-icon-ring {
-      width: 28px; height: 28px; border-radius: 9999px;
-      display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(126, 34, 206, 0.22);
-      color: #7e22ce; font-size: 12px; flex-shrink: 0;
-    }
-    [data-theme="dark"] .dd-icon-ring {
-      background: rgba(30, 27, 56, 0.85); color: #c084fc; border-color: rgba(192, 132, 252, 0.35);
-    }
-    .dd-menu {
-      position: absolute; top: calc(100% + 8px); left: 0; min-width: 238px; padding: 6px;
-      border-radius: 20px; background: var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow-active); opacity: 0; transform: translateY(-6px) scale(0.98);
-      pointer-events: none; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); z-index: 70;
-    }
+    .dd-trigger { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 10px; border-radius: 9999px; background: linear-gradient(135deg, rgba(126, 34, 206, 0.13), rgba(37, 99, 235, 0.12)); border: 1px solid rgba(196, 181, 253, 0.65); color: var(--text-primary); cursor: pointer; }
+    .dd-icon-ring { width: 28px; height: 28px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(126, 34, 206, 0.22); color: #7e22ce; font-size: 12px; flex-shrink: 0; }
+    [data-theme="dark"] .dd-icon-ring { background: rgba(30, 27, 56, 0.85); color: #c084fc; border-color: rgba(192, 132, 252, 0.35); }
+    .dd-menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 238px; padding: 6px; border-radius: 20px; background: var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); z-index: 70; }
     .dd-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-    .dd-item {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 12px; border-radius: 14px; font-size: 12px; font-weight: 500;
-      color: var(--text-secondary); cursor: pointer; transition: background 0.18s ease, color 0.18s ease; text-align: left;
-    }
+    .dd-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; text-align: left; }
     .dd-item:hover { background: var(--accent-soft); color: var(--text-primary); }
     .dd-item.is-selected { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #ffffff; font-weight: 600; }
 
-    .local-header-bar {
-      position: relative; z-index: 30;
-      background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong);
-      backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
+    .local-header-bar { position: relative; z-index: 30; background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(170%); border: 1px solid var(--glass-border); box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
 
-    .stage-wrap {
-      position: relative; width: 100%; height: 555px; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab;
-    }
+    .stage-wrap { position: relative; width: 100%; height: 575px; display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab; }
     .stage-wrap.is-dragging { cursor: grabbing; }
-    .stage-card {
-      position: absolute; width: min(568px, 88vw); background: var(--glass-bg-strong);
-      backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border); border-radius: 28px; overflow: hidden;
-      box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter;
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
-    }
+    .stage-card { position: absolute; width: min(568px, 88vw); background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); border-radius: 28px; overflow: hidden; box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
     .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
 
-    .stage-nav-btn {
-      position: absolute; top: 50%; transform: translateY(-50%); z-index: 50;
-      width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+    .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 50; width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .stage-nav-btn.prev { left: 10px; }
     .stage-nav-btn.next { right: 10px; }
 
@@ -236,43 +130,26 @@
     .bar-track { height: 9px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
-    .indicator-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px;
-      font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle);
-      color: var(--text-secondary); cursor: pointer; transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .indicator-pill.active {
-      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #fff; border-color: transparent;
-      transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28);
-    }
+    .indicator-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px; font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle); color: var(--text-secondary); cursor: pointer; transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #fff; border-color: transparent; transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28); }
 
-    .ai-tooltip {
-      display: none; position: fixed; z-index: 95; width: min(340px, calc(100vw - 24px));
-      background: var(--glass-bg-strong); backdrop-filter: blur(20px) saturate(165%);
-      -webkit-backdrop-filter: blur(20px) saturate(165%); border: 1px solid var(--accent-primary);
-      border-radius: 18px; padding: 12px 14px; box-shadow: var(--glass-shadow-active);
-      pointer-events: none; font-size: 12px; line-height: 1.45;
-    }
+    .ai-tooltip { display: none; position: fixed; z-index: 95; width: min(340px, calc(100vw - 24px)); background: var(--glass-bg-strong); backdrop-filter: blur(20px) saturate(165%); border: 1px solid var(--accent-primary); border-radius: 18px; padding: 12px 14px; box-shadow: var(--glass-shadow-active); pointer-events: none; font-size: 12px; line-height: 1.45; }
     .ai-tooltip.show { display: block; }
 
-    .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 80; display: none; justify-content: flex-end;
-      background: rgba(15, 15, 26, 0.45); backdrop-filter: blur(8px);
-    }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 80; display: none; justify-content: flex-end; background: rgba(15, 15, 26, 0.45); backdrop-filter: blur(8px); }
     .drawer-backdrop.open { display: flex; }
 
-    .crud-backdrop {
-      position: fixed; inset: 0; z-index: 88; display: none; align-items: center; justify-content: center;
-      padding: 16px; background: rgba(10, 12, 24, 0.55); backdrop-filter: blur(10px);
-    }
-    .crud-backdrop.open { display: flex; }
-    .crud-modal { width: min(760px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 28px; padding: 24px; }
+    .edit-backdrop { position: fixed; inset: 0; z-index: 88; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 12, 24, 0.55); backdrop-filter: blur(10px); }
+    .edit-backdrop.open { display: flex; }
+    .edit-modal { width: min(660px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 28px; padding: 24px; }
 
-    .toast-glass {
-      position: fixed; bottom: 20px; right: 20px; z-index: 100; max-width: 360px; padding: 11px 15px;
-      border-radius: 16px; font-size: 12px; opacity: 0; transform: translateY(12px);
-      pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
-    }
+    .ms-trigger { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 14px; text-align: left; cursor: pointer; }
+    .ms-dropdown { display: none; margin-top: 6px; border-radius: 16px; border: 1px solid var(--input-border); background: var(--glass-bg-strong); max-height: 215px; overflow-y: auto; padding: 6px; }
+    .ms-dropdown.open { display: block; }
+    .ms-option { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 11px; font-size: 12px; cursor: pointer; }
+    .ms-option:hover { background: var(--accent-soft); }
+
+    .toast-glass { position: fixed; bottom: 20px; right: 20px; z-index: 100; max-width: 360px; padding: 11px 15px; border-radius: 16px; font-size: 12px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
     .toast-glass.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
@@ -283,7 +160,6 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- PANEL JUDUL GLOBAL (ATAS) -->
   <header class="sticky top-3 z-40 px-4 sm:px-6">
     <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -352,7 +228,6 @@
   </header>
 
   <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10 flex flex-col gap-3">
-    <!-- PANEL JUDUL LOKAL (TAB TUJUAN + INDIKATOR + FILTER + CRUD) -->
     <section class="local-header-bar rounded-[24px] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3">
         <span class="tab-pill is-active py-1.5 px-3.5 text-[11px]">
@@ -397,9 +272,9 @@
           <i class="fa-solid fa-filter-circle-xmark"></i>
         </button>
 
-        <button id="openCrudBtn" type="button" class="btn-primary-glass px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Kelola / CRUD Data Tujuan">
+        <button id="openEditTujuanBtn" type="button" class="btn-primary-glass px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Edit data Tujuan aktif">
           <i class="fa-solid fa-pen-to-square"></i>
-          <span>Kelola Data</span>
+          <span>Edit Tujuan</span>
         </button>
 
         <div class="h-5 w-px bg-purple-500/20 hidden sm:block mx-0.5"></div>
@@ -413,7 +288,6 @@
       </div>
     </section>
 
-    <!-- STAGE CAROUSEL -->
     <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-3 pb-2">
         <span class="text-xs font-medium" style="color: var(--text-muted);">
@@ -453,7 +327,6 @@
     <div id="tooltipBody" style="color: var(--text-primary);"></div>
   </div>
 
-  <!-- DRAWER SIMULASI -->
   <aside id="drawerBackdrop" class="drawer-backdrop">
     <div class="glass-panel w-full max-w-md h-full p-6 overflow-y-auto flex flex-col gap-4 rounded-l-[28px]">
       <div class="flex items-center justify-between pb-3 border-b border-purple-500/15">
@@ -486,136 +359,68 @@
     </div>
   </aside>
 
-  <!-- MODAL CRUD DATA TUJUAN -->
-  <div id="crudBackdrop" class="crud-backdrop" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
-    <div class="glass-panel crud-modal flex flex-col gap-5">
+  <div id="editTujuanBackdrop" class="edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="editTujuanTitle">
+    <div class="glass-panel edit-modal flex flex-col gap-4">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-purple-500/15">
         <div>
           <span class="badge-glass px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">
-            CRUD • <span id="crudLevelBadge">Tujuan</span>
+            Update • Tabel Tujuan
           </span>
-          <h2 id="crudModalTitle" class="font-display text-xl font-bold mt-1">Manajemen Data Tujuan</h2>
+          <h2 id="editTujuanTitle" class="font-display text-xl font-bold mt-1">Edit Data Tujuan</h2>
           <p class="text-xs" style="color: var(--text-muted);">
-            Tambah, edit, atau hapus data. Perubahan teks/indikator otomatis membuka kunci evaluasi ulang AI.
+            Misi tersimpan sebagai <code>Kode_Misi</code> &amp; Indikator tersimpan sebagai <code>kode_indikator</code>.
           </p>
         </div>
-        <button id="closeCrudBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0">
+        <button id="closeEditTujuanBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
-          <button id="crudTabFormBtn" type="button" class="tab-pill is-active py-1.5 px-3.5 text-xs cursor-pointer">
-            <i class="fa-solid fa-plus-minus"></i>
-            <span id="crudFormModeLabel">Form Tambah / Edit</span>
-          </button>
-          <button id="crudTabListBtn" type="button" class="btn-secondary-glass py-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer">
-            <i class="fa-solid fa-table-list mr-1"></i>Daftar Data (<span id="crudDataCount">0</span>)
-          </button>
-        </div>
-        <button id="crudNewBtn" type="button" class="btn-secondary-glass py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer">
-          <i class="fa-solid fa-file-circle-plus mr-1"></i>Data Baru
-        </button>
-      </div>
+      <form id="editTujuanForm" class="flex flex-col gap-4">
+        <input id="editTargetKode" type="hidden" />
 
-      <form id="crudForm" class="flex flex-col gap-3.5">
-        <input id="crudOriginalKode" type="hidden" />
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="crudKode" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Kode Tujuan *</label>
-            <input id="crudKode" type="number" min="1" required placeholder="cth: 7" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-          </div>
-          <div>
-            <label for="crudKodeMisi" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Kode Misi *</label>
-            <select id="crudKodeMisi" class="glass-input w-full rounded-xl px-3 py-2 text-xs">
-              <option value="1">1 — Misi ke-1</option>
-              <option value="2">2 — Misi ke-2</option>
-              <option value="3">3 — Misi ke-3</option>
-              <option value="4">4 — Misi ke-4</option>
-              <option value="5">5 — Misi ke-5</option>
-            </select>
-          </div>
-          <div>
-            <label for="crudStatus" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Status AI</label>
-            <select id="crudStatus" class="glass-input w-full rounded-xl px-3 py-2 text-xs">
-              <option value="SIAP">SIAP</option>
-              <option value="SELESAI">SELESAI</option>
-              <option value="ANTRI">ANTRI</option>
-              <option value="GAGAL">GAGAL</option>
-              <option value="KUOTA_HABIS">KUOTA_HABIS</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="crudMisi" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Label Misi *</label>
-            <input id="crudMisi" type="text" required placeholder="Misi ke-1" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-          </div>
-          <div>
-            <label for="crudImage" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Nama File Gambar (Root Repo)</label>
-            <input id="crudImage" type="text" placeholder="1. Image.jpeg" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-          </div>
+        <div>
+          <label for="editKodeMisiSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">
+            Misi (Tersimpan: <code>Kode_Misi</code>)
+          </label>
+          <select id="editKodeMisiSelect" required class="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs"></select>
         </div>
 
         <div>
-          <label for="crudTujuan" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Rumusan Tujuan *</label>
-          <textarea id="crudTujuan" rows="3" required placeholder="Masukkan rumusan tujuan RPJMD/RKPD..." class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
+          <label for="editTujuanText" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">
+            Rumusan Tujuan (Tabel <code>Tujuan</code> • Kolom <code>Tujuan</code>)
+          </label>
+          <textarea id="editTujuanText" rows="3" required class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
         </div>
 
         <div>
-          <label for="crudIndikator" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Indikator Kinerja *</label>
-          <textarea id="crudIndikator" rows="2" required placeholder="Masukkan indikator utama..." class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="crudSkor" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Skor Kesesuaian (0.00 – 1.00)</label>
-            <input id="crudSkor" type="number" min="0" max="1" step="0.01" placeholder="0.85" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-          </div>
-          <div class="flex items-end">
-            <label class="inline-flex items-center gap-2 text-xs cursor-pointer py-2">
-              <input id="crudSyncSheet" type="checkbox" checked class="accent-purple-600 rounded" />
-              <span>Kirim perubahan ke Google Sheets</span>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold" style="color: var(--text-secondary);">
+              Indikator Kinerja (Multi-select • Tersimpan: <code>kode_indikator</code>)
             </label>
+            <span id="selectedIndikatorCodesBadge" class="text-[11px] font-medium" style="color: var(--accent-primary);">-</span>
           </div>
-        </div>
-
-        <div>
-          <label for="crudAlasan" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Catatan / Alasan AI</label>
-          <textarea id="crudAlasan" rows="2" placeholder="Opsional..." class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-purple-500/15">
-          <button id="crudDeleteBtn" type="button" class="hidden px-4 py-2.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 cursor-pointer">
-            <i class="fa-solid fa-trash mr-1"></i>Hapus Data
+          <button id="indikatorMsBtn" type="button" class="glass-input ms-trigger text-xs" aria-expanded="false">
+            <span id="indikatorMsSummary" class="truncate">Pilih satu atau lebih indikator...</span>
+            <i class="fa-solid fa-chevron-down text-[11px] opacity-75 shrink-0"></i>
           </button>
-          <div class="flex items-center gap-2 ml-auto">
-            <button id="crudCancelBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Batal</button>
-            <button id="crudSubmitBtn" type="submit" class="btn-primary-glass px-5 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
-              <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan Tujuan
+          <div id="indikatorMsDropdown" class="ms-dropdown" role="listbox" aria-multiselectable="true"></div>
+          <div id="indikatorSelectedChips" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-purple-500/15">
+          <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+            <input id="editSyncSheet" type="checkbox" checked class="accent-purple-600 rounded" />
+            <span>Simpan ke Google Sheets</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">Batal</button>
+            <button type="submit" class="btn-primary-glass px-5 py-2 rounded-full text-xs font-semibold cursor-pointer">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Update Data
             </button>
           </div>
         </div>
       </form>
-
-      <div id="crudListView" class="hidden flex flex-col gap-2.5">
-        <div class="overflow-x-auto rounded-2xl border border-purple-500/15">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr class="glass-subtle">
-                <th class="p-2.5 font-semibold">Kode</th>
-                <th class="p-2.5 font-semibold">Misi</th>
-                <th class="p-2.5 font-semibold">Tujuan</th>
-                <th class="p-2.5 font-semibold">Status</th>
-                <th class="p-2.5 font-semibold text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="crudTableBody"></tbody>
-          </table>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -628,13 +433,26 @@
     const EVAL_HASH_STORAGE_KEY = "dask_eval_hashes_v3";
     const INITIAL_QUOTA = { limit: 1500, used: 0, remaining: 1500 };
 
+    let misiCatalog = [
+      { kode_misi: "1", misi: "Misi ke-1 — Mewujudkan Kehidupan Masyarakat Yang Rukun, Berbudaya, Dan Berlandaskan Pancasila" },
+      { kode_misi: "2", misi: "Misi ke-2 — Meningkatkan Kualitas Sumber Daya Manusia Melalui Pendidikan Dan Kesehatan" },
+      { kode_misi: "3", misi: "Misi ke-3 — Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif, Dan Kolaboratif" },
+      { kode_misi: "4", misi: "Misi ke-4 — Memperkuat Pembangunan Infrastruktur Dasar Dan Konektivitas Wilayah" },
+      { kode_misi: "5", misi: "Misi ke-5 — Mendorong Pertumbuhan Ekonomi Berkelanjutan Dan Ketahanan Lingkungan" }
+    ];
+
+    let indikatorCatalog = [
+      { kode_indikator: "IND-01", indikator: "Indeks Ketentraman dan Ketertiban Umum" },
+      { kode_indikator: "IND-02", indikator: "Indeks Pembangunan Manusia (IPM)" },
+      { kode_indikator: "IND-03", indikator: "Indeks Kualitas Keluarga & Kesetaraan Gender (IPG)" },
+      { kode_indikator: "IND-04", indikator: "Indeks Reformasi Birokrasi" },
+      { kode_indikator: "IND-05", indikator: "Indeks Konektivitas & Persentase Jalan Mantap" },
+      { kode_indikator: "IND-06", indikator: "Laju Pertumbuhan Ekonomi & PDRB" },
+      { kode_indikator: "IND-07", indikator: "Indeks Kualitas Lingkungan Hidup (IKLH) & Indeks Risiko Bencana" }
+    ];
+
     const FALLBACK_TUJUAN_DATA = [
-      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", Indikator: "Indeks Ketentraman dan Ketertiban Umum", skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "1. Image.jpeg" },
-      { Kode: 2, Kode_Misi: "2", Misi: "Misi ke-2", Tujuan: "Meningkatkan Aksesibilitas Serta Kualitas Pendidikan Dan Kesehatan", Indikator: "IPM, Indeks Kualitas Keluarga, IPG, Literasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "2. Image.jpeg" },
-      { Kode: 3, Kode_Misi: "3", Misi: "Misi ke-3", Tujuan: "Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif Dan Kolaboratif", Indikator: "Indeks Reformasi Birokrasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "3. Image.jpeg" },
-      { Kode: 4, Kode_Misi: "4", Misi: "Misi ke-4", Tujuan: "Meningkatkan Kualitas Infrastruktur Dasar Dan Konektivitas", Indikator: "Indeks Konektivitas & Jalan Mantap", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "4. Image.jpeg" },
-      { Kode: 5, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Meningkatkan Kesejahteraan Masyarakat Melalui Produktivitas Sektor Unggulan Daerah", Indikator: "Laju Pertumbuhan Ekonomi & PDRB", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "5. Image.jpeg" },
-      { Kode: 6, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Resiliensi Terhadap Bencana Dan Perubahan Iklim Serta Meningkatkan Kualitas Lingkungan Hidup", Indikator: "IKLH & Indeks Risiko Bencana", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "6. Image.jpeg" }
+      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", kode_indikator: ["IND-01"], Indikator: "Indeks Ketentraman dan Ketertiban Umum", skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "1. Image.jpeg" }
     ];
 
     const htmlEl = document.documentElement;
@@ -645,26 +463,17 @@
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
       localStorage.setItem('dask_glass_theme', theme);
-      if (theme === 'dark') {
-        iconTheme.className = 'fa-solid fa-sun text-amber-400';
-        labelTheme.textContent = 'Light Glass';
-      } else {
-        iconTheme.className = 'fa-solid fa-moon text-purple-600';
-        labelTheme.textContent = 'Obsidian Glass';
-      }
+      if (theme === 'dark') { iconTheme.className = 'fa-solid fa-sun text-amber-400'; labelTheme.textContent = 'Light Glass'; }
+      else { iconTheme.className = 'fa-solid fa-moon text-purple-600'; labelTheme.textContent = 'Obsidian Glass'; }
     }
     applyTheme(localStorage.getItem('dask_glass_theme') || 'light');
     btnThemeToggle.addEventListener('click', () => applyTheme(htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
 
-    function loadEvalHashes() {
-      try { return JSON.parse(localStorage.getItem(EVAL_HASH_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
-    }
-    function saveEvalHashes(map) {
-      try { localStorage.setItem(EVAL_HASH_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
-    }
+    function loadEvalHashes() { try { return JSON.parse(localStorage.getItem(EVAL_HASH_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; } }
+    function saveEvalHashes(map) { try { localStorage.setItem(EVAL_HASH_STORAGE_KEY, JSON.stringify(map)); } catch (_) {} }
 
     let evalHashes = loadEvalHashes();
-    let tujuanData = FALLBACK_TUJUAN_DATA.map(d => ({ ...d }));
+    let tujuanData = FALLBACK_TUJUAN_DATA.map(d => ({ ...d, kode_indikator: [...(d.kode_indikator || [])] }));
     const simOverrides = {};
     let quota = { ...INITIAL_QUOTA };
     let activeKode = null;
@@ -696,10 +505,8 @@
 
     let toastTimer = null;
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      toast.textContent = msg; toast.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
     const hierarchyDdBtn = document.getElementById('hierarchyDdBtn');
@@ -713,53 +520,47 @@
     const activeStageLevelText = document.getElementById('activeStageLevelText');
 
     function setHierarchyLevel(value, iconClass = 'fa-bullseye', notify = true) {
-      activeHierarchyLevel = value;
-      hierarchySelect.value = value;
-      hierarchyLabel.textContent = value;
-      hierarchyIcon.className = `fa-solid ${iconClass}`;
-      localTabIcon.className = `fa-solid ${iconClass}`;
+      activeHierarchyLevel = value; hierarchySelect.value = value; hierarchyLabel.textContent = value;
+      hierarchyIcon.className = `fa-solid ${iconClass}`; localTabIcon.className = `fa-solid ${iconClass}`;
       panelHeadingTitle.innerHTML = `Evaluasi <span class="text-gradient">${value}</span>`;
-      activeStageLevelText.textContent = `Tab ${value}`;
-      totalUnitLabel.textContent = value;
-      activeLevelHint.textContent = `Mode: ${value}`;
-      panelHeadingDesc.textContent = value === 'Tujuan'
-        ? 'Spotlight glass carousel • Pencarian, filter misi & status'
-        : `Referensi ${value} aktif • Pencarian, filter misi & status`;
-
-      hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => {
-        btn.classList.toggle('is-selected', btn.dataset.value === value);
-      });
+      activeStageLevelText.textContent = `Tab ${value}`; totalUnitLabel.textContent = value; activeLevelHint.textContent = `Mode: ${value}`;
+      hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => btn.classList.toggle('is-selected', btn.dataset.value === value));
       syncIndicatorsAndCounter(getFilteredList());
       if (notify) showToast(`Level perencanaan aktif: ${value}`);
     }
 
-    hierarchyDdBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      const open = !hierarchyMenu.classList.contains('open');
-      hierarchyMenu.classList.toggle('open', open);
-      hierarchyDdBtn.setAttribute('aria-expanded', String(open));
-    });
-    hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setHierarchyLevel(btn.dataset.value, btn.dataset.icon, true);
-        hierarchyMenu.classList.remove('open');
-        hierarchyDdBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.addEventListener('click', e => {
-      if (!e.target.closest('#hierarchyDropdownWrap')) {
-        hierarchyMenu.classList.remove('open');
-        hierarchyDdBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
+    hierarchyDdBtn.addEventListener('click', e => { e.stopPropagation(); const open = !hierarchyMenu.classList.contains('open'); hierarchyMenu.classList.toggle('open', open); hierarchyDdBtn.setAttribute('aria-expanded', String(open)); });
+    hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => btn.addEventListener('click', () => { setHierarchyLevel(btn.dataset.value, btn.dataset.icon, true); hierarchyMenu.classList.remove('open'); hierarchyDdBtn.setAttribute('aria-expanded', 'false'); }));
+    document.addEventListener('click', e => { if (!e.target.closest('#hierarchyDropdownWrap')) { hierarchyMenu.classList.remove('open'); hierarchyDdBtn.setAttribute('aria-expanded', 'false'); } });
 
     function normalizeText(v) { return String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-    function normalizeStatus(st) {
-      const up = String(st || 'SIAP').trim().toUpperCase();
-      return up === 'DONE' ? 'SELESAI' : up;
+    function normalizeStatus(st) { const up = String(st || 'SIAP').trim().toUpperCase(); return up === 'DONE' ? 'SELESAI' : up; }
+    function parseKodeIndikatorList(raw) {
+      if (Array.isArray(raw)) return raw.map(x => String(x || '').trim()).filter(Boolean);
+      return String(raw || '').split(/[,;|]/).map(x => x.trim()).filter(Boolean);
     }
+    function resolveIndikatorNarasi(codes, fallbackText = '') {
+      const map = new Map(indikatorCatalog.map(x => [String(x.kode_indikator), x.indikator]));
+      const names = (codes || []).map(c => map.get(String(c))).filter(Boolean);
+      if (names.length) return names.join('; ');
+      if (fallbackText && !/^\d+$/.test(String(fallbackText).trim())) return String(fallbackText);
+      return (codes || []).join(', ') || '-';
+    }
+    function resolveMisiNarasi(kodeMisi, fallbackText = '') {
+      const found = misiCatalog.find(m => String(m.kode_misi) === String(kodeMisi));
+      if (found) return found.misi;
+      if (fallbackText) return String(fallbackText);
+      return kodeMisi ? `Misi ke-${kodeMisi}` : '-';
+    }
+    function sanitizeTujuanText(raw, fallbackMisi) {
+      const t = String(raw || '').trim();
+      if (!t || /^Tujuan_Images\//i.test(t)) return fallbackMisi || 'Rumusan tujuan belum terisi.';
+      return t;
+    }
+
     function computeContentHash(item) {
-      return [item.Kode, item.Kode_Misi, normalizeText(item.Misi), normalizeText(item.Tujuan), normalizeText(item.Indikator)]
+      const codes = parseKodeIndikatorList(item.kode_indikator).join(',');
+      return [item.Kode, item.Kode_Misi, normalizeText(item.Tujuan), codes]
         .join('||').split('').reduce((h, ch) => ((h ^ ch.charCodeAt(0)) * 16777619) >>> 0, 2166136261).toString(16);
     }
 
@@ -768,10 +569,7 @@
       const val = String(raw || '').trim();
       if (!val) return encodeURI(fallbackFile);
       if (val.startsWith('data:image/') || /^https?:\/\//i.test(val)) return val;
-      const baseName = val
-        .replace(/^\.\//, '')
-        .replace(/^Tujuan_Images\//i, '')
-        .replace(/^(\d+)\.Image\.\d+(\.[a-zA-Z0-9]+)$/i, '$1. Image$2');
+      const baseName = val.replace(/^\.\//, '').replace(/^Tujuan_Images\//i, '').replace(/^(\d+)\.Image\.\d+(\.[a-zA-Z0-9]+)$/i, '$1. Image$2');
       return encodeURI(baseName || fallbackFile);
     }
 
@@ -781,8 +579,7 @@
       if (tried === 0) { img.dataset.tried = '1'; img.src = encodeURI(`${kode}. Image.jpeg`); return; }
       if (tried === 1) { img.dataset.tried = '2'; img.src = encodeURI(`${kode}.Image.jpeg`); return; }
       const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240"><rect width="100%" height="100%" fill="#7e22ce" fill-opacity="0.16"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="20" font-weight="600">Tujuan ${kode}</text></svg>`);
-      img.onerror = null;
-      img.src = `data:image/svg+xml,${svg}`;
+      img.onerror = null; img.src = `data:image/svg+xml,${svg}`;
     }
 
     function getEffectiveItem(item) {
@@ -819,68 +616,39 @@
       return tujuanData.map(getEffectiveItem).filter(item => {
         const okMisi = misiSel === 'ALL' || String(item.Kode_Misi || '').trim() === misiSel;
         const okSt = st === 'ALL' || item.Status_AI === st;
-        const okTx = !q ||
-          `tujuan ${item.Kode}`.includes(q) ||
-          `misi ${item.Kode_Misi}`.includes(q) ||
-          String(item.Misi || '').toLowerCase().includes(q) ||
-          String(item.Tujuan || '').toLowerCase().includes(q) ||
-          String(item.Indikator || '').toLowerCase().includes(q);
+        const indText = resolveIndikatorNarasi(item.kode_indikator, item.Indikator).toLowerCase();
+        const misiText = resolveMisiNarasi(item.Kode_Misi, item.Misi).toLowerCase();
+        const okTx = !q || `tujuan ${item.Kode}`.includes(q) || misiText.includes(q) || String(item.Tujuan || '').toLowerCase().includes(q) || indText.includes(q);
         return okMisi && okSt && okTx;
       });
     }
 
     function updateQuotaAndAvg(list) {
-      const sisa = typeof quota.remaining === 'number'
-        ? Math.max(0, quota.remaining)
-        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
+      const sisa = typeof quota.remaining === 'number' ? Math.max(0, quota.remaining) : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
       quotaText.textContent = sisa;
       quotaDot.className = `w-2 h-2 rounded-full ${sisa <= 0 ? 'bg-rose-500' : sisa < 50 ? 'bg-amber-500' : 'bg-emerald-500'}`;
-
       totalCountText.textContent = list.length;
       const scored = list.filter(d => typeof d.skor_kesesuaian === 'number' && !Number.isNaN(d.skor_kesesuaian));
-      avgScoreText.textContent = scored.length
-        ? `${Math.round((scored.reduce((a, b) => a + b.skor_kesesuaian, 0) / scored.length) * 100)}%`
-        : '-';
+      avgScoreText.textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b.skor_kesesuaian, 0) / scored.length) * 100)}%` : '-';
     }
 
-    function goToIndex(idx, total) {
-      if (!total) return;
-      tooltip.classList.remove('show');
-      targetPos = Math.max(0, Math.min(total - 1, idx));
-      velocity = 0;
-      syncIndicatorsAndCounter(getFilteredList());
-    }
+    function goToIndex(idx, total) { if (!total) return; tooltip.classList.remove('show'); targetPos = Math.max(0, Math.min(total - 1, idx)); velocity = 0; syncIndicatorsAndCounter(getFilteredList()); }
 
     function syncIndicatorsAndCounter(list) {
-      if (!list.length) {
-        cardCounterTextEl.textContent = 'Card 0 dari 0';
-        cardIndicatorsEl.innerHTML = '';
-        return;
-      }
+      if (!list.length) { cardCounterTextEl.textContent = 'Card 0 dari 0'; cardIndicatorsEl.innerHTML = ''; return; }
       const activeIdx = Math.max(0, Math.min(list.length - 1, Math.round(targetPos)));
       const activeItem = list[activeIdx];
       cardCounterTextEl.textContent = `Card ${activeIdx + 1} dari ${list.length} • Aktif: # ${activeHierarchyLevel} ${activeItem.Kode}`;
-      cardIndicatorsEl.innerHTML = list.map((item, idx) => `
-        <button type="button" onclick="goToIndex(${idx}, ${list.length})" class="indicator-pill ${idx === activeIdx ? 'active' : ''}">
-          <span>${idx + 1}</span>
-          <span class="hidden sm:inline">• T${item.Kode}</span>
-        </button>
-      `).join('');
+      cardIndicatorsEl.innerHTML = list.map((item, idx) => `<button type="button" onclick="goToIndex(${idx}, ${list.length})" class="indicator-pill ${idx === activeIdx ? 'active' : ''}"><span>${idx + 1}</span><span class="hidden sm:inline">• T${item.Kode}</span></button>`).join('');
     }
 
     function rebuildCardsIfNeeded(list) {
-      const sisa = typeof quota.remaining === 'number'
-        ? Math.max(0, quota.remaining)
-        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
-
-      const sig = list.map(i => `${i.Kode}:${i.Status_AI}:${i.skor_kesesuaian}:${i.isAlreadyEvaluated}:${i.hasContentChanged}:${i.alasan_AI}`).join('|');
+      const sisa = typeof quota.remaining === 'number' ? Math.max(0, quota.remaining) : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
+      const sig = list.map(i => `${i.Kode}:${i.Status_AI}:${i.skor_kesesuaian}:${i.isAlreadyEvaluated}:${i.hasContentChanged}:${i.Tujuan}:${parseKodeIndikatorList(i.kode_indikator).join(',')}`).join('|');
       if (sig === renderedSignature && stageCardsEl.children.length === list.length) return;
       renderedSignature = sig;
 
-      if (!list.length) {
-        stageCardsEl.innerHTML = `<div class="glass-subtle rounded-3xl px-6 py-10 text-center text-sm">Tidak ada card yang cocok dengan filter.</div>`;
-        return;
-      }
+      if (!list.length) { stageCardsEl.innerHTML = `<div class="glass-subtle rounded-3xl px-6 py-10 text-center text-sm">Tidak ada card yang cocok dengan filter.</div>`; return; }
 
       stageCardsEl.innerHTML = list.map((item, idx) => {
         const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
@@ -888,6 +656,9 @@
         const scoreText = hasScore ? `${pct}%` : 'N/A';
         const disabled = sisa <= 0 || item.Status_AI === 'ANTRI' || item.isAlreadyEvaluated;
         const evalBtnLabel = item.Status_AI === 'ANTRI' ? 'Antri...' : (item.isAlreadyEvaluated ? 'Sudah Dinilai' : (item.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI'));
+        const misiNarasi = resolveMisiNarasi(item.Kode_Misi, item.Misi);
+        const tujuanNarasi = sanitizeTujuanText(item.Tujuan, misiNarasi);
+        const indikatorNarasi = resolveIndikatorNarasi(item.kode_indikator, item.Indikator);
 
         return `
           <article class="stage-card" data-idx="${idx}" data-kode="${item.Kode}">
@@ -904,9 +675,9 @@
               </div>
               <div class="misi-box rounded-xl px-3 py-2">
                 <div class="text-[10px] font-semibold uppercase tracking-wide" style="color: var(--accent-primary);">Misi ke-${item.Kode_Misi || '-'}</div>
-                <p class="text-xs leading-snug line-clamp-2">${item.Misi}</p>
+                <p class="text-xs leading-snug line-clamp-2">${misiNarasi}</p>
               </div>
-              <p class="text-sm leading-relaxed line-clamp-3" style="color: var(--text-secondary);">${item.Tujuan}</p>
+              <p class="text-sm font-medium leading-relaxed line-clamp-3" style="color: var(--text-primary);">${tujuanNarasi}</p>
               <div class="score-bar-trigger glass-subtle rounded-2xl p-3 cursor-help" data-kode="${item.Kode}">
                 <div class="flex items-center justify-between text-xs mb-1.5">
                   <span style="color: var(--text-muted);">Skor AI (Bar)</span>
@@ -919,7 +690,7 @@
                 </div>
               </div>
               <div class="text-xs leading-snug line-clamp-2 pt-1 border-t border-purple-500/10" style="color: var(--text-muted);">
-                <strong style="color: var(--text-secondary);">Indikator:</strong> ${item.Indikator}
+                <strong style="color: var(--text-secondary);">Indikator:</strong> ${indikatorNarasi}
               </div>
               <div class="flex items-center gap-2.5 pt-1">
                 <button type="button" onclick="event.stopPropagation(); openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Simulasi</button>
@@ -933,26 +704,14 @@
       const byKode = new Map(list.map(d => [String(d.Kode), d]));
       stageCardsEl.querySelectorAll('.stage-card').forEach(card => {
         const idx = Number(card.dataset.idx);
-        card.addEventListener('click', () => {
-          if (dragMoved) return;
-          const activeIdx = Math.max(0, Math.min(list.length - 1, Math.round(currentPos)));
-          if (idx !== activeIdx) goToIndex(idx, list.length);
-        });
-        card.addEventListener('mousemove', e => {
-          if (!card.classList.contains('is-center')) return;
-          const r = card.getBoundingClientRect();
-          targetTiltY = ((e.clientX - r.left) / r.width - 0.5) * 2.5;
-          targetTiltX = -((e.clientY - r.top) / r.height - 0.5) * 2.2;
-        });
+        card.addEventListener('click', () => { if (dragMoved) return; const activeIdx = Math.max(0, Math.min(list.length - 1, Math.round(currentPos))); if (idx !== activeIdx) goToIndex(idx, list.length); });
+        card.addEventListener('mousemove', e => { if (!card.classList.contains('is-center')) return; const r = card.getBoundingClientRect(); targetTiltY = ((e.clientX - r.left) / r.width - 0.5) * 2.5; targetTiltX = -((e.clientY - r.top) / r.height - 0.5) * 2.2; });
         card.addEventListener('mouseleave', () => { targetTiltX = 0; targetTiltY = 0; });
 
         const barEl = card.querySelector('.score-bar-trigger');
         const item = byKode.get(String(card.dataset.kode));
         if (barEl && item) {
-          const move = e => {
-            tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 356, e.clientX + 14))}px`;
-            tooltip.style.top = `${Math.max(10, Math.min(window.innerHeight - 140, e.clientY + 14))}px`;
-          };
+          const move = e => { tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 356, e.clientX + 14))}px`; tooltip.style.top = `${Math.max(10, Math.min(window.innerHeight - 140, e.clientY + 14))}px`; };
           barEl.addEventListener('mouseenter', e => { tooltipBody.textContent = item.alasan_AI || 'Belum ada alasan AI.'; tooltip.classList.add('show'); move(e); });
           barEl.addEventListener('mousemove', move);
           barEl.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
@@ -960,47 +719,29 @@
       });
     }
 
-    function renderStage(forceRebuild = false) {
-      const list = getFilteredList();
-      updateQuotaAndAvg(list);
-      if (forceRebuild) renderedSignature = '';
-      rebuildCardsIfNeeded(list);
-      syncIndicatorsAndCounter(list);
-    }
+    function renderStage(forceRebuild = false) { const list = getFilteredList(); updateQuotaAndAvg(list); if (forceRebuild) renderedSignature = ''; rebuildCardsIfNeeded(list); syncIndicatorsAndCounter(list); }
 
     function animateFrame() {
-      const list = getFilteredList();
-      const total = list.length;
+      const list = getFilteredList(); const total = list.length;
       if (total > 0) {
         const goal = isDragging ? dragBasePos : targetPos;
         const ease = isDragging ? 0.28 : 0.11;
         const diff = goal - currentPos;
         currentPos += Math.abs(diff) < 0.001 ? diff : diff * ease;
-
         const isSettled = !isDragging && Math.abs(targetPos - currentPos) < 0.02;
         tiltX += ((isSettled ? targetTiltX : 0) - tiltX) * 0.08;
         tiltY += ((isSettled ? targetTiltY : 0) - tiltY) * 0.08;
-
-        const isMobile = window.innerWidth < 768;
-        const spreadX = isMobile ? 76 : 66;
-        const cards = stageCardsEl.querySelectorAll('.stage-card');
-
-        cards.forEach((card, idx) => {
-          const offset = idx - currentPos;
-          const absOff = Math.abs(offset);
-          if (absOff > 2.1) {
-            card.style.opacity = '0'; card.style.pointerEvents = 'none'; card.classList.remove('is-center');
-            return;
-          }
+        const spreadX = window.innerWidth < 768 ? 76 : 66;
+        stageCardsEl.querySelectorAll('.stage-card').forEach((card, idx) => {
+          const offset = idx - currentPos; const absOff = Math.abs(offset);
+          if (absOff > 2.1) { card.style.opacity = '0'; card.style.pointerEvents = 'none'; card.classList.remove('is-center'); return; }
           const isCenter = absOff < 0.32;
           const scale = Math.max(0.76, 1 - Math.min(1.4, absOff) * 0.15);
-          const translateX = offset * spreadX;
-          const translateZ = -Math.min(110, absOff * 58);
+          const translateX = offset * spreadX; const translateZ = -Math.min(110, absOff * 58);
           const rotY = Math.max(-4.5, Math.min(4.5, -offset * 4)) + (isCenter ? tiltY : 0);
           const rotX = isCenter ? tiltX : 0;
           const opacity = absOff > 1.35 ? 0 : Math.max(0.5, 1 - absOff * 0.38);
           const blur = isCenter ? 0 : Math.min(0.45, absOff * 0.28);
-
           card.classList.toggle('is-center', isCenter);
           card.style.zIndex = String(Math.round(40 - absOff * 10));
           card.style.opacity = String(opacity);
@@ -1012,36 +753,13 @@
       requestAnimationFrame(animateFrame);
     }
 
-    stageWrapEl.addEventListener('pointerdown', e => {
-      if (e.target.closest('button')) return;
-      isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos; velocity = 0;
-      tooltip.classList.remove('show'); stageWrapEl.classList.add('is-dragging');
-    });
-    window.addEventListener('pointermove', e => {
-      if (!isDragging) return;
-      const total = getFilteredList().length;
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 6) dragMoved = true;
-      const deltaCards = Math.max(-0.65, Math.min(0.65, -dx / Math.max(260, stageWrapEl.clientWidth * 0.48)));
-      dragBasePos = Math.max(-0.35, Math.min(total - 0.65, Math.round(currentPos) + deltaCards));
-    });
-    window.addEventListener('pointerup', () => {
-      if (!isDragging) return;
-      isDragging = false; stageWrapEl.classList.remove('is-dragging');
-      const total = getFilteredList().length;
-      if (!total) return;
-      const anchor = Math.round(currentPos);
-      const diff = dragBasePos - anchor;
-      let nextIdx = anchor;
-      if (diff > 0.24) nextIdx += 1; else if (diff < -0.24) nextIdx -= 1;
-      targetPos = Math.max(0, Math.min(total - 1, nextIdx));
-      syncIndicatorsAndCounter(getFilteredList());
-    });
+    stageWrapEl.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos; velocity = 0; tooltip.classList.remove('show'); stageWrapEl.classList.add('is-dragging'); });
+    window.addEventListener('pointermove', e => { if (!isDragging) return; const total = getFilteredList().length; const dx = e.clientX - dragStartX; if (Math.abs(dx) > 6) dragMoved = true; const deltaCards = Math.max(-0.65, Math.min(0.65, -dx / Math.max(260, stageWrapEl.clientWidth * 0.48))); dragBasePos = Math.max(-0.35, Math.min(total - 0.65, Math.round(currentPos) + deltaCards)); });
+    window.addEventListener('pointerup', () => { if (!isDragging) return; isDragging = false; stageWrapEl.classList.remove('is-dragging'); const total = getFilteredList().length; if (!total) return; const anchor = Math.round(currentPos); const diff = dragBasePos - anchor; let nextIdx = anchor; if (diff > 0.24) nextIdx += 1; else if (diff < -0.24) nextIdx -= 1; targetPos = Math.max(0, Math.min(total - 1, nextIdx)); syncIndicatorsAndCounter(getFilteredList()); });
 
     async function syncFromBackend(silent = false) {
       if (!APPS_SCRIPT_WEB_APP_URL) return;
-      syncIcon.classList.add('fa-spin');
-      syncStatusText.textContent = 'Menyinkronkan...';
+      syncIcon.classList.add('fa-spin'); syncStatusText.textContent = 'Menyinkronkan...';
       try {
         const url = new URL(APPS_SCRIPT_WEB_APP_URL);
         url.searchParams.set('action', 'get_dashboard');
@@ -1051,13 +769,24 @@
         const res = await fetch(url.toString());
         const data = await res.json();
         if (!data || !data.ok || !Array.isArray(data.items)) throw new Error('Respons tidak valid.');
+
+        if (Array.isArray(data.misi_list) && data.misi_list.length) misiCatalog = data.misi_list;
+        if (Array.isArray(data.indikator_list) && data.indikator_list.length) indikatorCatalog = data.indikator_list;
+
         const prevByKode = new Map(tujuanData.map(d => [String(d.Kode), d]));
         tujuanData = data.items.map(item => {
           const prev = prevByKode.get(String(item.Kode));
-          const skorNum = (item.skor_kesesuaian === null || item.skor_kesesuaian === undefined || item.skor_kesesuaian === '')
-            ? null : Number(String(item.skor_kesesuaian).replace(',', '.'));
+          const skorNum = (item.skor_kesesuaian === null || item.skor_kesesuaian === undefined || item.skor_kesesuaian === '') ? null : Number(String(item.skor_kesesuaian).replace(',', '.'));
+          const kodeInd = parseKodeIndikatorList(item.kode_indikator || (prev && prev.kode_indikator));
+          const kodeMisi = String(item.Kode_Misi || '').trim();
+          const misiNarasi = resolveMisiNarasi(kodeMisi, item.Misi);
           const mapped = {
             ...item,
+            Kode_Misi: kodeMisi,
+            Misi: misiNarasi,
+            Tujuan: sanitizeTujuanText(item.Tujuan, misiNarasi),
+            kode_indikator: kodeInd,
+            Indikator: resolveIndikatorNarasi(kodeInd, item.Indikator),
             Image: String(item.Image || '').trim() || (prev && prev.Image) || `${item.Kode}. Image.jpeg`,
             skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
             _fromBackend: true
@@ -1076,262 +805,156 @@
       } catch (err) {
         syncStatusText.textContent = 'Fallback Lokal • Cek GAS';
         if (!silent) showToast('Gagal sync: ' + err.message);
-      } finally {
-        syncIcon.classList.remove('fa-spin');
-      }
+      } finally { syncIcon.classList.remove('fa-spin'); }
     }
 
+    const editBackdrop = document.getElementById('editTujuanBackdrop');
+    const editForm = document.getElementById('editTujuanForm');
+    const editKodeMisiSelect = document.getElementById('editKodeMisiSelect');
+    const indikatorMsBtn = document.getElementById('indikatorMsBtn');
+    const indikatorMsDropdown = document.getElementById('indikatorMsDropdown');
+    let selectedIndikatorCodes = [];
+
+    function populateMisiOptions(selectedKodeMisi) {
+      const codesInData = [...new Set(tujuanData.map(d => String(d.Kode_Misi || '').trim()).filter(Boolean))];
+      const merged = [...misiCatalog];
+      codesInData.forEach(k => { if (!merged.some(m => String(m.kode_misi) === k)) merged.push({ kode_misi: k, misi: `Misi ke-${k}` }); });
+      editKodeMisiSelect.innerHTML = merged.map(m => `<option value="${m.kode_misi}">${m.misi}</option>`).join('');
+      if (selectedKodeMisi) editKodeMisiSelect.value = String(selectedKodeMisi);
+    }
+
+    function renderIndikatorMultiSelect() {
+      indikatorMsDropdown.innerHTML = indikatorCatalog.map(ind => {
+        const checked = selectedIndikatorCodes.includes(String(ind.kode_indikator));
+        return `<label class="ms-option"><input type="checkbox" value="${ind.kode_indikator}" ${checked ? 'checked' : ''} class="accent-purple-600 mt-0.5 shrink-0" /><span class="leading-snug">${ind.indikator}</span></label>`;
+      }).join('');
+      indikatorMsDropdown.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const val = String(cb.value);
+          if (cb.checked) { if (!selectedIndikatorCodes.includes(val)) selectedIndikatorCodes.push(val); }
+          else { selectedIndikatorCodes = selectedIndikatorCodes.filter(x => x !== val); }
+          syncIndikatorSummary();
+        });
+      });
+      syncIndikatorSummary();
+    }
+
+    function syncIndikatorSummary() {
+      const badge = document.getElementById('selectedIndikatorCodesBadge');
+      const summary = document.getElementById('indikatorMsSummary');
+      const chips = document.getElementById('indikatorSelectedChips');
+      badge.textContent = selectedIndikatorCodes.length ? selectedIndikatorCodes.join(', ') : 'Belum dipilih';
+      summary.textContent = selectedIndikatorCodes.length ? `${selectedIndikatorCodes.length} indikator dipilih` : 'Pilih satu atau lebih indikator...';
+      const map = new Map(indikatorCatalog.map(x => [String(x.kode_indikator), x.indikator]));
+      chips.innerHTML = selectedIndikatorCodes.map(code => `<span class="badge-glass px-2.5 py-0.5 rounded-full text-[11px] font-medium inline-flex items-center gap-1.5"><span>${map.get(code) || code}</span><button type="button" onclick="removeIndikatorCode('${code}')" class="opacity-75 hover:opacity-100 cursor-pointer">&times;</button></span>`).join('');
+    }
+
+    function removeIndikatorCode(code) { selectedIndikatorCodes = selectedIndikatorCodes.filter(x => x !== String(code)); renderIndikatorMultiSelect(); }
+
+    function openEditTujuanModal(kode) {
+      const item = tujuanData.find(d => String(d.Kode) === String(kode));
+      if (!item) return showToast('Pilih kartu Tujuan terlebih dahulu.');
+      document.getElementById('editTargetKode').value = String(item.Kode);
+      document.getElementById('editTujuanTitle').textContent = `Edit Data Tujuan #${item.Kode}`;
+      document.getElementById('editTujuanText').value = item.Tujuan || '';
+      populateMisiOptions(item.Kode_Misi);
+      selectedIndikatorCodes = parseKodeIndikatorList(item.kode_indikator);
+      indikatorMsDropdown.classList.remove('open'); indikatorMsBtn.setAttribute('aria-expanded', 'false');
+      renderIndikatorMultiSelect();
+      editBackdrop.classList.add('open');
+    }
+
+    indikatorMsBtn.addEventListener('click', () => { const isOpen = !indikatorMsDropdown.classList.contains('open'); indikatorMsDropdown.classList.toggle('open', isOpen); indikatorMsBtn.setAttribute('aria-expanded', String(isOpen)); });
+
+    editForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const targetKode = document.getElementById('editTargetKode').value;
+      const idx = tujuanData.findIndex(d => String(d.Kode) === String(targetKode));
+      if (idx === -1) return;
+      const prev = tujuanData[idx];
+      const kodeMisi = String(editKodeMisiSelect.value || '').trim();
+      const tujuanText = document.getElementById('editTujuanText').value.trim();
+      const kodeIndikatorList = [...selectedIndikatorCodes];
+      const indikatorNarasi = resolveIndikatorNarasi(kodeIndikatorList, prev.Indikator);
+      const statusAI = normalizeStatus(prev.Status_AI || 'SIAP');
+      const contentChanged = String(prev.Kode_Misi) !== kodeMisi || normalizeText(prev.Tujuan) !== normalizeText(tujuanText) || parseKodeIndikatorList(prev.kode_indikator).join(',') !== kodeIndikatorList.join(',');
+
+      const updated = {
+        ...prev,
+        Kode_Misi: kodeMisi,
+        Misi: resolveMisiNarasi(kodeMisi, prev.Misi),
+        Tujuan: tujuanText,
+        kode_indikator: kodeIndikatorList,
+        Indikator: indikatorNarasi,
+        Status_AI: contentChanged && statusAI === 'SELESAI' ? 'SIAP' : (statusAI || 'SIAP'),
+        _fromBackend: true,
+        _forceUnlock: contentChanged ? true : prev._forceUnlock
+      };
+      if (contentChanged) { delete evalHashes[String(targetKode)]; saveEvalHashes(evalHashes); }
+      tujuanData[idx] = updated;
+      renderStage(true);
+      editBackdrop.classList.remove('open');
+
+      if (APPS_SCRIPT_WEB_APP_URL && document.getElementById('editSyncSheet').checked) {
+        try {
+          const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'update_tujuan', level: activeHierarchyLevel, originalKode: updated.Kode, token: API_TOKEN || undefined,
+              item: { Kode: updated.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeIndikatorList, kode_indikator_csv: kodeIndikatorList.join(','), Status_AI: updated.Status_AI }
+            })
+          });
+          const data = await res.json();
+          if (data && data.ok) showToast(`Tujuan #${updated.Kode} diperbarui ke Sheet.`);
+          else showToast((data && data.message) || 'Update lokal tersimpan; cek GAS.');
+        } catch (_) { showToast(`Tujuan #${updated.Kode} diperbarui secara lokal.`); }
+      } else { showToast(`Tujuan #${updated.Kode} diperbarui secara lokal.`); }
+    });
+
+    document.getElementById('openEditTujuanBtn').addEventListener('click', () => { const list = getFilteredList(); const activeItem = list[Math.max(0, Math.min(list.length - 1, Math.round(targetPos)))]; openEditTujuanModal(activeItem ? activeItem.Kode : null); });
+    document.getElementById('cancelEditTujuanBtn').addEventListener('click', () => editBackdrop.classList.remove('open'));
+    document.getElementById('closeEditTujuanBtn').addEventListener('click', () => editBackdrop.classList.remove('open'));
+    editBackdrop.addEventListener('click', e => { if (e.target === editBackdrop) editBackdrop.classList.remove('open'); });
+
     function openDrawer(kode) {
-      activeKode = String(kode);
-      const base = tujuanData.find(d => String(d.Kode) === activeKode);
-      if (!base) return;
-      const eff = getEffectiveItem(base);
-      const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
+      activeKode = String(kode); const base = tujuanData.find(d => String(d.Kode) === activeKode); if (!base) return;
+      const eff = getEffectiveItem(base); const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
       document.getElementById('drawerTitle').textContent = `Simulasi # ${activeHierarchyLevel} ${base.Kode}`;
       document.getElementById('drawerMeta').textContent = `${eff.Misi}: ${eff.Tujuan}`;
-      document.getElementById('simScoreRange').value = pct;
-      document.getElementById('simScoreVal').textContent = `${pct}%`;
+      document.getElementById('simScoreRange').value = pct; document.getElementById('simScoreVal').textContent = `${pct}%`;
       document.getElementById('simReasonInput').value = eff.alasan_AI || '';
       document.getElementById('drawerBackdrop').classList.add('open');
     }
 
     async function evaluateAI(kode) {
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
-      const eff = getEffectiveItem(item);
-      if (eff.isAlreadyEvaluated) return showToast(`Tujuan #${item.Kode} sudah dinilai.`);
-      item.Status_AI = 'ANTRI';
-      renderStage(true);
+      const item = tujuanData.find(d => String(d.Kode) === String(kode)); if (!item) return;
+      const eff = getEffectiveItem(item); if (eff.isAlreadyEvaluated) return showToast(`Tujuan #${item.Kode} sudah dinilai.`);
+      item.Status_AI = 'ANTRI'; renderStage(true);
       try {
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'evaluate', level: activeHierarchyLevel, kode: item.Kode, token: API_TOKEN || undefined })
-        });
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'evaluate', level: activeHierarchyLevel, kode: item.Kode, token: API_TOKEN || undefined }) });
         const data = await res.json();
         if (data && data.ok) {
           item.skor_kesesuaian = typeof data.skor_kesesuaian === 'number' ? data.skor_kesesuaian : item.skor_kesesuaian;
-          item.alasan_AI = data.alasan_AI || item.alasan_AI;
-          item.Status_AI = normalizeStatus(data.Status_AI || 'SELESAI');
-          item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleString();
-          item._forceUnlock = false;
-          delete simOverrides[String(item.Kode)];
-          if (item.Status_AI === 'SELESAI' && typeof item.skor_kesesuaian === 'number') {
-            evalHashes[String(item.Kode)] = computeContentHash(item);
-            saveEvalHashes(evalHashes);
-          }
+          item.alasan_AI = data.alasan_AI || item.alasan_AI; item.Status_AI = normalizeStatus(data.Status_AI || 'SELESAI');
+          item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleString(); item._forceUnlock = false; delete simOverrides[String(item.Kode)];
+          if (item.Status_AI === 'SELESAI' && typeof item.skor_kesesuaian === 'number') { evalHashes[String(item.Kode)] = computeContentHash(item); saveEvalHashes(evalHashes); }
           if (data.quota) quota = data.quota;
           showToast(`Evaluasi ${activeHierarchyLevel} #${item.Kode} selesai.`);
-        } else {
-          item.Status_AI = 'GAGAL';
-          item.alasan_AI = (data && data.message) || 'Gagal evaluasi AI.';
-          showToast(item.alasan_AI);
-        }
-      } catch (err) {
-        item.Status_AI = 'GAGAL';
-        item.alasan_AI = 'Koneksi gagal: ' + err.message;
-        showToast('Koneksi gagal saat evaluasi AI.');
-      }
+        } else { item.Status_AI = 'GAGAL'; item.alasan_AI = (data && data.message) || 'Gagal evaluasi AI.'; showToast(item.alasan_AI); }
+      } catch (err) { item.Status_AI = 'GAGAL'; item.alasan_AI = 'Koneksi gagal: ' + err.message; showToast('Koneksi gagal saat evaluasi AI.'); }
       renderStage(true);
     }
-
-    /* === CRUD CONTROLLER === */
-    const crudBackdrop = document.getElementById('crudBackdrop');
-    const crudForm = document.getElementById('crudForm');
-    const crudListView = document.getElementById('crudListView');
-    const crudTabFormBtn = document.getElementById('crudTabFormBtn');
-    const crudTabListBtn = document.getElementById('crudTabListBtn');
-    const crudDeleteBtn = document.getElementById('crudDeleteBtn');
-
-    function setCrudView(mode) {
-      const isForm = mode === 'form';
-      crudForm.classList.toggle('hidden', !isForm);
-      crudListView.classList.toggle('hidden', isForm);
-      crudTabFormBtn.className = isForm ? 'tab-pill is-active py-1.5 px-3.5 text-xs cursor-pointer' : 'btn-secondary-glass py-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer';
-      crudTabListBtn.className = !isForm ? 'tab-pill is-active py-1.5 px-3.5 text-xs cursor-pointer' : 'btn-secondary-glass py-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer';
-      if (!isForm) renderCrudTable();
-    }
-
-    function fillCrudForm(item = null) {
-      const nextKode = tujuanData.length ? Math.max(...tujuanData.map(d => Number(d.Kode) || 0)) + 1 : 1;
-      document.getElementById('crudOriginalKode').value = item ? String(item.Kode) : '';
-      document.getElementById('crudKode').value = item ? item.Kode : nextKode;
-      document.getElementById('crudKodeMisi').value = item ? String(item.Kode_Misi || '1') : '1';
-      document.getElementById('crudMisi').value = item ? (item.Misi || `Misi ke-${item.Kode_Misi || 1}`) : 'Misi ke-1';
-      document.getElementById('crudStatus').value = item ? normalizeStatus(item.Status_AI) : 'SIAP';
-      document.getElementById('crudImage').value = item ? (item.Image || `${item.Kode}. Image.jpeg`) : `${nextKode}. Image.jpeg`;
-      document.getElementById('crudTujuan').value = item ? (item.Tujuan || '') : '';
-      document.getElementById('crudIndikator').value = item ? (item.Indikator || '') : '';
-      document.getElementById('crudSkor').value = (item && typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian)) ? item.skor_kesesuaian : '';
-      document.getElementById('crudAlasan').value = item ? (item.alasan_AI || '') : '';
-      document.getElementById('crudFormModeLabel').textContent = item ? `Edit Tujuan #${item.Kode}` : 'Tambah Tujuan Baru';
-      crudDeleteBtn.classList.toggle('hidden', !item);
-      setCrudView('form');
-    }
-
-    function openCrudModal(kode = null) {
-      document.getElementById('crudLevelBadge').textContent = activeHierarchyLevel;
-      document.getElementById('crudDataCount').textContent = tujuanData.length;
-      const existing = kode !== null ? tujuanData.find(d => String(d.Kode) === String(kode)) : null;
-      fillCrudForm(existing);
-      crudBackdrop.classList.add('open');
-    }
-
-    function renderCrudTable() {
-      document.getElementById('crudDataCount').textContent = tujuanData.length;
-      const tbody = document.getElementById('crudTableBody');
-      if (!tujuanData.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center opacity-70">Belum ada data Tujuan.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = tujuanData.map(item => `
-        <tr class="border-t border-purple-500/10">
-          <td class="p-2.5 font-semibold whitespace-nowrap">#${item.Kode}</td>
-          <td class="p-2.5 whitespace-nowrap">Misi ${item.Kode_Misi || '-'}</td>
-          <td class="p-2.5 max-w-[280px] truncate" title="${item.Tujuan}">${item.Tujuan}</td>
-          <td class="p-2.5 whitespace-nowrap">
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${statusClasses(normalizeStatus(item.Status_AI))}">${normalizeStatus(item.Status_AI)}</span>
-          </td>
-          <td class="p-2.5 text-right whitespace-nowrap">
-            <button type="button" onclick="fillCrudForm(tujuanData.find(d => String(d.Kode) === '${item.Kode}'))" class="btn-secondary-glass px-2.5 py-1 rounded-lg text-[11px] cursor-pointer mr-1">Edit</button>
-            <button type="button" onclick="deleteTujuan('${item.Kode}')" class="px-2.5 py-1 rounded-lg text-[11px] bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 cursor-pointer">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    async function persistCrudToBackend(crudAction, payload) {
-      if (!APPS_SCRIPT_WEB_APP_URL || !document.getElementById('crudSyncSheet').checked) return;
-      try {
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: crudAction, level: activeHierarchyLevel, token: API_TOKEN || undefined, ...payload })
-        });
-        const data = await res.json();
-        if (!data || !data.ok) showToast((data && data.message) || 'Sinkronisasi Sheet gagal.');
-      } catch (_) {
-        showToast('Perubahan tersimpan lokal (cek koneksi GAS).');
-      }
-    }
-
-    async function deleteTujuan(kode) {
-      const key = String(kode);
-      const idx = tujuanData.findIndex(d => String(d.Kode) === key);
-      if (idx === -1) return;
-      const removed = tujuanData[idx];
-      tujuanData.splice(idx, 1);
-      delete evalHashes[key]; delete simOverrides[key]; saveEvalHashes(evalHashes);
-      await persistCrudToBackend('delete_tujuan', { kode: removed.Kode });
-      targetPos = Math.max(0, Math.min(targetPos, tujuanData.length - 1));
-      currentPos = targetPos;
-      renderStage(true); renderCrudTable();
-      showToast(`Tujuan #${key} dihapus.`);
-    }
-
-    crudForm.addEventListener('submit', async e => {
-      e.preventDefault();
-      const originalKode = document.getElementById('crudOriginalKode').value.trim();
-      const kode = Number(document.getElementById('crudKode').value);
-      const kodeMisi = document.getElementById('crudKodeMisi').value;
-      const misi = document.getElementById('crudMisi').value.trim() || `Misi ke-${kodeMisi}`;
-      const statusAI = normalizeStatus(document.getElementById('crudStatus').value);
-      const image = document.getElementById('crudImage').value.trim() || `${kode}. Image.jpeg`;
-      const tujuan = document.getElementById('crudTujuan').value.trim();
-      const indikator = document.getElementById('crudIndikator').value.trim();
-      const alasan = document.getElementById('crudAlasan').value.trim() || 'Belum dievaluasi AI.';
-      const rawSkor = document.getElementById('crudSkor').value;
-      const skor = rawSkor === '' ? null : Math.max(0, Math.min(1, Number(rawSkor)));
-
-      const isEdit = Boolean(originalKode);
-      if (!isEdit && tujuanData.some(d => Number(d.Kode) === kode)) return showToast(`Kode Tujuan #${kode} sudah dipakai.`);
-
-      const record = {
-        Kode: kode, Kode_Misi: kodeMisi, Misi: misi, Tujuan: tujuan, Indikator: indikator,
-        skor_kesesuaian: Number.isNaN(skor) ? null : skor, alasan_AI: alasan, Status_AI: statusAI,
-        Tgl_Analisis: new Date().toLocaleString(), Image: image, _fromBackend: true, _forceUnlock: false
-      };
-
-      if (isEdit) {
-        const idx = tujuanData.findIndex(d => String(d.Kode) === originalKode);
-        if (idx !== -1) {
-          const prev = tujuanData[idx];
-          const contentChanged = normalizeText(prev.Tujuan) !== normalizeText(tujuan) || normalizeText(prev.Indikator) !== normalizeText(indikator) || String(prev.Kode_Misi) !== String(kodeMisi);
-          if (contentChanged) {
-            delete evalHashes[originalKode]; delete evalHashes[String(kode)]; saveEvalHashes(evalHashes);
-            if (rawSkor === '') record.Status_AI = 'SIAP';
-          }
-          tujuanData[idx] = record;
-        }
-        await persistCrudToBackend('update_tujuan', { originalKode, item: record });
-        showToast(`Tujuan #${kode} diperbarui.`);
-      } else {
-        tujuanData.push(record);
-        tujuanData.sort((a, b) => Number(a.Kode) - Number(b.Kode));
-        await persistCrudToBackend('create_tujuan', { item: record });
-        showToast(`Tujuan #${kode} ditambahkan.`);
-      }
-      crudBackdrop.classList.remove('open');
-      renderStage(true);
-    });
-
-    document.getElementById('openCrudBtn').addEventListener('click', () => {
-      const list = getFilteredList();
-      const activeItem = list[Math.max(0, Math.min(list.length - 1, Math.round(targetPos)))];
-      openCrudModal(activeItem ? activeItem.Kode : null);
-    });
-    crudTabFormBtn.addEventListener('click', () => setCrudView('form'));
-    crudTabListBtn.addEventListener('click', () => setCrudView('list'));
-    document.getElementById('crudNewBtn').addEventListener('click', () => fillCrudForm(null));
-    crudDeleteBtn.addEventListener('click', () => {
-      const kode = document.getElementById('crudOriginalKode').value;
-      if (kode) { deleteTujuan(kode); crudBackdrop.classList.remove('open'); }
-    });
-    document.getElementById('crudCancelBtn').addEventListener('click', () => crudBackdrop.classList.remove('open'));
-    document.getElementById('closeCrudBtn').addEventListener('click', () => crudBackdrop.classList.remove('open'));
-    crudBackdrop.addEventListener('click', e => { if (e.target === crudBackdrop) crudBackdrop.classList.remove('open'); });
 
     document.getElementById('prevCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) - 1, getFilteredList().length));
     document.getElementById('nextCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) + 1, getFilteredList().length));
-    document.addEventListener('keydown', e => {
-      if (document.getElementById('drawerBackdrop').classList.contains('open') || crudBackdrop.classList.contains('open')) return;
-      const total = getFilteredList().length;
-      if (e.key === 'ArrowLeft') goToIndex(Math.round(targetPos) - 1, total);
-      if (e.key === 'ArrowRight') goToIndex(Math.round(targetPos) + 1, total);
-    });
+    document.addEventListener('keydown', e => { if (document.getElementById('drawerBackdrop').classList.contains('open') || editBackdrop.classList.contains('open')) return; const total = getFilteredList().length; if (e.key === 'ArrowLeft') goToIndex(Math.round(targetPos) - 1, total); if (e.key === 'ArrowRight') goToIndex(Math.round(targetPos) + 1, total); });
 
     document.getElementById('simScoreRange').addEventListener('input', e => { document.getElementById('simScoreVal').textContent = `${e.target.value}%`; });
-    document.getElementById('applySimBtn').addEventListener('click', () => {
-      if (!activeKode) return;
-      simOverrides[activeKode] = { skor: Number(document.getElementById('simScoreRange').value) / 100, alasan: document.getElementById('simReasonInput').value.trim() || 'Simulasi lokal.' };
-      document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true);
-    });
-    document.getElementById('saveScenarioBtn').addEventListener('click', async () => {
-      if (!activeKode) return;
-      const skor = Number(document.getElementById('simScoreRange').value) / 100;
-      const alasan = document.getElementById('simReasonInput').value.trim() || 'Simulasi skenario.';
-      simOverrides[activeKode] = { skor, alasan }; renderStage(true);
-      try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'save_scenario', level: activeHierarchyLevel, kode: activeKode, skor, alasan, actor: 'web-kinetic' })
-        });
-        showToast(`Skenario ${activeHierarchyLevel} #${activeKode} tersimpan.`);
-      } catch (_) { showToast('Tersimpan lokal.'); }
-      document.getElementById('drawerBackdrop').classList.remove('open');
-    });
-    document.getElementById('resetSimBtn').addEventListener('click', () => {
-      if (!activeKode) return; delete simOverrides[activeKode]; document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true);
-    });
-    document.getElementById('triggerAiDrawerBtn').addEventListener('click', () => {
-      if (!activeKode) return; const kode = activeKode; document.getElementById('drawerBackdrop').classList.remove('open'); evaluateAI(kode);
-    });
-    document.getElementById('unlockEvalBtn').addEventListener('click', () => {
-      if (!activeKode) return; delete evalHashes[activeKode]; saveEvalHashes(evalHashes);
-      const item = tujuanData.find(d => String(d.Kode) === activeKode);
-      if (item) { item._forceUnlock = true; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; }
-      document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); showToast(`Kunci evaluasi #${activeKode} dibuka.`);
-    });
+    document.getElementById('applySimBtn').addEventListener('click', () => { if (!activeKode) return; simOverrides[activeKode] = { skor: Number(document.getElementById('simScoreRange').value) / 100, alasan: document.getElementById('simReasonInput').value.trim() || 'Simulasi lokal.' }; document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); });
+    document.getElementById('saveScenarioBtn').addEventListener('click', async () => { if (!activeKode) return; const skor = Number(document.getElementById('simScoreRange').value) / 100; const alasan = document.getElementById('simReasonInput').value.trim() || 'Simulasi skenario.'; simOverrides[activeKode] = { skor, alasan }; renderStage(true); try { await fetch(APPS_SCRIPT_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'save_scenario', level: activeHierarchyLevel, kode: activeKode, skor, alasan, actor: 'web-kinetic' }) }); showToast(`Skenario ${activeHierarchyLevel} #${activeKode} tersimpan.`); } catch (_) { showToast('Tersimpan lokal.'); } document.getElementById('drawerBackdrop').classList.remove('open'); });
+    document.getElementById('resetSimBtn').addEventListener('click', () => { if (!activeKode) return; delete simOverrides[activeKode]; document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); });
+    document.getElementById('triggerAiDrawerBtn').addEventListener('click', () => { if (!activeKode) return; const kode = activeKode; document.getElementById('drawerBackdrop').classList.remove('open'); evaluateAI(kode); });
+    document.getElementById('unlockEvalBtn').addEventListener('click', () => { if (!activeKode) return; delete evalHashes[activeKode]; saveEvalHashes(evalHashes); const item = tujuanData.find(d => String(d.Kode) === activeKode); if (item) { item._forceUnlock = true; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; } document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); showToast(`Kunci evaluasi #${activeKode} dibuka.`); });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
 
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
@@ -1339,9 +962,7 @@
     searchInput.addEventListener('input', onFilterChange);
     misiFilter.addEventListener('change', onFilterChange);
     statusFilter.addEventListener('change', onFilterChange);
-    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
-      searchInput.value = ''; misiFilter.value = 'ALL'; statusFilter.value = 'ALL'; onFilterChange(); showToast('Filter direset.');
-    });
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => { searchInput.value = ''; misiFilter.value = 'ALL'; statusFilter.value = 'ALL'; onFilterChange(); showToast('Filter direset.'); });
 
     renderStage(true);
     requestAnimationFrame(animateFrame);
