@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dask — Evaluasi 6 Tujuan (1 Baris Glassmorphism & AI Bar)</title>
-  <link rel="icon" type="image/png" href="Logo.png" />
+  <link rel="icon" type="image/png" href="LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -175,6 +175,22 @@
     }
     .glass-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.14); }
 
+    .beranda-banner {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.72) 100%),
+        url("Beranda.jpg"),
+        linear-gradient(135deg, #4c1d95 0%, #1d4ed8 100%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .avatar-foto {
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
     /* Baris Tunggal (1 Baris Horizontal) */
     .single-row-track {
       display: flex;
@@ -267,8 +283,8 @@
   <header class="sticky top-4 z-40 px-4 sm:px-6">
     <nav class="glass-nav max-w-[1800px] mx-auto rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-sm">
-          <img src="Logo.png" alt="Logo" class="w-full h-full object-contain p-1" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+        <div class="w-9 h-9 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+          <img src="LOGO.png" alt="Logo" class="w-full h-full object-contain p-1" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden w-full h-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-display font-bold text-xs">D</span>
         </div>
         <div class="leading-tight">
@@ -298,6 +314,10 @@
           <span>Kuota: <strong id="quotaText">1380</strong></span>
         </div>
 
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 bg-gradient-to-br from-purple-600 to-blue-600">
+          <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='Beranda.jpg';" />
+        </div>
+
         <button id="btnThemeToggle" type="button" class="btn-secondary-glass px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer">
           <i id="iconTheme" class="fa-solid fa-moon text-purple-600"></i>
           <span id="labelTheme" class="hidden sm:inline">Obsidian Glass</span>
@@ -307,34 +327,40 @@
   </header>
 
   <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-5">
-    <!-- Header Banner -->
-    <section class="glass-panel rounded-[26px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <span class="badge-glass px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
-          <i class="fa-solid fa-sparkles text-[10px]"></i>
-          <span>1 Baris Horizontal • Sumber Gambar Kolom <code>Image</code></span>
-        </span>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-          Peta Kesesuaian <span class="text-gradient">Tujuan &amp; Misi AI</span>
-        </h1>
-        <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-          Semua kartu tampil dalam <strong>1 baris</strong> (geser horizontal bila layar sempit). Arahkan kursor ke <strong>grafik baris skor AI</strong> untuk melihat alasan.
-        </p>
-      </div>
+    <!-- Header Banner dengan Beranda.jpg & Foto.png -->
+    <section class="glass-panel rounded-[26px] overflow-hidden">
+      <div class="beranda-banner p-5 sm:p-7 flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-2xl overflow-hidden border-2 border-white/85 shadow-md shrink-0 bg-white/20 backdrop-blur-md">
+              <img src="Foto.png" alt="Adi Sadedy" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/20 backdrop-blur-md border border-white/30">
+              1 Baris Horizontal • Perencanaan Daerah
+            </span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight drop-shadow-sm">
+            Peta Kesesuaian Tujuan &amp; Misi AI
+          </h1>
+          <p class="text-xs sm:text-sm text-white/85 max-w-2xl">
+            Semua kartu tampil dalam <strong>1 baris</strong> (geser horizontal bila layar sempit). Arahkan kursor ke <strong>grafik baris skor AI</strong> untuk melihat alasan.
+          </p>
+        </div>
 
-      <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted);">
-        <button id="scrollLeftBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" title="Geser ke kiri">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button id="scrollRightBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" title="Geser ke kanan">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-        <span class="glass-subtle px-3 py-2 rounded-2xl">
-          <strong id="totalCountText" style="color: var(--text-primary);">6</strong> Tujuan
-        </span>
-        <span class="glass-subtle px-3 py-2 rounded-2xl">
-          <strong id="avgScoreText" class="text-gradient">90%</strong> Rata-rata
-        </span>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="scrollLeftBtn" type="button" class="px-3 py-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white cursor-pointer" title="Geser ke kiri">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="scrollRightBtn" type="button" class="px-3 py-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white cursor-pointer" title="Geser ke kanan">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <span class="px-3 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25">
+            <strong id="totalCountText">6</strong> Tujuan
+          </span>
+          <span class="px-3 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25">
+            <strong id="avgScoreText">90%</strong> Rata-rata
+          </span>
+        </div>
       </div>
     </section>
 
@@ -413,7 +439,7 @@
         alasan_AI: "Selaras kuat dengan misi kerukunan dan penguatan nilai sosial-budaya; indikator ketertiban umum relevan.",
         Status_AI: "SELESAI",
         Tgl_Analisis: "24/12/2026 22:13",
-        Image: "Tujuan_Images/1.Image.jpg"
+        Image: "1. Image.jpeg"
       },
       {
         Kode: 2, Kode_Misi: "2",
@@ -424,7 +450,7 @@
         alasan_AI: "Belum dievaluasi AI.",
         Status_AI: "SIAP",
         Tgl_Analisis: "-",
-        Image: "Tujuan_Images/2.Image.jpg"
+        Image: "2. Image.jpeg"
       },
       {
         Kode: 3, Kode_Misi: "3",
@@ -435,7 +461,7 @@
         alasan_AI: "Belum dievaluasi AI.",
         Status_AI: "SIAP",
         Tgl_Analisis: "-",
-        Image: "Tujuan_Images/3.Image.jpg"
+        Image: "3. Image.jpeg"
       },
       {
         Kode: 4, Kode_Misi: "4",
@@ -446,7 +472,7 @@
         alasan_AI: "Belum dievaluasi AI.",
         Status_AI: "SIAP",
         Tgl_Analisis: "-",
-        Image: "Tujuan_Images/4.Image.jpg"
+        Image: "4. Image.jpeg"
       },
       {
         Kode: 5, Kode_Misi: "5",
@@ -457,7 +483,7 @@
         alasan_AI: "Belum dievaluasi AI.",
         Status_AI: "SIAP",
         Tgl_Analisis: "-",
-        Image: "Tujuan_Images/5.Image.jpg"
+        Image: "5. Image.jpeg"
       },
       {
         Kode: 6, Kode_Misi: "5",
@@ -468,7 +494,7 @@
         alasan_AI: "Belum dievaluasi AI.",
         Status_AI: "SIAP",
         Tgl_Analisis: "-",
-        Image: "Tujuan_Images/6.Image.jpg"
+        Image: "6. Image.jpeg"
       }
     ];
 
@@ -517,10 +543,9 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    // Mendukung URL Google Drive (open?id=, file/d/, uc?), path lokal, maupun data URI
     function resolveImageUrl(raw, kode) {
       const val = String(raw || '').trim();
-      if (!val) return `Tujuan_Images/${kode}.Image.jpg`;
+      if (!val) return encodeURI(`${kode}. Image.jpeg`);
       if (val.startsWith('data:image/')) return val;
 
       const driveMatch =
@@ -529,7 +554,10 @@
       if (driveMatch && val.includes('drive.google.com')) {
         return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w800`;
       }
-      return val;
+
+      if (/^https?:\/\//i.test(val)) return val;
+      const cleanPath = val.replace(/^Tujuan_Images\//i, '');
+      return encodeURI(cleanPath);
     }
 
     function fallbackSvg(kode) {
