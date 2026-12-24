@@ -353,7 +353,7 @@
             Peta Kesesuaian Tujuan &amp; Misi AI
           </h1>
           <p class="text-xs sm:text-sm text-white/85 max-w-2xl">
-            Setiap kartu menampilkan <strong>penanda Misi ke-#</strong> dan <strong>narasi Misi</strong> tepat di atas Tujuan. Arahkan kursor ke <strong>grafik baris skor AI</strong> untuk melihat alasan.
+            Tombol <strong>Evaluasi AI</strong> otomatis nonaktif setelah selesai dinilai dan aktif kembali bila ada perubahan pada Misi, Tujuan, atau Indikator.
           </p>
         </div>
 
@@ -433,6 +433,7 @@
     const APPS_SCRIPT_WEB_APP_URL =
       "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
+    const EVAL_HASH_STORAGE_KEY = "dask_eval_hashes_v1";
 
     const INITIAL_QUOTA = { limit: 1500, used: 120, remaining: 1380 };
 
@@ -541,6 +542,52 @@
     applyTheme(localStorage.getItem('dask_glass_theme') || 'light');
     btnThemeToggle.addEventListener('click', () => applyTheme(htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
 
+    function loadEvalHashes() {
+      try {
+        return JSON.parse(localStorage.getItem(EVAL_HASH_STORAGE_KEY) || '{}') || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveEvalHashes(map) {
+      try {
+        localStorage.setItem(EVAL_HASH_STORAGE_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    let evalHashes = loadEvalHashes();
+
+    function computeContentHash(item) {
+      const payload = [
+        String(item.Kode ?? '').trim(),
+        String(item.Kode_Misi ?? '').trim(),
+        formatMisiNarasi(item.Misi, item.Kode_Misi).trim(),
+        String(item.Tujuan ?? '').trim(),
+        formatIndikatorNarasi(item.Indikator, item.Kode).trim()
+      ].join('||');
+
+      let h = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        h ^= payload.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function seedInitialHashesIfNeeded() {
+      let changed = false;
+      tujuanData.forEach(item => {
+        const key = String(item.Kode);
+        const st = normalizeStatus(item.Status_AI);
+        if (st === 'SELESAI' && !evalHashes[key]) {
+          evalHashes[key] = computeContentHash(item);
+          changed = true;
+        }
+      });
+      if (changed) saveEvalHashes(evalHashes);
+    }
+
     let tujuanData = FALLBACK_TUJUAN_DATA.map(d => ({ ...d }));
     const simOverrides = {};
     let quota = { ...INITIAL_QUOTA };
@@ -636,9 +683,34 @@
       const statusNorm = normalizeStatus(item.Status_AI);
       const misiNarasi = formatMisiNarasi(item.Misi, item.Kode_Misi);
       const indikatorNarasi = formatIndikatorNarasi(item.Indikator, item.Kode);
+      const currentHash = computeContentHash({ ...item, Misi: misiNarasi, Indikator: indikatorNarasi });
+      const savedHash = evalHashes[String(item.Kode)];
+      const hasContentChanged = Boolean(savedHash && savedHash !== currentHash);
+      const isAlreadyEvaluated = statusNorm === 'SELESAI' && !hasContentChanged;
+
       return sim
-        ? { ...item, Misi: misiNarasi, Indikator: indikatorNarasi, Status_AI: statusNorm, skor_kesesuaian: sim.skor, alasan_AI: sim.alasan, isSim: true }
-        : { ...item, Misi: misiNarasi, Indikator: indikatorNarasi, Status_AI: statusNorm, isSim: false };
+        ? {
+            ...item,
+            Misi: misiNarasi,
+            Indikator: indikatorNarasi,
+            Status_AI: statusNorm,
+            skor_kesesuaian: sim.skor,
+            alasan_AI: sim.alasan,
+            isSim: true,
+            currentHash,
+            hasContentChanged,
+            isAlreadyEvaluated
+          }
+        : {
+            ...item,
+            Misi: misiNarasi,
+            Indikator: indikatorNarasi,
+            Status_AI: statusNorm,
+            isSim: false,
+            currentHash,
+            hasContentChanged,
+            isAlreadyEvaluated
+          };
     }
 
     function barGradient(score) {
@@ -697,9 +769,21 @@
         const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : 0;
         const scoreText = hasScore ? `${pct}%` : 'N/A';
-        const disabled = sisa <= 0 || item.Status_AI === 'ANTRI';
+        const disabled = sisa <= 0 || item.Status_AI === 'ANTRI' || item.isAlreadyEvaluated;
         const imgSrc = normalizeRepoImage(item.Image, item.Kode);
         const misiLabel = item.Kode_Misi ? `Misi ke-${item.Kode_Misi}` : 'Misi -';
+
+        let evalBtnLabel = 'Evaluasi AI';
+        let evalBtnTitle = 'Jalankan evaluasi AI';
+        if (item.Status_AI === 'ANTRI') {
+          evalBtnLabel = 'Antri...';
+        } else if (item.isAlreadyEvaluated) {
+          evalBtnLabel = 'Sudah Dinilai';
+          evalBtnTitle = 'Sudah selesai dinilai; aktif kembali jika ada perubahan data';
+        } else if (item.hasContentChanged) {
+          evalBtnLabel = 'Evaluasi Ulang';
+          evalBtnTitle = 'Terdeteksi perubahan narasi — klik untuk evaluasi ulang';
+        }
 
         return `
           <article class="single-row-card glass-card spotlight-card rounded-[24px] flex flex-col">
@@ -747,7 +831,11 @@
                 </div>
               </div>
 
-              ${item.isSim ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 w-fit">Simulasi Lokal</span>` : ''}
+              <div class="flex flex-wrap gap-1.5">
+                ${item.isSim ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 w-fit">Simulasi Lokal</span>` : ''}
+                ${item.hasContentChanged ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 w-fit">Ada Perubahan</span>` : ''}
+              </div>
+
               <div class="text-[11px] leading-snug line-clamp-3 mt-auto pt-1.5 border-t border-purple-500/10" style="color: var(--text-muted);" title="${item.Indikator}">
                 <strong style="color: var(--text-secondary);">Indikator:</strong> ${item.Indikator}
               </div>
@@ -757,8 +845,8 @@
               <button type="button" onclick="openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2 rounded-xl text-xs font-semibold cursor-pointer">
                 Simulasi
               </button>
-              <button type="button" onclick="evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
-                ${item.Status_AI === 'ANTRI' ? 'Antri...' : 'Evaluasi AI'}
+              <button type="button" title="${evalBtnTitle}" onclick="evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+                ${evalBtnLabel}
               </button>
             </div>
           </article>
@@ -821,9 +909,16 @@
           const finalImg = rawImg || (prev && prev.Image) || `${item.Kode}. Image.jpeg`;
           const misi = formatMisiNarasi(item.Misi, item.Kode_Misi);
           const indikator = formatIndikatorNarasi(item.Indikator, item.Kode);
-          return { ...item, Image: finalImg, Misi: misi, Indikator: indikator };
+          const mapped = { ...item, Image: finalImg, Misi: misi, Indikator: indikator };
+
+          const key = String(item.Kode);
+          if (normalizeStatus(mapped.Status_AI) === 'SELESAI' && !evalHashes[key]) {
+            evalHashes[key] = computeContentHash(mapped);
+          }
+          return mapped;
         });
 
+        saveEvalHashes(evalHashes);
         if (data.quota) quota = data.quota;
         syncStatusText.textContent = 'Terhubung • Google Sheets';
         renderCards();
@@ -851,7 +946,31 @@
       document.getElementById('drawerBackdrop').classList.add('open');
     }
 
+    function syncDrawerAiButtonState(kode) {
+      const btn = document.getElementById('triggerAiDrawerBtn');
+      const base = tujuanData.find(d => String(d.Kode) === String(kode));
+      if (!base) return;
+      const eff = getEffectiveItem(base);
+      const sisa = typeof quota.remaining === 'number'
+        ? Math.max(0, quota.remaining)
+        : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
+      const disabled = sisa <= 0 || eff.Status_AI === 'ANTRI' || eff.isAlreadyEvaluated;
+      btn.disabled = disabled;
+      btn.classList.toggle('opacity-45', disabled);
+      btn.classList.toggle('cursor-not-allowed', disabled);
+      btn.textContent = eff.isAlreadyEvaluated ? 'Sudah Dinilai' : (eff.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI');
+    }
+
     async function evaluateAI(kode) {
+      const item = tujuanData.find(d => String(d.Kode) === String(kode));
+      if (!item) return;
+
+      const eff = getEffectiveItem(item);
+      if (eff.isAlreadyEvaluated) {
+        showToast(`Tujuan #${item.Kode} sudah dinilai dan belum ada perubahan.`);
+        return;
+      }
+
       const sisa = typeof quota.remaining === 'number'
         ? Math.max(0, quota.remaining)
         : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
@@ -860,9 +979,6 @@
         showToast('Kuota harian AI habis. Tunggu reset 00:00 PT.');
         return;
       }
-
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
 
       item.Status_AI = 'ANTRI';
       renderCards();
@@ -884,6 +1000,11 @@
           if (data.alasan_AI) item.alasan_AI = data.alasan_AI;
           item.Status_AI = normalizeStatus(data.Status_AI || 'SELESAI');
           item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleString();
+          delete simOverrides[String(item.Kode)];
+          if (item.Status_AI === 'SELESAI') {
+            evalHashes[String(item.Kode)] = computeContentHash(item);
+            saveEvalHashes(evalHashes);
+          }
           if (data.quota) quota = data.quota;
           showToast(`Evaluasi Tujuan #${item.Kode} selesai.`);
         } else {
@@ -969,11 +1090,18 @@
       document.getElementById('drawerBackdrop').classList.remove('open');
     });
 
+    const origOpenDrawer = openDrawer;
+    openDrawer = function(kode) {
+      origOpenDrawer(kode);
+      syncDrawerAiButtonState(kode);
+    };
+
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
     searchInput.addEventListener('input', renderCards);
     misiFilter.addEventListener('change', renderCards);
     statusFilter.addEventListener('change', renderCards);
 
+    seedInitialHashesIfNeeded();
     renderCards();
     syncFromBackend(true);
   </script>
