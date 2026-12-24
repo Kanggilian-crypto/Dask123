@@ -146,7 +146,6 @@
 
     .avatar-foto { object-fit: cover; object-position: center 15%; }
 
-    /* === PENANDA TAB AKTIF === */
     .tab-pill {
       position: relative;
       display: inline-flex;
@@ -175,7 +174,6 @@
       background: linear-gradient(90deg, #7e22ce, #2563eb);
     }
 
-    /* === SPOTLIGHT CAROUSEL DENGAN ANIMASI 3D SPRING === */
     .stage-wrap {
       position: relative;
       width: 100%;
@@ -425,7 +423,6 @@
   </header>
 
   <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10">
-    <!-- STAGE 1 CARD BESAR DI TENGAH + KIRI/KANAN KECIL (TANPA CARD BERANDA) -->
     <section class="glass-panel rounded-[28px] px-2 sm:px-6 pt-3 pb-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-3 pb-2">
         <div class="flex items-center gap-2">
@@ -457,7 +454,6 @@
         </button>
       </div>
 
-      <!-- INDIKATOR JUMLAH CARD & CARD AKTIF -->
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-3 pt-2.5 border-t border-purple-500/15">
         <div id="cardCounterText" class="text-xs font-semibold" style="color: var(--text-secondary);">
           Card 1 dari 6 • Aktif: # Tujuan 1
@@ -533,12 +529,12 @@
     const INITIAL_QUOTA = { limit: 1500, used: 0, remaining: 1500 };
 
     const FALLBACK_TUJUAN_DATA = [
-      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", Indikator: "Indeks Ketentraman dan Ketertiban Umum", skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "Tujuan_Images/1. Image.jpeg" },
-      { Kode: 2, Kode_Misi: "2", Misi: "Misi ke-2", Tujuan: "Meningkatkan Aksesibilitas Serta Kualitas Pendidikan Dan Kesehatan", Indikator: "IPM, Indeks Kualitas Keluarga, IPG, Literasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/2. Image.jpeg" },
-      { Kode: 3, Kode_Misi: "3", Misi: "Misi ke-3", Tujuan: "Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif Dan Kolaboratif", Indikator: "Indeks Reformasi Birokrasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/3. Image.jpeg" },
-      { Kode: 4, Kode_Misi: "4", Misi: "Misi ke-4", Tujuan: "Meningkatkan Kualitas Infrastruktur Dasar Dan Konektivitas", Indikator: "Indeks Konektivitas & Jalan Mantap", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/4.Image.123101.jpg" },
-      { Kode: 5, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Meningkatkan Kesejahteraan Masyarakat Melalui Produktivitas Sektor Unggulan Daerah", Indikator: "Laju Pertumbuhan Ekonomi & PDRB", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/5.Image.123336.jpg" },
-      { Kode: 6, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Resiliensi Terhadap Bencana Dan Perubahan Iklim Serta Meningkatkan Kualitas Lingkungan Hidup", Indikator: "IKLH & Indeks Risiko Bencana", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "Tujuan_Images/6.Image.123559.jpg" }
+      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", Indikator: "Indeks Ketentraman dan Ketertiban Umum", skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "1. Image.jpeg" },
+      { Kode: 2, Kode_Misi: "2", Misi: "Misi ke-2", Tujuan: "Meningkatkan Aksesibilitas Serta Kualitas Pendidikan Dan Kesehatan", Indikator: "IPM, Indeks Kualitas Keluarga, IPG, Literasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "2. Image.jpeg" },
+      { Kode: 3, Kode_Misi: "3", Misi: "Misi ke-3", Tujuan: "Mewujudkan Tata Kelola Pemerintahan Yang Bersih, Inovatif Dan Kolaboratif", Indikator: "Indeks Reformasi Birokrasi", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "3. Image.jpeg" },
+      { Kode: 4, Kode_Misi: "4", Misi: "Misi ke-4", Tujuan: "Meningkatkan Kualitas Infrastruktur Dasar Dan Konektivitas", Indikator: "Indeks Konektivitas & Jalan Mantap", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "4. Image.jpeg" },
+      { Kode: 5, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Meningkatkan Kesejahteraan Masyarakat Melalui Produktivitas Sektor Unggulan Daerah", Indikator: "Laju Pertumbuhan Ekonomi & PDRB", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "5. Image.jpeg" },
+      { Kode: 6, Kode_Misi: "5", Misi: "Misi ke-5", Tujuan: "Resiliensi Terhadap Bencana Dan Perubahan Iklim Serta Meningkatkan Kualitas Lingkungan Hidup", Indikator: "IKLH & Indeks Risiko Bencana", skor_kesesuaian: null, alasan_AI: "Belum dievaluasi AI.", Status_AI: "SIAP", Tgl_Analisis: "-", Image: "6. Image.jpeg" }
     ];
 
     const htmlEl = document.documentElement;
@@ -610,10 +606,18 @@
     }
 
     function normalizeRepoImage(raw, kode) {
+      const fallbackFile = `${kode}. Image.jpeg`;
       const val = String(raw || '').trim();
-      if (!val) return encodeURI(`Tujuan_Images/${kode}. Image.jpeg`);
+      if (!val) return encodeURI(fallbackFile);
       if (val.startsWith('data:image/') || /^https?:\/\//i.test(val)) return val;
-      return encodeURI(val.replace(/^\.\//, ''));
+
+      // File gambar berada di root repo (bukan subfolder Tujuan_Images/)
+      const baseName = val
+        .replace(/^\.\//, '')
+        .replace(/^Tujuan_Images\//i, '')
+        .replace(/^(\d+)\.Image\.\d+(\.[a-zA-Z0-9]+)$/i, '$1. Image$2');
+
+      return encodeURI(baseName || fallbackFile);
     }
 
     function handleImgError(img) {
@@ -621,7 +625,12 @@
       const tried = Number(img.dataset.tried || '0');
       if (tried === 0) {
         img.dataset.tried = '1';
-        img.src = encodeURI(`Tujuan_Images/${kode}. Image.jpeg`);
+        img.src = encodeURI(`${kode}. Image.jpeg`);
+        return;
+      }
+      if (tried === 1) {
+        img.dataset.tried = '2';
+        img.src = encodeURI(`${kode}.Image.jpeg`);
         return;
       }
       const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240"><rect width="100%" height="100%" fill="#7e22ce" fill-opacity="0.16"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="20" font-weight="600">Tujuan ${kode}</text></svg>`);
@@ -833,7 +842,7 @@
             ? null : Number(String(item.skor_kesesuaian).replace(',', '.'));
           const mapped = {
             ...item,
-            Image: String(item.Image || '').trim() || (prev && prev.Image) || `Tujuan_Images/${item.Kode}. Image.jpeg`,
+            Image: String(item.Image || '').trim() || (prev && prev.Image) || `${item.Kode}. Image.jpeg`,
             skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
             _fromBackend: true
           };
