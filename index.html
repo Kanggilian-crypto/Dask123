@@ -39,7 +39,7 @@
       --glass-bg-subtle: rgba(255, 255, 255, 0.52);
       --glass-border: rgba(255, 255, 255, 0.92);
       --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow-active: 0 36px 90px rgba(76, 29, 206, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --glass-shadow-active: 0 36px 90px rgba(76, 29, 149, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.98);
       --input-bg: rgba(255, 255, 255, 0.82);
       --input-border: rgba(196, 181, 253, 0.75);
       --bar-track: rgba(126, 34, 206, 0.12);
@@ -165,7 +165,6 @@
       box-shadow: 0 8px 22px rgba(126, 34, 206, 0.28);
     }
 
-    /* === DROPDOWN LEVEL PERENCANAAN (GLOBAL HEADER) === */
     .dd-trigger {
       display: inline-flex;
       align-items: center;
@@ -178,131 +177,57 @@
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .dd-trigger:hover {
-      border-color: var(--accent-primary);
-      box-shadow: 0 6px 18px rgba(126, 34, 206, 0.16);
-    }
+    .dd-trigger:hover { border-color: var(--accent-primary); box-shadow: 0 6px 18px rgba(126, 34, 206, 0.16); }
     .dd-icon-ring {
-      width: 28px;
-      height: 28px;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(126, 34, 206, 0.22);
-      color: #7e22ce;
-      font-size: 12px;
-      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(126, 34, 206, 0.22);
+      color: #7e22ce; font-size: 12px; flex-shrink: 0;
     }
     [data-theme="dark"] .dd-icon-ring {
-      background: rgba(30, 27, 56, 0.85);
-      color: #c084fc;
-      border-color: rgba(192, 132, 252, 0.35);
+      background: rgba(30, 27, 56, 0.85); color: #c084fc; border-color: rgba(192, 132, 252, 0.35);
     }
     .dd-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      min-width: 238px;
-      padding: 6px;
-      border-radius: 20px;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow-active);
-      opacity: 0;
-      transform: translateY(-6px) scale(0.98);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 70;
+      position: absolute; top: calc(100% + 8px); left: 0; min-width: 238px; padding: 6px;
+      border-radius: 20px; background: var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-active); opacity: 0; transform: translateY(-6px) scale(0.98);
+      pointer-events: none; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); z-index: 70;
     }
-    .dd-menu.open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
+    .dd-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
     .dd-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-      text-align: left;
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 14px; font-size: 12px; font-weight: 500;
+      color: var(--text-secondary); cursor: pointer; transition: background 0.18s ease, color 0.18s ease; text-align: left;
     }
     .dd-item:hover { background: var(--accent-soft); color: var(--text-primary); }
-    .dd-item.is-selected {
-      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
-      color: #ffffff;
-      font-weight: 600;
-    }
+    .dd-item.is-selected { background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #ffffff; font-weight: 600; }
 
-    /* === PANEL JUDUL LOKAL (TUJUAN) === */
     .local-header-bar {
-      position: relative;
-      z-index: 30;
+      position: relative; z-index: 30;
       background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong);
-      backdrop-filter: blur(24px) saturate(170%);
-      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%);
       border: 1px solid var(--glass-border);
       box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    /* === KINETIC STAGE (DOM PERSISTENT + CRITICALLY DAMPED LERP) === */
     .stage-wrap {
-      position: relative;
-      width: 100%;
-      height: 555px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      perspective: 1800px;
-      user-select: none;
-      touch-action: pan-y;
-      cursor: grab;
+      position: relative; width: 100%; height: 555px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab;
     }
     .stage-wrap.is-dragging { cursor: grabbing; }
-
     .stage-card {
-      position: absolute;
-      width: min(568px, 88vw);
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: var(--glass-shadow);
-      transform-style: preserve-3d;
-      will-change: transform, opacity, filter;
+      position: absolute; width: min(568px, 88vw); background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border); border-radius: 28px; overflow: hidden;
+      box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter;
       transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .stage-card.is-center {
-      border-color: var(--accent-primary);
-      box-shadow: var(--glass-shadow-active);
-    }
+    .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
 
     .stage-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 50;
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 50;
+      width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .stage-nav-btn.prev { left: 10px; }
     .stage-nav-btn.next { right: 10px; }
@@ -312,69 +237,41 @@
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
     .indicator-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-subtle);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px;
+      font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle);
+      color: var(--text-secondary); cursor: pointer; transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .indicator-pill.active {
-      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
-      color: #fff;
-      border-color: transparent;
-      transform: translateY(-2px) scale(1.05);
-      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28);
+      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%); color: #fff; border-color: transparent;
+      transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28);
     }
 
     .ai-tooltip {
-      display: none;
-      position: fixed;
-      z-index: 95;
-      width: min(340px, calc(100vw - 24px));
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(20px) saturate(165%);
-      -webkit-backdrop-filter: blur(20px) saturate(165%);
-      border: 1px solid var(--accent-primary);
-      border-radius: 18px;
-      padding: 12px 14px;
-      box-shadow: var(--glass-shadow-active);
-      pointer-events: none;
-      font-size: 12px;
-      line-height: 1.45;
+      display: none; position: fixed; z-index: 95; width: min(340px, calc(100vw - 24px));
+      background: var(--glass-bg-strong); backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%); border: 1px solid var(--accent-primary);
+      border-radius: 18px; padding: 12px 14px; box-shadow: var(--glass-shadow-active);
+      pointer-events: none; font-size: 12px; line-height: 1.45;
     }
     .ai-tooltip.show { display: block; }
 
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: none;
-      justify-content: flex-end;
-      background: rgba(15, 15, 26, 0.45);
-      backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 80; display: none; justify-content: flex-end;
+      background: rgba(15, 15, 26, 0.45); backdrop-filter: blur(8px);
     }
     .drawer-backdrop.open { display: flex; }
 
+    .crud-backdrop {
+      position: fixed; inset: 0; z-index: 88; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(10, 12, 24, 0.55); backdrop-filter: blur(10px);
+    }
+    .crud-backdrop.open { display: flex; }
+    .crud-modal { width: min(760px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 28px; padding: 24px; }
+
     .toast-glass {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 100;
-      max-width: 360px;
-      padding: 11px 15px;
-      border-radius: 16px;
-      font-size: 12px;
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      position: fixed; bottom: 20px; right: 20px; z-index: 100; max-width: 360px; padding: 11px 15px;
+      border-radius: 16px; font-size: 12px; opacity: 0; transform: translateY(12px);
+      pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .toast-glass.show { opacity: 1; transform: translateY(0); }
   </style>
@@ -399,12 +296,9 @@
           <span id="syncStatusText" class="text-[11px] block" style="color: var(--text-muted);">Mode Demo • Siap Sync</span>
         </div>
 
-        <!-- Dropdown Level Perencanaan di Panel Global -->
         <div class="relative ml-1 pl-3 border-l border-purple-500/15" id="hierarchyDropdownWrap">
           <button id="hierarchyDdBtn" type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="listbox">
-            <span class="dd-icon-ring">
-              <i id="hierarchyIcon" class="fa-solid fa-bullseye"></i>
-            </span>
+            <span class="dd-icon-ring"><i id="hierarchyIcon" class="fa-solid fa-bullseye"></i></span>
             <span class="leading-tight text-left">
               <span class="block text-[9px] font-semibold uppercase tracking-[0.08em]" style="color: var(--text-muted);">Level Perencanaan</span>
               <span id="hierarchyLabel" class="font-display text-xs font-bold block">Tujuan</span>
@@ -423,34 +317,13 @@
           </select>
 
           <div id="hierarchyMenu" class="dd-menu" role="listbox" aria-label="Menu Level Perencanaan">
-            <button type="button" class="dd-item is-selected" data-value="Tujuan" data-icon="fa-bullseye">
-              <span><i class="fa-solid fa-bullseye mr-2 w-4 text-center"></i>Tujuan</span>
-              <span class="text-[10px] opacity-75">L1</span>
-            </button>
-            <button type="button" class="dd-item" data-value="Sasaran" data-icon="fa-crosshairs">
-              <span><i class="fa-solid fa-crosshairs mr-2 w-4 text-center"></i>Sasaran</span>
-              <span class="text-[10px] opacity-75">L2</span>
-            </button>
-            <button type="button" class="dd-item" data-value="Urusan" data-icon="fa-landmark">
-              <span><i class="fa-solid fa-landmark mr-2 w-4 text-center"></i>Urusan</span>
-              <span class="text-[10px] opacity-75">L3</span>
-            </button>
-            <button type="button" class="dd-item" data-value="Bidang Urusan" data-icon="fa-sitemap">
-              <span><i class="fa-solid fa-sitemap mr-2 w-4 text-center"></i>Bidang Urusan</span>
-              <span class="text-[10px] opacity-75">L4</span>
-            </button>
-            <button type="button" class="dd-item" data-value="Program" data-icon="fa-cubes">
-              <span><i class="fa-solid fa-cubes mr-2 w-4 text-center"></i>Program</span>
-              <span class="text-[10px] opacity-75">L5</span>
-            </button>
-            <button type="button" class="dd-item" data-value="Kegiatan" data-icon="fa-list-check">
-              <span><i class="fa-solid fa-list-check mr-2 w-4 text-center"></i>Kegiatan</span>
-              <span class="text-[10px] opacity-75">L6</span>
-            </button>
-            <button type="button" class="dd-item" data-value="Sub Kegiatan" data-icon="fa-diagram-project">
-              <span><i class="fa-solid fa-diagram-project mr-2 w-4 text-center"></i>Sub Kegiatan</span>
-              <span class="text-[10px] opacity-75">L7</span>
-            </button>
+            <button type="button" class="dd-item is-selected" data-value="Tujuan" data-icon="fa-bullseye"><span><i class="fa-solid fa-bullseye mr-2 w-4 text-center"></i>Tujuan</span><span class="text-[10px] opacity-75">L1</span></button>
+            <button type="button" class="dd-item" data-value="Sasaran" data-icon="fa-crosshairs"><span><i class="fa-solid fa-crosshairs mr-2 w-4 text-center"></i>Sasaran</span><span class="text-[10px] opacity-75">L2</span></button>
+            <button type="button" class="dd-item" data-value="Urusan" data-icon="fa-landmark"><span><i class="fa-solid fa-landmark mr-2 w-4 text-center"></i>Urusan</span><span class="text-[10px] opacity-75">L3</span></button>
+            <button type="button" class="dd-item" data-value="Bidang Urusan" data-icon="fa-sitemap"><span><i class="fa-solid fa-sitemap mr-2 w-4 text-center"></i>Bidang Urusan</span><span class="text-[10px] opacity-75">L4</span></button>
+            <button type="button" class="dd-item" data-value="Program" data-icon="fa-cubes"><span><i class="fa-solid fa-cubes mr-2 w-4 text-center"></i>Program</span><span class="text-[10px] opacity-75">L5</span></button>
+            <button type="button" class="dd-item" data-value="Kegiatan" data-icon="fa-list-check"><span><i class="fa-solid fa-list-check mr-2 w-4 text-center"></i>Kegiatan</span><span class="text-[10px] opacity-75">L6</span></button>
+            <button type="button" class="dd-item" data-value="Sub Kegiatan" data-icon="fa-diagram-project"><span><i class="fa-solid fa-diagram-project mr-2 w-4 text-center"></i>Sub Kegiatan</span><span class="text-[10px] opacity-75">L7</span></button>
           </div>
         </div>
       </div>
@@ -479,7 +352,7 @@
   </header>
 
   <main class="max-w-[1800px] mx-auto px-4 sm:px-6 pt-3 pb-10 flex flex-col gap-3">
-    <!-- PANEL JUDUL LOKAL (TAB TUJUAN + SEMUA INDIKATOR & FILTER) -->
+    <!-- PANEL JUDUL LOKAL (TAB TUJUAN + INDIKATOR + FILTER + CRUD) -->
     <section class="local-header-bar rounded-[24px] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3">
         <span class="tab-pill is-active py-1.5 px-3.5 text-[11px]">
@@ -522,6 +395,11 @@
 
         <button id="clearFiltersBtn" type="button" class="btn-secondary-glass px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="Reset pencarian & filter">
           <i class="fa-solid fa-filter-circle-xmark"></i>
+        </button>
+
+        <button id="openCrudBtn" type="button" class="btn-primary-glass px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Kelola / CRUD Data Tujuan">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Kelola Data</span>
         </button>
 
         <div class="h-5 w-px bg-purple-500/20 hidden sm:block mx-0.5"></div>
@@ -575,6 +453,7 @@
     <div id="tooltipBody" style="color: var(--text-primary);"></div>
   </div>
 
+  <!-- DRAWER SIMULASI -->
   <aside id="drawerBackdrop" class="drawer-backdrop">
     <div class="glass-panel w-full max-w-md h-full p-6 overflow-y-auto flex flex-col gap-4 rounded-l-[28px]">
       <div class="flex items-center justify-between pb-3 border-b border-purple-500/15">
@@ -583,9 +462,7 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
       <p id="drawerMeta" class="text-xs" style="color: var(--text-secondary);"></p>
-
       <div>
         <div class="flex justify-between text-xs font-medium mb-1.5">
           <label for="simScoreRange" style="color: var(--text-secondary);">Simulasi Skor (Lokal)</label>
@@ -593,33 +470,154 @@
         </div>
         <input id="simScoreRange" type="range" min="0" max="100" step="1" class="w-full accent-purple-600" />
       </div>
-
       <div>
         <label for="simReasonInput" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
           Catatan / Perkiraan Alasan (tidak menimpa data resmi)
         </label>
         <textarea id="simReasonInput" rows="4" class="glass-input w-full rounded-2xl p-3 text-xs"></textarea>
       </div>
-
       <div class="flex flex-wrap gap-2 pt-2">
-        <button id="applySimBtn" type="button" class="btn-primary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
-          Terapkan Lokal
-        </button>
-        <button id="saveScenarioBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
-          Simpan ke Sheet
-        </button>
-        <button id="resetSimBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
-          Reset
-        </button>
-        <button id="triggerAiDrawerBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
-          Evaluasi AI
-        </button>
-        <button id="unlockEvalBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
-          Buka Kunci Evaluasi
-        </button>
+        <button id="applySimBtn" type="button" class="btn-primary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Terapkan Lokal</button>
+        <button id="saveScenarioBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Simpan ke Sheet</button>
+        <button id="resetSimBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Reset</button>
+        <button id="triggerAiDrawerBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Evaluasi AI</button>
+        <button id="unlockEvalBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Buka Kunci Evaluasi</button>
       </div>
     </div>
   </aside>
+
+  <!-- MODAL CRUD DATA TUJUAN -->
+  <div id="crudBackdrop" class="crud-backdrop" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+    <div class="glass-panel crud-modal flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-purple-500/15">
+        <div>
+          <span class="badge-glass px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">
+            CRUD • <span id="crudLevelBadge">Tujuan</span>
+          </span>
+          <h2 id="crudModalTitle" class="font-display text-xl font-bold mt-1">Manajemen Data Tujuan</h2>
+          <p class="text-xs" style="color: var(--text-muted);">
+            Tambah, edit, atau hapus data. Perubahan teks/indikator otomatis membuka kunci evaluasi ulang AI.
+          </p>
+        </div>
+        <button id="closeCrudBtn" type="button" class="btn-secondary-glass w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="crudTabFormBtn" type="button" class="tab-pill is-active py-1.5 px-3.5 text-xs cursor-pointer">
+            <i class="fa-solid fa-plus-minus"></i>
+            <span id="crudFormModeLabel">Form Tambah / Edit</span>
+          </button>
+          <button id="crudTabListBtn" type="button" class="btn-secondary-glass py-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer">
+            <i class="fa-solid fa-table-list mr-1"></i>Daftar Data (<span id="crudDataCount">0</span>)
+          </button>
+        </div>
+        <button id="crudNewBtn" type="button" class="btn-secondary-glass py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer">
+          <i class="fa-solid fa-file-circle-plus mr-1"></i>Data Baru
+        </button>
+      </div>
+
+      <form id="crudForm" class="flex flex-col gap-3.5">
+        <input id="crudOriginalKode" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="crudKode" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Kode Tujuan *</label>
+            <input id="crudKode" type="number" min="1" required placeholder="cth: 7" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="crudKodeMisi" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Kode Misi *</label>
+            <select id="crudKodeMisi" class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+              <option value="1">1 — Misi ke-1</option>
+              <option value="2">2 — Misi ke-2</option>
+              <option value="3">3 — Misi ke-3</option>
+              <option value="4">4 — Misi ke-4</option>
+              <option value="5">5 — Misi ke-5</option>
+            </select>
+          </div>
+          <div>
+            <label for="crudStatus" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Status AI</label>
+            <select id="crudStatus" class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+              <option value="SIAP">SIAP</option>
+              <option value="SELESAI">SELESAI</option>
+              <option value="ANTRI">ANTRI</option>
+              <option value="GAGAL">GAGAL</option>
+              <option value="KUOTA_HABIS">KUOTA_HABIS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="crudMisi" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Label Misi *</label>
+            <input id="crudMisi" type="text" required placeholder="Misi ke-1" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="crudImage" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Nama File Gambar (Root Repo)</label>
+            <input id="crudImage" type="text" placeholder="1. Image.jpeg" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label for="crudTujuan" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Rumusan Tujuan *</label>
+          <textarea id="crudTujuan" rows="3" required placeholder="Masukkan rumusan tujuan RPJMD/RKPD..." class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
+        </div>
+
+        <div>
+          <label for="crudIndikator" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Indikator Kinerja *</label>
+          <textarea id="crudIndikator" rows="2" required placeholder="Masukkan indikator utama..." class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="crudSkor" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Skor Kesesuaian (0.00 – 1.00)</label>
+            <input id="crudSkor" type="number" min="0" max="1" step="0.01" placeholder="0.85" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div class="flex items-end">
+            <label class="inline-flex items-center gap-2 text-xs cursor-pointer py-2">
+              <input id="crudSyncSheet" type="checkbox" checked class="accent-purple-600 rounded" />
+              <span>Kirim perubahan ke Google Sheets</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="crudAlasan" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Catatan / Alasan AI</label>
+          <textarea id="crudAlasan" rows="2" placeholder="Opsional..." class="glass-input w-full rounded-xl p-3 text-xs"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-purple-500/15">
+          <button id="crudDeleteBtn" type="button" class="hidden px-4 py-2.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 cursor-pointer">
+            <i class="fa-solid fa-trash mr-1"></i>Hapus Data
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="crudCancelBtn" type="button" class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Batal</button>
+            <button id="crudSubmitBtn" type="submit" class="btn-primary-glass px-5 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan Tujuan
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div id="crudListView" class="hidden flex flex-col gap-2.5">
+        <div class="overflow-x-auto rounded-2xl border border-purple-500/15">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="glass-subtle">
+                <th class="p-2.5 font-semibold">Kode</th>
+                <th class="p-2.5 font-semibold">Misi</th>
+                <th class="p-2.5 font-semibold">Tujuan</th>
+                <th class="p-2.5 font-semibold">Status</th>
+                <th class="p-2.5 font-semibold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="crudTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast-glass glass-nav"></div>
 
@@ -672,15 +670,9 @@
     let activeKode = null;
     let activeHierarchyLevel = 'Tujuan';
 
-    let currentPos = 0;
-    let targetPos = 0;
-    let velocity = 0;
-    let dragBasePos = 0;
-    let isDragging = false;
-    let dragStartX = 0;
-    let dragMoved = false;
-    let tiltX = 0, tiltY = 0;
-    let targetTiltX = 0, targetTiltY = 0;
+    let currentPos = 0, targetPos = 0, velocity = 0, dragBasePos = 0;
+    let isDragging = false, dragStartX = 0, dragMoved = false;
+    let tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
     let renderedSignature = '';
 
     const stageWrapEl = document.getElementById('stageWrap');
@@ -710,7 +702,6 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    /* === DROPDOWN LEVEL PERENCANAAN (GLOBAL) === */
     const hierarchyDdBtn = document.getElementById('hierarchyDdBtn');
     const hierarchyMenu = document.getElementById('hierarchyMenu');
     const hierarchySelect = document.getElementById('hierarchySelect');
@@ -748,7 +739,6 @@
       hierarchyMenu.classList.toggle('open', open);
       hierarchyDdBtn.setAttribute('aria-expanded', String(open));
     });
-
     hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => {
       btn.addEventListener('click', () => {
         setHierarchyLevel(btn.dataset.value, btn.dataset.icon, true);
@@ -756,7 +746,6 @@
         hierarchyDdBtn.setAttribute('aria-expanded', 'false');
       });
     });
-
     document.addEventListener('click', e => {
       if (!e.target.closest('#hierarchyDropdownWrap')) {
         hierarchyMenu.classList.remove('open');
@@ -908,45 +897,33 @@
                 <i class="fa-solid fa-flag mr-1"></i>Misi ke-${item.Kode_Misi || '-'}
               </span>
             </div>
-
             <div class="p-5 flex flex-col gap-3">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="font-display font-bold text-lg"># Tujuan ${item.Kode}</h2>
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusClasses(item.Status_AI)}">${item.Status_AI}</span>
               </div>
-
               <div class="misi-box rounded-xl px-3 py-2">
                 <div class="text-[10px] font-semibold uppercase tracking-wide" style="color: var(--accent-primary);">Misi ke-${item.Kode_Misi || '-'}</div>
                 <p class="text-xs leading-snug line-clamp-2">${item.Misi}</p>
               </div>
-
               <p class="text-sm leading-relaxed line-clamp-3" style="color: var(--text-secondary);">${item.Tujuan}</p>
-
               <div class="score-bar-trigger glass-subtle rounded-2xl p-3 cursor-help" data-kode="${item.Kode}">
                 <div class="flex items-center justify-between text-xs mb-1.5">
                   <span style="color: var(--text-muted);">Skor AI (Bar)</span>
                   <strong class="font-display text-sm">${scoreText}</strong>
                 </div>
-                <div class="bar-track">
-                  <div class="bar-fill" style="width:${pct}%;background:${barGradient(hasScore ? item.skor_kesesuaian : null)}"></div>
-                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barGradient(hasScore ? item.skor_kesesuaian : null)}"></div></div>
                 <div class="flex justify-between text-[11px] mt-1.5" style="color: var(--text-muted);">
                   <span>${item.Tgl_Analisis || '-'}</span>
                   <span><i class="fa-regular fa-comment-dots mr-1"></i>Hover alasan AI</span>
                 </div>
               </div>
-
               <div class="text-xs leading-snug line-clamp-2 pt-1 border-t border-purple-500/10" style="color: var(--text-muted);">
                 <strong style="color: var(--text-secondary);">Indikator:</strong> ${item.Indikator}
               </div>
-
               <div class="flex items-center gap-2.5 pt-1">
-                <button type="button" onclick="event.stopPropagation(); openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
-                  Simulasi
-                </button>
-                <button type="button" onclick="event.stopPropagation(); evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap">
-                  ${evalBtnLabel}
-                </button>
+                <button type="button" onclick="event.stopPropagation(); openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Simulasi</button>
+                <button type="button" onclick="event.stopPropagation(); evaluateAI('${item.Kode}')" ${disabled ? 'disabled' : ''} class="btn-primary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap">${evalBtnLabel}</button>
               </div>
             </div>
           </article>
@@ -964,10 +941,8 @@
         card.addEventListener('mousemove', e => {
           if (!card.classList.contains('is-center')) return;
           const r = card.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width - 0.5;
-          const ny = (e.clientY - r.top) / r.height - 0.5;
-          targetTiltY = nx * 2.5;
-          targetTiltX = -ny * 2.2;
+          targetTiltY = ((e.clientX - r.left) / r.width - 0.5) * 2.5;
+          targetTiltX = -((e.clientY - r.top) / r.height - 0.5) * 2.2;
         });
         card.addEventListener('mouseleave', () => { targetTiltX = 0; targetTiltY = 0; });
 
@@ -1013,14 +988,10 @@
         cards.forEach((card, idx) => {
           const offset = idx - currentPos;
           const absOff = Math.abs(offset);
-
           if (absOff > 2.1) {
-            card.style.opacity = '0';
-            card.style.pointerEvents = 'none';
-            card.classList.remove('is-center');
+            card.style.opacity = '0'; card.style.pointerEvents = 'none'; card.classList.remove('is-center');
             return;
           }
-
           const isCenter = absOff < 0.32;
           const scale = Math.max(0.76, 1 - Math.min(1.4, absOff) * 0.15);
           const translateX = offset * spreadX;
@@ -1043,15 +1014,9 @@
 
     stageWrapEl.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
-      isDragging = true;
-      dragMoved = false;
-      dragStartX = e.clientX;
-      dragBasePos = currentPos;
-      velocity = 0;
-      tooltip.classList.remove('show');
-      stageWrapEl.classList.add('is-dragging');
+      isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos; velocity = 0;
+      tooltip.classList.remove('show'); stageWrapEl.classList.add('is-dragging');
     });
-
     window.addEventListener('pointermove', e => {
       if (!isDragging) return;
       const total = getFilteredList().length;
@@ -1060,18 +1025,15 @@
       const deltaCards = Math.max(-0.65, Math.min(0.65, -dx / Math.max(260, stageWrapEl.clientWidth * 0.48)));
       dragBasePos = Math.max(-0.35, Math.min(total - 0.65, Math.round(currentPos) + deltaCards));
     });
-
     window.addEventListener('pointerup', () => {
       if (!isDragging) return;
-      isDragging = false;
-      stageWrapEl.classList.remove('is-dragging');
+      isDragging = false; stageWrapEl.classList.remove('is-dragging');
       const total = getFilteredList().length;
       if (!total) return;
       const anchor = Math.round(currentPos);
       const diff = dragBasePos - anchor;
       let nextIdx = anchor;
-      if (diff > 0.24) nextIdx += 1;
-      else if (diff < -0.24) nextIdx -= 1;
+      if (diff > 0.24) nextIdx += 1; else if (diff < -0.24) nextIdx -= 1;
       targetPos = Math.max(0, Math.min(total - 1, nextIdx));
       syncIndicatorsAndCounter(getFilteredList());
     });
@@ -1083,6 +1045,7 @@
       try {
         const url = new URL(APPS_SCRIPT_WEB_APP_URL);
         url.searchParams.set('action', 'get_dashboard');
+        url.searchParams.set('level', activeHierarchyLevel);
         url.searchParams.set('_t', String(Date.now()));
         if (API_TOKEN) url.searchParams.set('token', API_TOKEN);
         const res = await fetch(url.toString());
@@ -1172,10 +1135,166 @@
       renderStage(true);
     }
 
+    /* === CRUD CONTROLLER === */
+    const crudBackdrop = document.getElementById('crudBackdrop');
+    const crudForm = document.getElementById('crudForm');
+    const crudListView = document.getElementById('crudListView');
+    const crudTabFormBtn = document.getElementById('crudTabFormBtn');
+    const crudTabListBtn = document.getElementById('crudTabListBtn');
+    const crudDeleteBtn = document.getElementById('crudDeleteBtn');
+
+    function setCrudView(mode) {
+      const isForm = mode === 'form';
+      crudForm.classList.toggle('hidden', !isForm);
+      crudListView.classList.toggle('hidden', isForm);
+      crudTabFormBtn.className = isForm ? 'tab-pill is-active py-1.5 px-3.5 text-xs cursor-pointer' : 'btn-secondary-glass py-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer';
+      crudTabListBtn.className = !isForm ? 'tab-pill is-active py-1.5 px-3.5 text-xs cursor-pointer' : 'btn-secondary-glass py-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer';
+      if (!isForm) renderCrudTable();
+    }
+
+    function fillCrudForm(item = null) {
+      const nextKode = tujuanData.length ? Math.max(...tujuanData.map(d => Number(d.Kode) || 0)) + 1 : 1;
+      document.getElementById('crudOriginalKode').value = item ? String(item.Kode) : '';
+      document.getElementById('crudKode').value = item ? item.Kode : nextKode;
+      document.getElementById('crudKodeMisi').value = item ? String(item.Kode_Misi || '1') : '1';
+      document.getElementById('crudMisi').value = item ? (item.Misi || `Misi ke-${item.Kode_Misi || 1}`) : 'Misi ke-1';
+      document.getElementById('crudStatus').value = item ? normalizeStatus(item.Status_AI) : 'SIAP';
+      document.getElementById('crudImage').value = item ? (item.Image || `${item.Kode}. Image.jpeg`) : `${nextKode}. Image.jpeg`;
+      document.getElementById('crudTujuan').value = item ? (item.Tujuan || '') : '';
+      document.getElementById('crudIndikator').value = item ? (item.Indikator || '') : '';
+      document.getElementById('crudSkor').value = (item && typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian)) ? item.skor_kesesuaian : '';
+      document.getElementById('crudAlasan').value = item ? (item.alasan_AI || '') : '';
+      document.getElementById('crudFormModeLabel').textContent = item ? `Edit Tujuan #${item.Kode}` : 'Tambah Tujuan Baru';
+      crudDeleteBtn.classList.toggle('hidden', !item);
+      setCrudView('form');
+    }
+
+    function openCrudModal(kode = null) {
+      document.getElementById('crudLevelBadge').textContent = activeHierarchyLevel;
+      document.getElementById('crudDataCount').textContent = tujuanData.length;
+      const existing = kode !== null ? tujuanData.find(d => String(d.Kode) === String(kode)) : null;
+      fillCrudForm(existing);
+      crudBackdrop.classList.add('open');
+    }
+
+    function renderCrudTable() {
+      document.getElementById('crudDataCount').textContent = tujuanData.length;
+      const tbody = document.getElementById('crudTableBody');
+      if (!tujuanData.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center opacity-70">Belum ada data Tujuan.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = tujuanData.map(item => `
+        <tr class="border-t border-purple-500/10">
+          <td class="p-2.5 font-semibold whitespace-nowrap">#${item.Kode}</td>
+          <td class="p-2.5 whitespace-nowrap">Misi ${item.Kode_Misi || '-'}</td>
+          <td class="p-2.5 max-w-[280px] truncate" title="${item.Tujuan}">${item.Tujuan}</td>
+          <td class="p-2.5 whitespace-nowrap">
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${statusClasses(normalizeStatus(item.Status_AI))}">${normalizeStatus(item.Status_AI)}</span>
+          </td>
+          <td class="p-2.5 text-right whitespace-nowrap">
+            <button type="button" onclick="fillCrudForm(tujuanData.find(d => String(d.Kode) === '${item.Kode}'))" class="btn-secondary-glass px-2.5 py-1 rounded-lg text-[11px] cursor-pointer mr-1">Edit</button>
+            <button type="button" onclick="deleteTujuan('${item.Kode}')" class="px-2.5 py-1 rounded-lg text-[11px] bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 cursor-pointer">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function persistCrudToBackend(crudAction, payload) {
+      if (!APPS_SCRIPT_WEB_APP_URL || !document.getElementById('crudSyncSheet').checked) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: crudAction, level: activeHierarchyLevel, token: API_TOKEN || undefined, ...payload })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) showToast((data && data.message) || 'Sinkronisasi Sheet gagal.');
+      } catch (_) {
+        showToast('Perubahan tersimpan lokal (cek koneksi GAS).');
+      }
+    }
+
+    async function deleteTujuan(kode) {
+      const key = String(kode);
+      const idx = tujuanData.findIndex(d => String(d.Kode) === key);
+      if (idx === -1) return;
+      const removed = tujuanData[idx];
+      tujuanData.splice(idx, 1);
+      delete evalHashes[key]; delete simOverrides[key]; saveEvalHashes(evalHashes);
+      await persistCrudToBackend('delete_tujuan', { kode: removed.Kode });
+      targetPos = Math.max(0, Math.min(targetPos, tujuanData.length - 1));
+      currentPos = targetPos;
+      renderStage(true); renderCrudTable();
+      showToast(`Tujuan #${key} dihapus.`);
+    }
+
+    crudForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const originalKode = document.getElementById('crudOriginalKode').value.trim();
+      const kode = Number(document.getElementById('crudKode').value);
+      const kodeMisi = document.getElementById('crudKodeMisi').value;
+      const misi = document.getElementById('crudMisi').value.trim() || `Misi ke-${kodeMisi}`;
+      const statusAI = normalizeStatus(document.getElementById('crudStatus').value);
+      const image = document.getElementById('crudImage').value.trim() || `${kode}. Image.jpeg`;
+      const tujuan = document.getElementById('crudTujuan').value.trim();
+      const indikator = document.getElementById('crudIndikator').value.trim();
+      const alasan = document.getElementById('crudAlasan').value.trim() || 'Belum dievaluasi AI.';
+      const rawSkor = document.getElementById('crudSkor').value;
+      const skor = rawSkor === '' ? null : Math.max(0, Math.min(1, Number(rawSkor)));
+
+      const isEdit = Boolean(originalKode);
+      if (!isEdit && tujuanData.some(d => Number(d.Kode) === kode)) return showToast(`Kode Tujuan #${kode} sudah dipakai.`);
+
+      const record = {
+        Kode: kode, Kode_Misi: kodeMisi, Misi: misi, Tujuan: tujuan, Indikator: indikator,
+        skor_kesesuaian: Number.isNaN(skor) ? null : skor, alasan_AI: alasan, Status_AI: statusAI,
+        Tgl_Analisis: new Date().toLocaleString(), Image: image, _fromBackend: true, _forceUnlock: false
+      };
+
+      if (isEdit) {
+        const idx = tujuanData.findIndex(d => String(d.Kode) === originalKode);
+        if (idx !== -1) {
+          const prev = tujuanData[idx];
+          const contentChanged = normalizeText(prev.Tujuan) !== normalizeText(tujuan) || normalizeText(prev.Indikator) !== normalizeText(indikator) || String(prev.Kode_Misi) !== String(kodeMisi);
+          if (contentChanged) {
+            delete evalHashes[originalKode]; delete evalHashes[String(kode)]; saveEvalHashes(evalHashes);
+            if (rawSkor === '') record.Status_AI = 'SIAP';
+          }
+          tujuanData[idx] = record;
+        }
+        await persistCrudToBackend('update_tujuan', { originalKode, item: record });
+        showToast(`Tujuan #${kode} diperbarui.`);
+      } else {
+        tujuanData.push(record);
+        tujuanData.sort((a, b) => Number(a.Kode) - Number(b.Kode));
+        await persistCrudToBackend('create_tujuan', { item: record });
+        showToast(`Tujuan #${kode} ditambahkan.`);
+      }
+      crudBackdrop.classList.remove('open');
+      renderStage(true);
+    });
+
+    document.getElementById('openCrudBtn').addEventListener('click', () => {
+      const list = getFilteredList();
+      const activeItem = list[Math.max(0, Math.min(list.length - 1, Math.round(targetPos)))];
+      openCrudModal(activeItem ? activeItem.Kode : null);
+    });
+    crudTabFormBtn.addEventListener('click', () => setCrudView('form'));
+    crudTabListBtn.addEventListener('click', () => setCrudView('list'));
+    document.getElementById('crudNewBtn').addEventListener('click', () => fillCrudForm(null));
+    crudDeleteBtn.addEventListener('click', () => {
+      const kode = document.getElementById('crudOriginalKode').value;
+      if (kode) { deleteTujuan(kode); crudBackdrop.classList.remove('open'); }
+    });
+    document.getElementById('crudCancelBtn').addEventListener('click', () => crudBackdrop.classList.remove('open'));
+    document.getElementById('closeCrudBtn').addEventListener('click', () => crudBackdrop.classList.remove('open'));
+    crudBackdrop.addEventListener('click', e => { if (e.target === crudBackdrop) crudBackdrop.classList.remove('open'); });
+
     document.getElementById('prevCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) - 1, getFilteredList().length));
     document.getElementById('nextCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) + 1, getFilteredList().length));
     document.addEventListener('keydown', e => {
-      if (document.getElementById('drawerBackdrop').classList.contains('open')) return;
+      if (document.getElementById('drawerBackdrop').classList.contains('open') || crudBackdrop.classList.contains('open')) return;
       const total = getFilteredList().length;
       if (e.key === 'ArrowLeft') goToIndex(Math.round(targetPos) - 1, total);
       if (e.key === 'ArrowRight') goToIndex(Math.round(targetPos) + 1, total);
@@ -1185,19 +1304,16 @@
     document.getElementById('applySimBtn').addEventListener('click', () => {
       if (!activeKode) return;
       simOverrides[activeKode] = { skor: Number(document.getElementById('simScoreRange').value) / 100, alasan: document.getElementById('simReasonInput').value.trim() || 'Simulasi lokal.' };
-      document.getElementById('drawerBackdrop').classList.remove('open');
-      renderStage(true);
+      document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true);
     });
     document.getElementById('saveScenarioBtn').addEventListener('click', async () => {
       if (!activeKode) return;
       const skor = Number(document.getElementById('simScoreRange').value) / 100;
       const alasan = document.getElementById('simReasonInput').value.trim() || 'Simulasi skenario.';
-      simOverrides[activeKode] = { skor, alasan };
-      renderStage(true);
+      simOverrides[activeKode] = { skor, alasan }; renderStage(true);
       try {
         await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'save_scenario', level: activeHierarchyLevel, kode: activeKode, skor, alasan, actor: 'web-kinetic' })
         });
         showToast(`Skenario ${activeHierarchyLevel} #${activeKode} tersimpan.`);
@@ -1205,26 +1321,16 @@
       document.getElementById('drawerBackdrop').classList.remove('open');
     });
     document.getElementById('resetSimBtn').addEventListener('click', () => {
-      if (!activeKode) return;
-      delete simOverrides[activeKode];
-      document.getElementById('drawerBackdrop').classList.remove('open');
-      renderStage(true);
+      if (!activeKode) return; delete simOverrides[activeKode]; document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true);
     });
     document.getElementById('triggerAiDrawerBtn').addEventListener('click', () => {
-      if (!activeKode) return;
-      const kode = activeKode;
-      document.getElementById('drawerBackdrop').classList.remove('open');
-      evaluateAI(kode);
+      if (!activeKode) return; const kode = activeKode; document.getElementById('drawerBackdrop').classList.remove('open'); evaluateAI(kode);
     });
     document.getElementById('unlockEvalBtn').addEventListener('click', () => {
-      if (!activeKode) return;
-      delete evalHashes[activeKode];
-      saveEvalHashes(evalHashes);
+      if (!activeKode) return; delete evalHashes[activeKode]; saveEvalHashes(evalHashes);
       const item = tujuanData.find(d => String(d.Kode) === activeKode);
       if (item) { item._forceUnlock = true; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; }
-      document.getElementById('drawerBackdrop').classList.remove('open');
-      renderStage(true);
-      showToast(`Kunci evaluasi #${activeKode} dibuka.`);
+      document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); showToast(`Kunci evaluasi #${activeKode} dibuka.`);
     });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
 
@@ -1234,11 +1340,7 @@
     misiFilter.addEventListener('change', onFilterChange);
     statusFilter.addEventListener('change', onFilterChange);
     document.getElementById('clearFiltersBtn').addEventListener('click', () => {
-      searchInput.value = '';
-      misiFilter.value = 'ALL';
-      statusFilter.value = 'ALL';
-      onFilterChange();
-      showToast('Filter direset.');
+      searchInput.value = ''; misiFilter.value = 'ALL'; statusFilter.value = 'ALL'; onFilterChange(); showToast('Filter direset.');
     });
 
     renderStage(true);
