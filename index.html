@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dask — Evaluasi Tujuan (Spotlight Carousel Glassmorphism)</title>
+  <title>Dask — Evaluasi Tujuan (Kinetic Glass Carousel)</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,12 +35,12 @@
       --accent-secondary: #2563eb;
       --accent-soft: rgba(126, 34, 206, 0.11);
       --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.86);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.50);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.52);
       --glass-border: rgba(255, 255, 255, 0.92);
       --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow-active: 0 34px 82px rgba(76, 29, 149, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      --input-bg: rgba(255, 255, 255, 0.80);
+      --glass-shadow-active: 0 36px 90px rgba(76, 29, 149, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --input-bg: rgba(255, 255, 255, 0.82);
       --input-border: rgba(196, 181, 253, 0.75);
       --bar-track: rgba(126, 34, 206, 0.12);
     }
@@ -57,11 +57,11 @@
       --accent-secondary: #60a5fa;
       --accent-soft: rgba(192, 132, 252, 0.16);
       --glass-bg: rgba(22, 22, 34, 0.64);
-      --glass-bg-strong: rgba(28, 28, 44, 0.88);
-      --glass-bg-subtle: rgba(30, 30, 46, 0.52);
+      --glass-bg-strong: rgba(28, 28, 44, 0.90);
+      --glass-bg-subtle: rgba(30, 30, 46, 0.54);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow-active: 0 38px 88px rgba(126, 34, 206, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      --glass-shadow-active: 0 40px 96px rgba(126, 34, 206, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.26);
       --input-bg: rgba(15, 15, 24, 0.72);
       --input-border: rgba(192, 132, 252, 0.28);
       --bar-track: rgba(255, 255, 255, 0.12);
@@ -156,7 +156,7 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
-      transition: all 0.25s ease;
+      transition: all 0.28s ease;
     }
     .tab-pill.is-active {
       color: #ffffff;
@@ -174,19 +174,21 @@
       background: linear-gradient(90deg, #7e22ce, #2563eb);
     }
 
+    /* === KINETIC STAGE (DOM PERSISTENT + RAF SPRING) === */
     .stage-wrap {
       position: relative;
       width: 100%;
-      min-height: 550px;
+      height: 555px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      perspective: 1400px;
-      padding: 8px 0 16px;
+      perspective: 1600px;
       user-select: none;
       touch-action: pan-y;
+      cursor: grab;
     }
+    .stage-wrap.is-dragging { cursor: grabbing; }
 
     .stage-card {
       position: absolute;
@@ -199,78 +201,18 @@
       overflow: hidden;
       box-shadow: var(--glass-shadow);
       transform-style: preserve-3d;
-      transition:
-        transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.42s ease,
-        filter 0.42s ease,
-        box-shadow 0.45s ease,
-        border-color 0.35s ease;
-      will-change: transform, opacity;
+      will-change: transform, opacity, filter;
     }
-
     .stage-card.is-center {
-      z-index: 30;
-      transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
-      opacity: 1;
-      filter: none;
       border-color: var(--accent-primary);
       box-shadow: var(--glass-shadow-active);
-    }
-
-    .stage-card.is-left {
-      z-index: 20;
-      transform: translate3d(-78%, 10px, -90px) scale(0.73) rotateY(10deg);
-      opacity: 0.70;
-      filter: blur(0.35px) saturate(0.84);
-      cursor: pointer;
-    }
-    .stage-card.is-left:hover {
-      opacity: 0.94;
-      transform: translate3d(-75%, 4px, -60px) scale(0.76) rotateY(6deg);
-    }
-
-    .stage-card.is-right {
-      z-index: 20;
-      transform: translate3d(78%, 10px, -90px) scale(0.73) rotateY(-10deg);
-      opacity: 0.70;
-      filter: blur(0.35px) saturate(0.84);
-      cursor: pointer;
-    }
-    .stage-card.is-right:hover {
-      opacity: 0.94;
-      transform: translate3d(75%, 4px, -60px) scale(0.76) rotateY(-6deg);
-    }
-
-    .stage-card.is-far-left {
-      z-index: 10;
-      transform: translate3d(-142%, 18px, -180px) scale(0.54) rotateY(16deg);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .stage-card.is-far-right {
-      z-index: 10;
-      transform: translate3d(142%, 18px, -180px) scale(0.54) rotateY(-16deg);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .stage-card.is-hidden {
-      z-index: 0;
-      transform: translate3d(0, 12px, -220px) scale(0.45);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    @media (max-width: 768px) {
-      .stage-wrap { min-height: 565px; }
-      .stage-card.is-left { transform: translate3d(-86%, 12px, -80px) scale(0.68) rotateY(8deg); opacity: 0.42; }
-      .stage-card.is-right { transform: translate3d(86%, 12px, -80px) scale(0.68) rotateY(-8deg); opacity: 0.42; }
     }
 
     .stage-nav-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 40;
+      z-index: 50;
       width: 44px;
       height: 44px;
       border-radius: 9999px;
@@ -304,7 +246,7 @@
       background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
       color: #fff;
       border-color: transparent;
-      transform: translateY(-2px) scale(1.04);
+      transform: translateY(-2px) scale(1.05);
       box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28);
     }
 
@@ -431,7 +373,7 @@
             <span>Tab Aktif: Tujuan</span>
           </span>
           <span class="text-xs font-medium hidden sm:inline" style="color: var(--text-muted);">
-            Klik card kiri/kanan atau geser untuk memfokuskan
+            Tarik/geser bebas, klik card samping, atau pakai panah
           </span>
         </div>
         <div class="flex items-center gap-2 text-xs">
@@ -448,7 +390,7 @@
         <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Card sebelumnya">
           <i class="fa-solid fa-chevron-left"></i>
         </button>
-        <div id="stageCards" class="relative w-full h-[535px] sm:h-[515px] flex items-center justify-center"></div>
+        <div id="stageCards" class="relative w-full h-full flex items-center justify-center"></div>
         <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Card berikutnya">
           <i class="fa-solid fa-chevron-right"></i>
         </button>
@@ -460,7 +402,7 @@
         </div>
         <div id="cardIndicators" class="flex flex-wrap items-center justify-center gap-2"></div>
         <div class="text-[11px]" style="color: var(--text-muted);">
-          Panah <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">→</kbd> atau swipe
+          Panah <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10">→</kbd> atau drag
         </div>
       </div>
     </section>
@@ -567,8 +509,19 @@
     let tujuanData = FALLBACK_TUJUAN_DATA.map(d => ({ ...d }));
     const simOverrides = {};
     let quota = { ...INITIAL_QUOTA };
-    let activeIndex = 0;
     let activeKode = null;
+
+    // State animasi spring
+    let currentPos = 0;      // posisi kontinu (0..N-1)
+    let targetPos = 0;       // posisi tujuan
+    let velocity = 0;
+    let dragOffset = 0;      // offset drag dalam satuan kartu
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragMoved = false;
+    let tiltX = 0, tiltY = 0;
+    let targetTiltX = 0, targetTiltY = 0;
+    let renderedSignature = '';
 
     const stageWrapEl = document.getElementById('stageWrap');
     const stageCardsEl = document.getElementById('stageCards');
@@ -610,29 +563,18 @@
       const val = String(raw || '').trim();
       if (!val) return encodeURI(fallbackFile);
       if (val.startsWith('data:image/') || /^https?:\/\//i.test(val)) return val;
-
-      // File gambar berada di root repo (bukan subfolder Tujuan_Images/)
       const baseName = val
         .replace(/^\.\//, '')
         .replace(/^Tujuan_Images\//i, '')
         .replace(/^(\d+)\.Image\.\d+(\.[a-zA-Z0-9]+)$/i, '$1. Image$2');
-
       return encodeURI(baseName || fallbackFile);
     }
 
     function handleImgError(img) {
       const kode = img.dataset.kode;
       const tried = Number(img.dataset.tried || '0');
-      if (tried === 0) {
-        img.dataset.tried = '1';
-        img.src = encodeURI(`${kode}. Image.jpeg`);
-        return;
-      }
-      if (tried === 1) {
-        img.dataset.tried = '2';
-        img.src = encodeURI(`${kode}.Image.jpeg`);
-        return;
-      }
+      if (tried === 0) { img.dataset.tried = '1'; img.src = encodeURI(`${kode}. Image.jpeg`); return; }
+      if (tried === 1) { img.dataset.tried = '2'; img.src = encodeURI(`${kode}.Image.jpeg`); return; }
       const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240"><rect width="100%" height="100%" fill="#7e22ce" fill-opacity="0.16"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="20" font-weight="600">Tujuan ${kode}</text></svg>`);
       img.onerror = null;
       img.src = `data:image/svg+xml,${svg}`;
@@ -646,7 +588,6 @@
       const savedHash = evalHashes[String(item.Kode)];
       const hasContentChanged = Boolean(savedHash && savedHash !== currentHash && item._fromBackend === true);
       const isAlreadyEvaluated = statusNorm === 'SELESAI' && hasScore && !hasContentChanged && !item._forceUnlock;
-
       return sim
         ? { ...item, Status_AI: statusNorm, skor_kesesuaian: sim.skor, alasan_AI: sim.alasan, isSim: true, hasContentChanged, isAlreadyEvaluated }
         : { ...item, Status_AI: statusNorm, isSim: false, hasContentChanged, isAlreadyEvaluated };
@@ -700,36 +641,47 @@
     function goToIndex(idx, total) {
       if (!total) return;
       tooltip.classList.remove('show');
-      activeIndex = ((idx % total) + total) % total;
-      renderStage();
+      const wrapped = ((idx % total) + total) % total;
+      // Pilih jalur terpendek pada carousel melingkar agar animasi selalu mulus
+      let delta = wrapped - Math.round(targetPos);
+      if (delta > total / 2) delta -= total;
+      if (delta < -total / 2) delta += total;
+      targetPos = Math.round(targetPos) + delta;
+      syncIndicatorsAndCounter(getFilteredList());
     }
 
-    function renderStage() {
-      const list = getFilteredList();
-      updateQuotaAndAvg(list);
-
+    function syncIndicatorsAndCounter(list) {
       if (!list.length) {
-        stageCardsEl.innerHTML = `<div class="glass-subtle rounded-3xl px-6 py-10 text-center text-sm">Tidak ada card yang cocok dengan filter.</div>`;
-        cardIndicatorsEl.innerHTML = '';
         cardCounterTextEl.textContent = 'Card 0 dari 0';
+        cardIndicatorsEl.innerHTML = '';
         return;
       }
+      const activeIdx = ((Math.round(targetPos) % list.length) + list.length) % list.length;
+      const activeItem = list[activeIdx];
+      cardCounterTextEl.textContent = `Card ${activeIdx + 1} dari ${list.length} • Aktif: # Tujuan ${activeItem.Kode}`;
+      cardIndicatorsEl.innerHTML = list.map((item, idx) => `
+        <button type="button" onclick="goToIndex(${idx}, ${list.length})" class="indicator-pill ${idx === activeIdx ? 'active' : ''}">
+          <span>${idx + 1}</span>
+          <span class="hidden sm:inline">• T${item.Kode}</span>
+        </button>
+      `).join('');
+    }
 
-      if (activeIndex >= list.length) activeIndex = 0;
-
+    function rebuildCardsIfNeeded(list) {
       const sisa = typeof quota.remaining === 'number'
         ? Math.max(0, quota.remaining)
         : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
 
-      stageCardsEl.innerHTML = list.map((item, idx) => {
-        const offset = idx - activeIndex;
-        let posClass = 'is-hidden';
-        if (offset === 0) posClass = 'is-center';
-        else if (offset === -1) posClass = 'is-left';
-        else if (offset === 1) posClass = 'is-right';
-        else if (offset < -1) posClass = 'is-far-left';
-        else if (offset > 1) posClass = 'is-far-right';
+      const sig = list.map(i => `${i.Kode}:${i.Status_AI}:${i.skor_kesesuaian}:${i.isAlreadyEvaluated}:${i.hasContentChanged}:${i.alasan_AI}`).join('|');
+      if (sig === renderedSignature && stageCardsEl.children.length === list.length) return;
+      renderedSignature = sig;
 
+      if (!list.length) {
+        stageCardsEl.innerHTML = `<div class="glass-subtle rounded-3xl px-6 py-10 text-center text-sm">Tidak ada card yang cocok dengan filter.</div>`;
+        return;
+      }
+
+      stageCardsEl.innerHTML = list.map((item, idx) => {
         const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : 0;
         const scoreText = hasScore ? `${pct}%` : 'N/A';
@@ -737,7 +689,7 @@
         const evalBtnLabel = item.Status_AI === 'ANTRI' ? 'Antri...' : (item.isAlreadyEvaluated ? 'Sudah Dinilai' : (item.hasContentChanged ? 'Evaluasi Ulang' : 'Evaluasi AI'));
 
         return `
-          <article class="stage-card ${posClass}" data-idx="${idx}" onclick="if(!this.classList.contains('is-center')) goToIndex(${idx}, ${list.length})">
+          <article class="stage-card" data-idx="${idx}" data-kode="${item.Kode}">
             <div class="relative h-44 overflow-hidden bg-slate-900/10">
               <img src="${normalizeRepoImage(item.Image, item.Kode)}" alt="Tujuan ${item.Kode}" data-kode="${item.Kode}" data-tried="0" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
               <span class="absolute top-3 right-3 badge-glass px-3 py-1 rounded-full text-[11px] font-semibold">
@@ -789,37 +741,121 @@
         `;
       }).join('');
 
-      const activeItem = list[activeIndex];
-      cardCounterTextEl.textContent = `Card ${activeIndex + 1} dari ${list.length} • Aktif: # Tujuan ${activeItem.Kode}`;
-
-      cardIndicatorsEl.innerHTML = list.map((item, idx) => `
-        <button type="button" onclick="goToIndex(${idx}, ${list.length})" class="indicator-pill ${idx === activeIndex ? 'active' : ''}">
-          <span>${idx + 1}</span>
-          <span class="hidden sm:inline">• T${item.Kode}</span>
-        </button>
-      `).join('');
-
-      bindTooltips(list);
-    }
-
-    function bindTooltips(list) {
       const byKode = new Map(list.map(d => [String(d.Kode), d]));
-      document.querySelectorAll('.stage-card.is-center .score-bar-trigger').forEach(el => {
-        const item = byKode.get(String(el.dataset.kode));
-        if (!item) return;
-        const move = e => {
-          tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 356, e.clientX + 14))}px`;
-          tooltip.style.top = `${Math.max(10, Math.min(window.innerHeight - 140, e.clientY + 14))}px`;
-        };
-        el.addEventListener('mouseenter', e => {
-          tooltipBody.textContent = item.alasan_AI || 'Belum ada alasan AI.';
-          tooltip.classList.add('show');
-          move(e);
+      stageCardsEl.querySelectorAll('.stage-card').forEach(card => {
+        const idx = Number(card.dataset.idx);
+        card.addEventListener('click', () => {
+          if (dragMoved) return;
+          const dist = Math.abs(idx - ((Math.round(currentPos) % list.length) + list.length) % list.length);
+          if (dist !== 0) goToIndex(idx, list.length);
         });
-        el.addEventListener('mousemove', move);
-        el.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          targetTiltY = nx * 7;
+          targetTiltX = -ny * 6;
+        });
+        card.addEventListener('mouseleave', () => { targetTiltX = 0; targetTiltY = 0; });
+
+        const barEl = card.querySelector('.score-bar-trigger');
+        const item = byKode.get(String(card.dataset.kode));
+        if (barEl && item) {
+          const move = e => {
+            tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 356, e.clientX + 14))}px`;
+            tooltip.style.top = `${Math.max(10, Math.min(window.innerHeight - 140, e.clientY + 14))}px`;
+          };
+          barEl.addEventListener('mouseenter', e => { tooltipBody.textContent = item.alasan_AI || 'Belum ada alasan AI.'; tooltip.classList.add('show'); move(e); });
+          barEl.addEventListener('mousemove', move);
+          barEl.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+        }
       });
     }
+
+    function renderStage(forceRebuild = false) {
+      const list = getFilteredList();
+      updateQuotaAndAvg(list);
+      if (forceRebuild) renderedSignature = '';
+      rebuildCardsIfNeeded(list);
+      syncIndicatorsAndCounter(list);
+    }
+
+    // Loop fisika pegas (spring) 60fps
+    function animateFrame() {
+      const list = getFilteredList();
+      const total = list.length;
+      if (total > 0) {
+        const goal = isDragging ? (currentPos) : targetPos;
+        const stiffness = 0.12;
+        const damping = 0.78;
+        const force = (goal - currentPos) * stiffness;
+        velocity = (velocity + force) * damping;
+        currentPos += velocity;
+
+        tiltX += (targetTiltX - tiltX) * 0.14;
+        tiltY += (targetTiltY - tiltY) * 0.14;
+
+        const isMobile = window.innerWidth < 768;
+        const spreadX = isMobile ? 84 : 76;
+        const cards = stageCardsEl.querySelectorAll('.stage-card');
+
+        cards.forEach((card, idx) => {
+          let offset = idx - currentPos;
+          // Wrap jarak terpendek agar transisi melingkar mulus
+          while (offset > total / 2) offset -= total;
+          while (offset < -total / 2) offset += total;
+
+          const absOff = Math.abs(offset);
+          const isCenter = absOff < 0.35;
+          const scale = Math.max(0.56, 1 - Math.min(1.4, absOff) * 0.27);
+          const translateX = offset * spreadX;
+          const translateZ = -Math.min(220, absOff * 115);
+          const rotY = Math.max(-18, Math.min(18, -offset * 12)) + (isCenter ? tiltY : 0);
+          const rotX = isCenter ? tiltX : 0;
+          const opacity = absOff > 1.85 ? 0 : Math.max(0.28, 1 - absOff * 0.34);
+          const blur = isCenter ? 0 : Math.min(1.4, absOff * 0.55);
+
+          card.classList.toggle('is-center', isCenter);
+          card.style.zIndex = String(Math.round(40 - absOff * 10));
+          card.style.opacity = String(opacity);
+          card.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px) saturate(0.86)` : 'none';
+          card.style.pointerEvents = absOff > 1.35 ? 'none' : 'auto';
+          card.style.transform = `translate3d(${translateX.toFixed(2)}%, ${(absOff * 8).toFixed(1)}px, ${translateZ.toFixed(0)}px) scale(${scale.toFixed(3)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+        });
+      }
+      requestAnimationFrame(animateFrame);
+    }
+
+    // Drag / swipe langsung mengikuti kursor/jari
+    stageWrapEl.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      isDragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragOffset = 0;
+      velocity = 0;
+      tooltip.classList.remove('show');
+      stageWrapEl.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      const prevOffset = dragOffset;
+      dragOffset = -dx / Math.max(220, stageWrapEl.clientWidth * 0.42);
+      currentPos += (dragOffset - prevOffset);
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      stageWrapEl.classList.remove('is-dragging');
+      const total = getFilteredList().length;
+      if (!total) return;
+      if (dragOffset > 0.18) targetPos = Math.round(currentPos + 0.35);
+      else if (dragOffset < -0.18) targetPos = Math.round(currentPos - 0.35);
+      else targetPos = Math.round(currentPos);
+      syncIndicatorsAndCounter(getFilteredList());
+    });
 
     async function syncFromBackend(silent = false) {
       if (!APPS_SCRIPT_WEB_APP_URL) return;
@@ -830,11 +866,9 @@
         url.searchParams.set('action', 'get_dashboard');
         url.searchParams.set('_t', String(Date.now()));
         if (API_TOKEN) url.searchParams.set('token', API_TOKEN);
-
         const res = await fetch(url.toString());
         const data = await res.json();
         if (!data || !data.ok || !Array.isArray(data.items)) throw new Error('Respons tidak valid.');
-
         const prevByKode = new Map(tujuanData.map(d => [String(d.Kode), d]));
         tujuanData = data.items.map(item => {
           const prev = prevByKode.get(String(item.Kode));
@@ -855,7 +889,7 @@
         saveEvalHashes(evalHashes);
         if (data.quota) quota = data.quota;
         syncStatusText.textContent = 'Terhubung • Google Sheets';
-        renderStage();
+        renderStage(true);
         if (!silent) showToast('Data berhasil disinkronkan.');
       } catch (err) {
         syncStatusText.textContent = 'Fallback Lokal • Cek GAS';
@@ -871,7 +905,6 @@
       if (!base) return;
       const eff = getEffectiveItem(base);
       const pct = typeof eff.skor_kesesuaian === 'number' ? Math.round(eff.skor_kesesuaian * 100) : 75;
-
       document.getElementById('drawerTitle').textContent = `Simulasi # Tujuan ${base.Kode}`;
       document.getElementById('drawerMeta').textContent = `${eff.Misi}: ${eff.Tujuan}`;
       document.getElementById('simScoreRange').value = pct;
@@ -885,9 +918,8 @@
       if (!item) return;
       const eff = getEffectiveItem(item);
       if (eff.isAlreadyEvaluated) return showToast(`Tujuan #${item.Kode} sudah dinilai.`);
-
       item.Status_AI = 'ANTRI';
-      renderStage();
+      renderStage(true);
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: 'POST',
@@ -918,26 +950,16 @@
         item.alasan_AI = 'Koneksi gagal: ' + err.message;
         showToast('Koneksi gagal saat evaluasi AI.');
       }
-      renderStage();
+      renderStage(true);
     }
 
-    let pointerStartX = 0;
-    stageWrapEl.addEventListener('pointerdown', e => { pointerStartX = e.clientX; });
-    stageWrapEl.addEventListener('pointerup', e => {
-      const dx = e.clientX - pointerStartX;
-      const total = getFilteredList().length;
-      if (Math.abs(dx) > 55 && total > 1) {
-        goToIndex(activeIndex + (dx < 0 ? 1 : -1), total);
-      }
-    });
-
-    document.getElementById('prevCardBtn').addEventListener('click', () => goToIndex(activeIndex - 1, getFilteredList().length));
-    document.getElementById('nextCardBtn').addEventListener('click', () => goToIndex(activeIndex + 1, getFilteredList().length));
+    document.getElementById('prevCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) - 1, getFilteredList().length));
+    document.getElementById('nextCardBtn').addEventListener('click', () => goToIndex(Math.round(targetPos) + 1, getFilteredList().length));
     document.addEventListener('keydown', e => {
       if (document.getElementById('drawerBackdrop').classList.contains('open')) return;
       const total = getFilteredList().length;
-      if (e.key === 'ArrowLeft') goToIndex(activeIndex - 1, total);
-      if (e.key === 'ArrowRight') goToIndex(activeIndex + 1, total);
+      if (e.key === 'ArrowLeft') goToIndex(Math.round(targetPos) - 1, total);
+      if (e.key === 'ArrowRight') goToIndex(Math.round(targetPos) + 1, total);
     });
 
     document.getElementById('simScoreRange').addEventListener('input', e => { document.getElementById('simScoreVal').textContent = `${e.target.value}%`; });
@@ -945,19 +967,19 @@
       if (!activeKode) return;
       simOverrides[activeKode] = { skor: Number(document.getElementById('simScoreRange').value) / 100, alasan: document.getElementById('simReasonInput').value.trim() || 'Simulasi lokal.' };
       document.getElementById('drawerBackdrop').classList.remove('open');
-      renderStage();
+      renderStage(true);
     });
     document.getElementById('saveScenarioBtn').addEventListener('click', async () => {
       if (!activeKode) return;
       const skor = Number(document.getElementById('simScoreRange').value) / 100;
       const alasan = document.getElementById('simReasonInput').value.trim() || 'Simulasi skenario.';
       simOverrides[activeKode] = { skor, alasan };
-      renderStage();
+      renderStage(true);
       try {
         await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'save_scenario', level: 'Tujuan', kode: activeKode, skor, alasan, actor: 'web-spotlight' })
+          body: JSON.stringify({ action: 'save_scenario', level: 'Tujuan', kode: activeKode, skor, alasan, actor: 'web-kinetic' })
         });
         showToast(`Skenario Tujuan #${activeKode} tersimpan.`);
       } catch (_) { showToast('Tersimpan lokal.'); }
@@ -967,7 +989,7 @@
       if (!activeKode) return;
       delete simOverrides[activeKode];
       document.getElementById('drawerBackdrop').classList.remove('open');
-      renderStage();
+      renderStage(true);
     });
     document.getElementById('triggerAiDrawerBtn').addEventListener('click', () => {
       if (!activeKode) return;
@@ -982,17 +1004,19 @@
       const item = tujuanData.find(d => String(d.Kode) === activeKode);
       if (item) { item._forceUnlock = true; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; }
       document.getElementById('drawerBackdrop').classList.remove('open');
-      renderStage();
+      renderStage(true);
       showToast(`Kunci evaluasi Tujuan #${activeKode} dibuka.`);
     });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
 
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
-    searchInput.addEventListener('input', () => { activeIndex = 0; renderStage(); });
-    misiFilter.addEventListener('change', () => { activeIndex = 0; renderStage(); });
-    statusFilter.addEventListener('change', () => { activeIndex = 0; renderStage(); });
+    const onFilterChange = () => { targetPos = 0; currentPos = 0; velocity = 0; renderStage(true); };
+    searchInput.addEventListener('input', onFilterChange);
+    misiFilter.addEventListener('change', onFilterChange);
+    statusFilter.addEventListener('change', onFilterChange);
 
-    renderStage();
+    renderStage(true);
+    requestAnimationFrame(animateFrame);
     syncFromBackend(true);
   </script>
 </body>
