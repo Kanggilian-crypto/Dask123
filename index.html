@@ -26,8 +26,8 @@
       --accent-secondary: #2563eb;
       --accent-soft: rgba(126, 34, 206, 0.11);
       --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-bg-strong: rgba(255, 255, 255, 0.92);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.94);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.66);
       --glass-border: rgba(255, 255, 255, 0.92);
       --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       --glass-shadow-active: 0 36px 90px rgba(76, 29, 149, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98);
@@ -47,13 +47,13 @@
       --accent-primary: #c084fc;
       --accent-secondary: #60a5fa;
       --accent-soft: rgba(192, 132, 252, 0.16);
-      --glass-bg: rgba(22, 22, 34, 0.72);
-      --glass-bg-strong: rgba(28, 28, 44, 0.93);
-      --glass-bg-subtle: rgba(30, 30, 46, 0.62);
+      --glass-bg: rgba(22, 22, 34, 0.74);
+      --glass-bg-strong: rgba(28, 28, 44, 0.95);
+      --glass-bg-subtle: rgba(30, 30, 46, 0.65);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --glass-shadow-active: 0 40px 96px rgba(126, 34, 206, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      --input-bg: rgba(15, 15, 24, 0.8);
+      --input-bg: rgba(15, 15, 24, 0.82);
       --input-border: rgba(192, 132, 252, 0.28);
       --bar-track: rgba(255, 255, 255, 0.12);
     }
@@ -184,6 +184,10 @@
     .glass-panel { background: var(--glass-bg); border-radius: 26px; padding: 14px 16px; }
     .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--text-muted); }
 
+    .legend-strip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+
     .stage-wrap {
       position: relative; width: 100%; height: clamp(540px, 72dvh, 660px);
       display: flex; align-items: center; justify-content: center;
@@ -197,10 +201,11 @@
       border: 1px solid var(--glass-border); border-radius: 24px;
       box-shadow: var(--glass-shadow); transform-style: preserve-3d;
       will-change: transform, opacity;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
 
-    .card-cover { position: relative; height: 156px; overflow: hidden; background: rgba(15,23,42,0.08); }
+    .card-cover { position: relative; height: 158px; overflow: hidden; background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14)); }
     .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -211,13 +216,26 @@
     .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 14px; padding: 9px 11px; }
     .kpi-top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
     .bar-track { height: 8px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Indikator warna capaian & skor */
+    .tone-high { color: #059669; }
+    [data-theme="dark"] .tone-high { color: #34d399; }
+    .tone-mid { color: #d97706; }
+    [data-theme="dark"] .tone-mid { color: #fbbf24; }
+    .tone-low { color: #dc2626; }
+    [data-theme="dark"] .tone-low { color: #f87171; }
+    .tone-na { color: var(--text-muted); }
 
     .ind-chip {
       display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
       border-radius: 999px; font-size: 10.5px; font-weight: 600;
       background: var(--glass-bg-subtle); border: 1px solid var(--glass-border);
     }
+    .ind-chip.tone-high { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); }
+    .ind-chip.tone-mid { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+    .ind-chip.tone-low { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); }
+
     .ind-accordion { display: none; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--input-border); max-height: 160px; overflow-y: auto; }
     .ind-accordion.open { display: flex; }
     .ind-detail-row { display: grid; grid-template-columns: 1.5fr repeat(3, minmax(56px, 0.7fr)); gap: 6px; align-items: center; font-size: 11px; padding: 6px 8px; border-radius: 10px; background: var(--accent-soft); }
@@ -226,14 +244,35 @@
     .card-actions > button { flex: 1; border-radius: 12px; padding: 10px 12px; }
     .card-actions > .btn-edit { flex: 0 0 auto; }
 
-    .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 50; width: 40px; height: 40px; border-radius: 9999px; }
-    .stage-nav-btn.prev { left: 8px; }
-    .stage-nav-btn.next { right: 8px; }
+    .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 60; width: 42px; height: 42px; border-radius: 9999px; font-size: 20px; }
+    .stage-nav-btn.prev { left: 10px; }
+    .stage-nav-btn.next { right: 10px; }
 
-    .stage-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 12px; }
-    .indicator-strip { display: flex; flex-wrap: wrap; gap: 6px; }
-    .indicator-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle); color: var(--text-secondary); cursor: pointer; }
-    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; border-color: transparent; }
+    /* Navigasi pill di tengah */
+    .stage-footer {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding-top: 12px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 12px;
+    }
+    .indicator-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
+    .indicator-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--glass-border); background: var(--glass-bg-strong);
+      color: var(--text-primary); cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .indicator-pill:hover { transform: translateY(-1px); }
+    .indicator-pill.tone-high { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.16); color: #047857; }
+    [data-theme="dark"] .indicator-pill.tone-high { color: #6ee7b7; }
+    .indicator-pill.tone-mid { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.16); color: #b45309; }
+    [data-theme="dark"] .indicator-pill.tone-mid { color: #fcd34d; }
+    .indicator-pill.tone-low { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.16); color: #b91c1c; }
+    [data-theme="dark"] .indicator-pill.tone-low { color: #fca5a5; }
+    .indicator-pill.active {
+      background: linear-gradient(135deg, #7e22ce, #2563eb) !important;
+      color: #fff !important; border-color: transparent !important;
+      box-shadow: 0 8px 20px rgba(126,34,206,0.3);
+    }
+    .pill-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
 
     .status-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; }
     .st-selesai { background: rgba(16,185,129,0.15); color: #059669; border-color: rgba(16,185,129,0.35); }
@@ -334,17 +373,22 @@
     <section class="glass-panel">
       <div class="stage-top">
         <span>Geser kartu • Tap bar skor untuk alasan AI</span>
-        <span id="activeLevelHint" class="badge-glass">Mode: Tujuan • 2026</span>
+        <div class="legend-strip" aria-label="Indikator warna skor dan capaian">
+          <span class="legend-item"><i class="legend-dot" style="background:#10b981;"></i>≥80% Tinggi</span>
+          <span class="legend-item"><i class="legend-dot" style="background:#f59e0b;"></i>60–79% Sedang</span>
+          <span class="legend-item"><i class="legend-dot" style="background:#ef4444;"></i>&lt;60% Rendah</span>
+          <span id="activeLevelHint" class="badge-glass">Mode: Tujuan • 2026</span>
+        </div>
       </div>
 
       <div id="stageWrap" class="stage-wrap">
-        <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass">‹</button>
+        <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Card sebelumnya">‹</button>
         <div id="stageCards" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
-        <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass">›</button>
+        <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Card berikutnya">›</button>
       </div>
 
       <div class="stage-footer">
-        <div id="cardCounterText">Card 1 dari 1</div>
+        <div id="cardCounterText" style="font-weight:600;color:var(--text-secondary);">Card 1 dari 1</div>
         <div id="cardIndicators" class="indicator-strip"></div>
       </div>
     </section>
@@ -436,6 +480,30 @@
     applyTheme(localStorage.getItem("dask_glass_theme") || "light");
     btnThemeToggle.addEventListener("click", () => applyTheme(htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
+    function toneByPct(pct) {
+      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "tone-na";
+      const n = Number(pct);
+      if (n >= 80) return "tone-high";
+      if (n >= 60) return "tone-mid";
+      return "tone-low";
+    }
+
+    function barGradientByPct(pct) {
+      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "rgba(148,163,184,0.45)";
+      const n = Number(pct);
+      if (n >= 80) return "linear-gradient(90deg,#10b981,#059669)";
+      if (n >= 60) return "linear-gradient(90deg,#f59e0b,#eab308)";
+      return "linear-gradient(90deg,#ef4444,#dc2626)";
+    }
+
+    function dotColorByPct(pct) {
+      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "#94a3b8";
+      const n = Number(pct);
+      if (n >= 80) return "#10b981";
+      if (n >= 60) return "#f59e0b";
+      return "#ef4444";
+    }
+
     function normalizeStatus(s) {
       const u = String(s || "SIAP").toUpperCase();
       return u === "DONE" ? "SELESAI" : u;
@@ -455,12 +523,32 @@
       const names = (codes || []).map(c => map.get(c)).filter(Boolean);
       return names.length ? names.join("; ") : (fallback || (codes || []).join(", ") || "-");
     }
-    function normalizeImg(raw, kode) {
-      const v = String(raw || "").trim();
-      if (!v) return encodeURI(`${kode}. Image.jpeg`);
-      if (/^https?:\/\//i.test(v)) return v;
-      return encodeURI(v.replace(/^\.\//, "").replace(/^Tujuan_Images\//i, ""));
+
+    function getImageCandidates(raw, kode) {
+      const base = String(raw || "").trim().replace(/^\.\//, "").replace(/^Tujuan_Images\//i, "");
+      const list = [
+        base,
+        `${kode}. Image.jpeg`,
+        `${kode}.Image.jpeg`,
+        `${kode}.jpg`,
+        "Beranda.jpeg",
+        "Beranda.jpg"
+      ].filter(Boolean);
+      return [...new Set(list)].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
     }
+
+    function handleCoverError(img) {
+      const candidates = JSON.parse(img.dataset.candidates || "[]");
+      const nextIdx = Number(img.dataset.idx || "0") + 1;
+      if (nextIdx < candidates.length) {
+        img.dataset.idx = String(nextIdx);
+        img.src = candidates[nextIdx];
+      } else {
+        img.onerror = null;
+        img.style.opacity = "0";
+      }
+    }
+
     function fmtNum(v) {
       if (v === null || v === undefined || v === "") return "-";
       const n = Number(v);
@@ -486,7 +574,11 @@
 
     function goToIndex(idx, total) {
       if (!total) return;
-      targetPos = Math.max(0, Math.min(total - 1, idx));
+      const clamped = Math.max(0, Math.min(total - 1, idx));
+      targetPos = clamped;
+      dragBasePos = clamped;
+      isDragging = false;
+      tooltip.classList.remove("show");
       syncIndicators(getFilteredList());
     }
 
@@ -500,13 +592,17 @@
       const item = list[active];
       cardCounterTextEl.textContent = `Card ${active + 1} dari ${list.length} • Aktif: # ${activeHierarchyLevel} ${item.Kode}`;
       cardIndicatorsEl.innerHTML = list.map((d, i) => {
-        const pct = typeof d.skor_kesesuaian === "number" ? `${Math.round(d.skor_kesesuaian * 100)}%` : "N/A";
-        return `<button type="button" class="indicator-pill ${i === active ? "active" : ""}" onclick="goToIndex(${i},${list.length})">${i + 1} • ${pct}</button>`;
+        const hasScore = typeof d.skor_kesesuaian === "number" && !Number.isNaN(d.skor_kesesuaian);
+        const pct = hasScore ? Math.max(0, Math.min(100, Math.round(d.skor_kesesuaian * 100))) : null;
+        const label = pct !== null ? `${pct}%` : "N/A";
+        const tone = toneByPct(pct);
+        const dot = dotColorByPct(pct);
+        return `<button type="button" class="indicator-pill ${tone} ${i === active ? "active" : ""}" onclick="goToIndex(${i},${list.length})"><span class="pill-dot" style="background:${dot};"></span>${i + 1} • ${label}</button>`;
       }).join("");
     }
 
     function rebuildCards(list) {
-      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}`).join("|");
+      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${d.Image}`).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
       if (!list.length) {
@@ -518,17 +614,21 @@
       stageCardsEl.innerHTML = list.map((item, idx) => {
         const st = normalizeStatus(item.Status_AI);
         const hasScore = typeof item.skor_kesesuaian === "number" && !Number.isNaN(item.skor_kesesuaian);
-        const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : 0;
+        const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : null;
         const hasAgg = typeof item.agregat_capaian === "number" && !Number.isNaN(item.agregat_capaian);
-        const aggPct = hasAgg ? Math.max(0, Math.min(100, item.agregat_capaian)) : 0;
+        const aggPct = hasAgg ? Math.max(0, Math.min(100, Number(item.agregat_capaian))) : null;
         const details = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
-        const chips = details.map(d => `<span class="ind-chip">${d.kode_indikator}: <strong>${d.capaian_pct ?? "-"}%</strong></span>`).join("");
-        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.kode_indikator}</strong> ${d.indikator}</div><div>T: ${fmtNum(d.target)} ${d.satuan || ""}</div><div>R: ${fmtNum(d.realisasi)}</div><div><strong>${d.capaian_pct ?? "-"}%</strong></div></div>`).join("");
+        const chips = details.map(d => {
+          const dp = (d.capaian_pct !== null && d.capaian_pct !== undefined) ? Number(d.capaian_pct) : null;
+          return `<span class="ind-chip ${toneByPct(dp)}">${d.kode_indikator}: <strong>${dp !== null ? dp + "%" : "-"}</strong></span>`;
+        }).join("");
+        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.kode_indikator}</strong> ${d.indikator}</div><div>T: ${fmtNum(d.target)} ${d.satuan || ""}</div><div>R: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}"><strong>${d.capaian_pct ?? "-"}%</strong></div></div>`).join("");
+        const candidates = getImageCandidates(item.Image, item.Kode);
 
         return `
           <article class="stage-card" data-idx="${idx}" data-kode="${item.Kode}">
             <div class="card-cover">
-              <img src="${normalizeImg(item.Image, item.Kode)}" alt="Tujuan ${item.Kode}" onerror="this.style.display='none';" />
+              <img src="${candidates[0] || ""}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" alt="Tujuan ${item.Kode}" onload="this.style.opacity='1';" onerror="handleCoverError(this);" />
             </div>
             <div class="card-body">
               <div class="card-head">
@@ -539,12 +639,12 @@
               <div style="font-size:13px;font-weight:500;line-height:1.45;">${item.Tujuan || "-"}</div>
               <div class="kpi-grid">
                 <div class="kpi-box">
-                  <div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong>${hasAgg ? aggPct + "%" : "N/A"}</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${aggPct}%;background:linear-gradient(90deg,#10b981,#2563eb);"></div></div>
+                  <div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggPct)}">${aggPct !== null ? aggPct + "%" : "N/A"}</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${aggPct ?? 0}%;background:${barGradientByPct(aggPct)};"></div></div>
                 </div>
                 <div class="kpi-box score-bar-trigger" data-kode="${item.Kode}" style="cursor:pointer;">
-                  <div class="kpi-top"><span>Skor AI</span><strong>${hasScore ? pct + "%" : "N/A"}</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#7e22ce,#2563eb);"></div></div>
+                  <div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div>
                 </div>
               </div>
               <div style="font-size:12px;color:var(--text-muted);">
@@ -594,17 +694,24 @@
       const list = getFilteredList();
       if (list.length) {
         const goal = isDragging ? dragBasePos : targetPos;
-        currentPos += (goal - currentPos) * (isDragging ? 0.28 : 0.12);
-        const spread = window.innerWidth < 640 ? 96 : 68;
+        currentPos += (goal - currentPos) * (isDragging ? 0.28 : 0.14);
+        const spread = window.innerWidth < 640 ? 94 : 68;
         stageCardsEl.querySelectorAll(".stage-card").forEach((card, idx) => {
           const off = idx - currentPos;
           const abs = Math.abs(off);
-          if (abs > 2.1) { card.style.opacity = "0"; card.style.pointerEvents = "none"; return; }
+          // Hanya 1 kartu kiri dan 1 kartu kanan yang mengantri
+          if (abs > 1.15) {
+            card.style.opacity = "0";
+            card.style.visibility = "hidden";
+            card.style.pointerEvents = "none";
+            return;
+          }
+          card.style.visibility = "visible";
           card.classList.toggle("is-center", abs < 0.32);
-          card.style.zIndex = String(Math.round(40 - abs * 10));
-          card.style.opacity = String(Math.max(0.45, 1 - abs * 0.4));
-          card.style.pointerEvents = abs > 1.1 ? "none" : "auto";
-          card.style.transform = `translate3d(${(off * spread).toFixed(1)}%, ${(abs * 4).toFixed(1)}px, ${(-Math.min(110, abs * 58)).toFixed(0)}px) scale(${Math.max(0.76, 1 - Math.min(1.4, abs) * 0.15).toFixed(3)})`;
+          card.style.zIndex = String(Math.round(40 - abs * 12));
+          card.style.opacity = abs < 0.32 ? "1" : "0.62";
+          card.style.pointerEvents = abs < 0.85 ? "auto" : "none";
+          card.style.transform = `translate3d(${(off * spread).toFixed(1)}%, ${(abs * 6).toFixed(1)}px, ${(-Math.min(110, abs * 85)).toFixed(0)}px) scale(${Math.max(0.82, 1 - abs * 0.16).toFixed(3)})`;
         });
       }
       requestAnimationFrame(animate);
@@ -619,7 +726,7 @@
       if (!isDragging) return;
       const dx = e.clientX - dragStartX;
       if (Math.abs(dx) > 6) dragMoved = true;
-      dragBasePos = Math.max(-0.35, Math.min(getFilteredList().length - 0.65, Math.round(currentPos) - dx / 320));
+      dragBasePos = Math.max(-0.25, Math.min(getFilteredList().length - 0.75, Math.round(currentPos) - dx / 320));
     });
     window.addEventListener("pointerup", () => {
       if (!isDragging) return;
@@ -754,8 +861,19 @@
       if (!e.target.closest(".score-bar-trigger")) tooltip.classList.remove("show");
     });
 
-    document.getElementById("prevCardBtn").addEventListener("click", () => goToIndex(Math.round(targetPos) - 1, getFilteredList().length));
-    document.getElementById("nextCardBtn").addEventListener("click", () => goToIndex(Math.round(targetPos) + 1, getFilteredList().length));
+    document.getElementById("prevCardBtn").addEventListener("click", () => {
+      const total = getFilteredList().length;
+      if (!total) return;
+      const base = Math.round(targetPos);
+      goToIndex(base > 0 ? base - 1 : total - 1, total);
+    });
+    document.getElementById("nextCardBtn").addEventListener("click", () => {
+      const total = getFilteredList().length;
+      if (!total) return;
+      const base = Math.round(targetPos);
+      goToIndex(base < total - 1 ? base + 1 : 0, total);
+    });
+
     document.getElementById("syncBtn").addEventListener("click", () => syncFromBackend(false));
     document.getElementById("fullscreenBtn").addEventListener("click", async () => {
       try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.(); else await document.exitFullscreen?.(); }
