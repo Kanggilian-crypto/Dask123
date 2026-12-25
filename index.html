@@ -238,7 +238,8 @@
 
     .ind-accordion { display: none; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--input-border); max-height: 160px; overflow-y: auto; }
     .ind-accordion.open { display: flex; }
-    .ind-detail-row { display: grid; grid-template-columns: 1.5fr repeat(3, minmax(56px, 0.7fr)); gap: 6px; align-items: center; font-size: 11px; padding: 6px 8px; border-radius: 10px; background: var(--accent-soft); }
+    .ind-detail-row { display: grid; grid-template-columns: 1.8fr repeat(3, minmax(64px, 0.72fr)); gap: 8px; align-items: center; font-size: 11px; padding: 7px 9px; border-radius: 10px; background: var(--accent-soft); }
+    @media (max-width: 560px) { .ind-detail-row { grid-template-columns: 1fr 1fr; } }
 
     .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
     .card-actions > button { flex: 1 1 120px; border-radius: 12px; padding: 10px 12px; }
@@ -285,7 +286,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10,12,24,0.55); backdrop-filter: blur(8px); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(660px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-card { width: min(700px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     .field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
     .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); }
 
@@ -449,7 +450,7 @@
       </div>
 
       <div class="detail-box">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR &amp; CAPAIAN</div>
+        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR (NARASI, TARGET, REALISASI &amp; CAPAIAN)</div>
         <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
       </div>
 
@@ -579,10 +580,76 @@
       if (Array.isArray(raw)) return raw.map(x => String(x || "").trim()).filter(Boolean);
       return String(raw || "").split(/[,;|]/).map(x => x.trim()).filter(Boolean);
     }
+
+    function buildIndikatorLookup() {
+      const map = new Map();
+      (indikatorCatalog || []).forEach(x => {
+        const rawCode = String(x.kode_indikator ?? x.Kode_Indikator ?? x.kode ?? "").trim();
+        const nama = String(x.indikator ?? x.Indikator ?? x.nama ?? "").trim();
+        if (!rawCode || !nama) return;
+        map.set(rawCode.toLowerCase(), nama);
+        const digits = rawCode.replace(/^ind[-_\s]*/i, "").replace(/^0+/, "");
+        if (digits) {
+          map.set(digits, nama);
+          map.set("ind-" + digits.padStart(2, "0"), nama);
+        }
+      });
+      return map;
+    }
+
+    function lookupIndikatorNarasi(code, lookupMap) {
+      const c = String(code || "").trim();
+      if (!c) return "";
+      if (lookupMap.has(c.toLowerCase())) return lookupMap.get(c.toLowerCase());
+      const digits = c.replace(/^ind[-_\s]*/i, "").replace(/^0+/, "");
+      if (digits && lookupMap.has(digits)) return lookupMap.get(digits);
+      if (digits && lookupMap.has("ind-" + digits.padStart(2, "0"))) return lookupMap.get("ind-" + digits.padStart(2, "0"));
+      return "";
+    }
+
     function resolveIndNames(codes, fallback) {
-      const map = new Map(indikatorCatalog.map(x => [String(x.kode_indikator), x.indikator]));
-      const names = (codes || []).map(c => map.get(c)).filter(Boolean);
-      return names.length ? names.join("; ") : (fallback || (codes || []).join(", ") || "-");
+      const lookup = buildIndikatorLookup();
+      const list = parseCodes(codes);
+      const names = list.map(c => lookupIndikatorNarasi(c, lookup)).filter(Boolean);
+      if (names.length) return names.join("; ");
+      const fb = String(fallback || "").trim();
+      if (fb && !/^[0-9,\s;|-]+$/.test(fb)) return fb;
+      return list.length ? list.map(c => `Indikator #${c}`).join("; ") : (fb || "-");
+    }
+
+    function getNormalizedDetails(item) {
+      const lookup = buildIndikatorLookup();
+      const rawDetails = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
+      if (rawDetails.length) {
+        return rawDetails.map(d => {
+          const code = String(d.kode_indikator ?? d.Kode_Indikator ?? "").trim();
+          const narasi = String(d.indikator ?? d.Indikator ?? "").trim() || lookupIndikatorNarasi(code, lookup) || `Indikator #${code}`;
+          const target = (d.target !== null && d.target !== undefined && d.target !== "") ? Number(d.target) : null;
+          const realisasi = (d.realisasi !== null && d.realisasi !== undefined && d.realisasi !== "") ? Number(d.realisasi) : null;
+          let capaianPct = (d.capaian_pct !== null && d.capaian_pct !== undefined && d.capaian_pct !== "") ? Number(d.capaian_pct) : null;
+          if (capaianPct === null && target && !Number.isNaN(target) && target > 0 && realisasi !== null && !Number.isNaN(realisasi)) {
+            capaianPct = Math.round((realisasi / target) * 1000) / 10;
+          }
+          return {
+            kode_indikator: code || "-",
+            indikator: narasi,
+            target: Number.isNaN(target) ? null : target,
+            realisasi: Number.isNaN(realisasi) ? null : realisasi,
+            satuan: String(d.satuan ?? d.Satuan ?? ""),
+            capaian_pct: Number.isNaN(capaianPct) ? null : capaianPct
+          };
+        });
+      }
+
+      const codes = parseCodes(item.kode_indikator);
+      return codes.map(code => ({
+        kode_indikator: code,
+        indikator: lookupIndikatorNarasi(code, lookup) || `Indikator #${code}`,
+        target: null,
+        realisasi: null,
+        satuan: "",
+        capaian_pct: null
+      }));
     }
 
     function getImageCandidates(raw, kode) {
@@ -628,7 +695,7 @@
         const status = normalizeStatus(d.Status_AI);
         const okM = misi === "ALL" || String(d.Kode_Misi) === misi;
         const okS = st === "ALL" || status === st;
-        const okQ = !q || `${d.Kode} ${d.Misi} ${d.Tujuan} ${d.Indikator}`.toLowerCase().includes(q);
+        const okQ = !q || `${d.Kode} ${d.Misi} ${d.Tujuan} ${resolveIndNames(d.kode_indikator, d.Indikator)}`.toLowerCase().includes(q);
         return okM && okS && okQ;
       });
     }
@@ -683,12 +750,12 @@
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : null;
         const hasAgg = typeof item.agregat_capaian === "number" && !Number.isNaN(item.agregat_capaian);
         const aggPct = hasAgg ? Math.max(0, Math.min(100, Number(item.agregat_capaian))) : null;
-        const details = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
+        const details = getNormalizedDetails(item);
         const chips = details.map(d => {
           const dp = (d.capaian_pct !== null && d.capaian_pct !== undefined) ? Number(d.capaian_pct) : null;
-          return `<span class="ind-chip ${toneByPct(dp)}">${d.kode_indikator}: <strong>${dp !== null ? dp + "%" : "-"}</strong></span>`;
+          return `<span class="ind-chip ${toneByPct(dp)}">${d.indikator}: <strong>${dp !== null ? dp + "%" : "-"}</strong></span>`;
         }).join("");
-        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.kode_indikator}</strong> ${d.indikator}</div><div>T: ${fmtNum(d.target)} ${d.satuan || ""}</div><div>R: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}"><strong>${d.capaian_pct ?? "-"}%</strong></div></div>`).join("");
+        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.indikator}</strong></div><div>Target: ${fmtNum(d.target)} ${d.satuan || ""}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
         const candidates = getImageCandidates(item.Image, item.Kode);
 
         return `
@@ -837,7 +904,6 @@
         showToast("Status AI sudah SELESAI.");
         return;
       }
-      const prevStatus = item.Status_AI;
       item.Status_AI = "ANTRI";
       render(true);
 
@@ -855,6 +921,7 @@
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST",
+          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
@@ -896,7 +963,7 @@
       const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : null;
       const hasAgg = typeof item.agregat_capaian === "number" && !Number.isNaN(item.agregat_capaian);
       const aggPct = hasAgg ? Math.max(0, Math.min(100, Number(item.agregat_capaian))) : null;
-      const details = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
+      const details = getNormalizedDetails(item);
 
       document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${item.Kode}`;
       document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
@@ -912,10 +979,10 @@
       if (details.length) {
         indEl.innerHTML = details.map(d => `
           <div class="ind-detail-row">
-            <div><strong>${d.kode_indikator}</strong> ${d.indikator}</div>
-            <div>T: ${fmtNum(d.target)} ${d.satuan || ""}</div>
-            <div>R: ${fmtNum(d.realisasi)}</div>
-            <div class="${toneByPct(d.capaian_pct)}"><strong>${d.capaian_pct ?? "-"}%</strong></div>
+            <div><strong>${d.indikator}</strong></div>
+            <div>Target: <strong>${fmtNum(d.target)}</strong> ${d.satuan || ""}</div>
+            <div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div>
+            <div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div>
           </div>
         `).join("");
       } else {
