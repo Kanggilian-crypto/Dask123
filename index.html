@@ -95,6 +95,8 @@
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10,12,24,0.55); backdrop-filter: blur(8px); }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: min(740px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
+    .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); }
     .detail-box { border-radius: 14px; padding: 11px 13px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); font-size: 12.5px; line-height: 1.5; }
     .detail-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .toast-glass { position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 14px); z-index: 100; width: min(420px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); }
@@ -131,6 +133,7 @@
       <div class="nav-right">
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
         <span class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
+        <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh">⛶</button>
         <button id="btnThemeToggle" type="button" class="btn-secondary-glass">☾ Obsidian Glass</button>
       </div>
     </nav>
@@ -206,13 +209,48 @@
     </div>
   </div>
 
+  <!-- Modal Edit -->
+  <div id="editTujuanBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="editTujuanTitle" class="font-display" style="margin:0;font-size:18px;">Edit Data Tujuan</h2>
+        <button id="closeEditTujuanBtn" type="button" class="btn-secondary-glass">✕</button>
+      </div>
+      <form id="editTujuanForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input id="editTargetKode" type="hidden" />
+        <div>
+          <label class="field-label" for="editKodeMisiSelect">Misi (Kode_Misi)</label>
+          <select id="editKodeMisiSelect" class="field-control"></select>
+        </div>
+        <div>
+          <label class="field-label" for="editTujuanText">Rumusan Tujuan</label>
+          <textarea id="editTujuanText" rows="3" class="field-control" required></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="editIndikatorCsv">Kode Indikator (pisah koma, misal: 1,2,3)</label>
+          <input id="editIndikatorCsv" type="text" class="field-control" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
+          <button type="submit" class="btn-primary-glass">Simpan &amp; Sync</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast-glass"></div>
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
 
-    let misiCatalog = [];
+    let misiCatalog = [
+      { kode_misi: "1", misi: "Misi ke-1" },
+      { kode_misi: "2", misi: "Misi ke-2" },
+      { kode_misi: "3", misi: "Misi ke-3" },
+      { kode_misi: "4", misi: "Misi ke-4" },
+      { kode_misi: "5", misi: "Misi ke-5" }
+    ];
     let indikatorCatalog = [];
     let tujuanData = [];
     let quota = { limit: 500, used: 0, remaining: 500 };
@@ -415,6 +453,7 @@
                 ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
               </div>
               <div class="card-actions">
+                <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${item.Kode}')">✎ Edit</button>
                 <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${item.Kode}')">Detail AI</button>
                 <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${item.Kode}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
               </div>
@@ -545,6 +584,7 @@
       render(true);
     }
 
+    // Modal Detail AI
     const detailAiBackdrop = document.getElementById("detailAiBackdrop");
     function openDetailAiModal(kode) {
       const item = tujuanData.find(d => String(d.Kode) === String(kode));
@@ -577,12 +617,76 @@
     }
     document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
     document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
+    detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) detailAiBackdrop.classList.remove("open"); });
+
+    // Modal Edit
+    const editBackdrop = document.getElementById("editTujuanBackdrop");
+    function openEditModal(kode) {
+      const item = tujuanData.find(d => String(d.Kode) === String(kode));
+      if (!item) return;
+      document.getElementById("editTargetKode").value = String(item.Kode);
+      document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${item.Kode}`;
+      const selectEl = document.getElementById("editKodeMisiSelect");
+      selectEl.innerHTML = misiCatalog.map(m => `<option value="${m.kode_misi}">${m.misi}</option>`).join("");
+      selectEl.value = String(item.Kode_Misi || "1");
+      document.getElementById("editTujuanText").value = item.Tujuan || "";
+      document.getElementById("editIndikatorCsv").value = parseCodes(item.kode_indikator).join(",");
+      editBackdrop.classList.add("open");
+    }
+    document.getElementById("closeEditTujuanBtn").addEventListener("click", () => editBackdrop.classList.remove("open"));
+    document.getElementById("cancelEditTujuanBtn").addEventListener("click", () => editBackdrop.classList.remove("open"));
+    editBackdrop.addEventListener("click", e => { if (e.target === editBackdrop) editBackdrop.classList.remove("open"); });
+
+    document.getElementById("editTujuanForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const kode = document.getElementById("editTargetKode").value;
+      const item = tujuanData.find(d => String(d.Kode) === String(kode));
+      if (!item) return;
+      const kodeMisi = document.getElementById("editKodeMisiSelect").value;
+      const tujuanText = document.getElementById("editTujuanText").value.trim();
+      const kodeInd = parseCodes(document.getElementById("editIndikatorCsv").value);
+      item.Kode_Misi = kodeMisi;
+      item.Tujuan = tujuanText;
+      item.kode_indikator = kodeInd;
+      item.Indikator = resolveIndNames(kodeInd, item.Indikator);
+      item.Status_AI = "SIAP";
+      render(true);
+      editBackdrop.classList.remove("open");
+      try {
+        await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "update_tujuan",
+            level: activeHierarchyLevel,
+            tahun: activeTahun,
+            originalKode: item.Kode,
+            token: API_TOKEN || undefined,
+            item: { Kode: item.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeInd }
+          })
+        });
+        showToast("Data tersimpan ke Sheet.");
+        syncFromBackend(true);
+      } catch (_) {
+        showToast("Tersimpan lokal.");
+      }
+    });
 
     const btnThemeToggle = document.getElementById("btnThemeToggle");
     btnThemeToggle.addEventListener("click", () => {
       const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
       htmlEl.setAttribute("data-theme", next);
       btnThemeToggle.textContent = next === "dark" ? "☀ Light Glass" : "☾ Obsidian Glass";
+    });
+
+    document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+        else await document.exitFullscreen?.();
+      } catch (_) {
+        showToast("Gunakan Add to Home Screen untuk layar penuh.");
+      }
     });
 
     const ddBtn = document.getElementById("hierarchyDdBtn");
