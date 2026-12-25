@@ -96,7 +96,7 @@
     .ai-tooltip.show { display: block; }
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10,12,24,0.58); backdrop-filter: blur(10px); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(780px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 13px; box-shadow: var(--glass-shadow-active); }
+    .modal-card { width: min(860px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 13px; box-shadow: var(--glass-shadow-active); }
     .modal-header-pro { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 18px; background: linear-gradient(135deg, rgba(126,34,206,0.12), rgba(37,99,235,0.1)); border: 1px solid var(--input-border); }
     .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 640px) { .modal-grid-2 { grid-template-columns: 1fr; } }
@@ -104,11 +104,11 @@
     .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
     .field-control:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126,34,206,0.14); }
 
-    /* Combobox Sumber_Data */
+    /* Combobox Sumber_Data & Satuan */
     .combo-wrap { position: relative; }
     .combo-row { display: flex; gap: 6px; align-items: center; }
-    .combo-toggle { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-primary); cursor: pointer; font-size: 12px; font-weight: 700; }
-    .combo-menu { position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 125; max-height: 210px; overflow-y: auto; display: none; flex-direction: column; gap: 3px; padding: 6px; border-radius: 14px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); }
+    .combo-toggle { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-primary); cursor: pointer; font-size: 11px; font-weight: 700; }
+    .combo-menu { position: fixed; z-index: 140; max-height: 210px; overflow-y: auto; display: none; flex-direction: column; gap: 3px; padding: 6px; border-radius: 14px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); }
     .combo-menu.open { display: flex; }
     .combo-item { width: 100%; border: 0; background: transparent; color: var(--text-primary); padding: 8px 10px; border-radius: 10px; text-align: left; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
     .combo-item:hover, .combo-item.active { background: var(--accent-soft); color: var(--accent-primary); font-weight: 600; }
@@ -129,15 +129,15 @@
     .ms-option input { margin-top: 2px; accent-color: var(--accent-primary); flex-shrink: 0; }
     .ms-code { font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
 
-    /* Collapsible Indikator Editor Table (mirip Detail Indikator) */
+    /* Collapsible Indikator Editor Table */
     .edit-ind-panel { border-radius: 18px; border: 1px solid var(--input-border); background: var(--glass-bg-subtle); overflow: hidden; }
     .edit-ind-toggle { width: 100%; border: 0; background: transparent; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; color: var(--text-primary); font-size: 12px; font-weight: 700; }
     .edit-ind-toggle:hover { background: var(--accent-soft); }
-    .edit-ind-body { display: none; flex-direction: column; gap: 8px; padding: 0 12px 12px; max-height: 260px; overflow-y: auto; }
+    .edit-ind-body { display: none; flex-direction: column; gap: 8px; padding: 0 12px 12px; max-height: 310px; overflow-y: auto; }
     .edit-ind-body.open { display: flex; }
-    .edit-ind-row { display: grid; grid-template-columns: minmax(170px, 1.8fr) repeat(3, minmax(84px, 0.85fr)); gap: 8px; align-items: center; padding: 9px 10px; border-radius: 13px; background: var(--accent-soft); border: 1px solid rgba(126,34,206,0.14); }
-    @media (max-width: 640px) { .edit-ind-row { grid-template-columns: 1fr 1fr; } .edit-ind-name { grid-column: 1 / -1; } }
-    .edit-ind-name { font-size: 11.5px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .edit-ind-row { display: grid; grid-template-columns: minmax(160px, 1.5fr) repeat(2, minmax(74px, 0.7fr)) minmax(105px, 0.95fr) minmax(125px, 1.1fr) minmax(74px, 0.7fr); gap: 8px; align-items: end; padding: 9px 10px; border-radius: 13px; background: var(--accent-soft); border: 1px solid rgba(126,34,206,0.14); }
+    @media (max-width: 820px) { .edit-ind-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .edit-ind-name { grid-column: 1 / -1; } }
+    .edit-ind-name { font-size: 11.5px; font-weight: 700; color: var(--text-primary); line-height: 1.3; align-self: center; }
     .edit-ind-sub { font-size: 10px; color: var(--text-muted); font-weight: 600; }
     .edit-ind-field { display: flex; flex-direction: column; gap: 3px; }
     .edit-ind-field label { font-size: 10px; font-weight: 700; color: var(--text-muted); }
@@ -252,7 +252,7 @@
       <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI TUJUAN</div><div id="detailAiTujuan">-</div></div>
       <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasan" style="white-space:pre-line;">-</div></div>
       <div class="detail-box">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR (NARASI, TARGET, REALISASI &amp; CAPAIAN)</div>
+        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR (NARASI, TARGET, REALISASI, POLARITAS, SATUAN &amp; CAPAIAN)</div>
         <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
       </div>
       <div style="display:flex;justify-content:flex-end;">
@@ -261,7 +261,7 @@
     </div>
   </div>
 
-  <!-- Modal Edit (Profesional & Estetik) -->
+  <!-- Modal Edit -->
   <div id="editTujuanBackdrop" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header-pro">
@@ -289,7 +289,6 @@
               <input id="editSumberDataInput" type="text" class="field-control" placeholder="Pilih atau ketik sumber data..." autocomplete="off" />
               <button id="editSumberDataToggle" type="button" class="combo-toggle" title="Tampilkan pilihan">▾</button>
             </div>
-            <div id="editSumberDataMenu" class="combo-menu" role="listbox"></div>
           </div>
         </div>
 
@@ -307,17 +306,17 @@
           <input id="editIndikatorCsv" type="hidden" />
         </div>
 
-        <!-- Tabel Indikator Tersembunyi (Collapsible) untuk Edit Target, Realisasi & Capaian -->
+        <!-- Tabel Indikator Tersembunyi (Collapsible) -->
         <div class="edit-ind-panel">
           <button id="editIndToggleBtn" type="button" class="edit-ind-toggle" aria-expanded="false">
-            <span>▸ Edit Target, Realisasi &amp; Capaian Indikator (<span id="editIndCount">0</span>)</span>
+            <span>▸ Edit Target, Realisasi, Polaritas, Satuan &amp; Capaian (<span id="editIndCount">0</span>)</span>
             <span id="editIndYearBadge" class="badge-glass">Tahun 2026</span>
           </button>
           <div id="editIndBody" class="edit-ind-body"></div>
         </div>
 
         <div class="modal-footer-pro">
-          <span style="font-size:11px;color:var(--text-muted);">Status_AI hanya diisi "SIAP" jika masih kosong.</span>
+          <span style="font-size:11px;color:var(--text-muted);">kode_tujuan merujuk ke Kode tabel • Status_AI hanya diisi "SIAP" jika kosong.</span>
           <div style="display:flex;gap:8px;">
             <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
             <button type="submit" class="btn-primary-glass">Simpan &amp; Sync</button>
@@ -327,7 +326,7 @@
     </div>
   </div>
 
-  <!-- Floating Multi-select Menu -->
+  <!-- Floating Multi-select & Combo Menus -->
   <div id="indikatorMsMenu" class="ms-menu" role="listbox" aria-multiselectable="true">
     <input id="indikatorMsSearch" type="search" class="field-control" placeholder="Cari kode atau narasi indikator..." style="padding:7px 10px;" />
     <div id="indikatorMsList" class="ms-list"></div>
@@ -339,12 +338,14 @@
       </div>
     </div>
   </div>
+  <div id="floatingComboMenu" class="combo-menu" role="listbox"></div>
 
   <div id="toast" class="toast-glass"></div>
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
+    const POLARITAS_OPTIONS = ["Maximize", "Minimize", "Stabil"];
 
     let misiCatalog = [
       { kode_misi: "1", misi: "Misi ke-1" },
@@ -362,7 +363,7 @@
     let isDragging = false, dragStartX = 0, dragBasePos = 0;
     let renderedSig = "";
     let selectedIndikatorCodes = [];
-    let editCapaianDraft = new Map(); // normCode -> { kode_indikator, indikator, target, realisasi, satuan, capaian_pct, manualPct }
+    let editCapaianDraft = new Map();
 
     const htmlEl = document.documentElement;
     const stageWrapEl = document.getElementById("stageWrap");
@@ -382,9 +383,10 @@
     const editIndCsvInput = document.getElementById("editIndikatorCsv");
     const editSumberDataInput = document.getElementById("editSumberDataInput");
     const editSumberDataToggle = document.getElementById("editSumberDataToggle");
-    const editSumberDataMenu = document.getElementById("editSumberDataMenu");
     const editIndToggleBtn = document.getElementById("editIndToggleBtn");
     const editIndBody = document.getElementById("editIndBody");
+    const floatingComboMenu = document.getElementById("floatingComboMenu");
+    let activeComboOwner = null;
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -395,73 +397,87 @@
 
     function escapeHtml(str) {
       return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    function getSumberData(item) {
-      return String(item?.Sumber_Data ?? item?.sumber_data ?? "").trim();
-    }
+    function getSumberData(item) { return String(item?.Sumber_Data ?? item?.sumber_data ?? "").trim(); }
 
     function getUniqueSortedSumberData(extraValue = "") {
       const set = new Set();
+      (tujuanData || []).forEach(d => { const val = getSumberData(d); if (val) set.add(val); });
+      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
+      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
+    }
+
+    function getUniqueSortedSatuan(extraValue = "") {
+      const set = new Set(["Indeks", "Persen", "Tahun", "Orang", "Unit", "Rupiah", "Poin"]);
       (tujuanData || []).forEach(d => {
-        const val = getSumberData(d);
-        if (val) set.add(val);
+        (d.indikator_detail || []).forEach(det => {
+          const s = String(det?.satuan || "").trim();
+          if (s) set.add(s);
+        });
+      });
+      editCapaianDraft.forEach(det => {
+        const s = String(det?.satuan || "").trim();
+        if (s) set.add(s);
       });
       if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
       return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
     }
 
-    function renderSumberComboMenu(filterText = "") {
-      const q = String(filterText || "").trim().toLowerCase();
-      const options = getUniqueSortedSumberData(editSumberDataInput.value);
-      const filtered = q ? options.filter(o => o.toLowerCase().includes(q)) : options;
+    function openFloatingCombo(inputEl, anchorEl, optionsProvider, onSelect) {
+      const rect = (anchorEl || inputEl).getBoundingClientRect();
+      const width = Math.max(200, Math.min(window.innerWidth - 28, rect.width));
+      const left = Math.max(14, Math.min(window.innerWidth - width - 14, rect.left));
+      const spaceBelow = window.innerHeight - rect.bottom - 14;
+      const top = spaceBelow >= 170 ? rect.bottom + 5 : Math.max(14, rect.top - 215);
+
+      const q = String(inputEl.value || "").trim().toLowerCase();
+      const allOpts = optionsProvider(inputEl.value);
+      const filtered = q ? allOpts.filter(o => o.toLowerCase().includes(q)) : allOpts;
       const rows = [];
 
-      if (q && !options.some(o => o.toLowerCase() === q)) {
-        const exactTyped = editSumberDataInput.value.trim();
-        rows.push(`
-          <button type="button" class="combo-item active" data-val="${escapeHtml(exactTyped)}">
-            <span>Gunakan baru: "<strong>${escapeHtml(exactTyped)}</strong>"</span>
-            <span class="combo-tag">Baru</span>
-          </button>
-        `);
+      if (q && !allOpts.some(o => o.toLowerCase() === q)) {
+        const typed = inputEl.value.trim();
+        rows.push(`<button type="button" class="combo-item active" data-val="${escapeHtml(typed)}"><span>Gunakan baru: "<strong>${escapeHtml(typed)}</strong>"</span><span class="combo-tag">Baru</span></button>`);
       }
-
       if (!filtered.length && !rows.length) {
-        rows.push(`<div style="padding:8px 10px;font-size:12px;color:var(--text-muted);">Ketik untuk menambah sumber data baru.</div>`);
+        rows.push(`<div style="padding:8px 10px;font-size:12px;color:var(--text-muted);">Ketik untuk menambah baru.</div>`);
       } else {
         filtered.forEach(opt => {
-          const isCurrent = opt.toLowerCase() === q;
-          rows.push(`
-            <button type="button" class="combo-item ${isCurrent ? "active" : ""}" data-val="${escapeHtml(opt)}">
-              <span>${escapeHtml(opt)}</span>
-              <span class="combo-tag">Tersimpan</span>
-            </button>
-          `);
+          rows.push(`<button type="button" class="combo-item ${opt.toLowerCase() === q ? "active" : ""}" data-val="${escapeHtml(opt)}"><span>${escapeHtml(opt)}</span><span class="combo-tag">Tersimpan</span></button>`);
         });
       }
 
-      editSumberDataMenu.innerHTML = rows.join("");
-      editSumberDataMenu.querySelectorAll(".combo-item").forEach(btn => {
+      floatingComboMenu.innerHTML = rows.join("");
+      floatingComboMenu.style.width = `${width}px`;
+      floatingComboMenu.style.left = `${left}px`;
+      floatingComboMenu.style.top = `${top}px`;
+      floatingComboMenu.classList.add("open");
+      activeComboOwner = inputEl;
+
+      floatingComboMenu.querySelectorAll(".combo-item").forEach(btn => {
         btn.addEventListener("click", () => {
-          editSumberDataInput.value = btn.dataset.val || "";
-          editSumberDataMenu.classList.remove("open");
+          const val = btn.dataset.val || "";
+          inputEl.value = val;
+          if (typeof onSelect === "function") onSelect(val);
+          closeFloatingCombo();
         });
       });
     }
 
-    editSumberDataInput.addEventListener("focus", () => { renderSumberComboMenu(editSumberDataInput.value); editSumberDataMenu.classList.add("open"); });
-    editSumberDataInput.addEventListener("input", () => { renderSumberComboMenu(editSumberDataInput.value); editSumberDataMenu.classList.add("open"); });
+    function closeFloatingCombo() {
+      floatingComboMenu.classList.remove("open");
+      activeComboOwner = null;
+    }
+
+    editSumberDataInput.addEventListener("focus", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
+    editSumberDataInput.addEventListener("input", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
     editSumberDataToggle.addEventListener("click", e => {
       e.stopPropagation();
-      const willOpen = !editSumberDataMenu.classList.contains("open");
-      if (willOpen) { renderSumberComboMenu(""); editSumberDataMenu.classList.add("open"); editSumberDataInput.focus(); }
-      else editSumberDataMenu.classList.remove("open");
+      if (floatingComboMenu.classList.contains("open") && activeComboOwner === editSumberDataInput) closeFloatingCombo();
+      else { editSumberDataInput.focus(); openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, () => getUniqueSortedSumberData("")); }
     });
 
     function parseNum(v) {
@@ -470,13 +486,11 @@
       const n = Number(String(v).trim().replace(",", "."));
       return Number.isNaN(n) ? null : n;
     }
-
     function normCode(v) {
       const s = String(v || "").trim().toLowerCase();
       const d = s.replace(/^(ind|i)[-_.\s]*/i, "").replace(/^0+/, "");
       return d || s;
     }
-
     function normalizeStatus(s) {
       const u = String(s || "").trim().toUpperCase();
       if (!u) return "SIAP";
@@ -544,13 +558,22 @@
           const realisasi = parseNum(d.realisasi);
           let pct = parseNum(d.capaian_pct);
           if (pct === null && target && target > 0 && realisasi !== null) pct = Math.round((realisasi / target) * 1000) / 10;
-          return { kode_indikator: code || "-", indikator: narasi, target, realisasi, satuan: String(d.satuan || ""), capaian_pct: pct };
+          return {
+            kode_tujuan: String(d.kode_tujuan || item.Kode || ""),
+            kode_indikator: code || "-",
+            indikator: narasi,
+            target, realisasi,
+            polaritas: String(d.polaritas || ""),
+            satuan: String(d.satuan || ""),
+            capaian_pct: pct
+          };
         });
       }
       return parseCodes(item.kode_indikator).map(code => ({
+        kode_tujuan: String(item.Kode || ""),
         kode_indikator: code,
         indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
-        target: null, realisasi: null, satuan: "", capaian_pct: null
+        target: null, realisasi: null, polaritas: "", satuan: "", capaian_pct: null
       }));
     }
 
@@ -583,30 +606,20 @@
       const options = getCatalogOptions(selectedIndikatorCodes).filter(o =>
         !q || o.code.toLowerCase().includes(q) || o.nama.toLowerCase().includes(q)
       );
-      if (!options.length) {
-        msList.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--text-muted);">Tidak ada indikator cocok.</div>`;
-        return;
-      }
+      if (!options.length) { msList.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--text-muted);">Tidak ada indikator cocok.</div>`; return; }
       const selectedSet = new Set(selectedIndikatorCodes.map(normCode));
-      msList.innerHTML = options.map(o => {
-        const checked = selectedSet.has(normCode(o.code)) ? "checked" : "";
-        return `
-          <label class="ms-option">
-            <input type="checkbox" ${checked} data-code="${escapeHtml(o.code)}" />
-            <span><span class="ms-code">[${escapeHtml(o.code)}]</span> ${escapeHtml(o.nama)}</span>
-          </label>
-        `;
-      }).join("");
-
+      msList.innerHTML = options.map(o => `
+        <label class="ms-option">
+          <input type="checkbox" ${selectedSet.has(normCode(o.code)) ? "checked" : ""} data-code="${escapeHtml(o.code)}" />
+          <span><span class="ms-code">[${escapeHtml(o.code)}]</span> ${escapeHtml(o.nama)}</span>
+        </label>
+      `).join("");
       msList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener("change", () => {
           const code = cb.dataset.code;
           const key = normCode(code);
-          if (cb.checked) {
-            if (!selectedIndikatorCodes.some(c => normCode(c) === key)) selectedIndikatorCodes.push(code);
-          } else {
-            selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== key);
-          }
+          if (cb.checked) { if (!selectedIndikatorCodes.some(c => normCode(c) === key)) selectedIndikatorCodes.push(code); }
+          else selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== key);
           renderMsChips();
         });
       });
@@ -621,11 +634,7 @@
         nextMap.set(key, prev || {
           kode_indikator: code,
           indikator: lookup.get(key) || lookup.get(String(code).toLowerCase()) || `Indikator #${code}`,
-          target: "",
-          realisasi: "",
-          satuan: "",
-          capaian_pct: "",
-          manualPct: false
+          target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "", manualPct: false
         });
       });
       editCapaianDraft = nextMap;
@@ -637,17 +646,19 @@
       document.getElementById("editIndCount").textContent = String(codes.length);
       document.getElementById("editIndYearBadge").textContent = `Tahun ${activeTahun}`;
       if (!codes.length) {
-        editIndBody.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">Pilih indikator terlebih dahulu untuk mengedit Target, Realisasi &amp; Capaian.</div>`;
+        editIndBody.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">Pilih indikator terlebih dahulu untuk mengedit Target, Realisasi, Polaritas, Satuan &amp; Capaian.</div>`;
         return;
       }
       editIndBody.innerHTML = codes.map(code => {
         const key = normCode(code);
-        const row = editCapaianDraft.get(key) || { kode_indikator: code, indikator: `Indikator #${code}`, target: "", realisasi: "", satuan: "", capaian_pct: "" };
+        const row = editCapaianDraft.get(key) || { kode_indikator: code, indikator: `Indikator #${code}`, target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "" };
+        const polVal = POLARITAS_OPTIONS.includes(row.polaritas) ? row.polaritas : "Maximize";
+        const polOptionsHtml = POLARITAS_OPTIONS.map(p => `<option value="${p}" ${polVal === p ? "selected" : ""}>${p}</option>`).join("");
         return `
           <div class="edit-ind-row" data-key="${escapeHtml(key)}">
             <div class="edit-ind-name">
               ${escapeHtml(row.indikator)}
-              <div class="edit-ind-sub">Kode: ${escapeHtml(code)}${row.satuan ? " • " + escapeHtml(row.satuan) : ""}</div>
+              <div class="edit-ind-sub">Kode: ${escapeHtml(code)}</div>
             </div>
             <div class="edit-ind-field">
               <label>Target</label>
@@ -656,6 +667,17 @@
             <div class="edit-ind-field">
               <label>Realisasi</label>
               <input type="text" inputmode="decimal" class="edit-ind-input inp-realisasi" value="${escapeHtml(row.realisasi)}" placeholder="-" />
+            </div>
+            <div class="edit-ind-field">
+              <label>polaritas</label>
+              <select class="edit-ind-input sel-polaritas">${polOptionsHtml}</select>
+            </div>
+            <div class="edit-ind-field">
+              <label>satuan</label>
+              <div class="combo-row" style="gap:3px;">
+                <input type="text" class="edit-ind-input inp-satuan" value="${escapeHtml(row.satuan)}" placeholder="Pilih / ketik" autocomplete="off" />
+                <button type="button" class="combo-toggle btn-satuan-toggle" style="padding:5px 7px;" title="Pilihan satuan">▾</button>
+              </div>
             </div>
             <div class="edit-ind-field">
               <label>Capaian (%)</label>
@@ -671,6 +693,9 @@
         if (!row) return;
         const inpT = el.querySelector(".inp-target");
         const inpR = el.querySelector(".inp-realisasi");
+        const selP = el.querySelector(".sel-polaritas");
+        const inpS = el.querySelector(".inp-satuan");
+        const btnS = el.querySelector(".btn-satuan-toggle");
         const inpC = el.querySelector(".inp-capaian");
 
         const recalcAuto = () => {
@@ -688,10 +713,15 @@
         };
         inpT.addEventListener("input", recalcAuto);
         inpR.addEventListener("input", recalcAuto);
-        inpC.addEventListener("input", () => {
-          row.manualPct = true;
-          row.capaian_pct = inpC.value.trim();
+        selP.addEventListener("change", () => { row.polaritas = selP.value; });
+        inpS.addEventListener("focus", () => openFloatingCombo(inpS, el.querySelector(".combo-row"), getUniqueSortedSatuan, v => { row.satuan = v; }));
+        inpS.addEventListener("input", () => { row.satuan = inpS.value.trim(); openFloatingCombo(inpS, el.querySelector(".combo-row"), getUniqueSortedSatuan, v => { row.satuan = v; }); });
+        btnS.addEventListener("click", e => {
+          e.stopPropagation();
+          if (floatingComboMenu.classList.contains("open") && activeComboOwner === inpS) closeFloatingCombo();
+          else { inpS.focus(); openFloatingCombo(inpS, el.querySelector(".combo-row"), () => getUniqueSortedSatuan(""), v => { row.satuan = v; }); }
         });
+        inpC.addEventListener("input", () => { row.manualPct = true; row.capaian_pct = inpC.value.trim(); });
       });
     }
 
@@ -707,11 +737,8 @@
       const left = Math.max(14, Math.min(window.innerWidth - width - 14, r.left));
       const spaceBelow = window.innerHeight - r.bottom - 14;
       const top = spaceBelow >= 240 ? r.bottom + 6 : Math.max(14, r.top - 296);
-      msMenu.style.width = `${width}px`;
-      msMenu.style.left = `${left}px`;
-      msMenu.style.top = `${top}px`;
+      msMenu.style.width = `${width}px`; msMenu.style.left = `${left}px`; msMenu.style.top = `${top}px`;
     }
-
     function openMsMenu() { renderMsOptions(); positionMsMenu(); msMenu.classList.add("open"); msTrigger.setAttribute("aria-expanded", "true"); msSearch.focus(); }
     function closeMsMenu() { msMenu.classList.remove("open"); msTrigger.setAttribute("aria-expanded", "false"); }
 
@@ -719,7 +746,7 @@
     msSearch.addEventListener("input", renderMsOptions);
     document.getElementById("indikatorMsClearBtn").addEventListener("click", () => { selectedIndikatorCodes = []; renderMsChips(); renderMsOptions(); });
     document.getElementById("indikatorMsDoneBtn").addEventListener("click", closeMsMenu);
-    window.addEventListener("resize", () => { if (msMenu.classList.contains("open")) positionMsMenu(); });
+    window.addEventListener("resize", () => { if (msMenu.classList.contains("open")) positionMsMenu(); closeFloatingCombo(); });
 
     function toneByPct(pct) {
       if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "tone-na";
@@ -801,7 +828,7 @@
         const aggNum = parseNum(item.agregat_capaian);
         const sumber = getSumberData(item) || "-";
         const details = getNormalizedDetails(item);
-        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong></div><div>Target: ${fmtNum(d.target)} ${escapeHtml(d.satuan)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
+        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "-")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
         const candidates = getImageCandidates(item.Image, item.Kode);
 
         return `
@@ -937,9 +964,7 @@
       render(true);
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode: item.Kode, kode_misi: item.Kode_Misi, misi: item.Misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined })
         });
         const data = JSON.parse(await res.text());
@@ -950,14 +975,8 @@
           item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
           if (data.quota) quota = data.quota;
           showToast(`Evaluasi #${item.Kode} selesai.`);
-        } else {
-          item.Status_AI = "GAGAL";
-          showToast((data && data.message) || "Evaluasi gagal.");
-        }
-      } catch (err) {
-        item.Status_AI = "GAGAL";
-        showToast("Evaluasi gagal: " + err.message);
-      }
+        } else { item.Status_AI = "GAGAL"; showToast((data && data.message) || "Evaluasi gagal."); }
+      } catch (err) { item.Status_AI = "GAGAL"; showToast("Evaluasi gagal: " + err.message); }
       render(true);
     }
 
@@ -984,13 +1003,12 @@
       document.getElementById("detailAiAlasan").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
       document.getElementById("detailAiIndikator").innerHTML = details.map(d => `
         <div class="ind-detail-row">
-          <div><strong>${escapeHtml(d.indikator)}</strong></div>
-          <div>Target: <strong>${fmtNum(d.target)}</strong> ${escapeHtml(d.satuan)}</div>
+          <div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "-")} • ${escapeHtml(d.satuan || "-")}</div></div>
+          <div>Target: <strong>${fmtNum(d.target)}</strong></div>
           <div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div>
           <div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div>
         </div>
       `).join("");
-
       detailAiBackdrop.classList.add("open");
     }
     document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
@@ -1006,14 +1024,14 @@
       document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${item.Kode}`;
       const rawSt = String(item.Status_AI || "").trim();
       document.getElementById("editStatusPill").textContent = `Status_AI: ${rawSt || "(Kosong → SIAP)"}`;
-      document.getElementById("editModalSubtitle").textContent = `Tahun ${activeTahun} • Kode ${item.Kode} • Sumber Data : ${getSumberData(item) || "-"}`;
+      document.getElementById("editModalSubtitle").textContent = `Tahun ${activeTahun} • kode_tujuan: ${item.Kode} • Sumber Data : ${getSumberData(item) || "-"}`;
 
       const selectEl = document.getElementById("editKodeMisiSelect");
       selectEl.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">${escapeHtml(m.misi)}</option>`).join("");
       selectEl.value = String(item.Kode_Misi || "1");
       document.getElementById("editTujuanText").value = item.Tujuan || "";
       editSumberDataInput.value = getSumberData(item);
-      editSumberDataMenu.classList.remove("open");
+      closeFloatingCombo();
 
       selectedIndikatorCodes = parseCodes(item.kode_indikator);
       editCapaianDraft = new Map();
@@ -1023,6 +1041,7 @@
           indikator: d.indikator,
           target: d.target ?? "",
           realisasi: d.realisasi ?? "",
+          polaritas: POLARITAS_OPTIONS.includes(d.polaritas) ? d.polaritas : "Maximize",
           satuan: d.satuan || "",
           capaian_pct: d.capaian_pct ?? "",
           manualPct: false
@@ -1038,7 +1057,7 @@
       closeMsMenu();
       editBackdrop.classList.add("open");
     }
-    function closeEditModal() { closeMsMenu(); editSumberDataMenu.classList.remove("open"); editBackdrop.classList.remove("open"); }
+    function closeEditModal() { closeMsMenu(); closeFloatingCombo(); editBackdrop.classList.remove("open"); }
     document.getElementById("closeEditTujuanBtn").addEventListener("click", closeEditModal);
     document.getElementById("cancelEditTujuanBtn").addEventListener("click", closeEditModal);
     editBackdrop.addEventListener("click", e => { if (e.target === editBackdrop) closeEditModal(); });
@@ -1056,9 +1075,12 @@
       const capaianItems = kodeInd.map(code => {
         const d = editCapaianDraft.get(normCode(code)) || {};
         return {
+          kode_tujuan: String(item.Kode),
           kode_indikator: code,
           target: parseNum(d.target),
           realisasi: parseNum(d.realisasi),
+          polaritas: String(d.polaritas || "Maximize").trim(),
+          satuan: String(d.satuan || "").trim(),
           capaian_pct: parseNum(d.capaian_pct)
         };
       });
@@ -1071,46 +1093,36 @@
       item.indikator_detail = capaianItems.map(c => {
         const prev = editCapaianDraft.get(normCode(c.kode_indikator)) || {};
         return {
+          kode_tujuan: String(item.Kode),
           kode_indikator: c.kode_indikator,
           indikator: prev.indikator || `Indikator #${c.kode_indikator}`,
           target: c.target,
           realisasi: c.realisasi,
-          satuan: prev.satuan || "",
+          polaritas: c.polaritas,
+          satuan: c.satuan,
           capaian_pct: c.capaian_pct
         };
       });
-      if (!String(item.Status_AI || "").trim()) {
-        item.Status_AI = "SIAP";
-      }
+      if (!String(item.Status_AI || "").trim()) item.Status_AI = "SIAP";
 
       closeEditModal();
       render(true);
       try {
         await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "update_tujuan",
             level: activeHierarchyLevel,
             tahun: activeTahun,
             originalKode: item.Kode,
             token: API_TOKEN || undefined,
-            item: {
-              Kode: item.Kode,
-              Kode_Misi: kodeMisi,
-              Tujuan: tujuanText,
-              kode_indikator: kodeInd,
-              Sumber_Data: sumberData
-            },
+            item: { Kode: item.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeInd, Sumber_Data: sumberData },
             capaian_items: capaianItems
           })
         });
         showToast("Data & capaian tersimpan ke Sheet.");
         syncFromBackend(true);
-      } catch (_) {
-        showToast("Tersimpan lokal.");
-      }
+      } catch (_) { showToast("Tersimpan lokal."); }
     });
 
     const btnThemeToggle = document.getElementById("btnThemeToggle");
@@ -1119,16 +1131,10 @@
       htmlEl.setAttribute("data-theme", next);
       btnThemeToggle.textContent = next === "dark" ? "☀ Light Glass" : "☾ Obsidian Glass";
     });
-
     document.getElementById("fullscreenBtn").addEventListener("click", async () => {
-      try {
-        if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
-        else await document.exitFullscreen?.();
-      } catch (_) {
-        showToast("Gunakan Add to Home Screen untuk layar penuh.");
-      }
+      try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.(); else await document.exitFullscreen?.(); }
+      catch (_) { showToast("Gunakan Add to Home Screen untuk layar penuh."); }
     });
-
     const ddBtn = document.getElementById("hierarchyDdBtn");
     const ddMenu = document.getElementById("hierarchyMenu");
     ddBtn.addEventListener("click", e => { e.stopPropagation(); ddMenu.classList.toggle("open"); });
@@ -1148,7 +1154,7 @@
       if (!e.target.closest("#hierarchyDropdownWrap")) ddMenu.classList.remove("open");
       if (!e.target.closest(".score-bar-trigger")) tooltip.classList.remove("show");
       if (!e.target.closest("#indikatorMsWrap") && !e.target.closest("#indikatorMsMenu")) closeMsMenu();
-      if (!e.target.closest("#sumberComboWrap")) editSumberDataMenu.classList.remove("open");
+      if (!e.target.closest("#sumberComboWrap") && !e.target.closest(".edit-ind-field") && !e.target.closest("#floatingComboMenu")) closeFloatingCombo();
     });
 
     document.getElementById("prevCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) - 1 < 0 ? t - 1 : Math.round(targetPos) - 1, t); });
@@ -1157,9 +1163,7 @@
     document.getElementById("tahunSelect").addEventListener("change", e => { activeTahun = Number(e.target.value); syncFromBackend(false); });
     ["searchInput", "misiFilter", "statusFilter"].forEach(id => document.getElementById(id).addEventListener("input", () => { targetPos = 0; currentPos = 0; render(true); }));
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-      document.getElementById("searchInput").value = "";
-      document.getElementById("misiFilter").value = "ALL";
-      document.getElementById("statusFilter").value = "ALL";
+      document.getElementById("searchInput").value = ""; document.getElementById("misiFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL";
       targetPos = 0; currentPos = 0; render(true);
     });
 
