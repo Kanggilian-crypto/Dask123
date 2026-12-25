@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#7e22ce" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./code.json" />
   <title>Dask — Evaluasi Tujuan (Kinetic Glass Carousel)</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
@@ -15,312 +12,112 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #eef2ff;
-      --bg-gradient-1: rgba(126, 34, 206, 0.24);
-      --bg-gradient-2: rgba(37, 99, 235, 0.22);
-      --bg-gradient-3: rgba(249, 115, 22, 0.16);
-      --text-primary: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --accent-primary: #7e22ce;
-      --accent-secondary: #2563eb;
-      --accent-soft: rgba(126, 34, 206, 0.11);
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-bg-strong: rgba(255, 255, 255, 0.94);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.66);
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --bg-base: #eef2ff; --bg-gradient-1: rgba(126, 34, 206, 0.24); --bg-gradient-2: rgba(37, 99, 235, 0.22); --bg-gradient-3: rgba(249, 115, 22, 0.16);
+      --text-primary: #111827; --text-secondary: #4b5563; --text-muted: #6b7280;
+      --accent-primary: #7e22ce; --accent-secondary: #2563eb; --accent-soft: rgba(126, 34, 206, 0.11);
+      --glass-bg: rgba(255, 255, 255, 0.72); --glass-bg-strong: rgba(255, 255, 255, 0.94); --glass-bg-subtle: rgba(255, 255, 255, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.92); --glass-shadow: 0 20px 46px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       --glass-shadow-active: 0 36px 90px rgba(76, 29, 149, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      --input-bg: rgba(255, 255, 255, 0.9);
-      --input-border: rgba(196, 181, 253, 0.75);
-      --bar-track: rgba(126, 34, 206, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.9); --input-border: rgba(196, 181, 253, 0.75); --bar-track: rgba(126, 34, 206, 0.12);
     }
-
     [data-theme="dark"] {
-      --bg-base: #09090f;
-      --bg-gradient-1: rgba(147, 51, 234, 0.28);
-      --bg-gradient-2: rgba(37, 99, 235, 0.24);
-      --bg-gradient-3: rgba(236, 72, 153, 0.18);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-primary: #c084fc;
-      --accent-secondary: #60a5fa;
-      --accent-soft: rgba(192, 132, 252, 0.16);
-      --glass-bg: rgba(22, 22, 34, 0.74);
-      --glass-bg-strong: rgba(28, 28, 44, 0.95);
-      --glass-bg-subtle: rgba(30, 30, 46, 0.65);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --bg-base: #09090f; --bg-gradient-1: rgba(147, 51, 234, 0.28); --bg-gradient-2: rgba(37, 99, 235, 0.24); --bg-gradient-3: rgba(236, 72, 153, 0.18);
+      --text-primary: #f8fafc; --text-secondary: #cbd5e1; --text-muted: #94a3b8;
+      --accent-primary: #c084fc; --accent-secondary: #60a5fa; --accent-soft: rgba(192, 132, 252, 0.16);
+      --glass-bg: rgba(22, 22, 34, 0.74); --glass-bg-strong: rgba(28, 28, 44, 0.95); --glass-bg-subtle: rgba(30, 30, 46, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.16); --glass-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --glass-shadow-active: 0 40px 96px rgba(126, 34, 206, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      --input-bg: rgba(15, 15, 24, 0.82);
-      --input-border: rgba(192, 132, 252, 0.28);
-      --bar-track: rgba(255, 255, 255, 0.12);
+      --input-bg: rgba(15, 15, 24, 0.82); --input-border: rgba(192, 132, 252, 0.28); --bar-track: rgba(255, 255, 255, 0.12);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      min-height: 100dvh;
-      padding: calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
-      overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.3s ease;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg-base); color: var(--text-primary); min-height: 100dvh; padding: 10px 14px 24px; overflow-x: hidden; }
     .font-display { font-family: 'Outfit', 'Inter', sans-serif; }
-    .text-gradient {
-      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .ambient-canvas { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .orb { position: absolute; border-radius: 9999px; filter: blur(85px); opacity: 0.9; }
-    .orb-1 { width: 48vw; height: 48vw; max-width: 620px; max-height: 620px; top: -10%; left: -8%; background: radial-gradient(circle, var(--bg-gradient-1) 0%, transparent 70%); }
-    .orb-2 { width: 45vw; height: 45vw; max-width: 580px; max-height: 580px; top: 18%; right: -10%; background: radial-gradient(circle, var(--bg-gradient-2) 0%, transparent 70%); }
-    .orb-3 { width: 42vw; height: 42vw; max-width: 540px; max-height: 540px; bottom: -12%; left: 25%; background: radial-gradient(circle, var(--bg-gradient-3) 0%, transparent 70%); }
-
+    .text-gradient { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .ambient-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(85px); }
+    .orb-1 { width: 48vw; height: 48vw; top: -10%; left: -8%; background: radial-gradient(circle, var(--bg-gradient-1), transparent 70%); }
+    .orb-2 { width: 45vw; height: 45vw; top: 18%; right: -10%; background: radial-gradient(circle, var(--bg-gradient-2), transparent 70%); }
+    .orb-3 { width: 42vw; height: 42vw; bottom: -12%; left: 25%; background: radial-gradient(circle, var(--bg-gradient-3), transparent 70%); }
     .container-main { max-width: 1760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-
-    .glass-nav, .glass-panel, .local-header-bar {
-      backdrop-filter: blur(20px) saturate(165%);
-      -webkit-backdrop-filter: blur(20px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-    }
-
-    .glass-nav {
-      background: var(--glass-bg-strong);
-      border-radius: 9999px;
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 8px;
-      z-index: 40;
-    }
-
-    .nav-left, .nav-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .logo-box {
-      width: 34px; height: 34px; border-radius: 9999px;
-      background: rgba(255,255,255,0.9); border: 1px solid rgba(126,34,206,0.2);
-      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-    }
+    .glass-nav, .glass-panel, .local-header-bar { backdrop-filter: blur(20px) saturate(165%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+    .glass-nav { background: var(--glass-bg-strong); border-radius: 9999px; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 8px; z-index: 40; }
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 8px; }
+    .logo-box { width: 34px; height: 34px; border-radius: 9999px; background: #fff; border: 1px solid rgba(126,34,206,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
-    .brand-meta { display: none; line-height: 1.15; }
-    @media (min-width: 768px) { .brand-meta { display: block; } }
-
-    .badge-glass {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--accent-soft); color: var(--accent-primary);
-      border: 1px solid var(--glass-border); border-radius: 9999px;
-      padding: 5px 11px; font-size: 11px; font-weight: 600; white-space: nowrap;
-    }
-
-    .btn-primary-glass {
-      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
-      color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 9999px; padding: 8px 14px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .badge-glass { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--glass-border); border-radius: 9999px; padding: 5px 11px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .btn-primary-glass { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 9999px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .btn-primary-glass:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-secondary-glass {
-      background: var(--glass-bg-strong); color: var(--text-primary);
-      border: 1px solid var(--glass-border); border-radius: 9999px;
-      padding: 7px 12px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-secondary-glass:hover:not(:disabled) { border-color: var(--accent-primary); }
-    .btn-secondary-glass:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .glass-input {
-      background: var(--input-bg); color: var(--text-primary);
-      border: 1px solid var(--input-border); border-radius: 9999px;
-      padding: 7px 12px; font-size: 12px; outline: none;
-    }
-    .glass-input:focus { border-color: var(--accent-primary); }
-
+    .btn-secondary-glass { background: var(--glass-bg-strong); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 9999px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .glass-input { background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); border-radius: 9999px; padding: 7px 12px; font-size: 12px; outline: none; }
     .dd-wrap { position: relative; }
-    .dd-trigger {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px 5px 7px; border-radius: 9999px;
-      background: var(--accent-soft); border: 1px solid var(--input-border);
-      color: var(--text-primary); cursor: pointer; font-size: 12px; font-weight: 700;
-    }
-    .dd-menu {
-      position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px;
-      padding: 6px; border-radius: 18px; background: var(--glass-bg-strong);
-      border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active);
-      display: none; z-index: 70;
-    }
+    .dd-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 9999px; background: var(--accent-soft); border: 1px solid var(--input-border); color: var(--text-primary); cursor: pointer; font-size: 12px; font-weight: 700; }
+    .dd-menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px; padding: 6px; border-radius: 18px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); display: none; z-index: 70; }
     .dd-menu.open { display: block; }
-    .dd-item {
-      width: 100%; border: 0; background: transparent; color: var(--text-secondary);
-      padding: 8px 12px; border-radius: 12px; text-align: left; font-size: 12px;
-      display: flex; justify-content: space-between; cursor: pointer;
-    }
-    .dd-item:hover { background: var(--accent-soft); color: var(--text-primary); }
+    .dd-item { width: 100%; border: 0; background: transparent; color: var(--text-secondary); padding: 8px 12px; border-radius: 12px; text-align: left; font-size: 12px; display: flex; justify-content: space-between; cursor: pointer; }
     .dd-item.is-selected { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; font-weight: 600; }
-
-    .local-header-bar {
-      background: linear-gradient(135deg, rgba(126,34,206,0.08), rgba(37,99,235,0.07)), var(--glass-bg-strong);
-      border-radius: 22px; padding: 12px 16px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    }
+    .local-header-bar { background: linear-gradient(135deg, rgba(126,34,206,0.08), rgba(37,99,235,0.07)), var(--glass-bg-strong); border-radius: 22px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .tab-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
-      border-radius: 9999px; font-size: 11px; font-weight: 700; color: #fff;
-      background: linear-gradient(135deg, #7e22ce, #2563eb);
-    }
-
+    .tab-pill { padding: 5px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7e22ce, #2563eb); }
     .glass-panel { background: var(--glass-bg); border-radius: 26px; padding: 14px 16px; }
     .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--text-muted); }
-
-    .legend-strip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; }
-    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
-    .legend-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
-
-    .stage-wrap {
-      position: relative; width: 100%; height: clamp(540px, 72dvh, 660px);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab;
-    }
-    .stage-wrap.is-dragging { cursor: grabbing; }
-
-    .stage-card {
-      position: absolute; width: min(590px, 92vw); max-height: calc(100% - 8px);
-      overflow-y: auto; background: var(--glass-bg-strong);
-      border: 1px solid var(--glass-border); border-radius: 24px;
-      box-shadow: var(--glass-shadow); transform-style: preserve-3d;
-      will-change: transform, opacity;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
+    .stage-wrap { position: relative; width: 100%; height: clamp(540px, 72dvh, 660px); display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; cursor: grab; }
+    .stage-card { position: absolute; width: min(600px, 92vw); max-height: calc(100% - 8px); overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; box-shadow: var(--glass-shadow); transform-style: preserve-3d; }
     .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
-
-    .card-cover { position: relative; height: 158px; overflow: hidden; background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14)); }
+    .card-cover { height: 156px; overflow: hidden; background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14)); }
     .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 12px; padding: 8px 12px; font-size: 12px; }
-
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 14px; padding: 9px 11px; }
     .kpi-top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
     .bar-track { height: 8px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-
-    .tone-high { color: #059669; }
-    [data-theme="dark"] .tone-high { color: #34d399; }
-    .tone-mid { color: #d97706; }
-    [data-theme="dark"] .tone-mid { color: #fbbf24; }
-    .tone-low { color: #dc2626; }
-    [data-theme="dark"] .tone-low { color: #f87171; }
-    .tone-na { color: var(--text-muted); }
-
-    .ind-chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
-      border-radius: 999px; font-size: 10.5px; font-weight: 600;
-      background: var(--glass-bg-subtle); border: 1px solid var(--glass-border);
-    }
-    .ind-chip.tone-high { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); }
-    .ind-chip.tone-mid { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
-    .ind-chip.tone-low { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); }
-
-    .ind-accordion { display: none; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--input-border); max-height: 160px; overflow-y: auto; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .tone-high { color: #059669; } .tone-mid { color: #d97706; } .tone-low { color: #dc2626; } .tone-na { color: var(--text-muted); }
+    [data-theme="dark"] .tone-high { color: #34d399; } [data-theme="dark"] .tone-mid { color: #fbbf24; } [data-theme="dark"] .tone-low { color: #f87171; }
+    .ind-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); }
+    .ind-accordion { display: none; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--input-border); max-height: 170px; overflow-y: auto; }
     .ind-accordion.open { display: flex; }
-    .ind-detail-row { display: grid; grid-template-columns: 1.8fr repeat(3, minmax(64px, 0.72fr)); gap: 8px; align-items: center; font-size: 11px; padding: 7px 9px; border-radius: 10px; background: var(--accent-soft); }
-    @media (max-width: 560px) { .ind-detail-row { grid-template-columns: 1fr 1fr; } }
-
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+    .ind-detail-row { display: grid; grid-template-columns: 1.8fr repeat(3, minmax(72px, 0.75fr)); gap: 8px; align-items: center; font-size: 11px; padding: 7px 9px; border-radius: 10px; background: var(--accent-soft); }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .card-actions > button { flex: 1 1 120px; border-radius: 12px; padding: 10px 12px; }
-    .card-actions > .btn-edit { flex: 0 0 auto; }
-    .card-actions > .btn-detail-ai { flex: 0 0 auto; }
-
+    .card-actions > .btn-edit, .card-actions > .btn-detail-ai { flex: 0 0 auto; }
     .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 60; width: 42px; height: 42px; border-radius: 9999px; font-size: 20px; }
-    .stage-nav-btn.prev { left: 10px; }
-    .stage-nav-btn.next { right: 10px; }
-
-    .stage-footer {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; padding-top: 12px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 12px;
-    }
-    .indicator-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
-    .indicator-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-      border-radius: 999px; font-size: 11px; font-weight: 700;
-      border: 1px solid var(--glass-border); background: var(--glass-bg-strong);
-      color: var(--text-primary); cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .indicator-pill:hover { transform: translateY(-1px); }
-    .indicator-pill.tone-high { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.16); color: #047857; }
-    [data-theme="dark"] .indicator-pill.tone-high { color: #6ee7b7; }
-    .indicator-pill.tone-mid { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.16); color: #b45309; }
-    [data-theme="dark"] .indicator-pill.tone-mid { color: #fcd34d; }
-    .indicator-pill.tone-low { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.16); color: #b91c1c; }
-    [data-theme="dark"] .indicator-pill.tone-low { color: #fca5a5; }
-    .indicator-pill.active {
-      background: linear-gradient(135deg, #7e22ce, #2563eb) !important;
-      color: #fff !important; border-color: transparent !important;
-      box-shadow: 0 8px 20px rgba(126,34,206,0.3);
-    }
-    .pill-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
-
-    .status-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; }
-    .st-selesai { background: rgba(16,185,129,0.15); color: #059669; border-color: rgba(16,185,129,0.35); }
-    .st-siap { background: rgba(126,34,206,0.15); color: var(--accent-primary); border-color: rgba(126,34,206,0.3); }
-    .st-antri { background: rgba(245,158,11,0.16); color: #d97706; border-color: rgba(245,158,11,0.35); }
-    .st-gagal { background: rgba(244,63,94,0.15); color: #e11d48; border-color: rgba(244,63,94,0.35); }
-
-    .ai-tooltip { display: none; position: fixed; z-index: 95; width: min(330px, calc(100vw - 24px)); background: var(--glass-bg-strong); border: 1px solid var(--accent-primary); border-radius: 16px; padding: 11px 13px; box-shadow: var(--glass-shadow-active); font-size: 12px; pointer-events: none; }
+    .stage-nav-btn.prev { left: 10px; } .stage-nav-btn.next { right: 10px; }
+    .stage-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 12px; }
+    .indicator-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .indicator-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--glass-border); background: var(--glass-bg-strong); color: var(--text-primary); cursor: pointer; }
+    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce, #2563eb) !important; color: #fff !important; }
+    .pill-dot { width: 8px; height: 8px; border-radius: 999px; }
+    .status-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .st-selesai { background: rgba(16,185,129,0.15); color: #059669; } .st-siap { background: rgba(126,34,206,0.15); color: var(--accent-primary); } .st-antri { background: rgba(245,158,11,0.16); color: #d97706; } .st-gagal { background: rgba(244,63,94,0.15); color: #e11d48; }
+    .ai-tooltip { display: none; position: fixed; z-index: 95; width: min(330px, calc(100vw - 24px)); background: var(--glass-bg-strong); border: 1px solid var(--accent-primary); border-radius: 16px; padding: 11px 13px; font-size: 12px; pointer-events: none; }
     .ai-tooltip.show { display: block; }
-
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10,12,24,0.55); backdrop-filter: blur(8px); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(700px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
-    .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); }
-
+    .modal-card { width: min(740px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     .detail-box { border-radius: 14px; padding: 11px 13px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); font-size: 12.5px; line-height: 1.5; }
     .detail-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 540px) { .detail-meta-grid { grid-template-columns: 1fr; } }
-
-    .toast-glass { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 100; width: min(400px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); }
+    .toast-glass { position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 14px); z-index: 100; width: min(420px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); }
     .toast-glass.show { opacity: 1; transform: translate(-50%, 0); }
     .dot-quota { width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block; }
   </style>
 </head>
 <body>
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <div class="ambient-canvas">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
   </div>
 
   <div class="container-main">
     <nav class="glass-nav">
       <div class="nav-left">
-        <div class="logo-box">
-          <img src="LOGO.png" alt="Logo" onerror="this.style.display='none';" />
-        </div>
-        <div class="brand-meta">
+        <div class="logo-box"><img src="LOGO.png" alt="Logo" onerror="this.style.display='none';" /></div>
+        <div>
           <div class="font-display" style="font-weight:700;font-size:13px;">Dask • Evaluasi AI</div>
           <div id="syncStatusText" style="font-size:11px;color:var(--text-muted);">Mode Demo • Siap Sync</div>
         </div>
         <div class="dd-wrap" id="hierarchyDropdownWrap">
-          <button id="hierarchyDdBtn" type="button" class="dd-trigger">
-            <span id="hierarchyLabel">Tujuan</span>
-            <span>▾</span>
-          </button>
+          <button id="hierarchyDdBtn" type="button" class="dd-trigger"><span id="hierarchyLabel">Tujuan</span><span>▾</span></button>
           <div id="hierarchyMenu" class="dd-menu">
             <button type="button" class="dd-item is-selected" data-value="Tujuan"><span>Tujuan</span><span>L1</span></button>
             <button type="button" class="dd-item" data-value="Sasaran"><span>Sasaran</span><span>L2</span></button>
@@ -332,11 +129,9 @@
           </div>
         </div>
       </div>
-
       <div class="nav-right">
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
-        <span class="badge-glass"><span id="quotaDot" class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
-        <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh">⛶</button>
+        <span class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
         <button id="btnThemeToggle" type="button" class="btn-secondary-glass">☾ Obsidian Glass</button>
       </div>
     </nav>
@@ -346,28 +141,14 @@
         <span class="tab-pill" id="activeStageLevelText">Tab Tujuan</span>
         <h1 id="panelHeadingTitle" class="font-display" style="margin:0;font-size:16px;">Evaluasi <span class="text-gradient">Tujuan</span></h1>
       </div>
-
       <div class="toolbar-row">
-        <select id="tahunSelect" class="glass-input">
-          <option value="2025">2025</option>
-          <option value="2026" selected>2026</option>
-          <option value="2027">2027</option>
-        </select>
+        <select id="tahunSelect" class="glass-input"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select>
         <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input" style="width:200px;" />
         <select id="misiFilter" class="glass-input">
-          <option value="ALL">Semua Misi</option>
-          <option value="1">Misi ke-1</option>
-          <option value="2">Misi ke-2</option>
-          <option value="3">Misi ke-3</option>
-          <option value="4">Misi ke-4</option>
-          <option value="5">Misi ke-5</option>
+          <option value="ALL">Semua Misi</option><option value="1">Misi ke-1</option><option value="2">Misi ke-2</option><option value="3">Misi ke-3</option><option value="4">Misi ke-4</option><option value="5">Misi ke-5</option>
         </select>
         <select id="statusFilter" class="glass-input">
-          <option value="ALL">Semua Status</option>
-          <option value="SELESAI">SELESAI</option>
-          <option value="SIAP">SIAP</option>
-          <option value="ANTRI">ANTRI</option>
-          <option value="GAGAL">GAGAL</option>
+          <option value="ALL">Semua Status</option><option value="SELESAI">SELESAI</option><option value="SIAP">SIAP</option><option value="ANTRI">ANTRI</option><option value="GAGAL">GAGAL</option>
         </select>
         <button id="clearFiltersBtn" type="button" class="btn-secondary-glass">Reset</button>
         <span class="badge-glass"><strong id="totalCountText">1</strong> <span id="totalUnitLabel">Tujuan</span></span>
@@ -378,20 +159,13 @@
     <section class="glass-panel">
       <div class="stage-top">
         <span>Geser kartu • Tap bar skor untuk alasan AI</span>
-        <div class="legend-strip" aria-label="Indikator warna skor dan capaian">
-          <span class="legend-item"><i class="legend-dot" style="background:#10b981;"></i>≥80% Tinggi</span>
-          <span class="legend-item"><i class="legend-dot" style="background:#f59e0b;"></i>60–79% Sedang</span>
-          <span class="legend-item"><i class="legend-dot" style="background:#ef4444;"></i>&lt;60% Rendah</span>
-          <span id="activeLevelHint" class="badge-glass">Mode: Tujuan • 2026</span>
-        </div>
+        <span id="activeLevelHint" class="badge-glass">Mode: Tujuan • 2026</span>
       </div>
-
       <div id="stageWrap" class="stage-wrap">
-        <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Card sebelumnya">‹</button>
+        <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass">‹</button>
         <div id="stageCards" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
-        <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Card berikutnya">›</button>
+        <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass">›</button>
       </div>
-
       <div class="stage-footer">
         <div id="cardCounterText" style="font-weight:600;color:var(--text-secondary);">Card 1 dari 1</div>
         <div id="cardIndicators" class="indicator-strip"></div>
@@ -414,111 +188,42 @@
         </div>
         <button id="closeDetailAiBtn" type="button" class="btn-secondary-glass">✕</button>
       </div>
-
       <div class="detail-meta-grid">
-        <div class="detail-box">
-          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">STATUS AI</div>
-          <div id="detailAiStatus">-</div>
-        </div>
-        <div class="detail-box">
-          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">SKOR KESESUAIAN &amp; TANGGAL</div>
-          <div id="detailAiScoreDate">-</div>
-        </div>
-        <div class="detail-box">
-          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">AGREGAT CAPAIAN</div>
-          <div id="detailAiAgregat">-</div>
-        </div>
-        <div class="detail-box">
-          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">KODE / LEVEL</div>
-          <div id="detailAiKodeLevel">-</div>
-        </div>
+        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">STATUS AI</div><div id="detailAiStatus">-</div></div>
+        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">SKOR &amp; TANGGAL</div><div id="detailAiScoreDate">-</div></div>
+        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">AGREGAT CAPAIAN</div><div id="detailAiAgregat">-</div></div>
+        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">KODE / LEVEL</div><div id="detailAiKodeLevel">-</div></div>
       </div>
-
-      <div class="detail-box">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">NARASI MISI</div>
-        <div id="detailAiMisi">-</div>
-      </div>
-
-      <div class="detail-box">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">NARASI TUJUAN</div>
-        <div id="detailAiTujuan">-</div>
-      </div>
-
-      <div class="detail-box">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">ALASAN EVALUASI AI</div>
-        <div id="detailAiAlasan" style="white-space:pre-line;">-</div>
-      </div>
-
+      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI MISI</div><div id="detailAiMisi">-</div></div>
+      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI TUJUAN</div><div id="detailAiTujuan">-</div></div>
+      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasan" style="white-space:pre-line;">-</div></div>
       <div class="detail-box">
         <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR (NARASI, TARGET, REALISASI &amp; CAPAIAN)</div>
         <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
       </div>
-
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <div style="display:flex;justify-content:flex-end;">
         <button id="closeDetailAiFooterBtn" type="button" class="btn-primary-glass">Tutup</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Modal Edit -->
-  <div id="editTujuanBackdrop" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="card-head">
-        <h2 id="editTujuanTitle" class="font-display" style="margin:0;font-size:18px;">Edit Data Tujuan</h2>
-        <button id="closeEditTujuanBtn" type="button" class="btn-secondary-glass">✕</button>
-      </div>
-      <form id="editTujuanForm" style="display:flex;flex-direction:column;gap:12px;">
-        <input id="editTargetKode" type="hidden" />
-        <div>
-          <label class="field-label" for="editKodeMisiSelect">Misi (Kode_Misi)</label>
-          <select id="editKodeMisiSelect" class="field-control"></select>
-        </div>
-        <div>
-          <label class="field-label" for="editTujuanText">Rumusan Tujuan</label>
-          <textarea id="editTujuanText" rows="3" class="field-control" required></textarea>
-        </div>
-        <div>
-          <label class="field-label" for="editIndikatorCsv">Kode Indikator (pisah koma, misal: IND-01,IND-02)</label>
-          <input id="editIndikatorCsv" type="text" class="field-control" />
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
-          <button type="submit" class="btn-primary-glass">Simpan &amp; Sync</button>
-        </div>
-      </form>
     </div>
   </div>
 
   <div id="toast" class="toast-glass"></div>
 
   <script>
-    const APPS_SCRIPT_WEB_APP_URL =
-      "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
-    const INITIAL_QUOTA = { limit: 500, used: 0, remaining: 500 };
 
-    let misiCatalog = [
-      { kode_misi: "1", misi: "Misi ke-1 — Kehidupan Masyarakat Rukun & Berbudaya" },
-      { kode_misi: "2", misi: "Misi ke-2 — Kualitas SDM Melalui Pendidikan & Kesehatan" }
-    ];
-    let indikatorCatalog = [
-      { kode_indikator: "IND-01", indikator: "Indeks Ketentraman dan Ketertiban Umum" },
-      { kode_indikator: "IND-02", indikator: "Indeks Pembangunan Manusia (IPM)" }
-    ];
-
-    let tujuanData = [
-      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya kehidupan masyarakat yang rukun dan berbudaya.", kode_indikator: ["IND-01"], Indikator: "Indeks Ketentraman dan Ketertiban Umum", indikator_detail: [], agregat_capaian: null, capaian_terisi: 0, capaian_total: 1, skor_kesesuaian: 0.9, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "25/12/2026", Image: "1. Image.jpeg" }
-    ];
-
-    let quota = { ...INITIAL_QUOTA };
+    let misiCatalog = [];
+    let indikatorCatalog = [];
+    let tujuanData = [];
+    let quota = { limit: 500, used: 0, remaining: 500 };
     let activeHierarchyLevel = "Tujuan";
     let activeTahun = 2026;
     let currentPos = 0, targetPos = 0;
-    let isDragging = false, dragStartX = 0, dragMoved = false, dragBasePos = 0;
+    let isDragging = false, dragStartX = 0, dragBasePos = 0;
     let renderedSig = "";
 
     const htmlEl = document.documentElement;
-    const btnThemeToggle = document.getElementById("btnThemeToggle");
     const stageWrapEl = document.getElementById("stageWrap");
     const stageCardsEl = document.getElementById("stageCards");
     const cardIndicatorsEl = document.getElementById("cardIndicators");
@@ -534,36 +239,17 @@
       showToast._t = setTimeout(() => toast.classList.remove("show"), 3600);
     }
 
-    function applyTheme(t) {
-      htmlEl.setAttribute("data-theme", t);
-      localStorage.setItem("dask_glass_theme", t);
-      btnThemeToggle.textContent = t === "dark" ? "☀ Light Glass" : "☾ Obsidian Glass";
-    }
-    applyTheme(localStorage.getItem("dask_glass_theme") || "light");
-    btnThemeToggle.addEventListener("click", () => applyTheme(htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light"));
-
-    function toneByPct(pct) {
-      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "tone-na";
-      const n = Number(pct);
-      if (n >= 80) return "tone-high";
-      if (n >= 60) return "tone-mid";
-      return "tone-low";
+    function parseNum(v) {
+      if (v === null || v === undefined || v === "") return null;
+      if (typeof v === "number") return Number.isNaN(v) ? null : v;
+      const n = Number(String(v).trim().replace(",", "."));
+      return Number.isNaN(n) ? null : n;
     }
 
-    function barGradientByPct(pct) {
-      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "rgba(148,163,184,0.45)";
-      const n = Number(pct);
-      if (n >= 80) return "linear-gradient(90deg,#10b981,#059669)";
-      if (n >= 60) return "linear-gradient(90deg,#f59e0b,#eab308)";
-      return "linear-gradient(90deg,#ef4444,#dc2626)";
-    }
-
-    function dotColorByPct(pct) {
-      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "#94a3b8";
-      const n = Number(pct);
-      if (n >= 80) return "#10b981";
-      if (n >= 60) return "#f59e0b";
-      return "#ef4444";
+    function normCode(v) {
+      const s = String(v || "").trim().toLowerCase();
+      const d = s.replace(/^(ind|i)[-_.\s]*/i, "").replace(/^0+/, "");
+      return d || s;
     }
 
     function normalizeStatus(s) {
@@ -584,33 +270,19 @@
     function buildIndikatorLookup() {
       const map = new Map();
       (indikatorCatalog || []).forEach(x => {
-        const rawCode = String(x.kode_indikator ?? x.Kode_Indikator ?? x.kode ?? "").trim();
-        const nama = String(x.indikator ?? x.Indikator ?? x.nama ?? "").trim();
-        if (!rawCode || !nama) return;
-        map.set(rawCode.toLowerCase(), nama);
-        const digits = rawCode.replace(/^ind[-_\s]*/i, "").replace(/^0+/, "");
-        if (digits) {
-          map.set(digits, nama);
-          map.set("ind-" + digits.padStart(2, "0"), nama);
-        }
+        const k = String(x.kode_indikator ?? x.Kode_Indikator ?? "").trim();
+        const nama = String(x.indikator ?? x.Indikator ?? "").trim();
+        if (!k || !nama) return;
+        map.set(k.toLowerCase(), nama);
+        map.set(normCode(k), nama);
       });
       return map;
-    }
-
-    function lookupIndikatorNarasi(code, lookupMap) {
-      const c = String(code || "").trim();
-      if (!c) return "";
-      if (lookupMap.has(c.toLowerCase())) return lookupMap.get(c.toLowerCase());
-      const digits = c.replace(/^ind[-_\s]*/i, "").replace(/^0+/, "");
-      if (digits && lookupMap.has(digits)) return lookupMap.get(digits);
-      if (digits && lookupMap.has("ind-" + digits.padStart(2, "0"))) return lookupMap.get("ind-" + digits.padStart(2, "0"));
-      return "";
     }
 
     function resolveIndNames(codes, fallback) {
       const lookup = buildIndikatorLookup();
       const list = parseCodes(codes);
-      const names = list.map(c => lookupIndikatorNarasi(c, lookup)).filter(Boolean);
+      const names = list.map(c => lookup.get(normCode(c)) || lookup.get(c.toLowerCase())).filter(Boolean);
       if (names.length) return names.join("; ");
       const fb = String(fallback || "").trim();
       if (fb && !/^[0-9,\s;|-]+$/.test(fb)) return fb;
@@ -623,68 +295,56 @@
       if (rawDetails.length) {
         return rawDetails.map(d => {
           const code = String(d.kode_indikator ?? d.Kode_Indikator ?? "").trim();
-          const narasi = String(d.indikator ?? d.Indikator ?? "").trim() || lookupIndikatorNarasi(code, lookup) || `Indikator #${code}`;
-          const target = (d.target !== null && d.target !== undefined && d.target !== "") ? Number(d.target) : null;
-          const realisasi = (d.realisasi !== null && d.realisasi !== undefined && d.realisasi !== "") ? Number(d.realisasi) : null;
-          let capaianPct = (d.capaian_pct !== null && d.capaian_pct !== undefined && d.capaian_pct !== "") ? Number(d.capaian_pct) : null;
-          if (capaianPct === null && target && !Number.isNaN(target) && target > 0 && realisasi !== null && !Number.isNaN(realisasi)) {
-            capaianPct = Math.round((realisasi / target) * 1000) / 10;
-          }
-          return {
-            kode_indikator: code || "-",
-            indikator: narasi,
-            target: Number.isNaN(target) ? null : target,
-            realisasi: Number.isNaN(realisasi) ? null : realisasi,
-            satuan: String(d.satuan ?? d.Satuan ?? ""),
-            capaian_pct: Number.isNaN(capaianPct) ? null : capaianPct
-          };
+          const narasi = String(d.indikator ?? d.Indikator ?? "").trim() || lookup.get(normCode(code)) || `Indikator #${code}`;
+          const target = parseNum(d.target);
+          const realisasi = parseNum(d.realisasi);
+          let pct = parseNum(d.capaian_pct);
+          if (pct === null && target && target > 0 && realisasi !== null) pct = Math.round((realisasi / target) * 1000) / 10;
+          return { kode_indikator: code || "-", indikator: narasi, target, realisasi, satuan: String(d.satuan || ""), capaian_pct: pct };
         });
       }
-
-      const codes = parseCodes(item.kode_indikator);
-      return codes.map(code => ({
+      return parseCodes(item.kode_indikator).map(code => ({
         kode_indikator: code,
-        indikator: lookupIndikatorNarasi(code, lookup) || `Indikator #${code}`,
-        target: null,
-        realisasi: null,
-        satuan: "",
-        capaian_pct: null
+        indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
+        target: null, realisasi: null, satuan: "", capaian_pct: null
       }));
     }
 
-    function getImageCandidates(raw, kode) {
-      const base = String(raw || "").trim().replace(/^\.\//, "").replace(/^Tujuan_Images\//i, "");
-      const list = [
-        base,
-        `${kode}. Image.jpeg`,
-        `${kode}.Image.jpeg`,
-        `${kode}.jpg`,
-        "Beranda.jpeg",
-        "Beranda.jpg"
-      ].filter(Boolean);
-      return [...new Set(list)].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
+    function toneByPct(pct) {
+      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "tone-na";
+      const n = Number(pct);
+      return n >= 80 ? "tone-high" : (n >= 60 ? "tone-mid" : "tone-low");
     }
-
-    function handleCoverError(img) {
-      const candidates = JSON.parse(img.dataset.candidates || "[]");
-      const nextIdx = Number(img.dataset.idx || "0") + 1;
-      if (nextIdx < candidates.length) {
-        img.dataset.idx = String(nextIdx);
-        img.src = candidates[nextIdx];
-      } else {
-        img.onerror = null;
-        img.style.opacity = "0";
-      }
+    function barGradientByPct(pct) {
+      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "rgba(148,163,184,0.45)";
+      const n = Number(pct);
+      if (n >= 80) return "linear-gradient(90deg,#10b981,#059669)";
+      if (n >= 60) return "linear-gradient(90deg,#f59e0b,#eab308)";
+      return "linear-gradient(90deg,#ef4444,#dc2626)";
     }
-
+    function dotColorByPct(pct) {
+      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "#94a3b8";
+      const n = Number(pct);
+      return n >= 80 ? "#10b981" : (n >= 60 ? "#f59e0b" : "#ef4444");
+    }
     function fmtNum(v) {
-      if (v === null || v === undefined || v === "") return "-";
-      const n = Number(v);
-      return Number.isNaN(n) ? String(v) : n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+      const n = parseNum(v);
+      return n === null ? "-" : n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
     }
     function toggleIndAccordion(i) {
       const el = document.getElementById(`ind-acc-${i}`);
       if (el) el.classList.toggle("open");
+    }
+    function getImageCandidates(raw, kode) {
+      const base = String(raw || "").trim().replace(/^\.\//, "").replace(/^Tujuan_Images\//i, "");
+      const list = [base, `${kode}. Image.jpeg`, `${kode}.jpg`, "Beranda.jpeg"].filter(Boolean);
+      return [...new Set(list)].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
+    }
+    function handleCoverError(img) {
+      const c = JSON.parse(img.dataset.candidates || "[]");
+      const next = Number(img.dataset.idx || "0") + 1;
+      if (next < c.length) { img.dataset.idx = String(next); img.src = c[next]; }
+      else { img.onerror = null; img.style.opacity = "0"; }
     }
 
     function getFilteredList() {
@@ -702,83 +362,52 @@
 
     function goToIndex(idx, total) {
       if (!total) return;
-      const clamped = Math.max(0, Math.min(total - 1, idx));
-      targetPos = clamped;
-      dragBasePos = clamped;
-      isDragging = false;
+      targetPos = Math.max(0, Math.min(total - 1, idx));
+      dragBasePos = targetPos;
       tooltip.classList.remove("show");
       syncIndicators(getFilteredList());
     }
 
     function syncIndicators(list) {
-      if (!list.length) {
-        cardCounterTextEl.textContent = "Card 0 dari 0";
-        cardIndicatorsEl.innerHTML = "";
-        return;
-      }
+      if (!list.length) { cardCounterTextEl.textContent = "Card 0 dari 0"; cardIndicatorsEl.innerHTML = ""; return; }
       const active = Math.max(0, Math.min(list.length - 1, Math.round(targetPos)));
       const item = list[active];
       cardCounterTextEl.textContent = `Card ${active + 1} dari ${list.length} • Aktif: # ${activeHierarchyLevel} ${item.Kode}`;
       cardIndicatorsEl.innerHTML = list.map((d, i) => {
-        const hasScore = typeof d.skor_kesesuaian === "number" && !Number.isNaN(d.skor_kesesuaian);
-        const pct = hasScore ? Math.max(0, Math.min(100, Math.round(d.skor_kesesuaian * 100))) : null;
-        const label = pct !== null ? `${pct}%` : "N/A";
-        const tone = toneByPct(pct);
-        const dot = dotColorByPct(pct);
-        return `<button type="button" class="indicator-pill ${tone} ${i === active ? "active" : ""}" onclick="goToIndex(${i},${list.length})"><span class="pill-dot" style="background:${dot};"></span>${i + 1} • ${label}</button>`;
+        const s = parseNum(d.skor_kesesuaian);
+        const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
+        return `<button type="button" class="indicator-pill ${i === active ? "active" : ""}" onclick="goToIndex(${i},${list.length})"><span class="pill-dot" style="background:${dotColorByPct(pct)};"></span>${i + 1} • ${pct !== null ? pct + "%" : "N/A"}</button>`;
       }).join("");
     }
 
     function rebuildCards(list) {
-      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${d.Image}:${d.alasan_AI || ""}`).join("|");
+      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${d.alasan_AI || ""}`).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
-      if (!list.length) {
-        stageCardsEl.innerHTML = `<div class="glass-panel">Tidak ada data sesuai filter.</div>`;
-        return;
-      }
+      if (!list.length) { stageCardsEl.innerHTML = `<div class="glass-panel">Tidak ada data sesuai filter.</div>`; return; }
 
       const sisa = typeof quota.remaining === "number" ? quota.remaining : 500;
       stageCardsEl.innerHTML = list.map((item, idx) => {
         const st = normalizeStatus(item.Status_AI);
         const isDone = st === "SELESAI";
-        const isQueue = st === "ANTRI";
-        const evalDisabled = isDone || isQueue || sisa <= 0;
-        const evalLabel = isDone ? "✓ Selesai" : (isQueue ? "Antri..." : "Evaluasi AI");
-
-        const hasScore = typeof item.skor_kesesuaian === "number" && !Number.isNaN(item.skor_kesesuaian);
-        const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : null;
-        const hasAgg = typeof item.agregat_capaian === "number" && !Number.isNaN(item.agregat_capaian);
-        const aggPct = hasAgg ? Math.max(0, Math.min(100, Number(item.agregat_capaian))) : null;
+        const scoreNum = parseNum(item.skor_kesesuaian);
+        const pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
+        const aggNum = parseNum(item.agregat_capaian);
         const details = getNormalizedDetails(item);
-        const chips = details.map(d => {
-          const dp = (d.capaian_pct !== null && d.capaian_pct !== undefined) ? Number(d.capaian_pct) : null;
-          return `<span class="ind-chip ${toneByPct(dp)}">${d.indikator}: <strong>${dp !== null ? dp + "%" : "-"}</strong></span>`;
-        }).join("");
-        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.indikator}</strong></div><div>Target: ${fmtNum(d.target)} ${d.satuan || ""}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
+        const chips = details.map(d => `<span class="ind-chip ${toneByPct(d.capaian_pct)}">${d.indikator}: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></span>`).join("");
+        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.indikator}</strong></div><div>Target: ${fmtNum(d.target)} ${d.satuan}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
         const candidates = getImageCandidates(item.Image, item.Kode);
 
         return `
-          <article class="stage-card" data-idx="${idx}" data-kode="${item.Kode}">
-            <div class="card-cover">
-              <img src="${candidates[0] || ""}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" alt="Tujuan ${item.Kode}" onload="this.style.opacity='1';" onerror="handleCoverError(this);" />
-            </div>
+          <article class="stage-card" data-kode="${item.Kode}">
+            <div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" alt="${activeHierarchyLevel} ${item.Kode}" onerror="handleCoverError(this);" /></div>
             <div class="card-body">
-              <div class="card-head">
-                <h2 class="font-display" style="margin:0;font-size:18px;"># ${activeHierarchyLevel} ${item.Kode}</h2>
-                <span class="status-badge ${statusClass(st)}">${st}</span>
-              </div>
+              <div class="card-head"><h2 class="font-display" style="margin:0;font-size:18px;"># ${activeHierarchyLevel} ${item.Kode}</h2><span class="status-badge ${statusClass(st)}">${st}</span></div>
               <div class="misi-box"><strong>Misi ke-${item.Kode_Misi || "-"}:</strong> ${item.Misi || "-"}</div>
-              <div style="font-size:13px;font-weight:500;line-height:1.45;">${item.Tujuan || "-"}</div>
+              <div style="font-size:13px;font-weight:500;">${item.Tujuan || "-"}</div>
               <div class="kpi-grid">
-                <div class="kpi-box">
-                  <div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggPct)}">${aggPct !== null ? aggPct + "%" : "N/A"}</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${aggPct ?? 0}%;background:${barGradientByPct(aggPct)};"></div></div>
-                </div>
-                <div class="kpi-box score-bar-trigger" data-kode="${item.Kode}" style="cursor:pointer;">
-                  <div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div>
-                </div>
+                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${aggNum ?? 0}%;background:${barGradientByPct(aggNum)};"></div></div></div>
+                <div class="kpi-box score-bar-trigger" data-kode="${item.Kode}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
               </div>
               <div style="font-size:12px;color:var(--text-muted);">
                 <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
@@ -789,9 +418,8 @@
                 ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
               </div>
               <div class="card-actions">
-                <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${item.Kode}')">✎ Edit</button>
                 <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${item.Kode}')">Detail AI</button>
-                <button type="button" class="btn-primary-glass" ${evalDisabled ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${item.Kode}')">${evalLabel}</button>
+                <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${item.Kode}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
               </div>
             </div>
           </article>
@@ -816,8 +444,8 @@
       const list = getFilteredList();
       document.getElementById("totalCountText").textContent = list.length;
       document.getElementById("totalUnitLabel").textContent = activeHierarchyLevel;
-      const scored = list.filter(d => typeof d.skor_kesesuaian === "number" && !Number.isNaN(d.skor_kesesuaian));
-      document.getElementById("avgScoreText").textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b.skor_kesesuaian, 0) / scored.length) * 100)}%` : "-";
+      const scored = list.map(d => parseNum(d.skor_kesesuaian)).filter(n => n !== null);
+      document.getElementById("avgScoreText").textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b, 0) / scored.length) * 100)}%` : "-";
       document.getElementById("quotaText").textContent = quota.remaining ?? 500;
       if (force) renderedSig = "";
       rebuildCards(list);
@@ -833,12 +461,7 @@
         stageCardsEl.querySelectorAll(".stage-card").forEach((card, idx) => {
           const off = idx - currentPos;
           const abs = Math.abs(off);
-          if (abs > 1.15) {
-            card.style.opacity = "0";
-            card.style.visibility = "hidden";
-            card.style.pointerEvents = "none";
-            return;
-          }
+          if (abs > 1.15) { card.style.opacity = "0"; card.style.visibility = "hidden"; card.style.pointerEvents = "none"; return; }
           card.style.visibility = "visible";
           card.classList.toggle("is-center", abs < 0.32);
           card.style.zIndex = String(Math.round(40 - abs * 12));
@@ -852,18 +475,15 @@
 
     stageWrapEl.addEventListener("pointerdown", e => {
       if (e.target.closest("button") || e.target.closest(".score-bar-trigger") || e.target.closest(".ind-accordion")) return;
-      isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos;
-      stageWrapEl.classList.add("is-dragging");
+      isDragging = true; dragStartX = e.clientX; dragBasePos = currentPos;
     });
     window.addEventListener("pointermove", e => {
       if (!isDragging) return;
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 6) dragMoved = true;
-      dragBasePos = Math.max(-0.25, Math.min(getFilteredList().length - 0.75, Math.round(currentPos) - dx / 320));
+      dragBasePos = Math.max(-0.25, Math.min(getFilteredList().length - 0.75, Math.round(currentPos) - (e.clientX - dragStartX) / 320));
     });
     window.addEventListener("pointerup", () => {
       if (!isDragging) return;
-      isDragging = false; stageWrapEl.classList.remove("is-dragging");
+      isDragging = false;
       const anchor = Math.round(currentPos);
       const diff = dragBasePos - anchor;
       targetPos = Math.max(0, Math.min(getFilteredList().length - 1, anchor + (diff > 0.22 ? 1 : diff < -0.22 ? -1 : 0)));
@@ -900,148 +520,72 @@
     async function evaluateAI(kode) {
       const item = tujuanData.find(d => String(d.Kode) === String(kode));
       if (!item) return;
-      if (normalizeStatus(item.Status_AI) === "SELESAI") {
-        showToast("Status AI sudah SELESAI.");
-        return;
-      }
       item.Status_AI = "ANTRI";
       render(true);
-
-      const payload = {
-        action: "evaluate",
-        level: activeHierarchyLevel,
-        tahun: activeTahun,
-        kode: item.Kode,
-        kode_misi: item.Kode_Misi,
-        misi: item.Misi,
-        tujuan: item.Tujuan,
-        token: API_TOKEN || undefined
-      };
-
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST",
           redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode: item.Kode, kode_misi: item.Kode_Misi, misi: item.Misi, tujuan: item.Tujuan, token: API_TOKEN || undefined })
         });
-        const rawText = await res.text();
-        let data = null;
-        try { data = JSON.parse(rawText); } catch (_) {
-          throw new Error(`Respons GAS bukan JSON (HTTP ${res.status}). Cek deployment/izin Web App.`);
-        }
-
+        const data = JSON.parse(await res.text());
         if (res.ok && data && data.ok) {
-          if (typeof data.skor_kesesuaian === "number") item.skor_kesesuaian = data.skor_kesesuaian;
-          if (data.alasan_AI !== undefined) item.alasan_AI = data.alasan_AI;
+          item.skor_kesesuaian = parseNum(data.skor_kesesuaian);
+          item.alasan_AI = data.alasan_AI ?? item.alasan_AI;
           item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI");
           item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
           if (data.quota) quota = data.quota;
           showToast(`Evaluasi #${item.Kode} selesai.`);
         } else {
           item.Status_AI = "GAGAL";
-          const msg = (data && (data.message || data.error)) || `HTTP ${res.status} — Evaluasi gagal di GAS.`;
-          item.alasan_AI = item.alasan_AI || msg;
-          showToast(msg);
+          showToast((data && data.message) || "Evaluasi gagal.");
         }
       } catch (err) {
         item.Status_AI = "GAGAL";
-        const msg = err && err.message ? err.message : "Koneksi gagal.";
-        item.alasan_AI = item.alasan_AI || msg;
-        showToast("Evaluasi gagal: " + msg);
+        showToast("Evaluasi gagal: " + err.message);
       }
       render(true);
     }
 
-    // Modal Detail AI
     const detailAiBackdrop = document.getElementById("detailAiBackdrop");
     function openDetailAiModal(kode) {
       const item = tujuanData.find(d => String(d.Kode) === String(kode));
       if (!item) return;
       const st = normalizeStatus(item.Status_AI);
-      const hasScore = typeof item.skor_kesesuaian === "number" && !Number.isNaN(item.skor_kesesuaian);
-      const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : null;
-      const hasAgg = typeof item.agregat_capaian === "number" && !Number.isNaN(item.agregat_capaian);
-      const aggPct = hasAgg ? Math.max(0, Math.min(100, Number(item.agregat_capaian))) : null;
+      const s = parseNum(item.skor_kesesuaian);
+      const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
+      const agg = parseNum(item.agregat_capaian);
       const details = getNormalizedDetails(item);
 
       document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${item.Kode}`;
       document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
       document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
       document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${item.Tgl_Analisis || "-"}`;
-      document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(aggPct)}">${aggPct !== null ? aggPct + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
+      document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
       document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${item.Kode}`;
       document.getElementById("detailAiMisi").textContent = `Misi ke-${item.Kode_Misi || "-"}: ${item.Misi || "-"}`;
       document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
       document.getElementById("detailAiAlasan").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
-
-      const indEl = document.getElementById("detailAiIndikator");
-      if (details.length) {
-        indEl.innerHTML = details.map(d => `
-          <div class="ind-detail-row">
-            <div><strong>${d.indikator}</strong></div>
-            <div>Target: <strong>${fmtNum(d.target)}</strong> ${d.satuan || ""}</div>
-            <div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div>
-            <div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div>
-          </div>
-        `).join("");
-      } else {
-        indEl.textContent = resolveIndNames(item.kode_indikator, item.Indikator);
-      }
+      document.getElementById("detailAiIndikator").innerHTML = details.map(d => `
+        <div class="ind-detail-row">
+          <div><strong>${d.indikator}</strong></div>
+          <div>Target: <strong>${fmtNum(d.target)}</strong> ${d.satuan}</div>
+          <div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div>
+          <div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div>
+        </div>
+      `).join("");
 
       detailAiBackdrop.classList.add("open");
     }
-    function closeDetailAiModal() { detailAiBackdrop.classList.remove("open"); }
-    document.getElementById("closeDetailAiBtn").addEventListener("click", closeDetailAiModal);
-    document.getElementById("closeDetailAiFooterBtn").addEventListener("click", closeDetailAiModal);
-    detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) closeDetailAiModal(); });
+    document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
+    document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
 
-    // Modal Edit
-    const editBackdrop = document.getElementById("editTujuanBackdrop");
-    function openEditModal(kode) {
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
-      document.getElementById("editTargetKode").value = String(item.Kode);
-      document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${item.Kode}`;
-      document.getElementById("editKodeMisiSelect").innerHTML = misiCatalog.map(m => `<option value="${m.kode_misi}">${m.misi}</option>`).join("");
-      document.getElementById("editKodeMisiSelect").value = String(item.Kode_Misi || "1");
-      document.getElementById("editTujuanText").value = item.Tujuan || "";
-      document.getElementById("editIndikatorCsv").value = parseCodes(item.kode_indikator).join(",");
-      editBackdrop.classList.add("open");
-    }
-    document.getElementById("closeEditTujuanBtn").addEventListener("click", () => editBackdrop.classList.remove("open"));
-    document.getElementById("cancelEditTujuanBtn").addEventListener("click", () => editBackdrop.classList.remove("open"));
-
-    document.getElementById("editTujuanForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const kode = document.getElementById("editTargetKode").value;
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
-      const kodeMisi = document.getElementById("editKodeMisiSelect").value;
-      const tujuanText = document.getElementById("editTujuanText").value.trim();
-      const kodeInd = parseCodes(document.getElementById("editIndikatorCsv").value);
-      item.Kode_Misi = kodeMisi; item.Tujuan = tujuanText; item.kode_indikator = kodeInd;
-      item.Indikator = resolveIndNames(kodeInd, item.Indikator);
-      render(true);
-      editBackdrop.classList.remove("open");
-      try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "update_tujuan",
-            level: activeHierarchyLevel,
-            tahun: activeTahun,
-            originalKode: item.Kode,
-            token: API_TOKEN || undefined,
-            item: { Kode: item.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeInd }
-          })
-        });
-        showToast("Data tersimpan ke Sheet.");
-        syncFromBackend(true);
-      } catch (_) {
-        showToast("Tersimpan lokal.");
-      }
+    btnThemeToggle = document.getElementById("btnThemeToggle");
+    btnThemeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      htmlEl.setAttribute("data-theme", next);
+      btnThemeToggle.textContent = next === "dark" ? "☀ Light Glass" : "☾ Obsidian Glass";
     });
 
     const ddBtn = document.getElementById("hierarchyDdBtn");
@@ -1065,29 +609,10 @@
       if (!e.target.closest(".score-bar-trigger")) tooltip.classList.remove("show");
     });
 
-    document.getElementById("prevCardBtn").addEventListener("click", () => {
-      const total = getFilteredList().length;
-      if (!total) return;
-      const base = Math.round(targetPos);
-      goToIndex(base > 0 ? base - 1 : total - 1, total);
-    });
-    document.getElementById("nextCardBtn").addEventListener("click", () => {
-      const total = getFilteredList().length;
-      if (!total) return;
-      const base = Math.round(targetPos);
-      goToIndex(base < total - 1 ? base + 1 : 0, total);
-    });
-
+    document.getElementById("prevCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) - 1 < 0 ? t - 1 : Math.round(targetPos) - 1, t); });
+    document.getElementById("nextCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) + 1 >= t ? 0 : Math.round(targetPos) + 1, t); });
     document.getElementById("syncBtn").addEventListener("click", () => syncFromBackend(false));
-    document.getElementById("fullscreenBtn").addEventListener("click", async () => {
-      try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.(); else await document.exitFullscreen?.(); }
-      catch (_) { showToast("Gunakan Add to Home Screen untuk layar penuh."); }
-    });
-    document.getElementById("tahunSelect").addEventListener("change", e => {
-      activeTahun = Number(e.target.value);
-      document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
-      syncFromBackend(false);
-    });
+    document.getElementById("tahunSelect").addEventListener("change", e => { activeTahun = Number(e.target.value); syncFromBackend(false); });
     ["searchInput", "misiFilter", "statusFilter"].forEach(id => document.getElementById(id).addEventListener("input", () => { targetPos = 0; currentPos = 0; render(true); }));
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
       document.getElementById("searchInput").value = "";
