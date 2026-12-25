@@ -40,8 +40,8 @@
     .orb-3 { width: 42vw; height: 42vw; bottom: -12%; left: 25%; background: radial-gradient(circle, var(--bg-gradient-3), transparent 70%); }
     .container-main { max-width: 1760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .glass-nav, .glass-panel, .local-header-bar { backdrop-filter: blur(20px) saturate(165%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
-    .glass-nav { background: var(--glass-bg-strong); border-radius: 9999px; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 8px; z-index: 40; }
-    .nav-left, .nav-right { display: flex; align-items: center; gap: 8px; }
+    .glass-nav { background: var(--glass-bg-strong); border-radius: 9999px; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 8px; z-index: 40; flex-wrap: wrap; }
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .logo-box { width: 34px; height: 34px; border-radius: 9999px; background: #fff; border: 1px solid rgba(126,34,206,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
     .badge-glass { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--glass-border); border-radius: 9999px; padding: 5px 11px; font-size: 11px; font-weight: 600; white-space: nowrap; }
@@ -98,7 +98,27 @@
     .modal-backdrop.open { display: flex; }
     .modal-card { width: min(740px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     .field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
-    .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); }
+    .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); outline: none; }
+    .field-control:focus { border-color: var(--accent-primary); }
+
+    /* Combobox Sumber_Data (dropdown unik terurut + input baru) */
+    .combo-wrap { position: relative; }
+    .combo-row { display: flex; gap: 6px; align-items: center; }
+    .combo-toggle { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-primary); cursor: pointer; font-size: 12px; font-weight: 700; }
+    .combo-menu {
+      position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 125;
+      max-height: 210px; overflow-y: auto; display: none; flex-direction: column; gap: 3px;
+      padding: 6px; border-radius: 14px; background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active);
+    }
+    .combo-menu.open { display: flex; }
+    .combo-item {
+      width: 100%; border: 0; background: transparent; color: var(--text-primary);
+      padding: 8px 10px; border-radius: 10px; text-align: left; font-size: 12px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .combo-item:hover, .combo-item.active { background: var(--accent-soft); color: var(--accent-primary); font-weight: 600; }
+    .combo-tag { font-size: 10px; color: var(--text-muted); }
 
     /* Multi-select Indikator Dropdown */
     .ms-wrap { position: relative; }
@@ -163,6 +183,11 @@
             <button type="button" class="dd-item" data-value="Sub Kegiatan"><span>Sub Kegiatan</span><span>L7</span></button>
           </div>
         </div>
+        <select id="tahunSelect" class="glass-input" title="Filter Tahun Global">
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+        </select>
       </div>
       <div class="nav-right">
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
@@ -178,7 +203,6 @@
         <h1 id="panelHeadingTitle" class="font-display" style="margin:0;font-size:16px;">Evaluasi <span class="text-gradient">Tujuan</span></h1>
       </div>
       <div class="toolbar-row">
-        <select id="tahunSelect" class="glass-input"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select>
         <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input" style="width:200px;" />
         <select id="misiFilter" class="glass-input">
           <option value="ALL">Semua Misi</option><option value="1">Misi ke-1</option><option value="2">Misi ke-2</option><option value="3">Misi ke-3</option><option value="4">Misi ke-4</option><option value="5">Misi ke-5</option>
@@ -268,9 +292,13 @@
           </button>
           <input id="editIndikatorCsv" type="hidden" />
         </div>
-        <div>
-          <label class="field-label" for="editSumberDataSelect">Sumber Data (Sumber_Data)</label>
-          <select id="editSumberDataSelect" class="field-control"></select>
+        <div class="combo-wrap" id="sumberComboWrap">
+          <label class="field-label" for="editSumberDataInput">Sumber Data (Sumber_Data — pilih atau ketik baru)</label>
+          <div class="combo-row">
+            <input id="editSumberDataInput" type="text" class="field-control" placeholder="Pilih dari daftar atau ketik sumber data baru..." autocomplete="off" />
+            <button id="editSumberDataToggle" type="button" class="combo-toggle" title="Tampilkan pilihan">▾</button>
+          </div>
+          <div id="editSumberDataMenu" class="combo-menu" role="listbox"></div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
@@ -332,7 +360,9 @@
     const msChips = document.getElementById("indikatorMsChips");
     const msCount = document.getElementById("indikatorMsCount");
     const editIndCsvInput = document.getElementById("editIndikatorCsv");
-    const editSumberDataSelect = document.getElementById("editSumberDataSelect");
+    const editSumberDataInput = document.getElementById("editSumberDataInput");
+    const editSumberDataToggle = document.getElementById("editSumberDataToggle");
+    const editSumberDataMenu = document.getElementById("editSumberDataMenu");
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -363,6 +393,65 @@
       if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
       return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
     }
+
+    function renderSumberComboMenu(filterText = "") {
+      const q = String(filterText || "").trim().toLowerCase();
+      const options = getUniqueSortedSumberData(editSumberDataInput.value);
+      const filtered = q ? options.filter(o => o.toLowerCase().includes(q)) : options;
+      const rows = [];
+
+      if (q && !options.some(o => o.toLowerCase() === q)) {
+        const exactTyped = editSumberDataInput.value.trim();
+        rows.push(`
+          <button type="button" class="combo-item active" data-val="${escapeHtml(exactTyped)}">
+            <span>Gunakan baru: "<strong>${escapeHtml(exactTyped)}</strong>"</span>
+            <span class="combo-tag">Baru</span>
+          </button>
+        `);
+      }
+
+      if (!filtered.length && !rows.length) {
+        rows.push(`<div style="padding:8px 10px;font-size:12px;color:var(--text-muted);">Ketik untuk menambah sumber data baru.</div>`);
+      } else {
+        filtered.forEach(opt => {
+          const isCurrent = opt.toLowerCase() === q;
+          rows.push(`
+            <button type="button" class="combo-item ${isCurrent ? "active" : ""}" data-val="${escapeHtml(opt)}">
+              <span>${escapeHtml(opt)}</span>
+              <span class="combo-tag">Tersimpan</span>
+            </button>
+          `);
+        });
+      }
+
+      editSumberDataMenu.innerHTML = rows.join("");
+      editSumberDataMenu.querySelectorAll(".combo-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editSumberDataInput.value = btn.dataset.val || "";
+          editSumberDataMenu.classList.remove("open");
+        });
+      });
+    }
+
+    editSumberDataInput.addEventListener("focus", () => {
+      renderSumberComboMenu(editSumberDataInput.value);
+      editSumberDataMenu.classList.add("open");
+    });
+    editSumberDataInput.addEventListener("input", () => {
+      renderSumberComboMenu(editSumberDataInput.value);
+      editSumberDataMenu.classList.add("open");
+    });
+    editSumberDataToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const willOpen = !editSumberDataMenu.classList.contains("open");
+      if (willOpen) {
+        renderSumberComboMenu("");
+        editSumberDataMenu.classList.add("open");
+        editSumberDataInput.focus();
+      } else {
+        editSumberDataMenu.classList.remove("open");
+      }
+    });
 
     function parseNum(v) {
       if (v === null || v === undefined || v === "") return null;
@@ -691,6 +780,7 @@
       const scored = list.map(d => parseNum(d.skor_kesesuaian)).filter(n => n !== null);
       document.getElementById("avgScoreText").textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b, 0) / scored.length) * 100)}%` : "-";
       document.getElementById("quotaText").textContent = quota.remaining ?? 500;
+      document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
       if (force) renderedSig = "";
       rebuildCards(list);
       syncIndicators(list);
@@ -845,17 +935,14 @@
       closeMsMenu();
 
       const currentSumber = getSumberData(item);
-      const uniqueSumber = getUniqueSortedSumberData(currentSumber);
-      editSumberDataSelect.innerHTML = [
-        `<option value="">-- Pilih Sumber Data --</option>`,
-        ...uniqueSumber.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`)
-      ].join("");
-      editSumberDataSelect.value = currentSumber;
+      editSumberDataInput.value = currentSumber;
+      editSumberDataMenu.classList.remove("open");
 
       editBackdrop.classList.add("open");
     }
     function closeEditModal() {
       closeMsMenu();
+      editSumberDataMenu.classList.remove("open");
       editBackdrop.classList.remove("open");
     }
     document.getElementById("closeEditTujuanBtn").addEventListener("click", closeEditModal);
@@ -870,7 +957,7 @@
       const kodeMisi = document.getElementById("editKodeMisiSelect").value;
       const tujuanText = document.getElementById("editTujuanText").value.trim();
       const kodeInd = [...selectedIndikatorCodes];
-      const sumberData = editSumberDataSelect.value.trim();
+      const sumberData = editSumberDataInput.value.trim();
 
       item.Kode_Misi = kodeMisi;
       item.Tujuan = tujuanText;
@@ -932,7 +1019,6 @@
         document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
         document.getElementById("activeStageLevelText").textContent = `Tab ${activeHierarchyLevel}`;
         document.getElementById("panelHeadingTitle").innerHTML = `Evaluasi <span class="text-gradient">${activeHierarchyLevel}</span>`;
-        document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
         ddMenu.querySelectorAll(".dd-item").forEach(x => x.classList.toggle("is-selected", x === btn));
         ddMenu.classList.remove("open");
         targetPos = 0; currentPos = 0;
@@ -943,6 +1029,7 @@
       if (!e.target.closest("#hierarchyDropdownWrap")) ddMenu.classList.remove("open");
       if (!e.target.closest(".score-bar-trigger")) tooltip.classList.remove("show");
       if (!e.target.closest("#indikatorMsWrap") && !e.target.closest("#indikatorMsMenu")) closeMsMenu();
+      if (!e.target.closest("#sumberComboWrap")) editSumberDataMenu.classList.remove("open");
     });
 
     document.getElementById("prevCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) - 1 < 0 ? t - 1 : Math.round(targetPos) - 1, t); });
