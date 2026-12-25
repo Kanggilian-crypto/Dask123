@@ -66,7 +66,9 @@
     .card-cover { height: 156px; overflow: hidden; background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14)); }
     .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .card-head-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .source-pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--text-secondary); border: 1px solid var(--input-border); }
     .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 12px; padding: 8px 12px; font-size: 12px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 14px; padding: 9px 11px; }
@@ -226,7 +228,7 @@
         <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">STATUS AI</div><div id="detailAiStatus">-</div></div>
         <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">SKOR &amp; TANGGAL</div><div id="detailAiScoreDate">-</div></div>
         <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">AGREGAT CAPAIAN</div><div id="detailAiAgregat">-</div></div>
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">KODE / LEVEL</div><div id="detailAiKodeLevel">-</div></div>
+        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">KODE / LEVEL / SUMBER</div><div id="detailAiKodeLevel">-</div></div>
       </div>
       <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI MISI</div><div id="detailAiMisi">-</div></div>
       <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI TUJUAN</div><div id="detailAiTujuan">-</div></div>
@@ -265,6 +267,10 @@
             <span>▾</span>
           </button>
           <input id="editIndikatorCsv" type="hidden" />
+        </div>
+        <div>
+          <label class="field-label" for="editSumberDataSelect">Sumber Data (Sumber_Data)</label>
+          <select id="editSumberDataSelect" class="field-control"></select>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
@@ -326,12 +332,36 @@
     const msChips = document.getElementById("indikatorMsChips");
     const msCount = document.getElementById("indikatorMsCount");
     const editIndCsvInput = document.getElementById("editIndikatorCsv");
+    const editSumberDataSelect = document.getElementById("editSumberDataSelect");
 
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => toast.classList.remove("show"), 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getSumberData(item) {
+      return String(item?.Sumber_Data ?? item?.sumber_data ?? "").trim();
+    }
+
+    function getUniqueSortedSumberData(extraValue = "") {
+      const set = new Set();
+      (tujuanData || []).forEach(d => {
+        const val = getSumberData(d);
+        if (val) set.add(val);
+      });
+      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
+      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
     }
 
     function parseNum(v) {
@@ -434,8 +464,8 @@
       const lookup = buildIndikatorLookup();
       msChips.innerHTML = selectedIndikatorCodes.map(code => {
         const nama = lookup.get(normCode(code)) || lookup.get(String(code).toLowerCase()) || "";
-        const titleAttr = nama ? ` title="${code} — ${nama.replace(/"/g, "&quot;")}"` : "";
-        return `<span class="ms-chip"${titleAttr}>${code}<button type="button" aria-label="Hapus ${code}" onclick="event.stopPropagation();removeIndikatorCode('${code.replace(/'/g, "\\'")}')">×</button></span>`;
+        const titleAttr = nama ? ` title="${escapeHtml(code)} — ${escapeHtml(nama)}"` : "";
+        return `<span class="ms-chip"${titleAttr}>${escapeHtml(code)}<button type="button" aria-label="Hapus ${escapeHtml(code)}" onclick="event.stopPropagation();removeIndikatorCode('${escapeHtml(code).replace(/'/g, "\\'")}')">×</button></span>`;
       }).join("");
     }
 
@@ -459,8 +489,8 @@
         const checked = selectedSet.has(normCode(o.code)) ? "checked" : "";
         return `
           <label class="ms-option">
-            <input type="checkbox" ${checked} data-code="${o.code.replace(/"/g, "&quot;")}" />
-            <span><span class="ms-code">[${o.code}]</span> ${o.nama}</span>
+            <input type="checkbox" ${checked} data-code="${escapeHtml(o.code)}" />
+            <span><span class="ms-code">[${escapeHtml(o.code)}]</span> ${escapeHtml(o.nama)}</span>
           </label>
         `;
       }).join("");
@@ -562,7 +592,8 @@
         const status = normalizeStatus(d.Status_AI);
         const okM = misi === "ALL" || String(d.Kode_Misi) === misi;
         const okS = st === "ALL" || status === st;
-        const okQ = !q || `${d.Kode} ${d.Misi} ${d.Tujuan} ${resolveIndNames(d.kode_indikator, d.Indikator)}`.toLowerCase().includes(q);
+        const sumber = getSumberData(d);
+        const okQ = !q || `${d.Kode} ${d.Misi} ${d.Tujuan} ${sumber} ${resolveIndNames(d.kode_indikator, d.Indikator)}`.toLowerCase().includes(q);
         return okM && okS && okQ;
       });
     }
@@ -588,7 +619,7 @@
     }
 
     function rebuildCards(list) {
-      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${d.alasan_AI || ""}`).join("|");
+      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${getSumberData(d)}:${d.alasan_AI || ""}`).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
       if (!list.length) { stageCardsEl.innerHTML = `<div class="glass-panel">Tidak ada data sesuai filter.</div>`; return; }
@@ -600,32 +631,39 @@
         const scoreNum = parseNum(item.skor_kesesuaian);
         const pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
         const aggNum = parseNum(item.agregat_capaian);
+        const sumber = getSumberData(item) || "-";
         const details = getNormalizedDetails(item);
-        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.indikator}</strong></div><div>Target: ${fmtNum(d.target)} ${d.satuan}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
+        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong></div><div>Target: ${fmtNum(d.target)} ${escapeHtml(d.satuan)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
         const candidates = getImageCandidates(item.Image, item.Kode);
 
         return `
-          <article class="stage-card" data-kode="${item.Kode}">
-            <div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" alt="${activeHierarchyLevel} ${item.Kode}" onerror="handleCoverError(this);" /></div>
+          <article class="stage-card" data-kode="${escapeHtml(item.Kode)}">
+            <div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(item.Kode)}" onerror="handleCoverError(this);" /></div>
             <div class="card-body">
-              <div class="card-head"><h2 class="font-display" style="margin:0;font-size:18px;"># ${activeHierarchyLevel} ${item.Kode}</h2><span class="status-badge ${statusClass(st)}">${st}</span></div>
-              <div class="misi-box"><strong>Misi ke-${item.Kode_Misi || "-"}:</strong> ${item.Misi || "-"}</div>
-              <div style="font-size:13px;font-weight:500;">${item.Tujuan || "-"}</div>
+              <div class="card-head">
+                <h2 class="font-display" style="margin:0;font-size:18px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(item.Kode)}</h2>
+                <div class="card-head-right">
+                  <span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span>
+                  <span class="status-badge ${statusClass(st)}">${st}</span>
+                </div>
+              </div>
+              <div class="misi-box"><strong>Misi ke-${escapeHtml(item.Kode_Misi || "-")}:</strong> ${escapeHtml(item.Misi || "-")}</div>
+              <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div>
               <div class="kpi-grid">
                 <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${aggNum ?? 0}%;background:${barGradientByPct(aggNum)};"></div></div></div>
-                <div class="kpi-box score-bar-trigger" data-kode="${item.Kode}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
+                <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(item.Kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
               </div>
               <div style="font-size:12px;color:var(--text-muted);">
                 <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-                  <span><strong>Indikator:</strong> ${resolveIndNames(item.kode_indikator, item.Indikator)}</span>
+                  <span><strong>Indikator:</strong> ${escapeHtml(resolveIndNames(item.kode_indikator, item.Indikator))}</span>
                   ${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}
                 </div>
                 ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
               </div>
               <div class="card-actions">
-                <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${item.Kode}')">✎ Edit</button>
-                <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${item.Kode}')">Detail AI</button>
-                <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${item.Kode}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
+                <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(item.Kode).replace(/'/g, "\\'")}')">✎ Edit</button>
+                <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(item.Kode).replace(/'/g, "\\'")}')">Detail AI</button>
+                <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(item.Kode).replace(/'/g, "\\'")}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
               </div>
             </div>
           </article>
@@ -733,7 +771,7 @@
           method: "POST",
           redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode: item.Kode, kode_misi: item.Kode_Misi, misi: item.Misi, tujuan: item.Tujuan, token: API_TOKEN || undefined })
+          body: JSON.stringify({ action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode: item.Kode, kode_misi: item.Kode_Misi, misi: item.Misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined })
         });
         const data = JSON.parse(await res.text());
         if (res.ok && data && data.ok) {
@@ -763,21 +801,22 @@
       const s = parseNum(item.skor_kesesuaian);
       const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
       const agg = parseNum(item.agregat_capaian);
+      const sumber = getSumberData(item) || "-";
       const details = getNormalizedDetails(item);
 
       document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${item.Kode}`;
       document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
       document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
-      document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${item.Tgl_Analisis || "-"}`;
+      document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${escapeHtml(item.Tgl_Analisis || "-")}`;
       document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
-      document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${item.Kode}`;
+      document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${item.Kode} • Sumber Data : ${sumber}`;
       document.getElementById("detailAiMisi").textContent = `Misi ke-${item.Kode_Misi || "-"}: ${item.Misi || "-"}`;
       document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
       document.getElementById("detailAiAlasan").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
       document.getElementById("detailAiIndikator").innerHTML = details.map(d => `
         <div class="ind-detail-row">
-          <div><strong>${d.indikator}</strong></div>
-          <div>Target: <strong>${fmtNum(d.target)}</strong> ${d.satuan}</div>
+          <div><strong>${escapeHtml(d.indikator)}</strong></div>
+          <div>Target: <strong>${fmtNum(d.target)}</strong> ${escapeHtml(d.satuan)}</div>
           <div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div>
           <div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div>
         </div>
@@ -797,13 +836,22 @@
       document.getElementById("editTargetKode").value = String(item.Kode);
       document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${item.Kode}`;
       const selectEl = document.getElementById("editKodeMisiSelect");
-      selectEl.innerHTML = misiCatalog.map(m => `<option value="${m.kode_misi}">${m.misi}</option>`).join("");
+      selectEl.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">${escapeHtml(m.misi)}</option>`).join("");
       selectEl.value = String(item.Kode_Misi || "1");
       document.getElementById("editTujuanText").value = item.Tujuan || "";
       selectedIndikatorCodes = parseCodes(item.kode_indikator);
       msSearch.value = "";
       renderMsChips();
       closeMsMenu();
+
+      const currentSumber = getSumberData(item);
+      const uniqueSumber = getUniqueSortedSumberData(currentSumber);
+      editSumberDataSelect.innerHTML = [
+        `<option value="">-- Pilih Sumber Data --</option>`,
+        ...uniqueSumber.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`)
+      ].join("");
+      editSumberDataSelect.value = currentSumber;
+
       editBackdrop.classList.add("open");
     }
     function closeEditModal() {
@@ -821,11 +869,14 @@
       if (!item) return;
       const kodeMisi = document.getElementById("editKodeMisiSelect").value;
       const tujuanText = document.getElementById("editTujuanText").value.trim();
-      const kodeInd = [...selectedIndikatorCodes]; // hanya kode indikator
+      const kodeInd = [...selectedIndikatorCodes];
+      const sumberData = editSumberDataSelect.value.trim();
+
       item.Kode_Misi = kodeMisi;
       item.Tujuan = tujuanText;
       item.kode_indikator = kodeInd;
       item.Indikator = resolveIndNames(kodeInd, item.Indikator);
+      item.Sumber_Data = sumberData;
       item.Status_AI = "SIAP";
       closeEditModal();
       render(true);
@@ -840,7 +891,13 @@
             tahun: activeTahun,
             originalKode: item.Kode,
             token: API_TOKEN || undefined,
-            item: { Kode: item.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeInd }
+            item: {
+              Kode: item.Kode,
+              Kode_Misi: kodeMisi,
+              Tujuan: tujuanText,
+              kode_indikator: kodeInd,
+              Sumber_Data: sumberData
+            }
           })
         });
         showToast("Data tersimpan ke Sheet.");
