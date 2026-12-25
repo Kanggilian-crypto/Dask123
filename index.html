@@ -1,1514 +1,675 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#7e22ce" />
-  <link rel="manifest" href="./code.json" />
-  <title>Dask — Evaluasi Tujuan (Kinetic Glass Carousel)</title>
-  <link rel="icon" type="image/png" href="LOGO.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dask — Evaluasi AI Sasaran</title>
   <style>
     :root {
-      --bg-base: #eef2ff;
-      --bg-gradient-1: rgba(126, 34, 206, 0.24);
-      --bg-gradient-2: rgba(37, 99, 235, 0.22);
-      --bg-gradient-3: rgba(249, 115, 22, 0.16);
-      --text-primary: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --accent-primary: #7e22ce;
-      --accent-secondary: #2563eb;
-      --accent-soft: rgba(126, 34, 206, 0.11);
-      --glass-bg: rgba(255, 255, 255, 0.76);
-      --glass-bg-strong: rgba(255, 255, 255, 0.95);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.7);
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 18px 42px rgba(76, 29, 149, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow-active: 0 28px 72px rgba(76, 29, 149, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      --input-bg: rgba(255, 255, 255, 0.92);
-      --input-border: rgba(196, 181, 253, 0.75);
-      --bar-track: rgba(126, 34, 206, 0.12);
-      --blur-main: 18px;
-    }
-    [data-theme="dark"] {
-      --bg-base: #09090f;
-      --bg-gradient-1: rgba(147, 51, 234, 0.28);
-      --bg-gradient-2: rgba(37, 99, 235, 0.24);
-      --bg-gradient-3: rgba(236, 72, 153, 0.18);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-primary: #c084fc;
-      --accent-secondary: #60a5fa;
-      --accent-soft: rgba(192, 132, 252, 0.16);
-      --glass-bg: rgba(22, 22, 34, 0.78);
-      --glass-bg-strong: rgba(28, 28, 44, 0.96);
-      --glass-bg-subtle: rgba(30, 30, 46, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow-active: 0 32px 80px rgba(126, 34, 206, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      --input-bg: rgba(15, 15, 24, 0.85);
-      --input-border: rgba(192, 132, 252, 0.28);
-      --bar-track: rgba(255, 255, 255, 0.12);
+      --bg-1: #0b132b;
+      --bg-2: #1c2541;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
     }
 
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg-base);
-      color: var(--text-primary);
-      min-height: 100dvh;
-      padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
-      overflow-x: hidden;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.25), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(34, 211, 238, 0.18), transparent 38%),
+        linear-gradient(145deg, var(--bg-1), var(--bg-2) 60%, #0f172a);
+      padding: 24px;
     }
 
-    .font-display { font-family: 'Outfit', 'Inter', sans-serif; }
-    .text-gradient {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
     }
 
-    .ambient-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-    .orb { position: absolute; border-radius: 9999px; filter: blur(72px); transform: translateZ(0); }
-    .orb-1 { width: 52vw; height: 52vw; min-width: 240px; min-height: 240px; top: -10%; left: -8%; background: radial-gradient(circle, var(--bg-gradient-1), transparent 70%); }
-    .orb-2 { width: 48vw; height: 48vw; min-width: 220px; min-height: 220px; top: 18%; right: -10%; background: radial-gradient(circle, var(--bg-gradient-2), transparent 70%); }
-    .orb-3 { width: 44vw; height: 44vw; min-width: 200px; min-height: 200px; bottom: -12%; left: 22%; background: radial-gradient(circle, var(--bg-gradient-3), transparent 70%); }
-
-    .container-main { max-width: 1760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-
-    .glass-nav, .glass-panel, .local-header-bar {
-      backdrop-filter: blur(var(--blur-main)) saturate(155%);
-      -webkit-backdrop-filter: blur(var(--blur-main)) saturate(155%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
-    .glass-nav {
-      background: var(--glass-bg-strong);
-      border-radius: 26px;
-      padding: 8px 14px;
+    .header {
+      padding: 22px 24px;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .title-group p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input, select, textarea {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--glass-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: rgba(56, 189, 248, 0.26);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      padding: 16px 18px;
+    }
+
+    .kpi .label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+
+    .kpi .val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .filters {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .filters input { min-width: 260px; flex: 1; }
+
+    /* Grid kartu berderet & berbaris (tanpa gambar) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      position: sticky;
-      top: calc(6px + env(safe-area-inset-top));
-      z-index: 40;
       flex-wrap: wrap;
     }
-    .nav-left, .nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .logo-box {
-      width: 34px; height: 34px; border-radius: 9999px; background: #fff;
-      border: 1px solid rgba(126,34,206,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
     }
-    .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
-    .brand-title { font-weight: 700; font-size: 13px; line-height: 1.15; white-space: nowrap; }
-    .brand-sub { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
 
-    .badge-glass {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--accent-soft); color: var(--accent-primary);
-      border: 1px solid var(--glass-border); border-radius: 9999px;
-      padding: 5px 11px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .btn-primary-glass {
-      background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff;
-      border: 1px solid rgba(255,255,255,0.3); border-radius: 9999px;
-      padding: 9px 14px; min-height: 38px; font-size: 12px; font-weight: 600; cursor: pointer;
+
+    .score-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
-    .btn-primary-glass:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-secondary-glass {
-      background: var(--glass-bg-strong); color: var(--text-primary);
-      border: 1px solid var(--glass-border); border-radius: 9999px;
-      padding: 8px 12px; min-height: 36px; font-size: 12px; font-weight: 600; cursor: pointer;
+    .score-green { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .score-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .score-red   { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .score-none  { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    .sasaran-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.45;
     }
-    .btn-secondary-glass:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .glass-input {
-      background: var(--input-bg); color: var(--text-primary);
-      border: 1px solid var(--input-border); border-radius: 9999px;
-      padding: 8px 12px; min-height: 36px; font-size: 12px; outline: none;
+    .meta-box {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      display: grid;
+      gap: 6px;
     }
-    .glass-input:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .dd-wrap { position: relative; }
-    .dd-trigger {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 12px; min-height: 36px; border-radius: 9999px;
-      background: var(--accent-soft); border: 1px solid var(--input-border);
-      color: var(--text-primary); cursor: pointer; font-size: 12px; font-weight: 700;
+    .meta-row strong {
+      color: var(--accent-2);
+      font-weight: 600;
     }
-    .dd-menu {
-      position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px; padding: 6px;
-      border-radius: 18px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
-      display: none; z-index: 70; box-shadow: var(--glass-shadow-active);
+
+    .ai-box {
+      background: rgba(2, 132, 199, 0.12);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #e2e8f0;
     }
-    .dd-menu.open { display: block; }
-    .dd-item {
-      width: 100%; border: 0; background: transparent; color: var(--text-secondary);
-      padding: 10px 12px; border-radius: 12px; text-align: left; font-size: 12px;
-      display: flex; justify-content: space-between; cursor: pointer;
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      color: var(--muted);
     }
-    .dd-item.is-selected { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; font-weight: 600; }
 
-    .local-header-bar {
-      background: linear-gradient(135deg, rgba(126,34,206,0.08), rgba(37,99,235,0.07)), var(--glass-bg-strong);
-      border-radius: 22px; padding: 11px 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    .card-actions {
+      display: flex;
+      gap: 8px;
     }
-    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .tab-pill { padding: 5px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7e22ce, #2563eb); }
 
-    .glass-panel {
-      background: var(--glass-bg); border-radius: 24px; padding: 12px 14px;
-      transition: opacity 0.22s ease; contain: layout style;
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 50;
     }
-    .stage-panel-dimmed { opacity: 0.62; }
-    .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--text-muted); }
 
-    .stage-wrap {
-      position: relative; width: 100%; height: clamp(500px, 70dvh, 660px);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; perspective: 1600px; user-select: none; cursor: grab;
-      touch-action: pan-y pinch-zoom; contain: layout paint;
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
     }
-    .stage-wrap.is-dragging { cursor: grabbing; touch-action: none; }
 
-    .stage-card {
-      position: absolute; width: min(600px, 94vw); max-height: calc(100% - 6px);
-      overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-      background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
-      border-radius: 22px; box-shadow: var(--glass-shadow);
-      will-change: transform, opacity; contain: layout style paint;
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    textarea { min-height: 84px; resize: vertical; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
     }
-    .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
 
-    .card-cover { height: 148px; overflow: hidden; background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14)); }
-    .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .card-head-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .source-pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--text-secondary); border: 1px solid var(--input-border); }
-    .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 12px; padding: 8px 12px; font-size: 12px; line-height: 1.45; }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 14px; padding: 9px 11px; }
-    .kpi-top { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; margin-bottom: 5px; }
-    .bar-track { height: 8px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-
-    .tone-high { color: #059669; } .tone-mid { color: #d97706; } .tone-low { color: #dc2626; } .tone-na { color: var(--text-muted); }
-    [data-theme="dark"] .tone-high { color: #34d399; } [data-theme="dark"] .tone-mid { color: #fbbf24; } [data-theme="dark"] .tone-low { color: #f87171; }
-
-    .ind-accordion { display: none; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--input-border); max-height: 175px; overflow-y: auto; }
-    .ind-accordion.open { display: flex; }
-    .ind-detail-row { display: grid; grid-template-columns: 1.6fr repeat(3, minmax(68px, 0.75fr)); gap: 8px; align-items: center; font-size: 11px; padding: 7px 9px; border-radius: 10px; background: var(--accent-soft); }
-
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .card-actions > button { flex: 1 1 120px; border-radius: 12px; padding: 10px 12px; min-height: 42px; }
-    .card-actions > .btn-edit, .card-actions > .btn-detail-ai { flex: 0 0 auto; }
-
-    .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 60; width: 42px; height: 42px; border-radius: 9999px; font-size: 20px; }
-    .stage-nav-btn.prev { left: 8px; } .stage-nav-btn.next { right: 8px; }
-
-    .stage-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 12px; width: 100%; }
-    .indicator-strip {
-      display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%;
-      justify-content: flex-start; gap: 7px; padding: 2px 4px 6px; scrollbar-width: thin;
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 0.85rem;
+      display: none;
+      z-index: 80;
     }
-    @media (min-width: 768px) { .indicator-strip { flex-wrap: wrap; justify-content: center; overflow-x: visible; } }
-
-    .indicator-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 32px;
-      border-radius: 999px; font-size: 11px; font-weight: 700; flex-shrink: 0;
-      border: 1px solid var(--glass-border); background: var(--glass-bg-strong); color: var(--text-primary); cursor: pointer;
-    }
-    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce, #2563eb) !important; color: #fff !important; }
-    .pill-dot { width: 8px; height: 8px; border-radius: 999px; }
-
-    .status-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-    .st-selesai { background: rgba(16,185,129,0.15); color: #059669; }
-    .st-siap { background: rgba(126,34,206,0.15); color: var(--accent-primary); }
-    .st-antri { background: rgba(245,158,11,0.16); color: #d97706; }
-    .st-gagal { background: rgba(244,63,94,0.15); color: #e11d48; }
-
-    .ai-tooltip { display: none; position: fixed; z-index: 95; width: min(330px, calc(100vw - 24px)); background: var(--glass-bg-strong); border: 1px solid var(--accent-primary); border-radius: 16px; padding: 11px 13px; font-size: 12px; pointer-events: none; box-shadow: var(--glass-shadow-active); }
-    .ai-tooltip.show { display: block; }
-
-    .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 12px; background: rgba(10,12,24,0.58); backdrop-filter: blur(8px); }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(860px, 100%); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--glass-shadow-active); }
-    .modal-header-pro { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 18px; background: linear-gradient(135deg, rgba(126,34,206,0.12), rgba(37,99,235,0.1)); border: 1px solid var(--input-border); }
-    .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .detail-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .detail-box { border-radius: 14px; padding: 11px 13px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); font-size: 12.5px; line-height: 1.5; }
-
-    .field-label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-secondary); }
-    .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; min-height: 40px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); outline: none; }
-    .field-control:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126,34,206,0.14); }
-
-    .combo-wrap { position: relative; }
-    .combo-row { display: flex; gap: 6px; align-items: center; }
-    .combo-toggle { padding: 8px 10px; min-height: 40px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-primary); cursor: pointer; font-size: 11px; font-weight: 700; }
-    .combo-menu { position: fixed; z-index: 140; max-height: 210px; overflow-y: auto; display: none; flex-direction: column; gap: 3px; padding: 6px; border-radius: 14px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); }
-    .combo-menu.open { display: flex; }
-    .combo-item { width: 100%; border: 0; background: transparent; color: var(--text-primary); padding: 9px 10px; border-radius: 10px; text-align: left; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .combo-item:hover, .combo-item.active { background: var(--accent-soft); color: var(--accent-primary); font-weight: 600; }
-    .combo-tag { font-size: 10px; color: var(--text-muted); }
-
-    .ms-wrap { position: relative; }
-    .ms-trigger { width: 100%; min-height: 44px; border-radius: 12px; padding: 7px 10px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; font-size: 12px; }
-    .ms-chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
-    .ms-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--input-border); }
-    .ms-chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 700; padding: 0 2px; line-height: 1; }
-    .ms-menu { position: fixed; z-index: 120; display: none; flex-direction: column; gap: 6px; max-height: 290px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 16px; padding: 10px; box-shadow: var(--glass-shadow-active); }
-    .ms-menu.open { display: flex; }
-    .ms-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; max-height: 215px; }
-    .ms-option { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border-radius: 10px; cursor: pointer; font-size: 12px; line-height: 1.35; color: var(--text-primary); }
-    .ms-option:hover { background: var(--accent-soft); }
-    .ms-option input { margin-top: 2px; accent-color: var(--accent-primary); flex-shrink: 0; }
-    .ms-code { font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
-
-    .edit-ind-panel { border-radius: 18px; border: 1px solid var(--input-border); background: var(--glass-bg-subtle); overflow: hidden; }
-    .edit-ind-toggle { width: 100%; border: 0; background: transparent; padding: 12px 14px; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; color: var(--text-primary); font-size: 12px; font-weight: 700; text-align: left; }
-    .edit-ind-body { display: none; flex-direction: column; gap: 8px; padding: 0 12px 12px; max-height: 310px; overflow-y: auto; }
-    .edit-ind-body.open { display: flex; }
-    .edit-ind-row { display: grid; grid-template-columns: minmax(160px, 1.5fr) repeat(2, minmax(74px, 0.7fr)) minmax(105px, 0.95fr) minmax(125px, 1.1fr) minmax(74px, 0.7fr); gap: 8px; align-items: end; padding: 9px 10px; border-radius: 13px; background: var(--accent-soft); border: 1px solid rgba(126,34,206,0.14); }
-    .edit-ind-name { font-size: 11.5px; font-weight: 700; color: var(--text-primary); line-height: 1.3; align-self: center; }
-    .edit-ind-sub { font-size: 10px; color: var(--text-muted); font-weight: 600; }
-    .edit-ind-field { display: flex; flex-direction: column; gap: 3px; }
-    .edit-ind-field label { font-size: 10px; font-weight: 700; color: var(--text-muted); }
-    .edit-ind-input { width: 100%; border-radius: 9px; padding: 7px 8px; min-height: 36px; font-size: 11.5px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); outline: none; }
-    .modal-footer-pro { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--input-border); }
-
-    .toast-glass { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 130; width: min(420px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); }
-    .toast-glass.show { opacity: 1; transform: translate(-50%, 0); }
-    .dot-quota { width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block; }
-
-    /* Year Transition & Progress Indicators */
-    .top-sync-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 140; pointer-events: none; opacity: 0; transition: opacity 0.22s ease; overflow: hidden; }
-    .top-sync-bar.active { opacity: 1; }
-    .top-sync-bar::after { content: ""; position: absolute; inset: 0; width: 48%; background: linear-gradient(90deg, transparent, #7e22ce, #2563eb, #38bdf8, transparent); animation: syncSlide 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-    @keyframes syncSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
-    .sync-dot { width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block; }
-    .sync-dot.is-syncing { background: #7e22ce; animation: pulseRing 1.15s infinite; }
-    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(126,34,206,0.55); } 70% { box-shadow: 0 0 0 9px rgba(126,34,206,0); } 100% { box-shadow: 0 0 0 0 rgba(126,34,206,0); } }
-
-    .year-transition-overlay { position: fixed; inset: 0; z-index: 125; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(10, 14, 28, 0.28); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.22s ease, visibility 0.22s ease; }
-    .year-transition-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
-    .year-transition-card { width: min(390px, 100%); padding: 22px 24px; border-radius: 26px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-    .year-ring-wrap { position: relative; width: 62px; height: 62px; display: grid; place-items: center; }
-    .year-ring { position: absolute; inset: 0; border-radius: 999px; border: 3px solid transparent; border-top-color: #7e22ce; border-right-color: #2563eb; animation: ringSpin 0.85s linear infinite; }
-    .year-ring-inner { font-family: 'Outfit', 'Inter', sans-serif; font-size: 13px; font-weight: 700; color: var(--accent-primary); }
-    @keyframes ringSpin { to { transform: rotate(360deg); } }
-    .year-chip-flow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 12px; font-weight: 700; }
-    .year-step-text { font-size: 12px; color: var(--text-muted); min-height: 18px; }
-
-    /* Mobile-First Refinements */
-    @media (max-width: 820px) {
-      .edit-ind-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .edit-ind-name { grid-column: 1 / -1; }
-    }
-    @media (max-width: 640px) {
-      :root { --blur-main: 12px; }
-      .glass-nav { border-radius: 20px; padding: 8px 10px; }
-      .nav-left { width: 100%; justify-content: space-between; }
-      .nav-right { width: 100%; justify-content: space-between; }
-      #btnThemeToggle { flex: 1 1 auto; }
-      .local-header-bar .toolbar-row:last-child { width: 100%; }
-      #searchInput { flex: 1 1 100%; width: 100% !important; }
-      #misiFilter, #statusFilter { flex: 1 1 calc(50% - 4px); }
-      .stage-wrap { height: clamp(520px, 74dvh, 650px); }
-      .stage-nav-btn { width: 36px; height: 36px; font-size: 18px; top: auto; bottom: 8px; transform: none; }
-      .stage-nav-btn.prev { left: 6px; } .stage-nav-btn.next { right: 6px; }
-      .card-cover { height: 124px; }
-      .card-body { padding: 12px 13px; gap: 8px; }
-      .kpi-grid, .modal-grid-2, .detail-meta-grid { grid-template-columns: 1fr; }
-      .ind-detail-row { grid-template-columns: 1fr 1fr; }
-      .modal-backdrop { align-items: flex-end; padding: 0; }
-      .modal-card { width: 100%; max-height: 92dvh; border-radius: 24px 24px 0 0; padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); }
-      .card-actions > button { flex: 1 1 calc(50% - 4px); }
-      .card-actions > .btn-primary-glass { flex: 1 1 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div id="topSyncBar" class="top-sync-bar" aria-hidden="true"></div>
+  <div class="container">
+    <header class="header glass">
+      <div class="title-group">
+        <h1>Dask — Dashboard Evaluasi Sasaran</h1>
+        <p>Bobot 70% Tujuan ↔ Sasaran · 30% Indikator Sasaran · Validasi Indikator Pemerintahan · Tanpa Gambar</p>
+      </div>
+      <div class="toolbar">
+        <input id="apiUrl" type="password" placeholder="URL Web App Apps Script (/exec)" style="width:260px;" />
+        <input id="apiToken" type="password" placeholder="API Token (opsional)" style="width:150px;" />
+        <button id="btnLoad" class="primary">Muat Data</button>
+        <button id="btnBatchAI">Evaluasi Semua</button>
+        <button id="btnExport">Export CSV</button>
+      </div>
+    </header>
 
-  <div id="yearTransitionOverlay" class="year-transition-overlay" role="status" aria-live="polite">
-    <div class="year-transition-card">
-      <div class="year-ring-wrap">
-        <div class="year-ring"></div>
-        <span id="yearRingLabel" class="year-ring-inner">2027</span>
-      </div>
-      <div class="font-display" style="font-size:17px;font-weight:700;">Memuat Data Tahun Anggaran</div>
-      <div class="year-chip-flow">
-        <span id="yearFromBadge">2026</span>
-        <span style="color:var(--accent-primary);">→</span>
-        <span id="yearToBadge">2027</span>
-      </div>
-      <div id="yearStepText" class="year-step-text">Menghubungkan ke Google Sheets &amp; agregasi capaian...</div>
-    </div>
-  </div>
-
-  <div class="ambient-canvas">
-    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
-  </div>
-
-  <div class="container-main">
-    <nav class="glass-nav">
-      <div class="nav-left">
-        <div class="brand-group">
-          <div class="logo-box"><img src="LOGO.png" alt="Logo" decoding="async" onerror="this.style.display='none';" /></div>
-          <div>
-            <div class="font-display brand-title">Dask • Evaluasi AI</div>
-            <div class="brand-sub">
-              <span id="syncDot" class="sync-dot"></span>
-              <span id="syncStatusText">Mode Demo • Siap Sync</span>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <div class="dd-wrap" id="hierarchyDropdownWrap">
-            <button id="hierarchyDdBtn" type="button" class="dd-trigger"><span id="hierarchyLabel">Tujuan</span><span>▾</span></button>
-            <div id="hierarchyMenu" class="dd-menu">
-              <button type="button" class="dd-item is-selected" data-value="Tujuan"><span>Tujuan</span><span>L1</span></button>
-              <button type="button" class="dd-item" data-value="Sasaran"><span>Sasaran</span><span>L2</span></button>
-              <button type="button" class="dd-item" data-value="Urusan"><span>Urusan</span><span>L3</span></button>
-              <button type="button" class="dd-item" data-value="Bidang Urusan"><span>Bidang Urusan</span><span>L4</span></button>
-              <button type="button" class="dd-item" data-value="Program"><span>Program</span><span>L5</span></button>
-              <button type="button" class="dd-item" data-value="Kegiatan"><span>Kegiatan</span><span>L6</span></button>
-              <button type="button" class="dd-item" data-value="Sub Kegiatan"><span>Sub Kegiatan</span><span>L7</span></button>
-            </div>
-          </div>
-          <select id="tahunSelect" class="glass-input" title="Filter Tahun Global">
-            <option value="2025">2025</option>
-            <option value="2026" selected>2026</option>
-            <option value="2027">2027</option>
-          </select>
-        </div>
-      </div>
-      <div class="nav-right">
-        <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
-        <span class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
-        <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh">⛶</button>
-        <button id="btnThemeToggle" type="button" class="btn-secondary-glass">☾ Obsidian Glass</button>
-      </div>
-    </nav>
-
-    <section class="local-header-bar">
-      <div class="toolbar-row">
-        <span class="tab-pill" id="activeStageLevelText">Tab Tujuan</span>
-        <h1 id="panelHeadingTitle" class="font-display" style="margin:0;font-size:16px;">Evaluasi <span class="text-gradient">Tujuan</span></h1>
-      </div>
-      <div class="toolbar-row">
-        <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input" style="width:200px;" />
-        <select id="misiFilter" class="glass-input">
-          <option value="ALL">Semua Misi</option><option value="1">Misi ke-1</option><option value="2">Misi ke-2</option><option value="3">Misi ke-3</option><option value="4">Misi ke-4</option><option value="5">Misi ke-5</option>
-        </select>
-        <select id="statusFilter" class="glass-input">
-          <option value="ALL">Semua Status</option><option value="SELESAI">SELESAI</option><option value="SIAP">SIAP</option><option value="ANTRI">ANTRI</option><option value="GAGAL">GAGAL</option>
-        </select>
-        <button id="clearFiltersBtn" type="button" class="btn-secondary-glass">Reset</button>
-        <span class="badge-glass"><strong id="totalCountText">0</strong> <span id="totalUnitLabel">Tujuan</span></span>
-        <span class="badge-glass">Rata-rata: <strong id="avgScoreText">-</strong></span>
-      </div>
+    <section class="kpi-grid">
+      <div class="kpi glass"><div class="label">Total Sasaran</div><div class="val" id="kpiTotal">0</div></div>
+      <div class="kpi glass"><div class="label">Skor Hijau (≥ 0.80)</div><div class="val" id="kpiGreen">0</div></div>
+      <div class="kpi glass"><div class="label">Perlu Penajaman</div><div class="val" id="kpiWarn">0</div></div>
+      <div class="kpi glass"><div class="label">Sisa Kuota AI</div><div class="val" id="kpiQuota">-</div></div>
     </section>
 
-    <section class="glass-panel">
-      <div class="stage-top">
-        <span>Geser kartu • Tap bar skor untuk alasan AI</span>
-        <span id="activeLevelHint" class="badge-glass">Mode: Tujuan • 2026</span>
-      </div>
-      <div id="stageWrap" class="stage-wrap">
-        <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Kartu sebelumnya">‹</button>
-        <div id="stageCards" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
-        <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Kartu berikutnya">›</button>
-      </div>
-      <div class="stage-footer">
-        <div id="cardCounterText" style="font-weight:600;color:var(--text-secondary);">Card 0 dari 0</div>
-        <div id="cardIndicators" class="indicator-strip"></div>
-      </div>
+    <section class="filters glass">
+      <input id="searchInput" type="text" placeholder="Cari kode, rumusan sasaran, indikator sasaran, atau ulasan AI..." />
+      <select id="filterTujuan"><option value="">Semua Kode Tujuan</option></select>
+      <select id="filterStatus">
+        <option value="">Semua Status</option>
+        <option value="SELESAI">SELESAI</option>
+        <option value="SIAP">SIAP</option>
+      </select>
     </section>
-  </div>
 
-  <div id="aiTooltip" class="ai-tooltip">
-    <div style="font-size:10px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">ALASAN EVALUASI AI</div>
-    <div id="tooltipBody"></div>
-  </div>
-
-  <!-- Modal Detail AI -->
-  <div id="detailAiBackdrop" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header-pro">
-        <div>
-          <h2 id="detailAiTitle" class="font-display" style="margin:0;font-size:18px;">Detail Hasil Evaluasi AI</h2>
-          <div id="detailAiSubtitle" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"></div>
-        </div>
-        <button id="closeDetailAiBtn" type="button" class="btn-secondary-glass">✕</button>
-      </div>
-      <div class="detail-meta-grid">
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">STATUS AI</div><div id="detailAiStatus">-</div></div>
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">SKOR &amp; TANGGAL</div><div id="detailAiScoreDate">-</div></div>
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">AGREGAT CAPAIAN</div><div id="detailAiAgregat">-</div></div>
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">KODE / LEVEL / SUMBER</div><div id="detailAiKodeLevel">-</div></div>
-      </div>
-      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI MISI</div><div id="detailAiMisi">-</div></div>
-      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI TUJUAN</div><div id="detailAiTujuan">-</div></div>
-      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasan" style="white-space:pre-line;">-</div></div>
-      <div class="detail-box">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR (NARASI, TARGET, REALISASI, POLARITAS, SATUAN &amp; CAPAIAN)</div>
-        <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;">
-        <button id="closeDetailAiFooterBtn" type="button" class="btn-primary-glass">Tutup</button>
-      </div>
-    </div>
+    <main id="cardsGrid" class="cards-grid"></main>
   </div>
 
   <!-- Modal Edit -->
-  <div id="editTujuanBackdrop" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header-pro">
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h2 id="editTujuanTitle" class="font-display" style="margin:0;font-size:18px;">Edit Data Tujuan</h2>
-            <span id="editStatusPill" class="badge-glass">Status_AI: -</span>
-          </div>
-          <div id="editModalSubtitle" style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">Perbarui rumusan, indikator, sumber data, dan capaian tahunan.</div>
-        </div>
-        <button id="closeEditTujuanBtn" type="button" class="btn-secondary-glass">✕</button>
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal glass">
+      <h3 style="font-size:1.05rem;">Edit Sasaran</h3>
+      <div class="field">
+        <label>Kode Sasaran</label>
+        <input id="mKodeSasaran" disabled />
       </div>
-
-      <form id="editTujuanForm" style="display:flex;flex-direction:column;gap:12px;">
-        <input id="editTargetKode" type="hidden" />
-
-        <div class="modal-grid-2">
-          <div>
-            <label class="field-label" for="editKodeMisiSelect">Misi (Kode_Misi)</label>
-            <select id="editKodeMisiSelect" class="field-control"></select>
-          </div>
-          <div class="combo-wrap" id="sumberComboWrap">
-            <label class="field-label" for="editSumberDataInput">Sumber Data (pilih / ketik baru)</label>
-            <div class="combo-row">
-              <input id="editSumberDataInput" type="text" class="field-control" placeholder="Pilih atau ketik sumber data..." autocomplete="off" />
-              <button id="editSumberDataToggle" type="button" class="combo-toggle" title="Tampilkan pilihan">▾</button>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <label class="field-label" for="editTujuanText">Rumusan Tujuan</label>
-          <textarea id="editTujuanText" rows="3" class="field-control" required></textarea>
-        </div>
-
-        <div class="ms-wrap" id="indikatorMsWrap">
-          <label class="field-label">Indikator (Pilih 1 atau lebih — tersimpan hanya kode)</label>
-          <button id="indikatorMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
-            <span id="indikatorMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator...</span></span>
-            <span>▾</span>
-          </button>
-          <input id="editIndikatorCsv" type="hidden" />
-        </div>
-
-        <div class="edit-ind-panel">
-          <button id="editIndToggleBtn" type="button" class="edit-ind-toggle" aria-expanded="false">
-            <span>▸ Edit Target, Realisasi, Polaritas, Satuan &amp; Capaian (<span id="editIndCount">0</span>)</span>
-            <span id="editIndYearBadge" class="badge-glass">Tahun 2026</span>
-          </button>
-          <div id="editIndBody" class="edit-ind-body"></div>
-        </div>
-
-        <div class="modal-footer-pro">
-          <span style="font-size:11px;color:var(--text-muted);">Agregasi otomatis sesuai polaritas • Status_AI hanya diisi "SIAP" jika kosong.</span>
-          <div style="display:flex;gap:8px;">
-            <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
-            <button type="submit" class="btn-primary-glass">Simpan &amp; Sync</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="indikatorMsMenu" class="ms-menu" role="listbox" aria-multiselectable="true">
-    <input id="indikatorMsSearch" type="search" class="field-control" placeholder="Cari kode atau narasi indikator..." style="padding:7px 10px;" />
-    <div id="indikatorMsList" class="ms-list"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:2px;">
-      <span id="indikatorMsCount" style="font-size:11px;color:var(--text-muted);">0 dipilih</span>
-      <div style="display:flex;gap:6px;">
-        <button id="indikatorMsClearBtn" type="button" class="btn-secondary-glass" style="padding:4px 10px;font-size:11px;">Bersihkan</button>
-        <button id="indikatorMsDoneBtn" type="button" class="btn-primary-glass" style="padding:4px 12px;font-size:11px;">Selesai</button>
+      <div class="field">
+        <label>Kode Tujuan</label>
+        <input id="mKodeTujuan" />
+      </div>
+      <div class="field">
+        <label>Kode Indikator Tujuan</label>
+        <input id="mKodeIndTujuan" />
+      </div>
+      <div class="field">
+        <label>Rumusan Sasaran</label>
+        <textarea id="mSasaran"></textarea>
+      </div>
+      <div class="field">
+        <label>Indikator Sasaran</label>
+        <textarea id="mIndSasaran"></textarea>
+      </div>
+      <div class="field">
+        <label>Sumber Data</label>
+        <input id="mSumberData" />
+      </div>
+      <div class="modal-actions">
+        <button id="btnCancelModal">Batal</button>
+        <button id="btnSaveModal" class="primary">Simpan</button>
       </div>
     </div>
   </div>
-  <div id="floatingComboMenu" class="combo-menu" role="listbox"></div>
 
-  <div id="toast" class="toast-glass"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
-    const API_TOKEN = "";
-    const POLARITAS_OPTIONS = ["Maximize", "Minimize", "Stabil"];
-    const CACHE_PREFIX = "dask_cache_v1_";
+    const STORAGE_URL_KEY = "DASK_SASARAN_API_URL";
+    const STORAGE_TOKEN_KEY = "DASK_SASARAN_API_TOKEN";
 
-    let misiCatalog = [
-      { kode_misi: "1", misi: "Misi ke-1" },
-      { kode_misi: "2", misi: "Misi ke-2" },
-      { kode_misi: "3", misi: "Misi ke-3" },
-      { kode_misi: "4", misi: "Misi ke-4" },
-      { kode_misi: "5", misi: "Misi ke-5" }
-    ];
-    let indikatorCatalog = [];
-    let tujuanData = [];
-    let quota = { limit: 500, used: 0, remaining: 500 };
-    let activeHierarchyLevel = "Tujuan";
-    let activeTahun = 2026;
-    let currentPos = 0, targetPos = 0;
-    let isDragging = false, dragStartX = 0, dragBasePos = 0, dragPointerId = null;
-    let renderedSig = "";
-    let selectedIndikatorCodes = [];
-    let editCapaianDraft = new Map();
+    let state = {
+      items: [],
+      editingOriginalKode: ""
+    };
 
-    let activeSyncSeq = 0;
-    let activeSyncController = null;
-    let overlayHideTimer = null;
-    let rafId = 0;
-
-    const htmlEl = document.documentElement;
-    const stageWrapEl = document.getElementById("stageWrap");
-    const stageCardsEl = document.getElementById("stageCards");
-    const cardIndicatorsEl = document.getElementById("cardIndicators");
-    const cardCounterTextEl = document.getElementById("cardCounterText");
-    const tooltip = document.getElementById("aiTooltip");
-    const tooltipBody = document.getElementById("tooltipBody");
-    const toast = document.getElementById("toast");
-
-    const topSyncBar = document.getElementById("topSyncBar");
-    const syncDot = document.getElementById("syncDot");
-    const yearOverlay = document.getElementById("yearTransitionOverlay");
-    const yearFromBadge = document.getElementById("yearFromBadge");
-    const yearToBadge = document.getElementById("yearToBadge");
-    const yearRingLabel = document.getElementById("yearRingLabel");
-    const yearStepText = document.getElementById("yearStepText");
-    const mainPanelEl = document.querySelector(".glass-panel");
-    const tahunSelectEl = document.getElementById("tahunSelect");
-    const syncBtnEl = document.getElementById("syncBtn");
-
-    const msTrigger = document.getElementById("indikatorMsTrigger");
-    const msMenu = document.getElementById("indikatorMsMenu");
-    const msSearch = document.getElementById("indikatorMsSearch");
-    const msList = document.getElementById("indikatorMsList");
-    const msChips = document.getElementById("indikatorMsChips");
-    const msCount = document.getElementById("indikatorMsCount");
-    const editIndCsvInput = document.getElementById("editIndikatorCsv");
-    const editSumberDataInput = document.getElementById("editSumberDataInput");
-    const editSumberDataToggle = document.getElementById("editSumberDataToggle");
-    const editIndToggleBtn = document.getElementById("editIndToggleBtn");
-    const editIndBody = document.getElementById("editIndBody");
-    const floatingComboMenu = document.getElementById("floatingComboMenu");
-    let activeComboOwner = null;
+    const el = id => document.getElementById(id);
 
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove("show"), 3400);
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    function getApiConfig() {
+      const url = el("apiUrl").value.trim() || localStorage.getItem(STORAGE_URL_KEY) || "";
+      const token = el("apiToken").value.trim() || localStorage.getItem(STORAGE_TOKEN_KEY) || "";
+      if (url) localStorage.setItem(STORAGE_URL_KEY, url);
+      if (token) localStorage.setItem(STORAGE_TOKEN_KEY, token);
+      return { url, token };
     }
 
-    function cacheKey(level, tahun) { return `${CACHE_PREFIX}${level}_${tahun}`; }
-    function loadCache(level, tahun) {
+    function scoreClass(score) {
+      if (typeof score !== "number" || isNaN(score)) return "score-none";
+      if (score >= 0.8) return "score-green";
+      if (score >= 0.6) return "score-amber";
+      return "score-red";
+    }
+
+    function formatScore(score) {
+      if (typeof score !== "number" || isNaN(score)) return "Belum Dinilai";
+      return (score * 100).toFixed(1) + "%";
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadDashboard() {
+      const { url, token } = getApiConfig();
+      if (!url) return showToast("Masukkan URL Web App Apps Script terlebih dahulu.");
+
+      el("btnLoad").disabled = true;
       try {
-        const raw = localStorage.getItem(cacheKey(level, tahun));
-        if (!raw) return null;
-        return JSON.parse(raw);
-      } catch (_) { return null; }
-    }
-    function saveCache(level, tahun, payload) {
-      try {
-        localStorage.setItem(cacheKey(level, tahun), JSON.stringify({
-          ts: Date.now(),
-          misi_list: misiCatalog.slice(0, 50),
-          indikator_list: indikatorCatalog.slice(0, 300),
-          items: payload.items || [],
-          quota: payload.quota || quota
-        }));
-      } catch (_) {}
-    }
+        const sep = url.includes("?") ? "&" : "?";
+        const q = `${url}${sep}action=get_dashboard_sasaran&token=${encodeURIComponent(token)}`;
+        const res = await fetch(q);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.message || "Gagal memuat data Sasaran.");
 
-    function normalizePolaritas(pol) {
-      const s = String(pol || "").trim().toLowerCase();
-      if (s === "minimize" || s === "min" || s === "negatif" || s === "menurun") return "Minimize";
-      if (s === "stabil" || s === "stable" || s === "tetap") return "Stabil";
-      return "Maximize";
-    }
-
-    function computeCapaianByPolaritas(target, realisasi, polaritas, explicitPct = null) {
-      const t = parseNum(target);
-      const r = parseNum(realisasi);
-      const pol = normalizePolaritas(polaritas);
-      if (t !== null && r !== null) {
-        if (pol === "Minimize") {
-          if (r === 0) return t === 0 ? 100 : 120;
-          if (t > 0) return Math.round((t / r) * 1000) / 10;
-        } else if (pol === "Stabil") {
-          if (t > 0) return Math.round(Math.max(0, (1 - Math.abs(r - t) / t) * 100) * 10) / 10;
-          return r === 0 ? 100 : 0;
-        } else {
-          if (t > 0) return Math.round((r / t) * 1000) / 10;
-        }
+        state.items = data.items || [];
+        populateTujuanFilter();
+        renderKPI(data.quota);
+        renderCards();
+        showToast(`Memuat ${state.items.length} data Sasaran.`);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        el("btnLoad").disabled = false;
       }
-      const p = parseNum(explicitPct);
-      return p !== null ? Math.round(p * 10) / 10 : null;
     }
 
-    function computeAgregatFromDetails(details) {
-      const valid = (details || []).map(d => parseNum(d.capaian_pct)).filter(v => v !== null);
-      if (!valid.length) return null;
-      return Math.round((valid.reduce((a, b) => a + b, 0) / valid.length) * 10) / 10;
-    }
-
-    function getSumberData(item) { return String(item?.Sumber_Data ?? item?.sumber_data ?? "").trim(); }
-
-    function getUniqueSortedSumberData(extraValue = "") {
-      const set = new Set();
-      (tujuanData || []).forEach(d => { const val = getSumberData(d); if (val) set.add(val); });
-      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
-      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
-    }
-
-    function getUniqueSortedSatuan(extraValue = "") {
-      const set = new Set(["Indeks", "Persen", "Tahun", "Orang", "Unit", "Rupiah", "Poin"]);
-      (tujuanData || []).forEach(d => {
-        (d.indikator_detail || []).forEach(det => { const s = String(det?.satuan || "").trim(); if (s) set.add(s); });
-      });
-      editCapaianDraft.forEach(det => { const s = String(det?.satuan || "").trim(); if (s) set.add(s); });
-      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
-      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
-    }
-
-    function openFloatingCombo(inputEl, anchorEl, optionsProvider, onSelect) {
-      const rect = (anchorEl || inputEl).getBoundingClientRect();
-      const width = Math.max(200, Math.min(window.innerWidth - 28, rect.width));
-      const left = Math.max(14, Math.min(window.innerWidth - width - 14, rect.left));
-      const spaceBelow = window.innerHeight - rect.bottom - 14;
-      const top = spaceBelow >= 170 ? rect.bottom + 5 : Math.max(14, rect.top - 215);
-
-      const q = String(inputEl.value || "").trim().toLowerCase();
-      const allOpts = optionsProvider(inputEl.value);
-      const filtered = q ? allOpts.filter(o => o.toLowerCase().includes(q)) : allOpts;
-      const rows = [];
-
-      if (q && !allOpts.some(o => o.toLowerCase() === q)) {
-        const typed = inputEl.value.trim();
-        rows.push(`<button type="button" class="combo-item active" data-val="${escapeHtml(typed)}"><span>Gunakan baru: "<strong>${escapeHtml(typed)}</strong>"</span><span class="combo-tag">Baru</span></button>`);
-      }
-      if (!filtered.length && !rows.length) {
-        rows.push(`<div style="padding:8px 10px;font-size:12px;color:var(--text-muted);">Ketik untuk menambah baru.</div>`);
-      } else {
-        filtered.forEach(opt => {
-          rows.push(`<button type="button" class="combo-item ${opt.toLowerCase() === q ? "active" : ""}" data-val="${escapeHtml(opt)}"><span>${escapeHtml(opt)}</span><span class="combo-tag">Tersimpan</span></button>`);
-        });
-      }
-
-      floatingComboMenu.innerHTML = rows.join("");
-      floatingComboMenu.style.width = `${width}px`;
-      floatingComboMenu.style.left = `${left}px`;
-      floatingComboMenu.style.top = `${top}px`;
-      floatingComboMenu.classList.add("open");
-      activeComboOwner = inputEl;
-
-      floatingComboMenu.querySelectorAll(".combo-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const val = btn.dataset.val || "";
-          inputEl.value = val;
-          if (typeof onSelect === "function") onSelect(val);
-          closeFloatingCombo();
-        });
-      });
-    }
-
-    function closeFloatingCombo() { floatingComboMenu.classList.remove("open"); activeComboOwner = null; }
-
-    editSumberDataInput.addEventListener("focus", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
-    editSumberDataInput.addEventListener("input", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
-    editSumberDataToggle.addEventListener("click", e => {
-      e.stopPropagation();
-      if (floatingComboMenu.classList.contains("open") && activeComboOwner === editSumberDataInput) closeFloatingCombo();
-      else { editSumberDataInput.focus(); openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, () => getUniqueSortedSumberData("")); }
-    });
-
-    function parseNum(v) {
-      if (v === null || v === undefined || v === "") return null;
-      if (typeof v === "number") return Number.isNaN(v) ? null : v;
-      const n = Number(String(v).trim().replace(",", "."));
-      return Number.isNaN(n) ? null : n;
-    }
-    function normCode(v) {
-      const s = String(v || "").trim().toLowerCase();
-      const d = s.replace(/^(ind|i)[-_.\s]*/i, "").replace(/^0+/, "");
-      return d || s;
-    }
-    function normalizeStatus(s) {
-      const u = String(s || "").trim().toUpperCase();
-      if (!u) return "SIAP";
-      return u === "DONE" ? "SELESAI" : u;
-    }
-    function statusClass(s) {
-      if (s === "SELESAI") return "st-selesai";
-      if (s === "ANTRI") return "st-antri";
-      if (s === "GAGAL" || s === "KUOTA_HABIS") return "st-gagal";
-      return "st-siap";
-    }
-    function parseCodes(raw) {
-      if (Array.isArray(raw)) return raw.map(x => String(x || "").trim()).filter(Boolean);
-      return String(raw || "").split(/[,;|]/).map(x => x.trim()).filter(Boolean);
-    }
-
-    function getCatalogOptions(extraCodes = []) {
-      const seen = new Map();
-      (indikatorCatalog || []).forEach(x => {
-        const code = String(x.kode_indikator ?? x.Kode_Indikator ?? "").trim();
-        const nama = String(x.indikator ?? x.Indikator ?? "").trim();
-        if (!code) return;
-        const key = normCode(code);
-        if (!seen.has(key)) seen.set(key, { code, nama: nama || `Indikator #${code}` });
-      });
-      (extraCodes || []).forEach(c => {
-        const code = String(c || "").trim();
-        if (!code) return;
-        const key = normCode(code);
-        if (!seen.has(key)) seen.set(key, { code, nama: `Indikator #${code}` });
-      });
-      return Array.from(seen.values());
-    }
-
-    function buildIndikatorLookup() {
-      const map = new Map();
-      (indikatorCatalog || []).forEach(x => {
-        const k = String(x.kode_indikator ?? x.Kode_Indikator ?? "").trim();
-        const nama = String(x.indikator ?? x.Indikator ?? "").trim();
-        if (!k || !nama) return;
-        map.set(k.toLowerCase(), nama);
-        map.set(normCode(k), nama);
-      });
-      return map;
-    }
-
-    function resolveIndNames(codes, fallback) {
-      const lookup = buildIndikatorLookup();
-      const list = parseCodes(codes);
-      const names = list.map(c => lookup.get(normCode(c)) || lookup.get(c.toLowerCase())).filter(Boolean);
-      if (names.length) return names.join("; ");
-      const fb = String(fallback || "").trim();
-      if (fb && !/^[0-9,\s;|-]+$/.test(fb)) return fb;
-      return list.length ? list.map(c => `Indikator #${c}`).join("; ") : (fb || "-");
-    }
-
-    function getNormalizedDetails(item) {
-      const lookup = buildIndikatorLookup();
-      const rawDetails = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
-      if (rawDetails.length) {
-        return rawDetails.map(d => {
-          const code = String(d.kode_indikator ?? d.Kode_Indikator ?? "").trim();
-          const narasi = String(d.indikator ?? d.Indikator ?? "").trim() || lookup.get(normCode(code)) || `Indikator #${code}`;
-          const target = parseNum(d.target);
-          const realisasi = parseNum(d.realisasi);
-          const polaritas = normalizePolaritas(d.polaritas);
-          const pct = computeCapaianByPolaritas(target, realisasi, polaritas, d.capaian_pct);
-          return { kode_tujuan: String(d.kode_tujuan || item.Kode || ""), kode_indikator: code || "-", indikator: narasi, target, realisasi, polaritas, satuan: String(d.satuan || ""), capaian_pct: pct };
-        });
-      }
-      return parseCodes(item.kode_indikator).map(code => ({
-        kode_tujuan: String(item.Kode || ""), kode_indikator: code,
-        indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
-        target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null
-      }));
-    }
-
-    function renderMsChips() {
-      editIndCsvInput.value = selectedIndikatorCodes.join(",");
-      msCount.textContent = `${selectedIndikatorCodes.length} dipilih`;
-      if (!selectedIndikatorCodes.length) {
-        msChips.innerHTML = `<span style="color:var(--text-muted);">Pilih indikator...</span>`;
-        syncEditIndikatorDraftWithCodes();
-        return;
-      }
-      const lookup = buildIndikatorLookup();
-      msChips.innerHTML = selectedIndikatorCodes.map(code => {
-        const nama = lookup.get(normCode(code)) || lookup.get(String(code).toLowerCase()) || "";
-        const titleAttr = nama ? ` title="${escapeHtml(code)} — ${escapeHtml(nama)}"` : "";
-        return `<span class="ms-chip"${titleAttr}>${escapeHtml(code)}<button type="button" aria-label="Hapus ${escapeHtml(code)}" onclick="event.stopPropagation();removeIndikatorCode('${escapeHtml(code).replace(/'/g, "\\'")}')">×</button></span>`;
-      }).join("");
-      syncEditIndikatorDraftWithCodes();
-    }
-
-    function removeIndikatorCode(code) {
-      selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== normCode(code));
-      renderMsChips();
-      renderMsOptions();
-    }
-
-    function renderMsOptions() {
-      const q = (msSearch.value || "").trim().toLowerCase();
-      const options = getCatalogOptions(selectedIndikatorCodes).filter(o =>
-        !q || o.code.toLowerCase().includes(q) || o.nama.toLowerCase().includes(q)
+    function populateTujuanFilter() {
+      const sel = el("filterTujuan");
+      const current = sel.value;
+      const codes = [...new Set(state.items.map(i => i.Kode_Tujuan).filter(Boolean))].sort((a, b) =>
+        String(a).localeCompare(String(b), undefined, { numeric: true })
       );
-      if (!options.length) { msList.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--text-muted);">Tidak ada indikator cocok.</div>`; return; }
-      const selectedSet = new Set(selectedIndikatorCodes.map(normCode));
-      msList.innerHTML = options.map(o => `
-        <label class="ms-option">
-          <input type="checkbox" ${selectedSet.has(normCode(o.code)) ? "checked" : ""} data-code="${escapeHtml(o.code)}" />
-          <span><span class="ms-code">[${escapeHtml(o.code)}]</span> ${escapeHtml(o.nama)}</span>
-        </label>
-      `).join("");
-      msList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener("change", () => {
-          const code = cb.dataset.code;
-          const key = normCode(code);
-          if (cb.checked) { if (!selectedIndikatorCodes.some(c => normCode(c) === key)) selectedIndikatorCodes.push(code); }
-          else selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== key);
-          renderMsChips();
-        });
+      sel.innerHTML = `<option value="">Semua Kode Tujuan</option>` +
+        codes.map(c => `<option value="${escapeHtml(c)}">Tujuan ${escapeHtml(c)}</option>`).join("");
+      sel.value = codes.includes(current) ? current : "";
+    }
+
+    function renderKPI(quota) {
+      const total = state.items.length;
+      const green = state.items.filter(i => typeof i.skor_kesesuaian === "number" && i.skor_kesesuaian >= 0.8).length;
+      const warn = state.items.filter(i => typeof i.skor_kesesuaian === "number" && i.skor_kesesuaian < 0.8).length;
+      el("kpiTotal").textContent = total;
+      el("kpiGreen").textContent = green;
+      el("kpiWarn").textContent = warn;
+      el("kpiQuota").textContent = quota ? `${quota.remaining}/${quota.limit}` : "-";
+    }
+
+    function filteredItems() {
+      const kw = el("searchInput").value.trim().toLowerCase();
+      const tujuan = el("filterTujuan").value;
+      const status = el("filterStatus").value;
+
+      return state.items.filter(it => {
+        if (tujuan && String(it.Kode_Tujuan) !== tujuan) return false;
+        if (status && String(it.Status_AI || "").toUpperCase() !== status) return false;
+        if (!kw) return true;
+        const hay = [
+          it.Kode_Sasaran, it.Kode_Tujuan, it.Tujuan_Narasi,
+          it.Sasaran, it.Indikator_Sasaran, it.alasan_AI, it.Sumber_Data
+        ].join(" ").toLowerCase();
+        return hay.includes(kw);
       });
     }
 
-    function syncEditIndikatorDraftWithCodes() {
-      const lookup = buildIndikatorLookup();
-      const nextMap = new Map();
-      selectedIndikatorCodes.forEach(code => {
-        const key = normCode(code);
-        const prev = editCapaianDraft.get(key);
-        nextMap.set(key, prev || {
-          kode_indikator: code,
-          indikator: lookup.get(key) || lookup.get(String(code).toLowerCase()) || `Indikator #${code}`,
-          target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "", manualPct: false
-        });
-      });
-      editCapaianDraft = nextMap;
-      renderEditIndikatorRows();
-    }
+    function renderCards() {
+      const grid = el("cardsGrid");
+      const rows = filteredItems();
 
-    function renderEditIndikatorRows() {
-      const codes = selectedIndikatorCodes;
-      document.getElementById("editIndCount").textContent = String(codes.length);
-      document.getElementById("editIndYearBadge").textContent = `Tahun ${activeTahun}`;
-      if (!codes.length) {
-        editIndBody.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">Pilih indikator terlebih dahulu untuk mengedit Target, Realisasi, Polaritas, Satuan &amp; Capaian.</div>`;
+      if (!rows.length) {
+        grid.innerHTML = `<div class="glass" style="padding:24px;grid-column:1/-1;text-align:center;color:var(--muted);">Tidak ada data Sasaran yang cocok.</div>`;
         return;
       }
-      editIndBody.innerHTML = codes.map(code => {
-        const key = normCode(code);
-        const row = editCapaianDraft.get(key) || { kode_indikator: code, indikator: `Indikator #${code}`, target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "" };
-        const polVal = normalizePolaritas(row.polaritas);
-        const polOptionsHtml = POLARITAS_OPTIONS.map(p => `<option value="${p}" ${polVal === p ? "selected" : ""}>${p}</option>`).join("");
+
+      grid.innerHTML = rows.map(it => {
+        const sCls = scoreClass(it.skor_kesesuaian);
         return `
-          <div class="edit-ind-row" data-key="${escapeHtml(key)}">
-            <div class="edit-ind-name">${escapeHtml(row.indikator)}<div class="edit-ind-sub">Kode: ${escapeHtml(code)}</div></div>
-            <div class="edit-ind-field"><label>Target</label><input type="text" inputmode="decimal" class="edit-ind-input inp-target" value="${escapeHtml(row.target)}" placeholder="-" /></div>
-            <div class="edit-ind-field"><label>Realisasi</label><input type="text" inputmode="decimal" class="edit-ind-input inp-realisasi" value="${escapeHtml(row.realisasi)}" placeholder="-" /></div>
-            <div class="edit-ind-field"><label>polaritas</label><select class="edit-ind-input sel-polaritas">${polOptionsHtml}</select></div>
-            <div class="edit-ind-field">
-              <label>satuan</label>
-              <div class="combo-row" style="gap:3px;">
-                <input type="text" class="edit-ind-input inp-satuan" value="${escapeHtml(row.satuan)}" placeholder="Pilih / ketik" autocomplete="off" />
-                <button type="button" class="combo-toggle btn-satuan-toggle" style="padding:5px 7px;" title="Pilihan satuan">▾</button>
+          <article class="card glass">
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="badge">Sasaran #${escapeHtml(it.Kode_Sasaran)}</span>
+                  <span class="badge">Tujuan #${escapeHtml(it.Kode_Tujuan || "-")}</span>
+                  <span class="badge">${escapeHtml(it.Status_AI || "SIAP")}</span>
+                </div>
+                <span class="score-pill ${sCls}">${formatScore(it.skor_kesesuaian)}</span>
+              </div>
+
+              <h3 class="sasaran-title" style="margin-top:10px;">${escapeHtml(it.Sasaran || "-")}</h3>
+
+              <div class="meta-box" style="margin-top:10px;">
+                <div class="meta-row"><strong>Indikator Sasaran:</strong> ${escapeHtml(it.Indikator_Sasaran || "-")}</div>
+                <div class="meta-row"><strong>Kode Ind. Tujuan:</strong> ${escapeHtml(it.Kode_Indikator_Tujuan || "-")}</div>
+                ${it.Tujuan_Narasi ? `<div class="meta-row"><strong>Tujuan:</strong> ${escapeHtml(it.Tujuan_Narasi)}</div>` : ""}
+                <div class="meta-row"><strong>Sumber Data:</strong> ${escapeHtml(it.Sumber_Data || "-")}</div>
+              </div>
+
+              <div class="ai-box" style="margin-top:10px;">
+                ${escapeHtml(it.alasan_AI || "Belum ada ulasan AI untuk sasaran ini.")}
               </div>
             </div>
-            <div class="edit-ind-field"><label>Capaian (%)</label><input type="text" inputmode="decimal" class="edit-ind-input inp-capaian" value="${escapeHtml(row.capaian_pct)}" placeholder="-" /></div>
-          </div>
-        `;
-      }).join("");
 
-      editIndBody.querySelectorAll(".edit-ind-row").forEach(el => {
-        const key = el.dataset.key;
-        const row = editCapaianDraft.get(key);
-        if (!row) return;
-        const inpT = el.querySelector(".inp-target");
-        const inpR = el.querySelector(".inp-realisasi");
-        const selP = el.querySelector(".sel-polaritas");
-        const inpS = el.querySelector(".inp-satuan");
-        const btnS = el.querySelector(".btn-satuan-toggle");
-        const inpC = el.querySelector(".inp-capaian");
-
-        const recalcAuto = () => {
-          row.target = inpT.value.trim();
-          row.realisasi = inpR.value.trim();
-          row.polaritas = normalizePolaritas(selP.value);
-          if (!row.manualPct) {
-            const pct = computeCapaianByPolaritas(row.target, row.realisasi, row.polaritas, null);
-            row.capaian_pct = pct !== null ? String(pct) : "";
-            inpC.value = row.capaian_pct;
-          }
-        };
-        inpT.addEventListener("input", recalcAuto);
-        inpR.addEventListener("input", recalcAuto);
-        selP.addEventListener("change", () => { row.manualPct = false; recalcAuto(); });
-        inpS.addEventListener("focus", () => openFloatingCombo(inpS, el.querySelector(".combo-row"), getUniqueSortedSatuan, v => { row.satuan = v; }));
-        inpS.addEventListener("input", () => { row.satuan = inpS.value.trim(); openFloatingCombo(inpS, el.querySelector(".combo-row"), getUniqueSortedSatuan, v => { row.satuan = v; }); });
-        btnS.addEventListener("click", e => {
-          e.stopPropagation();
-          if (floatingComboMenu.classList.contains("open") && activeComboOwner === inpS) closeFloatingCombo();
-          else { inpS.focus(); openFloatingCombo(inpS, el.querySelector(".combo-row"), () => getUniqueSortedSatuan(""), v => { row.satuan = v; }); }
-        });
-        inpC.addEventListener("input", () => { row.manualPct = true; row.capaian_pct = inpC.value.trim(); });
-      });
-    }
-
-    editIndToggleBtn.addEventListener("click", () => {
-      const open = editIndBody.classList.toggle("open");
-      editIndToggleBtn.setAttribute("aria-expanded", String(open));
-      editIndToggleBtn.firstElementChild.firstChild.textContent = open ? "▾ " : "▸ ";
-    });
-
-    function positionMsMenu() {
-      const r = msTrigger.getBoundingClientRect();
-      const width = Math.min(window.innerWidth - 28, Math.max(300, r.width));
-      const left = Math.max(14, Math.min(window.innerWidth - width - 14, r.left));
-      const spaceBelow = window.innerHeight - r.bottom - 14;
-      const top = spaceBelow >= 240 ? r.bottom + 6 : Math.max(14, r.top - 296);
-      msMenu.style.width = `${width}px`; msMenu.style.left = `${left}px`; msMenu.style.top = `${top}px`;
-    }
-    function openMsMenu() { renderMsOptions(); positionMsMenu(); msMenu.classList.add("open"); msTrigger.setAttribute("aria-expanded", "true"); msSearch.focus(); }
-    function closeMsMenu() { msMenu.classList.remove("open"); msTrigger.setAttribute("aria-expanded", "false"); }
-
-    msTrigger.addEventListener("click", e => { e.stopPropagation(); if (msMenu.classList.contains("open")) closeMsMenu(); else openMsMenu(); });
-    msSearch.addEventListener("input", renderMsOptions);
-    document.getElementById("indikatorMsClearBtn").addEventListener("click", () => { selectedIndikatorCodes = []; renderMsChips(); renderMsOptions(); });
-    document.getElementById("indikatorMsDoneBtn").addEventListener("click", closeMsMenu);
-    window.addEventListener("resize", () => { if (msMenu.classList.contains("open")) positionMsMenu(); closeFloatingCombo(); wakeAnimation(); }, { passive: true });
-
-    function toneByPct(pct) {
-      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "tone-na";
-      const n = Number(pct);
-      return n >= 80 ? "tone-high" : (n >= 60 ? "tone-mid" : "tone-low");
-    }
-    function barGradientByPct(pct) {
-      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "rgba(148,163,184,0.45)";
-      const n = Number(pct);
-      if (n >= 80) return "linear-gradient(90deg,#10b981,#059669)";
-      if (n >= 60) return "linear-gradient(90deg,#f59e0b,#eab308)";
-      return "linear-gradient(90deg,#ef4444,#dc2626)";
-    }
-    function dotColorByPct(pct) {
-      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "#94a3b8";
-      const n = Number(pct);
-      return n >= 80 ? "#10b981" : (n >= 60 ? "#f59e0b" : "#ef4444");
-    }
-    function fmtNum(v) { const n = parseNum(v); return n === null ? "-" : n.toLocaleString("id-ID", { maximumFractionDigits: 2 }); }
-    function toggleIndAccordion(i) { const el = document.getElementById(`ind-acc-${i}`); if (el) el.classList.toggle("open"); }
-    function getImageCandidates(raw, kode) {
-      const base = String(raw || "").trim().replace(/^\.\//, "").replace(/^Tujuan_Images\//i, "");
-      const list = [base, `${kode}. Image.jpeg`, `${kode}.jpg`, "Beranda.jpeg"].filter(Boolean);
-      return [...new Set(list)].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
-    }
-    function handleCoverError(img) {
-      const c = JSON.parse(img.dataset.candidates || "[]");
-      const next = Number(img.dataset.idx || "0") + 1;
-      if (next < c.length) { img.dataset.idx = String(next); img.src = c[next]; }
-      else { img.onerror = null; img.style.opacity = "0"; }
-    }
-
-    function getFilteredList() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const misi = document.getElementById("misiFilter").value;
-      const st = document.getElementById("statusFilter").value;
-      return tujuanData.filter(d => {
-        const status = normalizeStatus(d.Status_AI);
-        const okM = misi === "ALL" || String(d.Kode_Misi) === misi;
-        const okS = st === "ALL" || status === st;
-        const sumber = getSumberData(d);
-        const okQ = !q || `${d.Kode} ${d.Misi} ${d.Tujuan} ${sumber} ${resolveIndNames(d.kode_indikator, d.Indikator)}`.toLowerCase().includes(q);
-        return okM && okS && okQ;
-      });
-    }
-
-    function goToIndex(idx, total) {
-      if (!total) return;
-      targetPos = Math.max(0, Math.min(total - 1, idx));
-      dragBasePos = targetPos;
-      tooltip.classList.remove("show");
-      syncIndicators(getFilteredList());
-      wakeAnimation();
-    }
-
-    function syncIndicators(list) {
-      if (!list.length) { cardCounterTextEl.textContent = "Card 0 dari 0"; cardIndicatorsEl.innerHTML = ""; return; }
-      const active = Math.max(0, Math.min(list.length - 1, Math.round(targetPos)));
-      const item = list[active];
-      cardCounterTextEl.textContent = `Card ${active + 1} dari ${list.length} • Aktif: # ${activeHierarchyLevel} ${item.Kode}`;
-      cardIndicatorsEl.innerHTML = list.map((d, i) => {
-        const s = parseNum(d.skor_kesesuaian);
-        const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
-        return `<button type="button" class="indicator-pill ${i === active ? "active" : ""}" onclick="goToIndex(${i},${list.length})"><span class="pill-dot" style="background:${dotColorByPct(pct)};"></span>${i + 1} • ${pct !== null ? pct + "%" : "N/A"}</button>`;
-      }).join("");
-      const activePill = cardIndicatorsEl.querySelector(".indicator-pill.active");
-      activePill?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    }
-
-    function rebuildCards(list) {
-      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${getSumberData(d)}:${d.alasan_AI || ""}`).join("|");
-      if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
-      renderedSig = sig;
-      if (!list.length) { stageCardsEl.innerHTML = `<div class="glass-panel">Tidak ada data sesuai filter.</div>`; return; }
-
-      const sisa = typeof quota.remaining === "number" ? quota.remaining : 500;
-      stageCardsEl.innerHTML = list.map((item, idx) => {
-        const st = normalizeStatus(item.Status_AI);
-        const isDone = st === "SELESAI";
-        const scoreNum = parseNum(item.skor_kesesuaian);
-        const pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
-        const details = getNormalizedDetails(item);
-        const aggNum = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
-        const sumber = getSumberData(item) || "-";
-        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
-        const candidates = getImageCandidates(item.Image, item.Kode);
-        const fetchPrio = idx === 0 ? ` fetchpriority="high"` : "";
-
-        return `
-          <article class="stage-card" data-kode="${escapeHtml(item.Kode)}">
-            <div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" decoding="async"${fetchPrio} alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(item.Kode)}" onerror="handleCoverError(this);" /></div>
-            <div class="card-body">
-              <div class="card-head">
-                <h2 class="font-display" style="margin:0;font-size:17px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(item.Kode)}</h2>
-                <div class="card-head-right">
-                  <span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span>
-                  <span class="status-badge ${statusClass(st)}">${st}</span>
-                </div>
-              </div>
-              <div class="misi-box"><strong>Misi ke-${escapeHtml(item.Kode_Misi || "-")}:</strong> ${escapeHtml(item.Misi || "-")}</div>
-              <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div>
-              <div class="kpi-grid">
-                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
-                <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(item.Kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
-              </div>
-              <div style="font-size:12px;color:var(--text-muted);">
-                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-                  <span><strong>Indikator:</strong> ${escapeHtml(resolveIndNames(item.kode_indikator, item.Indikator))}</span>
-                  ${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}
-                </div>
-                ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
-              </div>
+            <div class="card-footer">
+              <span>Tgl: ${escapeHtml(it.Tgl_Analisis || "-")}</span>
               <div class="card-actions">
-                <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(item.Kode).replace(/'/g, "\\'")}')">✎ Edit</button>
-                <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(item.Kode).replace(/'/g, "\\'")}')">Detail AI</button>
-                <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(item.Kode).replace(/'/g, "\\'")}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
+                <button onclick="openEditModal('${escapeHtml(it.Kode_Sasaran)}')">Edit</button>
+                <button class="primary" onclick="evaluateSingle('${escapeHtml(it.Kode_Sasaran)}', this)">Evaluasi AI</button>
               </div>
             </div>
           </article>
         `;
       }).join("");
-
-      const map = new Map(list.map(d => [String(d.Kode), d]));
-      stageCardsEl.querySelectorAll(".score-bar-trigger").forEach(el => {
-        const it = map.get(String(el.dataset.kode));
-        if (!it) return;
-        el.addEventListener("click", e => {
-          e.stopPropagation();
-          tooltipBody.textContent = it.alasan_AI || "Belum ada alasan AI.";
-          tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - 342, e.clientX - 150))}px`;
-          tooltip.style.top = `${Math.max(12, e.clientY - 96)}px`;
-          tooltip.classList.toggle("show");
-        });
-      });
     }
 
-    function render(force = false) {
-      const list = getFilteredList();
-      document.getElementById("totalCountText").textContent = list.length;
-      document.getElementById("totalUnitLabel").textContent = activeHierarchyLevel;
-      const scored = list.map(d => parseNum(d.skor_kesesuaian)).filter(n => n !== null);
-      document.getElementById("avgScoreText").textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b, 0) / scored.length) * 100)}%` : "-";
-      document.getElementById("quotaText").textContent = quota.remaining ?? 500;
-      document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
-      if (force) renderedSig = "";
-      rebuildCards(list);
-      syncIndicators(list);
-      wakeAnimation();
+    function openEditModal(kodeSasaran) {
+      const it = state.items.find(x => String(x.Kode_Sasaran) === String(kodeSasaran));
+      if (!it) return;
+      state.editingOriginalKode = it.Kode_Sasaran;
+      el("mKodeSasaran").value = it.Kode_Sasaran;
+      el("mKodeTujuan").value = it.Kode_Tujuan || "";
+      el("mKodeIndTujuan").value = it.Kode_Indikator_Tujuan || "";
+      el("mSasaran").value = it.Sasaran || "";
+      el("mIndSasaran").value = it.Indikator_Sasaran || "";
+      el("mSumberData").value = it.Sumber_Data || "";
+      el("editModal").classList.add("open");
     }
 
-    function applyCardTransforms() {
-      const list = getFilteredList();
-      if (!list.length) return false;
-      const goal = isDragging ? dragBasePos : targetPos;
-      const delta = goal - currentPos;
-      currentPos += delta * (isDragging ? 0.32 : 0.16);
-      const spread = window.innerWidth < 640 ? 96 : 68;
-      const cards = stageCardsEl.querySelectorAll(".stage-card");
-      for (let idx = 0; idx < cards.length; idx++) {
-        const card = cards[idx];
-        const off = idx - currentPos;
-        const abs = Math.abs(off);
-        if (abs > 1.15) {
-          if (card.style.opacity !== "0") {
-            card.style.opacity = "0";
-            card.style.visibility = "hidden";
-            card.style.pointerEvents = "none";
-          }
-          continue;
+    function closeEditModal() {
+      el("editModal").classList.remove("open");
+    }
+
+    async function saveEditModal() {
+      const { url, token } = getApiConfig();
+      if (!url) return showToast("URL Web App belum diisi.");
+
+      const payload = {
+        action: "update_sasaran",
+        token,
+        originalKode: state.editingOriginalKode,
+        item: {
+          Kode_Sasaran: state.editingOriginalKode,
+          Kode_Tujuan: el("mKodeTujuan").value.trim(),
+          Kode_Indikator_Tujuan: el("mKodeIndTujuan").value.trim(),
+          Sasaran: el("mSasaran").value.trim(),
+          Indikator_Sasaran: el("mIndSasaran").value.trim(),
+          Sumber_Data: el("mSumberData").value.trim()
         }
-        card.style.visibility = "visible";
-        card.classList.toggle("is-center", abs < 0.32);
-        card.style.zIndex = String(Math.round(40 - abs * 12));
-        card.style.opacity = abs < 0.32 ? "1" : "0.62";
-        card.style.pointerEvents = abs < 0.85 ? "auto" : "none";
-        card.style.transform = `translate3d(${(off * spread).toFixed(1)}%, ${(abs * 6).toFixed(1)}px, ${(-Math.min(100, abs * 80)).toFixed(0)}px) scale(${Math.max(0.84, 1 - abs * 0.15).toFixed(3)})`;
-      }
-      return isDragging || Math.abs(goal - currentPos) > 0.004;
-    }
+      };
 
-    function tickAnimation() {
-      rafId = 0;
-      if (document.hidden) return;
-      const needsMore = applyCardTransforms();
-      if (needsMore) rafId = requestAnimationFrame(tickAnimation);
-    }
-
-    function wakeAnimation() {
-      if (document.hidden) return;
-      applyCardTransforms();
-      if (!rafId) rafId = requestAnimationFrame(tickAnimation);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) wakeAnimation();
-      else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    });
-
-    stageWrapEl.addEventListener("pointerdown", e => {
-      if (e.target.closest("button") || e.target.closest(".score-bar-trigger") || e.target.closest(".ind-accordion")) return;
-      isDragging = true; dragPointerId = e.pointerId; dragStartX = e.clientX; dragBasePos = currentPos;
-      stageWrapEl.classList.add("is-dragging");
-      try { stageWrapEl.setPointerCapture(e.pointerId); } catch (_) {}
-      wakeAnimation();
-    });
-    stageWrapEl.addEventListener("pointermove", e => {
-      if (!isDragging || e.pointerId !== dragPointerId) return;
-      const maxIdx = Math.max(0, getFilteredList().length - 1);
-      dragBasePos = Math.max(-0.25, Math.min(maxIdx + 0.25, Math.round(currentPos) - (e.clientX - dragStartX) / 280));
-      wakeAnimation();
-    });
-    function finishDrag(e) {
-      if (!isDragging || (e && e.pointerId !== dragPointerId)) return;
-      isDragging = false; dragPointerId = null;
-      stageWrapEl.classList.remove("is-dragging");
-      const maxIdx = Math.max(0, getFilteredList().length - 1);
-      const anchor = Math.round(currentPos);
-      const diff = dragBasePos - anchor;
-      targetPos = Math.max(0, Math.min(maxIdx, anchor + (diff > 0.22 ? 1 : diff < -0.22 ? -1 : 0)));
-      syncIndicators(getFilteredList());
-      wakeAnimation();
-    }
-    stageWrapEl.addEventListener("pointerup", finishDrag);
-    stageWrapEl.addEventListener("pointercancel", finishDrag);
-
-    function setYearTransitionState(isOpen, fromYear = activeTahun, toYear = activeTahun, stepMsg = "") {
-      clearTimeout(overlayHideTimer);
-      topSyncBar.classList.toggle("active", isOpen);
-      syncDot.classList.toggle("is-syncing", isOpen);
-      mainPanelEl?.classList.toggle("stage-panel-dimmed", isOpen);
-      tahunSelectEl.disabled = isOpen;
-      syncBtnEl.disabled = isOpen;
-
-      if (isOpen) {
-        yearFromBadge.textContent = String(fromYear);
-        yearToBadge.textContent = String(toYear);
-        yearRingLabel.textContent = String(toYear);
-        if (stepMsg) yearStepText.textContent = stepMsg;
-        yearOverlay.classList.add("open");
-      } else {
-        overlayHideTimer = setTimeout(() => { yearOverlay.classList.remove("open"); }, 160);
-      }
-    }
-
-    async function syncFromBackend(silent = false, options = {}) {
-      const { fromYear = activeTahun, toYear = activeTahun, isYearSwitch = false } = options;
-      const statusEl = document.getElementById("syncStatusText");
-      const reqSeq = ++activeSyncSeq;
-
-      if (activeSyncController) {
-        try { activeSyncController.abort(); } catch (_) {}
-      }
-      const controller = new AbortController();
-      activeSyncController = controller;
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-      statusEl.textContent = isYearSwitch ? `Memuat data ${toYear}...` : "Menyinkronkan...";
-      if (isYearSwitch) {
-        setYearTransitionState(true, fromYear, toYear, `Mengambil capaian & polaritas ${toYear}...`);
-      } else {
-        topSyncBar.classList.add("active");
-        syncDot.classList.add("is-syncing");
-      }
-
+      el("btnSaveModal").disabled = true;
       try {
-        const url = new URL(APPS_SCRIPT_WEB_APP_URL);
-        url.searchParams.set("action", "get_dashboard");
-        url.searchParams.set("level", activeHierarchyLevel);
-        url.searchParams.set("tahun", String(activeTahun));
-        url.searchParams.set("_t", String(Date.now()));
-        if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
-
-        const res = await fetch(url.toString(), { signal: controller.signal });
+        const res = await fetch(url, { method: "POST", body: JSON.stringify(payload) });
         const data = await res.json();
-        if (reqSeq !== activeSyncSeq) return;
-        if (!data || !data.ok || !Array.isArray(data.items)) throw new Error("Respons tidak valid.");
-
-        if (isYearSwitch) yearStepText.textContent = "Menghitung agregat indikator...";
-        if (Array.isArray(data.misi_list) && data.misi_list.length) misiCatalog = data.misi_list;
-        if (Array.isArray(data.indikator_list) && data.indikator_list.length) indikatorCatalog = data.indikator_list;
-        tujuanData = data.items;
-        if (data.quota) quota = data.quota;
-        saveCache(activeHierarchyLevel, activeTahun, data);
-
-        statusEl.textContent = `Terhubung • Tahun ${activeTahun}`;
-        render(true);
-        if (!silent) showToast(`Data tahun ${activeTahun} tersinkron.`);
+        if (!data.ok) throw new Error(data.message || "Gagal menyimpan.");
+        closeEditModal();
+        await loadDashboard();
+        showToast("Sasaran berhasil diperbarui.");
       } catch (err) {
-        if (err?.name === "AbortError" && reqSeq !== activeSyncSeq) return;
-        statusEl.textContent = err?.name === "AbortError" ? "Timeout • Cache Lokal" : "Cache Lokal • Cek GAS";
-        render(true);
-        if (!silent) showToast(err?.name === "AbortError" ? "Koneksi lambat, memakai cache lokal." : "Sync gagal: " + err.message);
+        showToast("Error: " + err.message);
       } finally {
-        clearTimeout(timeoutId);
-        if (reqSeq === activeSyncSeq) {
-          setYearTransitionState(false);
-          topSyncBar.classList.remove("active");
-          syncDot.classList.remove("is-syncing");
-        }
+        el("btnSaveModal").disabled = false;
       }
     }
 
-    async function evaluateAI(kode) {
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
-      item.Status_AI = "ANTRI";
-      render(true);
+    async function evaluateSingle(kodeSasaran, btnEl) {
+      const { url, token } = getApiConfig();
+      if (!url) return showToast("URL Web App belum diisi.");
+
+      const it = state.items.find(x => String(x.Kode_Sasaran) === String(kodeSasaran));
+      if (!it) return;
+
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Menilai..."; }
       try {
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode: item.Kode, kode_misi: item.Kode_Misi, misi: item.Misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined })
-        });
-        const data = JSON.parse(await res.text());
-        if (res.ok && data && data.ok) {
-          item.skor_kesesuaian = parseNum(data.skor_kesesuaian);
-          item.alasan_AI = data.alasan_AI ?? item.alasan_AI;
-          item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI");
-          item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
-          if (data.quota) quota = data.quota;
-          saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
-          showToast(`Evaluasi #${item.Kode} selesai.`);
-        } else { item.Status_AI = "GAGAL"; showToast((data && data.message) || "Evaluasi gagal."); }
-      } catch (err) { item.Status_AI = "GAGAL"; showToast("Evaluasi gagal: " + err.message); }
-      render(true);
-    }
-
-    const detailAiBackdrop = document.getElementById("detailAiBackdrop");
-    function openDetailAiModal(kode) {
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
-      const st = normalizeStatus(item.Status_AI);
-      const s = parseNum(item.skor_kesesuaian);
-      const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
-      const details = getNormalizedDetails(item);
-      const agg = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
-      const sumber = getSumberData(item) || "-";
-
-      document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${item.Kode}`;
-      document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
-      document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
-      document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${escapeHtml(item.Tgl_Analisis || "-")}`;
-      document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
-      document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${item.Kode} • Sumber Data : ${sumber}`;
-      document.getElementById("detailAiMisi").textContent = `Misi ke-${item.Kode_Misi || "-"}: ${item.Misi || "-"}`;
-      document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
-      document.getElementById("detailAiAlasan").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
-      document.getElementById("detailAiIndikator").innerHTML = details.map(d => `
-        <div class="ind-detail-row">
-          <div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div>
-          <div>Target: <strong>${fmtNum(d.target)}</strong></div>
-          <div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div>
-          <div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div>
-        </div>
-      `).join("");
-      detailAiBackdrop.classList.add("open");
-    }
-    document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
-    document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
-    detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) detailAiBackdrop.classList.remove("open"); });
-
-    const editBackdrop = document.getElementById("editTujuanBackdrop");
-    function openEditModal(kode) {
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
-      document.getElementById("editTargetKode").value = String(item.Kode);
-      document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${item.Kode}`;
-      const rawSt = String(item.Status_AI || "").trim();
-      document.getElementById("editStatusPill").textContent = `Status_AI: ${rawSt || "(Kosong → SIAP)"}`;
-      document.getElementById("editModalSubtitle").textContent = `Tahun ${activeTahun} • kode_tujuan: ${item.Kode} • Sumber Data : ${getSumberData(item) || "-"}`;
-
-      const selectEl = document.getElementById("editKodeMisiSelect");
-      selectEl.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">${escapeHtml(m.misi)}</option>`).join("");
-      selectEl.value = String(item.Kode_Misi || "1");
-      document.getElementById("editTujuanText").value = item.Tujuan || "";
-      editSumberDataInput.value = getSumberData(item);
-      closeFloatingCombo();
-
-      selectedIndikatorCodes = parseCodes(item.kode_indikator);
-      editCapaianDraft = new Map();
-      getNormalizedDetails(item).forEach(d => {
-        editCapaianDraft.set(normCode(d.kode_indikator), {
-          kode_indikator: d.kode_indikator, indikator: d.indikator,
-          target: d.target ?? "", realisasi: d.realisasi ?? "",
-          polaritas: normalizePolaritas(d.polaritas), satuan: d.satuan || "",
-          capaian_pct: d.capaian_pct ?? "", manualPct: false
-        });
-      });
-
-      editIndBody.classList.remove("open");
-      editIndToggleBtn.setAttribute("aria-expanded", "false");
-      editIndToggleBtn.firstElementChild.firstChild.textContent = "▸ ";
-      msSearch.value = "";
-      renderMsChips();
-      closeMsMenu();
-      editBackdrop.classList.add("open");
-    }
-    function closeEditModal() { closeMsMenu(); closeFloatingCombo(); editBackdrop.classList.remove("open"); }
-    document.getElementById("closeEditTujuanBtn").addEventListener("click", closeEditModal);
-    document.getElementById("cancelEditTujuanBtn").addEventListener("click", closeEditModal);
-    editBackdrop.addEventListener("click", e => { if (e.target === editBackdrop) closeEditModal(); });
-
-    document.getElementById("editTujuanForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const kode = document.getElementById("editTargetKode").value;
-      const item = tujuanData.find(d => String(d.Kode) === String(kode));
-      if (!item) return;
-
-      const kodeMisi = document.getElementById("editKodeMisiSelect").value;
-      const tujuanText = document.getElementById("editTujuanText").value.trim();
-      const kodeInd = [...selectedIndikatorCodes];
-      const sumberData = editSumberDataInput.value.trim();
-      const capaianItems = kodeInd.map(code => {
-        const d = editCapaianDraft.get(normCode(code)) || {};
-        const pol = normalizePolaritas(d.polaritas);
-        const pct = computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct);
-        return { kode_tujuan: String(item.Kode), kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), polaritas: pol, satuan: String(d.satuan || "").trim(), capaian_pct: pct };
-      });
-
-      item.Kode_Misi = kodeMisi;
-      item.Tujuan = tujuanText;
-      item.kode_indikator = kodeInd;
-      item.Indikator = resolveIndNames(kodeInd, item.Indikator);
-      item.Sumber_Data = sumberData;
-      item.indikator_detail = capaianItems.map(c => {
-        const prev = editCapaianDraft.get(normCode(c.kode_indikator)) || {};
-        return { kode_tujuan: String(item.Kode), kode_indikator: c.kode_indikator, indikator: prev.indikator || `Indikator #${c.kode_indikator}`, target: c.target, realisasi: c.realisasi, polaritas: c.polaritas, satuan: c.satuan, capaian_pct: c.capaian_pct };
-      });
-      item.agregat_capaian = computeAgregatFromDetails(item.indikator_detail);
-      item.capaian_terisi = item.indikator_detail.filter(x => x.capaian_pct !== null).length;
-      item.capaian_total = item.indikator_detail.length;
-      if (!String(item.Status_AI || "").trim()) item.Status_AI = "SIAP";
-
-      saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
-      closeEditModal();
-      render(true);
-      try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        const res = await fetch(url, {
+          method: "POST",
           body: JSON.stringify({
-            action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode,
-            token: API_TOKEN || undefined,
-            item: { Kode: item.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeInd, Sumber_Data: sumberData },
-            capaian_items: capaianItems
+            action: "evaluate_sasaran",
+            token,
+            kode_sasaran: it.Kode_Sasaran,
+            kode_tujuan: it.Kode_Tujuan,
+            tujuan_narasi: it.Tujuan_Narasi,
+            sasaran: it.Sasaran,
+            indikator_sasaran: it.Indikator_Sasaran,
+            sumber_data: it.Sumber_Data
           })
         });
-        showToast("Data & capaian tersimpan ke Sheet.");
-        syncFromBackend(true);
-      } catch (_) { showToast("Tersimpan lokal."); }
-    });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.message || "Evaluasi gagal.");
 
-    const btnThemeToggle = document.getElementById("btnThemeToggle");
-    btnThemeToggle.addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
-      htmlEl.setAttribute("data-theme", next);
-      btnThemeToggle.textContent = next === "dark" ? "☀ Light Glass" : "☾ Obsidian Glass";
-    });
-    document.getElementById("fullscreenBtn").addEventListener("click", async () => {
-      try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.(); else await document.exitFullscreen?.(); }
-      catch (_) { showToast("Gunakan Add to Home Screen untuk layar penuh."); }
-    });
+        it.skor_kesesuaian = data.skor_kesesuaian;
+        it.alasan_AI = data.alasan_AI;
+        it.Status_AI = data.Status_AI || "SELESAI";
+        it.Tgl_Analisis = data.Tgl_Analisis || it.Tgl_Analisis;
 
-    const ddBtn = document.getElementById("hierarchyDdBtn");
-    const ddMenu = document.getElementById("hierarchyMenu");
-    ddBtn.addEventListener("click", e => { e.stopPropagation(); ddMenu.classList.toggle("open"); });
-    ddMenu.querySelectorAll(".dd-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeHierarchyLevel = btn.dataset.value;
-        document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
-        document.getElementById("activeStageLevelText").textContent = `Tab ${activeHierarchyLevel}`;
-        document.getElementById("panelHeadingTitle").innerHTML = `Evaluasi <span class="text-gradient">${activeHierarchyLevel}</span>`;
-        ddMenu.querySelectorAll(".dd-item").forEach(x => x.classList.toggle("is-selected", x === btn));
-        ddMenu.classList.remove("open");
-        targetPos = 0; currentPos = 0;
-        const cached = loadCache(activeHierarchyLevel, activeTahun);
-        if (cached && Array.isArray(cached.items)) tujuanData = cached.items;
-        render(true);
-        syncFromBackend(false);
-      });
-    });
-
-    document.addEventListener("click", e => {
-      if (!e.target.closest("#hierarchyDropdownWrap")) ddMenu.classList.remove("open");
-      if (!e.target.closest(".score-bar-trigger")) tooltip.classList.remove("show");
-      if (!e.target.closest("#indikatorMsWrap") && !e.target.closest("#indikatorMsMenu")) closeMsMenu();
-      if (!e.target.closest("#sumberComboWrap") && !e.target.closest(".edit-ind-field") && !e.target.closest("#floatingComboMenu")) closeFloatingCombo();
-    });
-
-    document.getElementById("prevCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) - 1 < 0 ? t - 1 : Math.round(targetPos) - 1, t); });
-    document.getElementById("nextCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) + 1 >= t ? 0 : Math.round(targetPos) + 1, t); });
-    syncBtnEl.addEventListener("click", () => syncFromBackend(false));
-
-    tahunSelectEl.addEventListener("change", e => {
-      const prevYear = activeTahun;
-      const nextYear = Number(e.target.value);
-      if (nextYear === prevYear) return;
-      activeTahun = nextYear;
-      targetPos = 0; currentPos = 0;
-      const cached = loadCache(activeHierarchyLevel, activeTahun);
-      if (cached && Array.isArray(cached.items)) { tujuanData = cached.items; render(true); }
-      syncFromBackend(false, { fromYear: prevYear, toYear: nextYear, isYearSwitch: true });
-    });
-
-    ["searchInput", "misiFilter", "statusFilter"].forEach(id => document.getElementById(id).addEventListener("input", () => { targetPos = 0; currentPos = 0; render(true); }));
-    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-      document.getElementById("searchInput").value = ""; document.getElementById("misiFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL";
-      targetPos = 0; currentPos = 0; render(true);
-    });
-
-    const initialCache = loadCache(activeHierarchyLevel, activeTahun);
-    if (initialCache) {
-      if (Array.isArray(initialCache.misi_list) && initialCache.misi_list.length) misiCatalog = initialCache.misi_list;
-      if (Array.isArray(initialCache.indikator_list) && initialCache.indikator_list.length) indikatorCatalog = initialCache.indikator_list;
-      if (Array.isArray(initialCache.items)) tujuanData = initialCache.items;
-      if (initialCache.quota) quota = initialCache.quota;
+        renderKPI(data.quota);
+        renderCards();
+        showToast(`Sasaran #${kodeSasaran} selesai (${data.style_used || "AI"}).`);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Evaluasi AI"; }
+      }
     }
-    render(true);
-    syncFromBackend(true);
+
+    async function evaluateBatch() {
+      const targets = filteredItems();
+      if (!targets.length) return showToast("Tidak ada Sasaran untuk dievaluasi.");
+
+      el("btnBatchAI").disabled = true;
+      for (let i = 0; i < targets.length; i++) {
+        showToast(`Evaluasi ${i + 1}/${targets.length}: Sasaran #${targets[i].Kode_Sasaran}`);
+        await evaluateSingle(targets[i].Kode_Sasaran, null);
+      }
+      el("btnBatchAI").disabled = false;
+      showToast("Evaluasi batch Sasaran selesai.");
+    }
+
+    function exportCSV() {
+      const headers = [
+        "Kode_Sasaran", "Kode_Tujuan", "Kode_Indikator_Tujuan", "Indikator_Sasaran",
+        "Sasaran", "Skor_Kesesuaian", "Alasan_AI", "Status_AI", "Tgl_Analisis", "Sumber_Data"
+      ];
+      const lines = [headers.join(",")];
+      state.items.forEach(it => {
+        const vals = headers.map(h => `"${String(it[h] ?? "").replace(/"/g, '""')}"`);
+        lines.push(vals.join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dask_sasaran.csv";
+      a.click();
+    }
+
+    el("apiUrl").value = localStorage.getItem(STORAGE_URL_KEY) || "";
+    el("apiToken").value = localStorage.getItem(STORAGE_TOKEN_KEY) || "";
+
+    el("btnLoad").addEventListener("click", loadDashboard);
+    el("btnBatchAI").addEventListener("click", evaluateBatch);
+    el("btnExport").addEventListener("click", exportCSV);
+    el("btnCancelModal").addEventListener("click", closeEditModal);
+    el("btnSaveModal").addEventListener("click", saveEditModal);
+    el("searchInput").addEventListener("input", renderCards);
+    el("filterTujuan").addEventListener("change", renderCards);
+    el("filterStatus").addEventListener("change", renderCards);
   </script>
 </body>
 </html>
