@@ -139,6 +139,7 @@
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-secondary-glass:hover:not(:disabled) { border-color: var(--accent-primary); }
+    .btn-secondary-glass:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .glass-input {
       background: var(--input-bg); color: var(--text-primary);
@@ -218,7 +219,6 @@
     .bar-track { height: 8px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
-    /* Indikator warna capaian & skor */
     .tone-high { color: #059669; }
     [data-theme="dark"] .tone-high { color: #34d399; }
     .tone-mid { color: #d97706; }
@@ -240,15 +240,15 @@
     .ind-accordion.open { display: flex; }
     .ind-detail-row { display: grid; grid-template-columns: 1.5fr repeat(3, minmax(56px, 0.7fr)); gap: 6px; align-items: center; font-size: 11px; padding: 6px 8px; border-radius: 10px; background: var(--accent-soft); }
 
-    .card-actions { display: flex; gap: 8px; padding-top: 4px; }
-    .card-actions > button { flex: 1; border-radius: 12px; padding: 10px 12px; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+    .card-actions > button { flex: 1 1 120px; border-radius: 12px; padding: 10px 12px; }
     .card-actions > .btn-edit { flex: 0 0 auto; }
+    .card-actions > .btn-detail-ai { flex: 0 0 auto; }
 
     .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 60; width: 42px; height: 42px; border-radius: 9999px; font-size: 20px; }
     .stage-nav-btn.prev { left: 10px; }
     .stage-nav-btn.next { right: 10px; }
 
-    /* Navigasi pill di tengah */
     .stage-footer {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 8px; padding-top: 12px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 12px;
@@ -285,11 +285,15 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10,12,24,0.55); backdrop-filter: blur(8px); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(620px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-card { width: min(660px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     .field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
     .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); }
 
-    .toast-glass { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 100; width: min(360px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); }
+    .detail-box { border-radius: 14px; padding: 11px 13px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); font-size: 12.5px; line-height: 1.5; }
+    .detail-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 540px) { .detail-meta-grid { grid-template-columns: 1fr; } }
+
+    .toast-glass { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 100; width: min(400px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); }
     .toast-glass.show { opacity: 1; transform: translate(-50%, 0); }
     .dot-quota { width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block; }
   </style>
@@ -399,6 +403,63 @@
     <div id="tooltipBody"></div>
   </div>
 
+  <!-- Modal Detail AI -->
+  <div id="detailAiBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <h2 id="detailAiTitle" class="font-display" style="margin:0;font-size:18px;">Detail Hasil Evaluasi AI</h2>
+          <div id="detailAiSubtitle" style="font-size:11.5px;color:var(--text-muted);"></div>
+        </div>
+        <button id="closeDetailAiBtn" type="button" class="btn-secondary-glass">✕</button>
+      </div>
+
+      <div class="detail-meta-grid">
+        <div class="detail-box">
+          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">STATUS AI</div>
+          <div id="detailAiStatus">-</div>
+        </div>
+        <div class="detail-box">
+          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">SKOR KESESUAIAN &amp; TANGGAL</div>
+          <div id="detailAiScoreDate">-</div>
+        </div>
+        <div class="detail-box">
+          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">AGREGAT CAPAIAN</div>
+          <div id="detailAiAgregat">-</div>
+        </div>
+        <div class="detail-box">
+          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">KODE / LEVEL</div>
+          <div id="detailAiKodeLevel">-</div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">NARASI MISI</div>
+        <div id="detailAiMisi">-</div>
+      </div>
+
+      <div class="detail-box">
+        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">NARASI TUJUAN</div>
+        <div id="detailAiTujuan">-</div>
+      </div>
+
+      <div class="detail-box">
+        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">ALASAN EVALUASI AI</div>
+        <div id="detailAiAlasan" style="white-space:pre-line;">-</div>
+      </div>
+
+      <div class="detail-box">
+        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR &amp; CAPAIAN</div>
+        <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="closeDetailAiFooterBtn" type="button" class="btn-primary-glass">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit -->
   <div id="editTujuanBackdrop" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head">
@@ -469,7 +530,7 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove("show"), 2800);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 3600);
     }
 
     function applyTheme(t) {
@@ -602,7 +663,7 @@
     }
 
     function rebuildCards(list) {
-      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${d.Image}`).join("|");
+      const sig = list.map(d => `${d.Kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${d.Image}:${d.alasan_AI || ""}`).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
       if (!list.length) {
@@ -613,6 +674,11 @@
       const sisa = typeof quota.remaining === "number" ? quota.remaining : 500;
       stageCardsEl.innerHTML = list.map((item, idx) => {
         const st = normalizeStatus(item.Status_AI);
+        const isDone = st === "SELESAI";
+        const isQueue = st === "ANTRI";
+        const evalDisabled = isDone || isQueue || sisa <= 0;
+        const evalLabel = isDone ? "✓ Selesai" : (isQueue ? "Antri..." : "Evaluasi AI");
+
         const hasScore = typeof item.skor_kesesuaian === "number" && !Number.isNaN(item.skor_kesesuaian);
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : null;
         const hasAgg = typeof item.agregat_capaian === "number" && !Number.isNaN(item.agregat_capaian);
@@ -657,7 +723,8 @@
               </div>
               <div class="card-actions">
                 <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${item.Kode}')">✎ Edit</button>
-                <button type="button" class="btn-primary-glass" ${sisa <= 0 || st === "ANTRI" ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${item.Kode}')">${st === "ANTRI" ? "Antri..." : "Evaluasi AI"}</button>
+                <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${item.Kode}')">Detail AI</button>
+                <button type="button" class="btn-primary-glass" ${evalDisabled ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${item.Kode}')">${evalLabel}</button>
               </div>
             </div>
           </article>
@@ -699,7 +766,6 @@
         stageCardsEl.querySelectorAll(".stage-card").forEach((card, idx) => {
           const off = idx - currentPos;
           const abs = Math.abs(off);
-          // Hanya 1 kartu kiri dan 1 kartu kanan yang mengantri
           if (abs > 1.15) {
             card.style.opacity = "0";
             card.style.visibility = "hidden";
@@ -767,32 +833,103 @@
     async function evaluateAI(kode) {
       const item = tujuanData.find(d => String(d.Kode) === String(kode));
       if (!item) return;
-      item.Status_AI = "ANTRI"; render(true);
+      if (normalizeStatus(item.Status_AI) === "SELESAI") {
+        showToast("Status AI sudah SELESAI.");
+        return;
+      }
+      const prevStatus = item.Status_AI;
+      item.Status_AI = "ANTRI";
+      render(true);
+
+      const payload = {
+        action: "evaluate",
+        level: activeHierarchyLevel,
+        tahun: activeTahun,
+        kode: item.Kode,
+        kode_misi: item.Kode_Misi,
+        misi: item.Misi,
+        tujuan: item.Tujuan,
+        token: API_TOKEN || undefined
+      };
+
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "evaluate", level: activeHierarchyLevel, kode: item.Kode, token: API_TOKEN || undefined })
+          body: JSON.stringify(payload)
         });
-        const data = await res.json();
-        if (data && data.ok) {
-          item.skor_kesesuaian = data.skor_kesesuaian;
-          item.alasan_AI = data.alasan_AI;
-          item.Status_AI = data.Status_AI || "SELESAI";
-          item.Tgl_Analisis = data.Tgl_Analisis || "-";
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch (_) {
+          throw new Error(`Respons GAS bukan JSON (HTTP ${res.status}). Cek deployment/izin Web App.`);
+        }
+
+        if (res.ok && data && data.ok) {
+          if (typeof data.skor_kesesuaian === "number") item.skor_kesesuaian = data.skor_kesesuaian;
+          if (data.alasan_AI !== undefined) item.alasan_AI = data.alasan_AI;
+          item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI");
+          item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
           if (data.quota) quota = data.quota;
           showToast(`Evaluasi #${item.Kode} selesai.`);
         } else {
           item.Status_AI = "GAGAL";
-          showToast((data && data.message) || "Evaluasi gagal.");
+          const msg = (data && (data.message || data.error)) || `HTTP ${res.status} — Evaluasi gagal di GAS.`;
+          item.alasan_AI = item.alasan_AI || msg;
+          showToast(msg);
         }
       } catch (err) {
         item.Status_AI = "GAGAL";
-        showToast("Koneksi gagal: " + err.message);
+        const msg = err && err.message ? err.message : "Koneksi gagal.";
+        item.alasan_AI = item.alasan_AI || msg;
+        showToast("Evaluasi gagal: " + msg);
       }
       render(true);
     }
 
+    // Modal Detail AI
+    const detailAiBackdrop = document.getElementById("detailAiBackdrop");
+    function openDetailAiModal(kode) {
+      const item = tujuanData.find(d => String(d.Kode) === String(kode));
+      if (!item) return;
+      const st = normalizeStatus(item.Status_AI);
+      const hasScore = typeof item.skor_kesesuaian === "number" && !Number.isNaN(item.skor_kesesuaian);
+      const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : null;
+      const hasAgg = typeof item.agregat_capaian === "number" && !Number.isNaN(item.agregat_capaian);
+      const aggPct = hasAgg ? Math.max(0, Math.min(100, Number(item.agregat_capaian))) : null;
+      const details = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
+
+      document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${item.Kode}`;
+      document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
+      document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
+      document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${item.Tgl_Analisis || "-"}`;
+      document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(aggPct)}">${aggPct !== null ? aggPct + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
+      document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${item.Kode}`;
+      document.getElementById("detailAiMisi").textContent = `Misi ke-${item.Kode_Misi || "-"}: ${item.Misi || "-"}`;
+      document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
+      document.getElementById("detailAiAlasan").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
+
+      const indEl = document.getElementById("detailAiIndikator");
+      if (details.length) {
+        indEl.innerHTML = details.map(d => `
+          <div class="ind-detail-row">
+            <div><strong>${d.kode_indikator}</strong> ${d.indikator}</div>
+            <div>T: ${fmtNum(d.target)} ${d.satuan || ""}</div>
+            <div>R: ${fmtNum(d.realisasi)}</div>
+            <div class="${toneByPct(d.capaian_pct)}"><strong>${d.capaian_pct ?? "-"}%</strong></div>
+          </div>
+        `).join("");
+      } else {
+        indEl.textContent = resolveIndNames(item.kode_indikator, item.Indikator);
+      }
+
+      detailAiBackdrop.classList.add("open");
+    }
+    function closeDetailAiModal() { detailAiBackdrop.classList.remove("open"); }
+    document.getElementById("closeDetailAiBtn").addEventListener("click", closeDetailAiModal);
+    document.getElementById("closeDetailAiFooterBtn").addEventListener("click", closeDetailAiModal);
+    detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) closeDetailAiModal(); });
+
+    // Modal Edit
     const editBackdrop = document.getElementById("editTujuanBackdrop");
     function openEditModal(kode) {
       const item = tujuanData.find(d => String(d.Kode) === String(kode));
