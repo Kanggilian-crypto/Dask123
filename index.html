@@ -75,7 +75,6 @@
     .bar-fill { height: 100%; border-radius: 999px; }
     .tone-high { color: #059669; } .tone-mid { color: #d97706; } .tone-low { color: #dc2626; } .tone-na { color: var(--text-muted); }
     [data-theme="dark"] .tone-high { color: #34d399; } [data-theme="dark"] .tone-mid { color: #fbbf24; } [data-theme="dark"] .tone-low { color: #f87171; }
-    .ind-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); }
     .ind-accordion { display: none; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--input-border); max-height: 170px; overflow-y: auto; }
     .ind-accordion.open { display: flex; }
     .ind-detail-row { display: grid; grid-template-columns: 1.8fr repeat(3, minmax(72px, 0.75fr)); gap: 8px; align-items: center; font-size: 11px; padding: 7px 9px; border-radius: 10px; background: var(--accent-soft); }
@@ -394,7 +393,6 @@
         const pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
         const aggNum = parseNum(item.agregat_capaian);
         const details = getNormalizedDetails(item);
-        const chips = details.map(d => `<span class="ind-chip ${toneByPct(d.capaian_pct)}">${d.indikator}: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></span>`).join("");
         const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${d.indikator}</strong></div><div>Target: ${fmtNum(d.target)} ${d.satuan}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
         const candidates = getImageCandidates(item.Image, item.Kode);
 
@@ -414,7 +412,6 @@
                   <span><strong>Indikator:</strong> ${resolveIndNames(item.kode_indikator, item.Indikator)}</span>
                   ${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}
                 </div>
-                ${chips ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${chips}</div>` : ""}
                 ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
               </div>
               <div class="card-actions">
@@ -581,7 +578,7 @@
     document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
     document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
 
-    btnThemeToggle = document.getElementById("btnThemeToggle");
+    const btnThemeToggle = document.getElementById("btnThemeToggle");
     btnThemeToggle.addEventListener("click", () => {
       const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
       htmlEl.setAttribute("data-theme", next);
