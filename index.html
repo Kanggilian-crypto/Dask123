@@ -3,40 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dask — Evaluasi AI Sasaran</title>
+  <title>Dask — Evaluasi AI (Tujuan & Sasaran)</title>
   <style>
     :root {
-      --bg-1: #0b132b;
-      --bg-2: #1c2541;
-      --accent: #38bdf8;
-      --accent-2: #22d3ee;
-      --glass: rgba(255, 255, 255, 0.08);
-      --glass-strong: rgba(255, 255, 255, 0.14);
-      --border: rgba(255, 255, 255, 0.18);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
+      --bg-grad: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 45%, #ecfeff 100%);
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --border: rgba(148, 163, 184, 0.28);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #6d28d9;
+      --primary-2: #4f46e5;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
       color: var(--text);
+      background: var(--bg-grad);
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.25), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(34, 211, 238, 0.18), transparent 38%),
-        linear-gradient(145deg, var(--bg-1), var(--bg-2) 60%, #0f172a);
-      padding: 24px;
+      padding: 18px;
     }
 
-    .container {
-      max-width: 1380px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 1380px; margin: 0 auto; }
 
     .glass {
       background: var(--glass);
@@ -44,337 +37,211 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
     }
 
-    .header {
-      padding: 22px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .title-group h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .title-group p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    input, select, textarea {
-      background: rgba(15, 23, 42, 0.65);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.86rem;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    button {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: var(--glass-strong);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      background: rgba(56, 189, 248, 0.26);
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, #0284c7, #06b6d4);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .kpi {
-      padding: 16px 18px;
-    }
-
-    .kpi .label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-    }
-
-    .kpi .val {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .filters {
+    .topbar {
       padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .filters input { min-width: 260px; flex: 1; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-title { font-weight: 800; font-size: 1rem; }
+    .brand-sub { font-size: 0.75rem; color: var(--ok); font-weight: 600; }
 
-    /* Grid kartu berderet & berbaris (tanpa gambar) */
-    .cards-grid {
+    select, input, textarea {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .tabs-bar {
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.65);
+      color: var(--muted);
+    }
+    .tab-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
-      gap: 16px;
-      align-items: stretch;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi { padding: 12px 15px; }
+    .kpi .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi .v { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+
+    /* Grid kartu berderet & berbaris */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
     }
 
     .card {
-      padding: 18px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      gap: 10px;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.5);
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(109, 40, 217, 0.1); color: var(--primary);
     }
+    .status-tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+    .status-tag.ok { background: #dcfce7; color: #166534; }
+    .status-tag.bad { background: #fee2e2; color: #991b1b; }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .card-title { font-size: 0.96rem; font-weight: 800; line-height: 1.4; }
+    .card-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
 
-    .badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .bar-wrap { width: 100%; height: 8px; background: rgba(148,163,184,0.25); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
 
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .score-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .score-green { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
-    .score-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
-    .score-red   { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
-    .score-none  { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
-
-    .sasaran-title {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .meta-box {
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .ai-note {
+      background: rgba(248, 250, 252, 0.85);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 0.83rem;
+      padding: 9px 11px;
+      font-size: 0.79rem;
       line-height: 1.45;
-      display: grid;
-      gap: 6px;
+      color: #1e293b;
     }
 
-    .meta-row strong {
-      color: var(--accent-2);
-      font-weight: 600;
-    }
-
-    .ai-box {
-      background: rgba(2, 132, 199, 0.12);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-top: 1px solid var(--border); padding-top: 9px; font-size: 0.75rem; color: var(--muted);
     }
 
     /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      place-items: center;
-      padding: 18px;
-      z-index: 50;
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px); display: none; place-items: center; padding: 16px; z-index: 60;
     }
-
-    .modal-backdrop.open { display: grid; }
-
-    .modal {
-      width: 100%;
-      max-width: 640px;
-      padding: 22px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .field { display: grid; gap: 6px; }
-    .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-    textarea { min-height: 84px; resize: vertical; }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 6px;
-    }
+    .modal-bg.open { display: grid; }
+    .modal { width: 100%; max-width: 620px; padding: 20px; display: grid; gap: 10px; }
+    .modal label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    textarea { min-height: 76px; resize: vertical; }
 
     .toast {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      font-size: 0.85rem;
-      display: none;
-      z-index: 80;
+      position: fixed; right: 18px; bottom: 18px; z-index: 90;
+      background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 12px;
+      font-size: 0.82rem; display: none;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header glass">
-      <div class="title-group">
-        <h1>Dask — Dashboard Evaluasi Sasaran</h1>
-        <p>Bobot 70% Tujuan ↔ Sasaran · 30% Indikator Sasaran · Validasi Indikator Pemerintahan · Tanpa Gambar</p>
+  <div class="wrap">
+    <header class="topbar glass">
+      <div class="brand">
+        <div>
+          <div class="brand-title">Dask · Evaluasi AI</div>
+          <div class="brand-sub" id="connStatus">Siap dihubungkan</div>
+        </div>
+        <select id="levelSelect">
+          <option value="Tujuan" selected>Tujuan</option>
+          <option value="Sasaran">Sasaran</option>
+        </select>
+        <select id="tahunSelect">
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+          <option value="2025">2025</option>
+        </select>
       </div>
-      <div class="toolbar">
-        <input id="apiUrl" type="password" placeholder="URL Web App Apps Script (/exec)" style="width:260px;" />
-        <input id="apiToken" type="password" placeholder="API Token (opsional)" style="width:150px;" />
-        <button id="btnLoad" class="primary">Muat Data</button>
-        <button id="btnBatchAI">Evaluasi Semua</button>
-        <button id="btnExport">Export CSV</button>
+      <div class="filter-row">
+        <input id="apiUrl" type="password" placeholder="URL Web App (/exec)" style="width:230px;" />
+        <input id="apiToken" type="password" placeholder="Token (opsional)" style="width:120px;" />
+        <button id="btnSync" class="btn primary">Sync</button>
+        <button id="btnBatch" class="btn">Evaluasi Semua</button>
       </div>
     </header>
 
-    <section class="kpi-grid">
-      <div class="kpi glass"><div class="label">Total Sasaran</div><div class="val" id="kpiTotal">0</div></div>
-      <div class="kpi glass"><div class="label">Skor Hijau (≥ 0.80)</div><div class="val" id="kpiGreen">0</div></div>
-      <div class="kpi glass"><div class="label">Perlu Penajaman</div><div class="val" id="kpiWarn">0</div></div>
-      <div class="kpi glass"><div class="label">Sisa Kuota AI</div><div class="val" id="kpiQuota">-</div></div>
+    <section class="tabs-bar glass">
+      <div class="tab-pills">
+        <button class="tab-pill active" data-tab="Tujuan" id="pillTujuan">Tab Tujuan</button>
+        <button class="tab-pill" data-tab="Sasaran" id="pillSasaran">Tab Sasaran</button>
+      </div>
+      <div class="filter-row">
+        <input id="searchInput" type="text" placeholder="Cari misi, tujuan, sasaran, indikator..." style="width:230px;" />
+        <select id="parentFilter"><option value="">Semua Induk</option></select>
+        <select id="statusFilter">
+          <option value="">Semua Status</option>
+          <option value="SELESAI">SELESAI</option>
+          <option value="SIAP">SIAP</option>
+          <option value="GAGAL">GAGAL</option>
+        </select>
+        <button id="btnReset" class="btn">Reset</button>
+      </div>
     </section>
 
-    <section class="filters glass">
-      <input id="searchInput" type="text" placeholder="Cari kode, rumusan sasaran, indikator sasaran, atau ulasan AI..." />
-      <select id="filterTujuan"><option value="">Semua Kode Tujuan</option></select>
-      <select id="filterStatus">
-        <option value="">Semua Status</option>
-        <option value="SELESAI">SELESAI</option>
-        <option value="SIAP">SIAP</option>
-      </select>
+    <section class="kpi-strip">
+      <div class="kpi glass"><div class="k">Total Item</div><div class="v" id="kpiTotal">0</div></div>
+      <div class="kpi glass"><div class="k">Skor Hijau (≥ 80%)</div><div class="v" id="kpiGreen">0</div></div>
+      <div class="kpi glass"><div class="k">Rata-rata Skor</div><div class="v" id="kpiAvg">0%</div></div>
+      <div class="kpi glass"><div class="k">Kuota AI</div><div class="v" id="kpiQuota">-</div></div>
     </section>
 
-    <main id="cardsGrid" class="cards-grid"></main>
+    <main id="cardsContainer" class="grid-cards"></main>
   </div>
 
   <!-- Modal Edit -->
-  <div id="editModal" class="modal-backdrop">
+  <div id="editModal" class="modal-bg">
     <div class="modal glass">
-      <h3 style="font-size:1.05rem;">Edit Sasaran</h3>
-      <div class="field">
-        <label>Kode Sasaran</label>
-        <input id="mKodeSasaran" disabled />
-      </div>
-      <div class="field">
-        <label>Kode Tujuan</label>
-        <input id="mKodeTujuan" />
-      </div>
-      <div class="field">
-        <label>Kode Indikator Tujuan</label>
-        <input id="mKodeIndTujuan" />
-      </div>
-      <div class="field">
-        <label>Rumusan Sasaran</label>
-        <textarea id="mSasaran"></textarea>
-      </div>
-      <div class="field">
-        <label>Indikator Sasaran</label>
-        <textarea id="mIndSasaran"></textarea>
-      </div>
-      <div class="field">
-        <label>Sumber Data</label>
-        <input id="mSumberData" />
-      </div>
-      <div class="modal-actions">
-        <button id="btnCancelModal">Batal</button>
-        <button id="btnSaveModal" class="primary">Simpan</button>
+      <h3 id="modalTitle" style="font-size:1rem;">Edit Data</h3>
+      <div id="modalFields" style="display:grid;gap:8px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button id="btnCloseModal" class="btn">Batal</button>
+        <button id="btnSaveModal" class="btn primary">Simpan</button>
       </div>
     </div>
   </div>
@@ -382,156 +249,153 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_URL_KEY = "DASK_SASARAN_API_URL";
-    const STORAGE_TOKEN_KEY = "DASK_SASARAN_API_TOKEN";
+    const KEY_URL = "DASK_API_URL";
+    const KEY_TOKEN = "DASK_API_TOKEN";
 
-    let state = {
+    const state = {
+      level: "Tujuan",
+      tahun: 2026,
       items: [],
-      editingOriginalKode: ""
+      editingItem: null
     };
 
-    const el = id => document.getElementById(id);
+    const $ = id => document.getElementById(id);
 
-    function showToast(msg) {
-      const t = el("toast");
+    function toast(msg) {
+      const t = $("toast");
       t.textContent = msg;
       t.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.remove("show"), 3200);
     }
 
-    function getApiConfig() {
-      const url = el("apiUrl").value.trim() || localStorage.getItem(STORAGE_URL_KEY) || "";
-      const token = el("apiToken").value.trim() || localStorage.getItem(STORAGE_TOKEN_KEY) || "";
-      if (url) localStorage.setItem(STORAGE_URL_KEY, url);
-      if (token) localStorage.setItem(STORAGE_TOKEN_KEY, token);
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function cfg() {
+      const url = $("apiUrl").value.trim() || localStorage.getItem(KEY_URL) || "";
+      const token = $("apiToken").value.trim() || localStorage.getItem(KEY_TOKEN) || "";
+      if (url) localStorage.setItem(KEY_URL, url);
+      if (token) localStorage.setItem(KEY_TOKEN, token);
       return { url, token };
     }
 
-    function scoreClass(score) {
-      if (typeof score !== "number" || isNaN(score)) return "score-none";
-      if (score >= 0.8) return "score-green";
-      if (score >= 0.6) return "score-amber";
-      return "score-red";
+    function setActiveTab(level) {
+      state.level = level;
+      $("levelSelect").value = level;
+      $("pillTujuan").classList.toggle("active", level === "Tujuan");
+      $("pillSasaran").classList.toggle("active", level === "Sasaran");
+      syncData();
     }
 
-    function formatScore(score) {
-      if (typeof score !== "number" || isNaN(score)) return "Belum Dinilai";
-      return (score * 100).toFixed(1) + "%";
-    }
-
-    function escapeHtml(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    async function loadDashboard() {
-      const { url, token } = getApiConfig();
-      if (!url) return showToast("Masukkan URL Web App Apps Script terlebih dahulu.");
-
-      el("btnLoad").disabled = true;
+    async function syncData() {
+      const { url, token } = cfg();
+      if (!url) return toast("Isi URL Web App Apps Script dulu.");
+      state.tahun = Number($("tahunSelect").value || 2026);
+      $("btnSync").disabled = true;
       try {
         const sep = url.includes("?") ? "&" : "?";
-        const q = `${url}${sep}action=get_dashboard_sasaran&token=${encodeURIComponent(token)}`;
+        const q = `${url}${sep}action=get_dashboard&level=${encodeURIComponent(state.level)}&tahun=${state.tahun}&token=${encodeURIComponent(token)}`;
         const res = await fetch(q);
         const data = await res.json();
-        if (!data.ok) throw new Error(data.message || "Gagal memuat data Sasaran.");
-
+        if (!data.ok) throw new Error(data.message || "Gagal memuat data.");
         state.items = data.items || [];
-        populateTujuanFilter();
+        $("connStatus").textContent = `Terhubung · ${state.level} · Tahun ${state.tahun}`;
+        populateParentFilter();
         renderKPI(data.quota);
         renderCards();
-        showToast(`Memuat ${state.items.length} data Sasaran.`);
       } catch (err) {
-        showToast("Error: " + err.message);
+        $("connStatus").textContent = "Gagal terhubung";
+        toast("Error: " + err.message);
       } finally {
-        el("btnLoad").disabled = false;
+        $("btnSync").disabled = false;
       }
     }
 
-    function populateTujuanFilter() {
-      const sel = el("filterTujuan");
-      const current = sel.value;
-      const codes = [...new Set(state.items.map(i => i.Kode_Tujuan).filter(Boolean))].sort((a, b) =>
-        String(a).localeCompare(String(b), undefined, { numeric: true })
-      );
-      sel.innerHTML = `<option value="">Semua Kode Tujuan</option>` +
-        codes.map(c => `<option value="${escapeHtml(c)}">Tujuan ${escapeHtml(c)}</option>`).join("");
-      sel.value = codes.includes(current) ? current : "";
+    function populateParentFilter() {
+      const sel = $("parentFilter");
+      const cur = sel.value;
+      const isSasaran = state.level === "Sasaran";
+      const vals = [...new Set(state.items.map(i => isSasaran ? i.Kode_Tujuan : i.Misi).filter(Boolean))];
+      sel.innerHTML = `<option value="">${isSasaran ? "Semua Kode Tujuan" : "Semua Misi"}</option>` +
+        vals.map(v => `<option value="${esc(v)}">${esc(isSasaran ? "Tujuan " + v : v)}</option>`).join("");
+      sel.value = vals.includes(cur) ? cur : "";
     }
 
     function renderKPI(quota) {
-      const total = state.items.length;
-      const green = state.items.filter(i => typeof i.skor_kesesuaian === "number" && i.skor_kesesuaian >= 0.8).length;
-      const warn = state.items.filter(i => typeof i.skor_kesesuaian === "number" && i.skor_kesesuaian < 0.8).length;
-      el("kpiTotal").textContent = total;
-      el("kpiGreen").textContent = green;
-      el("kpiWarn").textContent = warn;
-      el("kpiQuota").textContent = quota ? `${quota.remaining}/${quota.limit}` : "-";
+      const scores = state.items.map(i => i.skor_kesesuaian).filter(v => typeof v === "number" && !isNaN(v));
+      const green = scores.filter(v => v >= 0.8).length;
+      const avg = scores.length ? ((scores.reduce((a, b) => a + b, 0) / scores.length) * 100).toFixed(1) + "%" : "0%";
+      $("kpiTotal").textContent = state.items.length;
+      $("kpiGreen").textContent = green;
+      $("kpiAvg").textContent = avg;
+      $("kpiQuota").textContent = quota ? `${quota.remaining}/${quota.limit}` : "-";
     }
 
-    function filteredItems() {
-      const kw = el("searchInput").value.trim().toLowerCase();
-      const tujuan = el("filterTujuan").value;
-      const status = el("filterStatus").value;
+    function filtered() {
+      const kw = $("searchInput").value.trim().toLowerCase();
+      const parent = $("parentFilter").value;
+      const st = $("statusFilter").value;
+      const isSasaran = state.level === "Sasaran";
 
       return state.items.filter(it => {
-        if (tujuan && String(it.Kode_Tujuan) !== tujuan) return false;
-        if (status && String(it.Status_AI || "").toUpperCase() !== status) return false;
+        if (parent) {
+          const pv = isSasaran ? it.Kode_Tujuan : it.Misi;
+          if (String(pv) !== parent) return false;
+        }
+        if (st && String(it.Status_AI || "").toUpperCase() !== st) return false;
         if (!kw) return true;
-        const hay = [
-          it.Kode_Sasaran, it.Kode_Tujuan, it.Tujuan_Narasi,
-          it.Sasaran, it.Indikator_Sasaran, it.alasan_AI, it.Sumber_Data
-        ].join(" ").toLowerCase();
-        return hay.includes(kw);
+        return JSON.stringify(it).toLowerCase().includes(kw);
       });
     }
 
     function renderCards() {
-      const grid = el("cardsGrid");
-      const rows = filteredItems();
+      const rows = filtered();
+      const isSasaran = state.level === "Sasaran";
+      const box = $("cardsContainer");
 
       if (!rows.length) {
-        grid.innerHTML = `<div class="glass" style="padding:24px;grid-column:1/-1;text-align:center;color:var(--muted);">Tidak ada data Sasaran yang cocok.</div>`;
+        box.innerHTML = `<div class="glass" style="padding:20px;grid-column:1/-1;text-align:center;">Tidak ada data.</div>`;
         return;
       }
 
-      grid.innerHTML = rows.map(it => {
-        const sCls = scoreClass(it.skor_kesesuaian);
+      box.innerHTML = rows.map((it, idx) => {
+        const s = typeof it.skor_kesesuaian === "number" ? it.skor_kesesuaian : null;
+        const pct = s === null ? 0 : Math.round(s * 100);
+        const color = s === null ? "#94a3b8" : (s >= 0.8 ? "#16a34a" : (s >= 0.6 ? "#d97706" : "#dc2626"));
+        const stCls = it.Status_AI === "SELESAI" ? "ok" : (it.Status_AI === "GAGAL" ? "bad" : "");
+        const kode = isSasaran ? it.Kode_Sasaran : it.Kode;
+
         return `
           <article class="card glass">
-            <div>
-              <div class="card-top">
-                <div class="badges">
-                  <span class="badge">Sasaran #${escapeHtml(it.Kode_Sasaran)}</span>
-                  <span class="badge">Tujuan #${escapeHtml(it.Kode_Tujuan || "-")}</span>
-                  <span class="badge">${escapeHtml(it.Status_AI || "SIAP")}</span>
+            <div style="display:grid;gap:8px;">
+              <div class="card-head">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="tag">${isSasaran ? "Sasaran #" + esc(kode) : "#" + esc(kode)}</span>
+                  <span class="status-tag ${stCls}">${esc(it.Status_AI || "SIAP")}</span>
                 </div>
-                <span class="score-pill ${sCls}">${formatScore(it.skor_kesesuaian)}</span>
+                <strong style="font-size:0.82rem;color:${color};">${s === null ? "N/A" : pct + "%"}</strong>
               </div>
 
-              <h3 class="sasaran-title" style="margin-top:10px;">${escapeHtml(it.Sasaran || "-")}</h3>
-
-              <div class="meta-box" style="margin-top:10px;">
-                <div class="meta-row"><strong>Indikator Sasaran:</strong> ${escapeHtml(it.Indikator_Sasaran || "-")}</div>
-                <div class="meta-row"><strong>Kode Ind. Tujuan:</strong> ${escapeHtml(it.Kode_Indikator_Tujuan || "-")}</div>
-                ${it.Tujuan_Narasi ? `<div class="meta-row"><strong>Tujuan:</strong> ${escapeHtml(it.Tujuan_Narasi)}</div>` : ""}
-                <div class="meta-row"><strong>Sumber Data:</strong> ${escapeHtml(it.Sumber_Data || "-")}</div>
+              <div class="card-title">${esc(isSasaran ? it.Sasaran : it.Tujuan)}</div>
+              <div class="card-sub">
+                ${isSasaran
+                  ? `<strong>Tujuan #${esc(it.Kode_Tujuan || "-")}:</strong> ${esc(it.Tujuan_Narasi || "-")}<br><strong>Indikator Sasaran:</strong> ${esc(it.Indikator_Sasaran || "-")}`
+                  : `<strong>Misi:</strong> ${esc(it.Misi || "-")}<br><strong>Indikator:</strong> ${esc(it.Indikator || "-")}`
+                }
               </div>
 
-              <div class="ai-box" style="margin-top:10px;">
-                ${escapeHtml(it.alasan_AI || "Belum ada ulasan AI untuk sasaran ini.")}
-              </div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+
+              <div class="ai-note">${esc(it.alasan_AI || "Belum ada ulasan AI.")}</div>
             </div>
 
-            <div class="card-footer">
-              <span>Tgl: ${escapeHtml(it.Tgl_Analisis || "-")}</span>
-              <div class="card-actions">
-                <button onclick="openEditModal('${escapeHtml(it.Kode_Sasaran)}')">Edit</button>
-                <button class="primary" onclick="evaluateSingle('${escapeHtml(it.Kode_Sasaran)}', this)">Evaluasi AI</button>
+            <div class="card-foot">
+              <span>Sumber: ${esc(it.Sumber_Data || "-")} · ${esc(it.Tgl_Analisis || "-")}</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn" onclick="openEdit(${idx})">Edit</button>
+                <button class="btn primary" onclick="evalItem(${idx}, this)">Evaluasi AI</button>
               </div>
             </div>
           </article>
@@ -539,78 +403,116 @@
       }).join("");
     }
 
-    function openEditModal(kodeSasaran) {
-      const it = state.items.find(x => String(x.Kode_Sasaran) === String(kodeSasaran));
+    function openEdit(idx) {
+      const rows = filtered();
+      const it = rows[idx];
       if (!it) return;
-      state.editingOriginalKode = it.Kode_Sasaran;
-      el("mKodeSasaran").value = it.Kode_Sasaran;
-      el("mKodeTujuan").value = it.Kode_Tujuan || "";
-      el("mKodeIndTujuan").value = it.Kode_Indikator_Tujuan || "";
-      el("mSasaran").value = it.Sasaran || "";
-      el("mIndSasaran").value = it.Indikator_Sasaran || "";
-      el("mSumberData").value = it.Sumber_Data || "";
-      el("editModal").classList.add("open");
+      state.editingItem = it;
+      const isSasaran = state.level === "Sasaran";
+      $("modalTitle").textContent = isSasaran ? `Edit Sasaran #${it.Kode_Sasaran}` : `Edit Tujuan #${it.Kode}`;
+
+      if (isSasaran) {
+        $("modalFields").innerHTML = `
+          <label>Kode Tujuan</label><input id="fKodeTujuan" value="${esc(it.Kode_Tujuan || "")}" />
+          <label>Kode Indikator Tujuan</label><input id="fKodeIndTujuan" value="${esc(it.Kode_Indikator_Tujuan || "")}" />
+          <label>Rumusan Sasaran</label><textarea id="fSasaran">${esc(it.Sasaran || "")}</textarea>
+          <label>Indikator Sasaran</label><textarea id="fIndSasaran">${esc(it.Indikator_Sasaran || "")}</textarea>
+          <label>Sumber Data</label><input id="fSumber" value="${esc(it.Sumber_Data || "")}" />
+        `;
+      } else {
+        $("modalFields").innerHTML = `
+          <label>Kode Misi</label><input id="fKodeMisi" value="${esc(it.Kode_Misi || "")}" />
+          <label>Rumusan Tujuan</label><textarea id="fTujuan">${esc(it.Tujuan || "")}</textarea>
+          <label>Kode Indikator (pisah koma)</label><input id="fInd" value="${esc((it.kode_indikator || []).join(", "))}" />
+          <label>Sumber Data</label><input id="fSumber" value="${esc(it.Sumber_Data || "")}" />
+        `;
+      }
+      $("editModal").classList.add("open");
     }
 
-    function closeEditModal() {
-      el("editModal").classList.remove("open");
-    }
+    async function saveEdit() {
+      const { url, token } = cfg();
+      const it = state.editingItem;
+      if (!url || !it) return;
+      const isSasaran = state.level === "Sasaran";
 
-    async function saveEditModal() {
-      const { url, token } = getApiConfig();
-      if (!url) return showToast("URL Web App belum diisi.");
+      const body = isSasaran
+        ? {
+            action: "update_sasaran",
+            token,
+            originalKode: it.Kode_Sasaran,
+            item: {
+              Kode_Sasaran: it.Kode_Sasaran,
+              Kode_Tujuan: $("fKodeTujuan").value.trim(),
+              Kode_Indikator_Tujuan: $("fKodeIndTujuan").value.trim(),
+              Sasaran: $("fSasaran").value.trim(),
+              Indikator_Sasaran: $("fIndSasaran").value.trim(),
+              Sumber_Data: $("fSumber").value.trim()
+            }
+          }
+        : {
+            action: "update_tujuan",
+            level: state.level,
+            tahun: state.tahun,
+            token,
+            originalKode: it.Kode,
+            item: {
+              Kode: it.Kode,
+              Kode_Misi: $("fKodeMisi").value.trim(),
+              Tujuan: $("fTujuan").value.trim(),
+              kode_indikator: $("fInd").value.split(",").map(s => s.trim()).filter(Boolean),
+              Sumber_Data: $("fSumber").value.trim()
+            }
+          };
 
-      const payload = {
-        action: "update_sasaran",
-        token,
-        originalKode: state.editingOriginalKode,
-        item: {
-          Kode_Sasaran: state.editingOriginalKode,
-          Kode_Tujuan: el("mKodeTujuan").value.trim(),
-          Kode_Indikator_Tujuan: el("mKodeIndTujuan").value.trim(),
-          Sasaran: el("mSasaran").value.trim(),
-          Indikator_Sasaran: el("mIndSasaran").value.trim(),
-          Sumber_Data: el("mSumberData").value.trim()
-        }
-      };
-
-      el("btnSaveModal").disabled = true;
+      $("btnSaveModal").disabled = true;
       try {
-        const res = await fetch(url, { method: "POST", body: JSON.stringify(payload) });
+        const res = await fetch(url, { method: "POST", body: JSON.stringify(body) });
         const data = await res.json();
         if (!data.ok) throw new Error(data.message || "Gagal menyimpan.");
-        closeEditModal();
-        await loadDashboard();
-        showToast("Sasaran berhasil diperbarui.");
+        $("editModal").classList.remove("open");
+        await syncData();
+        toast("Data berhasil disimpan.");
       } catch (err) {
-        showToast("Error: " + err.message);
+        toast("Error: " + err.message);
       } finally {
-        el("btnSaveModal").disabled = false;
+        $("btnSaveModal").disabled = false;
       }
     }
 
-    async function evaluateSingle(kodeSasaran, btnEl) {
-      const { url, token } = getApiConfig();
-      if (!url) return showToast("URL Web App belum diisi.");
+    async function evalItem(idx, btn) {
+      const { url, token } = cfg();
+      const it = filtered()[idx];
+      if (!url || !it) return;
+      const isSasaran = state.level === "Sasaran";
 
-      const it = state.items.find(x => String(x.Kode_Sasaran) === String(kodeSasaran));
-      if (!it) return;
-
-      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Menilai..."; }
+      if (btn) { btn.disabled = true; btn.textContent = "..."; }
       try {
-        const res = await fetch(url, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "evaluate_sasaran",
-            token,
-            kode_sasaran: it.Kode_Sasaran,
-            kode_tujuan: it.Kode_Tujuan,
-            tujuan_narasi: it.Tujuan_Narasi,
-            sasaran: it.Sasaran,
-            indikator_sasaran: it.Indikator_Sasaran,
-            sumber_data: it.Sumber_Data
-          })
-        });
+        const payload = isSasaran
+          ? {
+              action: "evaluate",
+              level: "Sasaran",
+              tahun: state.tahun,
+              token,
+              kode_sasaran: it.Kode_Sasaran,
+              kode_tujuan: it.Kode_Tujuan,
+              tujuan_narasi: it.Tujuan_Narasi,
+              sasaran: it.Sasaran,
+              indikator_sasaran: it.Indikator_Sasaran,
+              sumber_data: it.Sumber_Data
+            }
+          : {
+              action: "evaluate",
+              level: state.level,
+              tahun: state.tahun,
+              token,
+              kode: it.Kode,
+              misi: it.Misi,
+              tujuan: it.Tujuan,
+              sumber_data: it.Sumber_Data
+            };
+
+        const res = await fetch(url, { method: "POST", body: JSON.stringify(payload) });
         const data = await res.json();
         if (!data.ok) throw new Error(data.message || "Evaluasi gagal.");
 
@@ -618,58 +520,49 @@
         it.alasan_AI = data.alasan_AI;
         it.Status_AI = data.Status_AI || "SELESAI";
         it.Tgl_Analisis = data.Tgl_Analisis || it.Tgl_Analisis;
-
         renderKPI(data.quota);
         renderCards();
-        showToast(`Sasaran #${kodeSasaran} selesai (${data.style_used || "AI"}).`);
+        toast(`Evaluasi #${isSasaran ? it.Kode_Sasaran : it.Kode} selesai.`);
       } catch (err) {
-        showToast("Error: " + err.message);
+        it.Status_AI = "GAGAL";
+        renderCards();
+        toast("Error: " + err.message);
       } finally {
-        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Evaluasi AI"; }
+        if (btn) { btn.disabled = false; btn.textContent = "Evaluasi AI"; }
       }
     }
 
-    async function evaluateBatch() {
-      const targets = filteredItems();
-      if (!targets.length) return showToast("Tidak ada Sasaran untuk dievaluasi.");
-
-      el("btnBatchAI").disabled = true;
-      for (let i = 0; i < targets.length; i++) {
-        showToast(`Evaluasi ${i + 1}/${targets.length}: Sasaran #${targets[i].Kode_Sasaran}`);
-        await evaluateSingle(targets[i].Kode_Sasaran, null);
+    async function evalBatch() {
+      const rows = filtered();
+      if (!rows.length) return toast("Tidak ada item untuk dievaluasi.");
+      $("btnBatch").disabled = true;
+      for (let i = 0; i < rows.length; i++) {
+        toast(`Evaluasi ${i + 1}/${rows.length}...`);
+        await evalItem(i, null);
       }
-      el("btnBatchAI").disabled = false;
-      showToast("Evaluasi batch Sasaran selesai.");
+      $("btnBatch").disabled = false;
+      toast("Evaluasi batch selesai.");
     }
 
-    function exportCSV() {
-      const headers = [
-        "Kode_Sasaran", "Kode_Tujuan", "Kode_Indikator_Tujuan", "Indikator_Sasaran",
-        "Sasaran", "Skor_Kesesuaian", "Alasan_AI", "Status_AI", "Tgl_Analisis", "Sumber_Data"
-      ];
-      const lines = [headers.join(",")];
-      state.items.forEach(it => {
-        const vals = headers.map(h => `"${String(it[h] ?? "").replace(/"/g, '""')}"`);
-        lines.push(vals.join(","));
-      });
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "dask_sasaran.csv";
-      a.click();
-    }
+    $("apiUrl").value = localStorage.getItem(KEY_URL) || "";
+    $("apiToken").value = localStorage.getItem(KEY_TOKEN) || "";
 
-    el("apiUrl").value = localStorage.getItem(STORAGE_URL_KEY) || "";
-    el("apiToken").value = localStorage.getItem(STORAGE_TOKEN_KEY) || "";
-
-    el("btnLoad").addEventListener("click", loadDashboard);
-    el("btnBatchAI").addEventListener("click", evaluateBatch);
-    el("btnExport").addEventListener("click", exportCSV);
-    el("btnCancelModal").addEventListener("click", closeEditModal);
-    el("btnSaveModal").addEventListener("click", saveEditModal);
-    el("searchInput").addEventListener("input", renderCards);
-    el("filterTujuan").addEventListener("change", renderCards);
-    el("filterStatus").addEventListener("change", renderCards);
+    $("btnSync").addEventListener("click", syncData);
+    $("btnBatch").addEventListener("click", evalBatch);
+    $("levelSelect").addEventListener("change", e => setActiveTab(e.target.value));
+    $("pillTujuan").addEventListener("click", () => setActiveTab("Tujuan"));
+    $("pillSasaran").addEventListener("click", () => setActiveTab("Sasaran"));
+    $("btnCloseModal").addEventListener("click", () => $("editModal").classList.remove("open"));
+    $("btnSaveModal").addEventListener("click", saveEdit);
+    $("searchInput").addEventListener("input", renderCards);
+    $("parentFilter").addEventListener("change", renderCards);
+    $("statusFilter").addEventListener("change", renderCards);
+    $("btnReset").addEventListener("click", () => {
+      $("searchInput").value = "";
+      $("parentFilter").value = "";
+      $("statusFilter").value = "";
+      renderCards();
+    });
   </script>
 </body>
 </html>
