@@ -117,7 +117,6 @@
     .kpi .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .kpi .v { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
 
-    /* Grid kartu berderet & berbaris */
     .grid-cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -162,7 +161,6 @@
       border-top: 1px solid var(--border); padding-top: 9px; font-size: 0.75rem; color: var(--muted);
     }
 
-    /* Modal */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
       backdrop-filter: blur(4px); display: none; place-items: center; padding: 16px; z-index: 60;
@@ -234,7 +232,6 @@
     <main id="cardsContainer" class="grid-cards"></main>
   </div>
 
-  <!-- Modal Edit -->
   <div id="editModal" class="modal-bg">
     <div class="modal glass">
       <h3 id="modalTitle" style="font-size:1rem;">Edit Data</h3>
@@ -249,6 +246,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const KEY_URL = "DASK_API_URL";
     const KEY_TOKEN = "DASK_API_TOKEN";
 
@@ -274,7 +272,7 @@
     }
 
     function cfg() {
-      const url = $("apiUrl").value.trim() || localStorage.getItem(KEY_URL) || "";
+      const url = $("apiUrl").value.trim() || localStorage.getItem(KEY_URL) || DEFAULT_API_URL;
       const token = $("apiToken").value.trim() || localStorage.getItem(KEY_TOKEN) || "";
       if (url) localStorage.setItem(KEY_URL, url);
       if (token) localStorage.setItem(KEY_TOKEN, token);
@@ -544,7 +542,7 @@
       toast("Evaluasi batch selesai.");
     }
 
-    $("apiUrl").value = localStorage.getItem(KEY_URL) || "";
+    $("apiUrl").value = localStorage.getItem(KEY_URL) || DEFAULT_API_URL;
     $("apiToken").value = localStorage.getItem(KEY_TOKEN) || "";
 
     $("btnSync").addEventListener("click", syncData);
@@ -562,6 +560,10 @@
       $("parentFilter").value = "";
       $("statusFilter").value = "";
       renderCards();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (DEFAULT_API_URL) syncData();
     });
   </script>
 </body>
