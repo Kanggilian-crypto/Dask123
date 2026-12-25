@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7e22ce" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <title>Dask — Evaluasi Tujuan (Kinetic Glass Carousel)</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap)" rel="stylesheet" />
+  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)" />
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -72,6 +77,9 @@
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-base);
       color: var(--text-primary);
+      min-height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
       overflow-x: hidden;
       transition: background-color 0.45s ease, color 0.35s ease;
       -webkit-font-smoothing: antialiased;
@@ -117,9 +125,9 @@
 
     .local-header-bar { position: relative; z-index: 30; background: linear-gradient(135deg, rgba(126, 34, 206, 0.08), rgba(37, 99, 235, 0.07)), var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(170%); border: 1px solid var(--glass-border); box-shadow: 0 18px 40px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
 
-    .stage-wrap { position: relative; width: 100%; height: clamp(505px, 71dvh, 625px); display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab; }
+    .stage-wrap { position: relative; width: 100%; height: clamp(540px, 74dvh, 665px); display: flex; align-items: center; justify-content: center; overflow: hidden; perspective: 1800px; user-select: none; touch-action: pan-y; cursor: grab; }
     .stage-wrap.is-dragging { cursor: grabbing; }
-    .stage-card { position: absolute; width: min(576px, 90vw); max-height: calc(100% - 8px); overflow-y: auto; background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); border-radius: 26px; box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
+    .stage-card { position: absolute; width: min(584px, 91vw); max-height: calc(100% - 8px); overflow-y: auto; background: var(--glass-bg-strong); backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--glass-border); border-radius: 26px; box-shadow: var(--glass-shadow); transform-style: preserve-3d; will-change: transform, opacity, filter; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
     .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
 
     .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 50; width: 42px; height: 42px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -127,8 +135,34 @@
     .stage-nav-btn.next { right: 10px; }
 
     .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); }
-    .bar-track { height: 9px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Chip & Accordion Detail Indikator Tahun Berjalan */
+    .ind-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 9999px; font-size: 10.5px; font-weight: 600;
+      background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); color: var(--text-primary);
+    }
+    .ind-chip-pct { font-weight: 700; color: #059669; }
+    [data-theme="dark"] .ind-chip-pct { color: #34d399; }
+    .ind-chip-pct.mid { color: #d97706; }
+    [data-theme="dark"] .ind-chip-pct.mid { color: #fbbf24; }
+    .ind-chip-pct.low { color: #dc2626; }
+    [data-theme="dark"] .ind-chip-pct.low { color: #f87171; }
+
+    .ind-accordion {
+      display: none; flex-direction: column; gap: 6px;
+      margin-top: 8px; padding: 8px; border-radius: 14px;
+      background: var(--input-bg); border: 1px solid var(--input-border);
+      max-height: 175px; overflow-y: auto;
+    }
+    .ind-accordion.open { display: flex; }
+    .ind-detail-row {
+      display: grid; grid-template-columns: 1.5fr repeat(3, minmax(54px, 0.7fr));
+      gap: 6px; align-items: center; font-size: 11px;
+      padding: 6px 8px; border-radius: 10px; background: var(--accent-soft);
+    }
 
     .indicator-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-height: 82px; overflow-y: auto; padding: 2px; }
     .indicator-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9999px; font-size: 11px; font-weight: 600; border: 1px solid var(--glass-border); background: var(--glass-bg-subtle); color: var(--text-secondary); cursor: pointer; transition: all 0.25s ease; }
@@ -165,6 +199,7 @@
       .stage-nav-btn { width: 36px; height: 36px; }
       .stage-nav-btn.prev { left: 4px; }
       .stage-nav-btn.next { right: 4px; }
+      .ind-detail-row { grid-template-columns: 1fr 1fr; }
       .drawer-backdrop > div { max-width: 100% !important; border-radius: 24px 24px 0 0 !important; height: 86dvh !important; margin-top: auto; }
     }
   </style>
@@ -226,11 +261,15 @@
           <span class="hidden sm:inline">Sync</span>
         </button>
 
-        <div class="glass-subtle rounded-full px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1.5" title="Estimasi kuota lokal">
+        <div class="glass-subtle rounded-full px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1.5" title="Sisa kuota harian model">
           <span id="quotaDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span class="hidden sm:inline">Kuota:</span>
-          <strong id="quotaText">1500</strong>
+          <strong id="quotaText">500</strong>
         </div>
+
+        <button id="fullscreenBtn" type="button" class="btn-secondary-glass w-8 h-8 rounded-full text-xs flex items-center justify-center cursor-pointer" title="Layar Penuh">
+          <i class="fa-solid fa-expand"></i>
+        </button>
 
         <div class="w-8 h-8 rounded-full overflow-hidden border border-white/80 shadow-sm shrink-0 hidden sm:block bg-gradient-to-br from-purple-600 to-blue-600">
           <img src="Foto.png" alt="Profil" class="w-full h-full avatar-foto" onerror="this.onerror=null; this.src='LOGO.png';" />
@@ -271,9 +310,15 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <div class="relative flex-1 min-w-[160px] sm:flex-initial">
+        <select id="tahunSelect" class="glass-input rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer" aria-label="Tahun Capaian">
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+        </select>
+
+        <div class="relative flex-1 min-w-[140px] sm:flex-initial">
           <i class="fa-solid fa-magnifying-glass text-[11px] absolute left-3 top-1/2 -translate-y-1/2 opacity-60"></i>
-          <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full pl-8 pr-3 py-1.5 text-xs w-full sm:w-56" />
+          <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator..." class="glass-input rounded-full pl-8 pr-3 py-1.5 text-xs w-full sm:w-52" />
         </div>
 
         <button id="openMobileFilterBtn" type="button" class="btn-secondary-glass md:hidden px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
@@ -321,7 +366,7 @@
           Geser kartu • Tap bar skor untuk alasan AI
         </span>
         <span id="activeLevelHint" class="text-[10px] sm:text-[11px] font-medium px-2.5 py-0.5 rounded-full glass-subtle" style="color: var(--text-secondary);">
-          Mode: Tujuan
+          Mode: Tujuan • 2026
         </span>
       </div>
 
@@ -480,10 +525,10 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL =
-      "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
+      "[https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec](https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec)";
     const API_TOKEN = "";
     const EVAL_HASH_STORAGE_KEY = "dask_eval_hashes_v3";
-    const INITIAL_QUOTA = { limit: 1500, used: 0, remaining: 1500 };
+    const INITIAL_QUOTA = { limit: 500, used: 0, remaining: 500 };
 
     let misiCatalog = [
       { kode_misi: "1", misi: "Misi ke-1 — Mewujudkan Kehidupan Masyarakat Yang Rukun, Berbudaya, Dan Berlandaskan Pancasila" },
@@ -504,7 +549,7 @@
     ];
 
     const FALLBACK_TUJUAN_DATA = [
-      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", kode_indikator: ["IND-01"], Indikator: "Indeks Ketentraman dan Ketertiban Umum", skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "1. Image.jpeg" }
+      { Kode: 1, Kode_Misi: "1", Misi: "Misi ke-1", Tujuan: "Terwujudnya Kehidupan Masyarakat Yang Rukun Dengan Menjunjung Tinggi Nilai-Nilai Keagamaan, Budaya, Dan Ideologi Pancasila", kode_indikator: ["IND-01"], Indikator: "Indeks Ketentraman dan Ketertiban Umum", indikator_detail: [], agregat_capaian: null, capaian_terisi: 0, capaian_total: 1, skor_kesesuaian: 0.90, alasan_AI: "Selaras kuat dengan misi.", Status_AI: "SELESAI", Tgl_Analisis: "24/12/2026 22:13", Image: "1. Image.jpeg" }
     ];
 
     const htmlEl = document.documentElement;
@@ -530,6 +575,7 @@
     let quota = { ...INITIAL_QUOTA };
     let activeKode = null;
     let activeHierarchyLevel = 'Tujuan';
+    let activeTahun = 2026;
 
     let currentPos = 0, targetPos = 0, velocity = 0, dragBasePos = 0;
     let isDragging = false, dragStartX = 0, dragMoved = false;
@@ -543,6 +589,7 @@
     const tooltip = document.getElementById('aiTooltip');
     const tooltipBody = document.getElementById('tooltipBody');
     const searchInput = document.getElementById('searchInput');
+    const tahunSelect = document.getElementById('tahunSelect');
     const misiFilter = document.getElementById('misiFilter');
     const statusFilter = document.getElementById('statusFilter');
     const misiFilterMobile = document.getElementById('misiFilterMobile');
@@ -587,7 +634,7 @@
       hierarchyIcon.className = `fa-solid ${iconClass}`; localTabIcon.className = `fa-solid ${iconClass}`;
       panelHeadingTitle.innerHTML = `Evaluasi <span class="text-gradient">${value}</span>`;
       activeStageLevelText.textContent = `Tab ${value}`; totalUnitLabel.textContent = value; totalUnitLabelMobile.textContent = value;
-      activeLevelHint.textContent = `Mode: ${value}`;
+      activeLevelHint.textContent = `Mode: ${value} • ${activeTahun}`;
       hierarchyMenu.querySelectorAll('.dd-item').forEach(btn => btn.classList.toggle('is-selected', btn.dataset.value === value));
       syncIndicatorsAndCounter(getFilteredList());
       if (notify) showToast(`Level perencanaan aktif: ${value}`);
@@ -625,6 +672,24 @@
       return t;
     }
 
+    function fmtNum(v) {
+      if (v === null || v === undefined || v === '') return '-';
+      const n = Number(v);
+      return Number.isNaN(n) ? String(v) : n.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+    }
+
+    function pctToneClass(pct) {
+      if (pct === null || pct === undefined) return '';
+      if (pct >= 85) return '';
+      if (pct >= 65) return 'mid';
+      return 'low';
+    }
+
+    function toggleIndAccordion(idx) {
+      const el = document.getElementById(`ind-acc-${idx}`);
+      if (el) el.classList.toggle('open');
+    }
+
     function computeContentHash(item) {
       const codes = parseKodeIndikatorList(item.kode_indikator).join(',');
       return [item.Kode, item.Kode_Misi, normalizeText(item.Tujuan), codes]
@@ -645,7 +710,7 @@
       const tried = Number(img.dataset.tried || '0');
       if (tried === 0) { img.dataset.tried = '1'; img.src = encodeURI(`${kode}. Image.jpeg`); return; }
       if (tried === 1) { img.dataset.tried = '2'; img.src = encodeURI(`${kode}.Image.jpeg`); return; }
-      const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240"><rect width="100%" height="100%" fill="#7e22ce" fill-opacity="0.16"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="20" font-weight="600">Tujuan ${kode}</text></svg>`);
+      const svg = encodeURIComponent(`<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="600" height="240"><rect width="100%" height="100%" fill="#7e22ce" fill-opacity="0.16"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="20" font-weight="600">Tujuan ${kode}</text></svg>`);
       img.onerror = null; img.src = `data:image/svg+xml,${svg}`;
     }
 
@@ -706,7 +771,7 @@
     }
 
     function updateQuotaAndAvg(list) {
-      const sisa = typeof quota.remaining === 'number' ? Math.max(0, quota.remaining) : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
+      const sisa = typeof quota.remaining === 'number' ? Math.max(0, quota.remaining) : Math.max(0, (quota.limit || 500) - (quota.used || 0));
       quotaText.textContent = sisa;
       quotaDot.className = `w-2 h-2 rounded-full ${sisa <= 0 ? 'bg-rose-500' : sisa < 50 ? 'bg-amber-500' : 'bg-emerald-500'}`;
       totalCountText.textContent = list.length;
@@ -753,8 +818,8 @@
     }
 
     function rebuildCardsIfNeeded(list) {
-      const sisa = typeof quota.remaining === 'number' ? Math.max(0, quota.remaining) : Math.max(0, (quota.limit || 1500) - (quota.used || 0));
-      const sig = list.map(i => `${i.Kode}:${i.Status_AI}:${i.skor_kesesuaian}:${i.isAlreadyEvaluated}:${i.hasContentChanged}:${i.Tujuan}:${parseKodeIndikatorList(i.kode_indikator).join(',')}`).join('|');
+      const sisa = typeof quota.remaining === 'number' ? Math.max(0, quota.remaining) : Math.max(0, (quota.limit || 500) - (quota.used || 0));
+      const sig = list.map(i => `${i.Kode}:${i.Status_AI}:${i.skor_kesesuaian}:${i.agregat_capaian}:${i.capaian_terisi}:${i.isAlreadyEvaluated}:${i.hasContentChanged}:${i.Tujuan}:${parseKodeIndikatorList(i.kode_indikator).join(',')}`).join('|');
       if (sig === renderedSignature && stageCardsEl.children.length === list.length) return;
       renderedSignature = sig;
 
@@ -764,6 +829,13 @@
         const hasScore = typeof item.skor_kesesuaian === 'number' && !Number.isNaN(item.skor_kesesuaian);
         const pct = hasScore ? Math.max(0, Math.min(100, Math.round(item.skor_kesesuaian * 100))) : 0;
         const scoreText = hasScore ? `${pct}%` : 'N/A';
+
+        const hasAgg = typeof item.agregat_capaian === 'number' && !Number.isNaN(item.agregat_capaian);
+        const aggPct = hasAgg ? Math.max(0, Math.min(100, item.agregat_capaian)) : 0;
+        const aggText = hasAgg ? `${item.agregat_capaian}%` : 'N/A';
+        const filled = item.capaian_terisi || 0;
+        const totalInd = item.capaian_total || parseKodeIndikatorList(item.kode_indikator).length;
+
         const disabled = sisa <= 0 || item.Status_AI === 'ANTRI' || item.isAlreadyEvaluated;
         const evalBtnLabel = item.Status_AI === 'ANTRI'
           ? 'Antri...'
@@ -771,16 +843,34 @@
         const misiNarasi = resolveMisiNarasi(item.Kode_Misi, item.Misi);
         const tujuanNarasi = sanitizeTujuanText(item.Tujuan, misiNarasi);
         const indikatorNarasi = resolveIndikatorNarasi(item.kode_indikator, item.Indikator);
+        const details = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
+
+        const chipsHtml = details.length
+          ? details.map(d => {
+              const cls = pctToneClass(d.capaian_pct);
+              const valTxt = d.capaian_pct !== null && d.capaian_pct !== undefined ? `${d.capaian_pct}%` : '-';
+              return `<span class="ind-chip"><span>${d.kode_indikator}</span><span class="ind-chip-pct ${cls}">${valTxt}</span></span>`;
+            }).join('')
+          : '';
+
+        const detailRowsHtml = details.map(d => `
+          <div class="ind-detail-row">
+            <div class="font-semibold leading-snug">${d.kode_indikator} — ${d.indikator}</div>
+            <div class="sm:text-right">T: <strong>${fmtNum(d.target)}</strong> ${d.satuan || ''}</div>
+            <div class="sm:text-right">R: <strong>${fmtNum(d.realisasi)}</strong></div>
+            <div class="sm:text-right font-bold" style="color: var(--accent-primary);">${d.capaian_pct !== null && d.capaian_pct !== undefined ? d.capaian_pct + '%' : '-'}</div>
+          </div>
+        `).join('');
 
         return `
           <article class="stage-card" data-idx="${idx}" data-kode="${item.Kode}">
-            <div class="relative h-36 sm:h-44 overflow-hidden bg-slate-900/10 shrink-0">
+            <div class="relative h-32 sm:h-40 overflow-hidden bg-slate-900/10 shrink-0">
               <img src="${normalizeRepoImage(item.Image, item.Kode)}" alt="Tujuan ${item.Kode}" data-kode="${item.Kode}" data-tried="0" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
               <span class="absolute top-3 right-3 badge-glass px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold">
                 <i class="fa-solid fa-flag mr-1"></i>Misi ke-${item.Kode_Misi || '-'}
               </span>
             </div>
-            <div class="p-4 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
+            <div class="p-4 sm:p-5 flex flex-col gap-2.5">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="font-display font-bold text-base sm:text-lg"># Tujuan ${item.Kode}</h2>
                 <span class="text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusClasses(item.Status_AI)}">${item.Status_AI}</span>
@@ -790,20 +880,40 @@
                 <p class="text-xs leading-snug line-clamp-2">${misiNarasi}</p>
               </div>
               <p class="text-xs sm:text-sm font-medium leading-relaxed line-clamp-3" style="color: var(--text-primary);">${tujuanNarasi}</p>
-              <div class="score-bar-trigger glass-subtle rounded-2xl p-2.5 sm:p-3 cursor-pointer" data-kode="${item.Kode}">
-                <div class="flex items-center justify-between text-xs mb-1.5">
-                  <span style="color: var(--text-muted);">Skor AI (Bar)</span>
-                  <strong class="font-display text-sm">${scoreText}</strong>
+
+              <!-- Compact KPI Strip: Agregat Capaian & Skor AI -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="glass-subtle rounded-2xl p-2.5">
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span style="color: var(--text-muted);">Agregat ${activeTahun} (${filled}/${totalInd})</span>
+                    <strong class="font-display text-xs sm:text-sm">${aggText}</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${aggPct}%;background:linear-gradient(90deg, #10b981, #2563eb)"></div></div>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barGradient(hasScore ? item.skor_kesesuaian : null)}"></div></div>
-                <div class="flex justify-between text-[10px] sm:text-[11px] mt-1.5" style="color: var(--text-muted);">
-                  <span>${item.Tgl_Analisis || '-'}</span>
-                  <span><i class="fa-regular fa-comment-dots mr-1"></i>Tap / hover alasan AI</span>
+
+                <div class="score-bar-trigger glass-subtle rounded-2xl p-2.5 cursor-pointer" data-kode="${item.Kode}">
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span style="color: var(--text-muted);">Skor AI</span>
+                    <strong class="font-display text-xs sm:text-sm">${scoreText}</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barGradient(hasScore ? item.skor_kesesuaian : null)}"></div></div>
+                  <div class="flex justify-between text-[10px] mt-1" style="color: var(--text-muted);">
+                    <span>${item.Tgl_Analisis || '-'}</span>
+                    <span><i class="fa-regular fa-comment-dots mr-1"></i>Alasan AI</span>
+                  </div>
                 </div>
               </div>
-              <div class="text-xs leading-snug line-clamp-2 pt-1 border-t border-purple-500/10" style="color: var(--text-muted);">
-                <strong style="color: var(--text-secondary);">Indikator:</strong> ${indikatorNarasi}
+
+              <!-- Indikator + Chip Capaian + Accordion Detail -->
+              <div class="pt-1.5 border-t border-purple-500/10">
+                <div class="flex items-start justify-between gap-2 text-xs leading-snug" style="color: var(--text-muted);">
+                  <div class="line-clamp-2"><strong style="color: var(--text-secondary);">Indikator:</strong> ${indikatorNarasi}</div>
+                  ${details.length ? `<button type="button" onclick="event.stopPropagation(); toggleIndAccordion(${idx})" class="btn-secondary-glass px-2.5 py-1 rounded-full text-[10px] font-semibold shrink-0 cursor-pointer">Detail (${details.length})</button>` : ''}
+                </div>
+                ${chipsHtml ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${chipsHtml}</div>` : ''}
+                ${details.length ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${detailRowsHtml}</div>` : ''}
               </div>
+
               <div class="flex items-center gap-2 pt-1">
                 <button type="button" onclick="event.stopPropagation(); openDrawer('${item.Kode}')" class="btn-secondary-glass flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Simulasi</button>
                 <button type="button" onclick="event.stopPropagation(); openEditTujuanModal('${item.Kode}')" class="btn-secondary-glass px-3.5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Edit data Tujuan #${item.Kode}">
@@ -876,7 +986,7 @@
       requestAnimationFrame(animateFrame);
     }
 
-    stageWrapEl.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.target.closest('.score-bar-trigger')) return; isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos; velocity = 0; tooltip.classList.remove('show'); stageWrapEl.classList.add('is-dragging'); });
+    stageWrapEl.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.target.closest('.score-bar-trigger') || e.target.closest('.ind-accordion')) return; isDragging = true; dragMoved = false; dragStartX = e.clientX; dragBasePos = currentPos; velocity = 0; tooltip.classList.remove('show'); stageWrapEl.classList.add('is-dragging'); });
     window.addEventListener('pointermove', e => { if (!isDragging) return; const total = getFilteredList().length; const dx = e.clientX - dragStartX; if (Math.abs(dx) > 6) dragMoved = true; const deltaCards = Math.max(-0.65, Math.min(0.65, -dx / Math.max(240, stageWrapEl.clientWidth * 0.48))); dragBasePos = Math.max(-0.35, Math.min(total - 0.65, Math.round(currentPos) + deltaCards)); });
     window.addEventListener('pointerup', () => { if (!isDragging) return; isDragging = false; stageWrapEl.classList.remove('is-dragging'); const total = getFilteredList().length; if (!total) return; const anchor = Math.round(currentPos); const diff = dragBasePos - anchor; let nextIdx = anchor; if (diff > 0.24) nextIdx += 1; else if (diff < -0.24) nextIdx -= 1; targetPos = Math.max(0, Math.min(total - 1, nextIdx)); syncIndicatorsAndCounter(getFilteredList()); });
 
@@ -887,6 +997,7 @@
         const url = new URL(APPS_SCRIPT_WEB_APP_URL);
         url.searchParams.set('action', 'get_dashboard');
         url.searchParams.set('level', activeHierarchyLevel);
+        url.searchParams.set('tahun', String(activeTahun));
         url.searchParams.set('_t', String(Date.now()));
         if (API_TOKEN) url.searchParams.set('token', API_TOKEN);
         const res = await fetch(url.toString());
@@ -908,6 +1019,10 @@
             Tujuan: sanitizeTujuanText(item.Tujuan, misiNarasi),
             kode_indikator: kodeInd,
             Indikator: resolveIndikatorNarasi(kodeInd, item.Indikator),
+            indikator_detail: Array.isArray(item.indikator_detail) ? item.indikator_detail : [],
+            agregat_capaian: typeof item.agregat_capaian === 'number' ? item.agregat_capaian : null,
+            capaian_terisi: Number(item.capaian_terisi || 0),
+            capaian_total: Number(item.capaian_total || kodeInd.length),
             Image: String(item.Image || '').trim() || (prev && prev.Image) || `${item.Kode}. Image.jpeg`,
             skor_kesesuaian: Number.isNaN(skorNum) ? null : skorNum,
             _fromBackend: true,
@@ -1021,9 +1136,10 @@
 
       if (APPS_SCRIPT_WEB_APP_URL && document.getElementById('editSyncSheet').checked) {
         try {
-          const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'update_tujuan', level: activeHierarchyLevel, originalKode: updated.Kode, token: API_TOKEN || undefined, item: { Kode: updated.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeIndikatorList, kode_indikator_csv: kodeIndikatorList.join(','), Status_AI: updated.Status_AI } }) });
+          const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'update_tujuan', level: activeHierarchyLevel, tahun: activeTahun, originalKode: updated.Kode, token: API_TOKEN || undefined, item: { Kode: updated.Kode, Kode_Misi: kodeMisi, Tujuan: tujuanText, kode_indikator: kodeIndikatorList, kode_indikator_csv: kodeIndikatorList.join(','), Status_AI: updated.Status_AI } }) });
           const data = await res.json();
           showToast((data && data.ok) ? `Tujuan #${updated.Kode} diperbarui ke Sheet.` : ((data && data.message) || 'Update lokal tersimpan.'));
+          if (data && data.ok) syncFromBackend(true);
         } catch (_) { showToast(`Tujuan #${updated.Kode} diperbarui secara lokal.`); }
       } else { showToast(`Tujuan #${updated.Kode} diperbarui secara lokal.`); }
     });
@@ -1080,7 +1196,22 @@
     document.getElementById('unlockEvalBtn').addEventListener('click', () => { if (!activeKode) return; delete evalHashes[activeKode]; saveEvalHashes(evalHashes); const item = tujuanData.find(d => String(d.Kode) === activeKode); if (item) { item._forceUnlock = true; item._dirtyByEdit = false; if (normalizeStatus(item.Status_AI) === 'SELESAI') item.Status_AI = 'SIAP'; } document.getElementById('drawerBackdrop').classList.remove('open'); renderStage(true); showToast(`Kunci evaluasi #${activeKode} dibuka.`); });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
 
+    document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+        else await document.exitFullscreen?.();
+      } catch (_) {
+        showToast('Gunakan "Add to Home Screen" di HP untuk layar penuh.');
+      }
+    });
+
     document.getElementById('syncBtn').addEventListener('click', () => syncFromBackend(false));
+    tahunSelect.addEventListener('change', () => {
+      activeTahun = Number(tahunSelect.value);
+      activeLevelHint.textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
+      syncFromBackend(false);
+    });
+
     const onFilterChange = () => { targetPos = 0; currentPos = 0; velocity = 0; renderStage(true); };
     searchInput.addEventListener('input', onFilterChange);
     misiFilter.addEventListener('change', onFilterChange);
