@@ -316,7 +316,7 @@
         </div>
 
         <div class="modal-footer-pro">
-          <span style="font-size:11px;color:var(--text-muted);">kode_tujuan merujuk ke Kode tabel • Status_AI hanya diisi "SIAP" jika kosong.</span>
+          <span style="font-size:11px;color:var(--text-muted);">Agregasi otomatis sesuai polaritas • Status_AI hanya diisi "SIAP" jika kosong.</span>
           <div style="display:flex;gap:8px;">
             <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
             <button type="submit" class="btn-primary-glass">Simpan &amp; Sync</button>
@@ -399,6 +399,39 @@
       return String(str ?? "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function normalizePolaritas(pol) {
+      const s = String(pol || "").trim().toLowerCase();
+      if (s === "minimize" || s === "min" || s === "negatif" || s === "menurun") return "Minimize";
+      if (s === "stabil" || s === "stable" || s === "tetap") return "Stabil";
+      return "Maximize";
+    }
+
+    function computeCapaianByPolaritas(target, realisasi, polaritas, explicitPct = null) {
+      const t = parseNum(target);
+      const r = parseNum(realisasi);
+      const pol = normalizePolaritas(polaritas);
+
+      if (t !== null && r !== null) {
+        if (pol === "Minimize") {
+          if (r === 0) return t === 0 ? 100 : 120;
+          if (t > 0) return Math.round((t / r) * 1000) / 10;
+        } else if (pol === "Stabil") {
+          if (t > 0) return Math.round(Math.max(0, (1 - Math.abs(r - t) / t) * 100) * 10) / 10;
+          return r === 0 ? 100 : 0;
+        } else {
+          if (t > 0) return Math.round((r / t) * 1000) / 10;
+        }
+      }
+      const p = parseNum(explicitPct);
+      return p !== null ? Math.round(p * 10) / 10 : null;
+    }
+
+    function computeAgregatFromDetails(details) {
+      const valid = (details || []).map(d => parseNum(d.capaian_pct)).filter(v => v !== null);
+      if (!valid.length) return null;
+      return Math.round((valid.reduce((a, b) => a + b, 0) / valid.length) * 10) / 10;
     }
 
     function getSumberData(item) { return String(item?.Sumber_Data ?? item?.sumber_data ?? "").trim(); }
@@ -556,14 +589,14 @@
           const narasi = String(d.indikator ?? d.Indikator ?? "").trim() || lookup.get(normCode(code)) || `Indikator #${code}`;
           const target = parseNum(d.target);
           const realisasi = parseNum(d.realisasi);
-          let pct = parseNum(d.capaian_pct);
-          if (pct === null && target && target > 0 && realisasi !== null) pct = Math.round((realisasi / target) * 1000) / 10;
+          const polaritas = normalizePolaritas(d.polaritas);
+          const pct = computeCapaianByPolaritas(target, realisasi, polaritas, d.capaian_pct);
           return {
             kode_tujuan: String(d.kode_tujuan || item.Kode || ""),
             kode_indikator: code || "-",
             indikator: narasi,
             target, realisasi,
-            polaritas: String(d.polaritas || ""),
+            polaritas,
             satuan: String(d.satuan || ""),
             capaian_pct: pct
           };
@@ -573,7 +606,7 @@
         kode_tujuan: String(item.Kode || ""),
         kode_indikator: code,
         indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
-        target: null, realisasi: null, polaritas: "", satuan: "", capaian_pct: null
+        target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null
       }));
     }
 
@@ -652,7 +685,7 @@
       editIndBody.innerHTML = codes.map(code => {
         const key = normCode(code);
         const row = editCapaianDraft.get(key) || { kode_indikator: code, indikator: `Indikator #${code}`, target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "" };
-        const polVal = POLARITAS_OPTIONS.includes(row.polaritas) ? row.polaritas : "Maximize";
+        const polVal = normalizePolaritas(row.polaritas);
         const polOptionsHtml = POLARITAS_OPTIONS.map(p => `<option value="${p}" ${polVal === p ? "selected" : ""}>${p}</option>`).join("");
         return `
           <div class="edit-ind-row" data-key="${escapeHtml(key)}">
@@ -701,19 +734,16 @@
         const recalcAuto = () => {
           row.target = inpT.value.trim();
           row.realisasi = inpR.value.trim();
+          row.polaritas = normalizePolaritas(selP.value);
           if (!row.manualPct) {
-            const t = parseNum(row.target);
-            const r = parseNum(row.realisasi);
-            if (t && t > 0 && r !== null) {
-              const pct = Math.round((r / t) * 1000) / 10;
-              row.capaian_pct = String(pct);
-              inpC.value = String(pct);
-            }
+            const pct = computeCapaianByPolaritas(row.target, row.realisasi, row.polaritas, null);
+            row.capaian_pct = pct !== null ? String(pct) : "";
+            inpC.value = row.capaian_pct;
           }
         };
         inpT.addEventListener("input", recalcAuto);
         inpR.addEventListener("input", recalcAuto);
-        selP.addEventListener("change", () => { row.polaritas = selP.value; });
+        selP.addEventListener("change", () => { row.manualPct = false; recalcAuto(); });
         inpS.addEventListener("focus", () => openFloatingCombo(inpS, el.querySelector(".combo-row"), getUniqueSortedSatuan, v => { row.satuan = v; }));
         inpS.addEventListener("input", () => { row.satuan = inpS.value.trim(); openFloatingCombo(inpS, el.querySelector(".combo-row"), getUniqueSortedSatuan, v => { row.satuan = v; }); });
         btnS.addEventListener("click", e => {
@@ -825,10 +855,10 @@
         const isDone = st === "SELESAI";
         const scoreNum = parseNum(item.skor_kesesuaian);
         const pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
-        const aggNum = parseNum(item.agregat_capaian);
-        const sumber = getSumberData(item) || "-";
         const details = getNormalizedDetails(item);
-        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "-")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
+        const aggNum = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
+        const sumber = getSumberData(item) || "-";
+        const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
         const candidates = getImageCandidates(item.Image, item.Kode);
 
         return `
@@ -845,7 +875,7 @@
               <div class="misi-box"><strong>Misi ke-${escapeHtml(item.Kode_Misi || "-")}:</strong> ${escapeHtml(item.Misi || "-")}</div>
               <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div>
               <div class="kpi-grid">
-                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${aggNum ?? 0}%;background:${barGradientByPct(aggNum)};"></div></div></div>
+                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
                 <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(item.Kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
               </div>
               <div style="font-size:12px;color:var(--text-muted);">
@@ -988,9 +1018,9 @@
       const st = normalizeStatus(item.Status_AI);
       const s = parseNum(item.skor_kesesuaian);
       const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
-      const agg = parseNum(item.agregat_capaian);
-      const sumber = getSumberData(item) || "-";
       const details = getNormalizedDetails(item);
+      const agg = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
+      const sumber = getSumberData(item) || "-";
 
       document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${item.Kode}`;
       document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
@@ -1003,7 +1033,7 @@
       document.getElementById("detailAiAlasan").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
       document.getElementById("detailAiIndikator").innerHTML = details.map(d => `
         <div class="ind-detail-row">
-          <div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "-")} • ${escapeHtml(d.satuan || "-")}</div></div>
+          <div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div>
           <div>Target: <strong>${fmtNum(d.target)}</strong></div>
           <div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div>
           <div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div>
@@ -1041,7 +1071,7 @@
           indikator: d.indikator,
           target: d.target ?? "",
           realisasi: d.realisasi ?? "",
-          polaritas: POLARITAS_OPTIONS.includes(d.polaritas) ? d.polaritas : "Maximize",
+          polaritas: normalizePolaritas(d.polaritas),
           satuan: d.satuan || "",
           capaian_pct: d.capaian_pct ?? "",
           manualPct: false
@@ -1074,14 +1104,16 @@
       const sumberData = editSumberDataInput.value.trim();
       const capaianItems = kodeInd.map(code => {
         const d = editCapaianDraft.get(normCode(code)) || {};
+        const pol = normalizePolaritas(d.polaritas);
+        const pct = computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct);
         return {
           kode_tujuan: String(item.Kode),
           kode_indikator: code,
           target: parseNum(d.target),
           realisasi: parseNum(d.realisasi),
-          polaritas: String(d.polaritas || "Maximize").trim(),
+          polaritas: pol,
           satuan: String(d.satuan || "").trim(),
-          capaian_pct: parseNum(d.capaian_pct)
+          capaian_pct: pct
         };
       });
 
@@ -1103,6 +1135,9 @@
           capaian_pct: c.capaian_pct
         };
       });
+      item.agregat_capaian = computeAgregatFromDetails(item.indikator_detail);
+      item.capaian_terisi = item.indikator_detail.filter(x => x.capaian_pct !== null).length;
+      item.capaian_total = item.indikator_detail.length;
       if (!String(item.Status_AI || "").trim()) item.Status_AI = "SIAP";
 
       closeEditModal();
