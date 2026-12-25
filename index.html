@@ -252,6 +252,7 @@
     .card-head-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .source-pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--text-secondary); border: 1px solid var(--input-border); }
     .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 12px; padding: 8px 12px; font-size: 12px; line-height: 1.45; }
+    .ai-hint-chip { font-size: 10.5px; color: var(--accent-primary); background: var(--accent-soft); border: 1px solid var(--input-border); border-radius: 10px; padding: 6px 10px; line-height: 1.35; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 14px; padding: 9px 11px; }
@@ -299,11 +300,13 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 12px; background: rgba(10,12,24,0.58); backdrop-filter: blur(8px); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(860px, 100%); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--glass-shadow-active); }
+    .modal-card { width: min(880px, 100%); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--glass-shadow-active); }
     .modal-header-pro { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 18px; background: linear-gradient(135deg, rgba(126,34,206,0.12), rgba(37,99,235,0.1)); border: 1px solid var(--input-border); }
     .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .detail-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .detail-box { border-radius: 14px; padding: 11px 13px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); font-size: 12.5px; line-height: 1.5; }
+    .suggestion-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .suggestion-item { padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 12px; }
 
     .field-label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-secondary); }
     .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; min-height: 40px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); outline: none; }
@@ -526,11 +529,30 @@
       <div class="detail-box"><div id="detailAiParentLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI MISI</div><div id="detailAiMisi">-</div></div>
       <div class="detail-box"><div id="detailAiMainLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI TUJUAN</div><div id="detailAiTujuan">-</div></div>
       <div class="detail-box"><div id="detailAiAlasan" style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasanText" style="white-space:pre-line;">-</div></div>
+
+      <div id="detailSasaranAiSection" style="display:none;flex-direction:column;gap:8px;">
+        <div class="detail-box">
+          <div style="font-size:11px;font-weight:700;color:var(--accent-primary);">DISTRIBUSI KESELARASAN ANTAR-SASARAN (TUJUAN YANG SAMA)</div>
+          <div id="detailAiDistribusi" class="suggestion-list">-</div>
+        </div>
+        <div class="modal-grid-2">
+          <div class="detail-box">
+            <div style="font-size:11px;font-weight:700;color:var(--accent-primary);">SARAN PERUBAHAN NARASI SASARAN</div>
+            <div id="detailAiSaranNarasi" style="margin-top:4px;">-</div>
+          </div>
+          <div class="detail-box">
+            <div style="font-size:11px;font-weight:700;color:var(--accent-primary);">SARAN PERUBAHAN INDIKATOR SASARAN</div>
+            <div id="detailAiSaranIndikator" class="suggestion-list">-</div>
+          </div>
+        </div>
+      </div>
+
       <div class="detail-box">
         <div id="detailAiIndLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR (NARASI, TARGET, REALISASI, POLARITAS, SATUAN &amp; CAPAIAN)</div>
         <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
       </div>
-      <div style="display:flex;justify-content:flex-end;">
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button id="applySuggestionToEditBtn" type="button" class="btn-secondary-glass" style="display:none;">✎ Terapkan Saran ke Edit</button>
         <button id="closeDetailAiFooterBtn" type="button" class="btn-primary-glass">Tutup</button>
       </div>
     </div>
@@ -705,6 +727,7 @@
     let selectedIndikatorCodes = [];
     let editCapaianDraft = new Map();
     let msTargetMode = "Tujuan";
+    let detailModalKode = "";
 
     let activeSyncSeq = 0;
     let activeSyncController = null;
@@ -1007,6 +1030,74 @@
       return matched;
     }
 
+    function getSiblingSasaran(item) {
+      const parentCode = String(item?.Kode_Tujuan || "").trim();
+      const selfCode = getItemKode(item);
+      if (!parentCode) return [];
+      return (tujuanData || []).filter(d => String(d.Kode_Tujuan || "").trim() === parentCode && getItemKode(d) !== selfCode);
+    }
+
+    function buildSasaranAiGuidance(item) {
+      const siblings = getSiblingSasaran(item);
+      const currentCodes = getSasaranIndikatorCodes(item);
+      const currentSet = new Set(currentCodes.map(normCode));
+      const siblingUsedCodes = new Set();
+      siblings.forEach(s => getSasaranIndikatorCodes(s).forEach(c => siblingUsedCodes.add(normCode(c))));
+
+      const sasaranCatalog = getCatalogOptions([], "Sasaran");
+      const currentText = String(item?.Sasaran || item?.Tujuan || "").trim();
+      const parentText = String(item?.Tujuan_Narasi || "").trim();
+      const tokens = `${parentText} ${currentText}`.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+
+      const recommended = sasaranCatalog
+        .filter(opt => !currentSet.has(normCode(opt.code)))
+        .map(opt => {
+          const nameLow = opt.nama.toLowerCase();
+          let score = 0;
+          tokens.forEach(t => { if (nameLow.includes(t)) score += 2; });
+          if (!siblingUsedCodes.has(normCode(opt.code))) score += 1;
+          return { ...opt, score, unusedInSiblings: !siblingUsedCodes.has(normCode(opt.code)) };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      const distItems = siblings.length
+        ? siblings.map(s => {
+            const k = getItemKode(s);
+            const nar = s.Sasaran || s.Tujuan || "-";
+            const ind = resolveIndNames(getSasaranIndikatorCodes(s), s.Indikator_Sasaran);
+            return `#${k}: ${nar} (Indikator: ${ind})`;
+          })
+        : ["Tidak ada Sasaran saudara pada Kode Tujuan yang sama; cakupan dievaluasi secara mandiri."];
+
+      const siblingCoverageNote = siblings.length
+        ? `Terdapat ${siblings.length} Sasaran saudara pada Tujuan #${item.Kode_Tujuan || "-"}. Penilaian keselarasan mempertimbangkan pembagian cakupan antar-Sasaran agar tidak dianggap terlalu sempit.`
+        : "Penilaian mempertimbangkan konteks Tujuan induk dan indikator Sasaran aktif.";
+
+      const suggestedNarrative = item?.saran_narasi_sasaran
+        || (currentText
+          ? `${currentText.replace(/\.$/, "")} secara terukur dan selaras dengan pembagian peran ${siblings.length ? siblings.length + " Sasaran saudara" : "Sasaran"} pada Tujuan #${item.Kode_Tujuan || "-"}.`
+          : "-");
+
+      const suggestedIndicators = Array.isArray(item?.saran_indikator_sasaran) && item.saran_indikator_sasaran.length
+        ? item.saran_indikator_sasaran
+        : recommended.map(r => ({
+            kode_indikator: r.code,
+            indikator: r.nama,
+            alasan: r.unusedInSiblings
+              ? "Relevan dengan konteks & belum dipakai Sasaran saudara (mengurangi tumpang tindih)."
+              : "Relevan dengan konteks indikator Sasaran aktif."
+          }));
+
+      return {
+        distribusi: Array.isArray(item?.distribusi_keselarasan) && item.distribusi_keselarasan.length
+          ? item.distribusi_keselarasan
+          : [siblingCoverageNote, ...distItems],
+        saranNarasi: suggestedNarrative,
+        saranIndikator: suggestedIndicators
+      };
+    }
+
     function getNormalizedDetails(item, ownerKode = "") {
       const lookup = buildIndikatorLookup();
       const rawDetails = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
@@ -1296,7 +1387,7 @@
       const sig = list.map(d => {
         const kode = getItemKode(d);
         return sasaranMode
-          ? `S:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${d.Indikator_Sasaran || ""}:${JSON.stringify(d.kode_indikator_sasaran || "")}:${getSumberData(d)}:${d.alasan_AI || ""}`
+          ? `S:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${d.Indikator_Sasaran || ""}:${JSON.stringify(d.kode_indikator_sasaran || "")}:${getSumberData(d)}:${d.alasan_AI || ""}:${d.saran_narasi_sasaran || ""}`
           : `T:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Tujuan}:${getSumberData(d)}:${d.alasan_AI || ""}`;
       }).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
@@ -1320,6 +1411,8 @@
           const details = getNormalizedDetails(item, kode);
           const aggNum = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
           const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
+          const siblingCount = getSiblingSasaran(item).length;
+          const hasSaran = Boolean(item.saran_narasi_sasaran || (Array.isArray(item.saran_indikator_sasaran) && item.saran_indikator_sasaran.length));
 
           return `
             <article class="stage-card" data-kode="${escapeHtml(kode)}">
@@ -1334,6 +1427,7 @@
                   </div>
                   <div class="misi-box"><strong>Tujuan #${escapeHtml(item.Kode_Tujuan || "-")}:</strong> ${escapeHtml(tujuanInduk)}</div>
                   <div style="font-size:13px;font-weight:500;">${escapeHtml(sasaranNarasi)}</div>
+                  <div class="ai-hint-chip">Konteks Tujuan: ${siblingCount} Sasaran saudara dipertimbangkan • ${hasSaran ? "Saran AI tersedia di Detail AI" : "Siap evaluasi keselarasan & saran indikator"}</div>
                   <div class="kpi-grid">
                     <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
                     <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI (70/30)</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
@@ -1596,6 +1690,20 @@
       render(true);
       try {
         const indCodes = getSasaranIndikatorCodes(item);
+        const siblingSasaran = sasaranMode
+          ? getSiblingSasaran(item).map(s => ({
+              kode_sasaran: getItemKode(s),
+              sasaran: s.Sasaran || s.Tujuan || "",
+              kode_indikator_sasaran: getSasaranIndikatorCodes(s),
+              indikator_sasaran: resolveIndNames(getSasaranIndikatorCodes(s), s.Indikator_Sasaran)
+            }))
+          : [];
+        const applicableIndikator = (indikatorCatalog || []).map(x => ({
+          kode_indikator: x.kode_indikator ?? x.Kode_Indikator ?? "",
+          indikator: x.indikator ?? x.Indikator ?? "",
+          level: x.level ?? x.Level ?? ""
+        }));
+
         const payload = sasaranMode
           ? {
               action: "evaluate", level: "Sasaran", tahun: activeTahun,
@@ -1605,6 +1713,9 @@
               sasaran: item.Sasaran || item.Tujuan || "",
               kode_indikator_sasaran: indCodes,
               indikator_sasaran: resolveIndNames(indCodes, item.Indikator_Sasaran),
+              sibling_sasaran: siblingSasaran,
+              active_indikator_catalog: applicableIndikator,
+              request_suggestions: true,
               sumber_data: getSumberData(item),
               token: API_TOKEN || undefined
             }
@@ -1621,6 +1732,11 @@
         if (res.ok && data && data.ok) {
           item.skor_kesesuaian = parseNum(data.skor_kesesuaian);
           item.alasan_AI = data.alasan_AI ?? item.alasan_AI;
+          if (sasaranMode) {
+            if (data.saran_narasi_sasaran) item.saran_narasi_sasaran = data.saran_narasi_sasaran;
+            if (Array.isArray(data.saran_indikator_sasaran)) item.saran_indikator_sasaran = data.saran_indikator_sasaran;
+            if (Array.isArray(data.distribusi_keselarasan)) item.distribusi_keselarasan = data.distribusi_keselarasan;
+          }
           item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI");
           item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
           if (data.quota) quota = data.quota;
@@ -1632,9 +1748,13 @@
     }
 
     const detailAiBackdrop = document.getElementById("detailAiBackdrop");
+    const sasaranAiSection = document.getElementById("detailSasaranAiSection");
+    const applySuggestionBtn = document.getElementById("applySuggestionToEditBtn");
+
     function openDetailAiModal(kode) {
       const item = tujuanData.find(d => getItemKode(d) === String(kode));
       if (!item) return;
+      detailModalKode = String(kode);
       const sasaranMode = isSasaranLevel();
       const st = normalizeStatus(item.Status_AI);
       const s = parseNum(item.skor_kesesuaian);
@@ -1653,12 +1773,29 @@
       if (sasaranMode) {
         const indCodes = getSasaranIndikatorCodes(item);
         const indNarasi = resolveIndNames(indCodes, item.Indikator_Sasaran);
+        const guidance = buildSasaranAiGuidance(item);
+
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • Indikator Sasaran: ${indNarasi}`;
         document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
         document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK";
         document.getElementById("detailAiMisi").textContent = `Tujuan #${item.Kode_Tujuan || "-"}: ${item.Tujuan_Narasi || "-"}`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN";
         document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
+
+        sasaranAiSection.style.display = "flex";
+        applySuggestionBtn.style.display = "inline-flex";
+        document.getElementById("detailAiDistribusi").innerHTML = guidance.distribusi
+          .map(line => `<div class="suggestion-item">${escapeHtml(line)}</div>`).join("");
+        document.getElementById("detailAiSaranNarasi").textContent = guidance.saranNarasi;
+        document.getElementById("detailAiSaranIndikator").innerHTML = guidance.saranIndikator.length
+          ? guidance.saranIndikator.map(rec => `
+              <div class="suggestion-item">
+                <strong>[${escapeHtml(rec.kode_indikator || "-")}] ${escapeHtml(rec.indikator || "")}</strong>
+                ${rec.alasan ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(rec.alasan)}</div>` : ""}
+              </div>
+            `).join("")
+          : `<div class="suggestion-item">Indikator sasaran saat ini sudah sesuai katalog aktif.</div>`;
+
         document.getElementById("detailAiIndLabel").textContent = "INDIKATOR SASARAN (NARASI, TARGET, REALISASI, POLARITAS, SATUAN & CAPAIAN)";
         document.getElementById("detailAiIndikator").innerHTML = details.length
           ? details.map(d => `
@@ -1671,6 +1808,8 @@
             `).join("")
           : `<div class="detail-box">${escapeHtml(indNarasi)}</div>`;
       } else {
+        sasaranAiSection.style.display = "none";
+        applySuggestionBtn.style.display = "none";
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
         document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
         document.getElementById("detailAiParentLabel").textContent = "NARASI MISI";
@@ -1689,6 +1828,25 @@
       }
       detailAiBackdrop.classList.add("open");
     }
+
+    applySuggestionBtn.addEventListener("click", () => {
+      const item = tujuanData.find(d => getItemKode(d) === detailModalKode);
+      if (!item || !isSasaranLevel()) return;
+      const guidance = buildSasaranAiGuidance(item);
+      detailAiBackdrop.classList.remove("open");
+      openEditModal(detailModalKode);
+      if (guidance.saranNarasi && guidance.saranNarasi !== "-") {
+        document.getElementById("editSasaranText").value = guidance.saranNarasi;
+      }
+      const addedCodes = guidance.saranIndikator.map(r => String(r.kode_indikator || "").trim()).filter(Boolean);
+      if (addedCodes.length) {
+        const set = new Set(selectedIndikatorCodes.map(normCode));
+        addedCodes.forEach(c => { if (!set.has(normCode(c))) { selectedIndikatorCodes.push(c); set.add(normCode(c)); } });
+        renderMsChips();
+      }
+      showToast("Saran narasi & indikator diterapkan ke form Edit (belum disimpan).");
+    });
+
     document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
     document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
     detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) detailAiBackdrop.classList.remove("open"); });
