@@ -183,6 +183,37 @@
       touch-action: pan-y pinch-zoom; contain: layout paint;
     }
     .stage-wrap.is-dragging { cursor: grabbing; touch-action: none; }
+    .stage-cards-inner {
+      position: relative; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Mode Sasaran: grid berbaris dan berderet secara proposional, tanpa foto, tanpa animasi transisi */
+    .glass-panel.is-sasaran-mode { transition: none; }
+    .glass-panel.is-sasaran-mode .stage-wrap {
+      height: auto; min-height: 240px; overflow: visible; perspective: none;
+      cursor: default; touch-action: auto; display: block;
+    }
+    .glass-panel.is-sasaran-mode .stage-cards-inner {
+      position: static; width: 100%; height: auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px; align-items: stretch;
+    }
+    .glass-panel.is-sasaran-mode .stage-nav-btn,
+    .glass-panel.is-sasaran-mode .stage-footer { display: none; }
+    .glass-panel.is-sasaran-mode .stage-card {
+      position: static; width: 100%; max-height: none; overflow: visible;
+      transform: none !important; opacity: 1 !important; visibility: visible !important;
+      pointer-events: auto !important; z-index: auto !important;
+      transition: none !important; animation: none !important;
+      display: flex; flex-direction: column;
+    }
+    .glass-panel.is-sasaran-mode .stage-card.is-center {
+      border-color: var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-panel.is-sasaran-mode .card-body { flex: 1; justify-content: space-between; }
+    .glass-panel.is-sasaran-mode .bar-fill { transition: none !important; }
 
     .stage-card {
       position: absolute; width: min(600px, 94vw); max-height: calc(100% - 6px);
@@ -329,6 +360,7 @@
       .local-header-bar .toolbar-row:last-child { width: 100%; }
       #searchInput { flex: 1 1 100%; width: 100% !important; }
       #misiFilter, #statusFilter { flex: 1 1 calc(50% - 4px); }
+      .glass-panel.is-sasaran-mode .stage-cards-inner { grid-template-columns: 1fr; }
       .stage-wrap { height: clamp(520px, 74dvh, 650px); }
       .stage-nav-btn { width: 36px; height: 36px; font-size: 18px; top: auto; bottom: 8px; transform: none; }
       .stage-nav-btn.prev { left: 6px; } .stage-nav-btn.next { right: 6px; }
@@ -435,12 +467,12 @@
 
     <section class="glass-panel">
       <div class="stage-top">
-        <span>Geser kartu • Tap bar skor untuk alasan AI</span>
+        <span id="stageHintText">Geser kartu • Tap bar skor untuk alasan AI</span>
         <span id="activeLevelHint" class="badge-glass">Mode: Tujuan • 2026</span>
       </div>
       <div id="stageWrap" class="stage-wrap">
         <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Kartu sebelumnya">‹</button>
-        <div id="stageCards" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        <div id="stageCards" class="stage-cards-inner"></div>
         <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Kartu berikutnya">›</button>
       </div>
       <div class="stage-footer">
@@ -473,7 +505,7 @@
       </div>
       <div class="detail-box"><div id="detailAiParentLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI MISI</div><div id="detailAiMisi">-</div></div>
       <div class="detail-box"><div id="detailAiMainLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI TUJUAN</div><div id="detailAiTujuan">-</div></div>
-      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasan" style="white-space:pre-line;">-</div></div>
+      <div class="detail-box"><div id="detailAiAlasan" style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasanText" style="white-space:pre-line;">-</div></div>
       <div class="detail-box">
         <div id="detailAiIndLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">INDIKATOR (NARASI, TARGET, REALISASI, POLARITAS, SATUAN &amp; CAPAIAN)</div>
         <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
@@ -1109,7 +1141,7 @@
     }
 
     function goToIndex(idx, total) {
-      if (!total) return;
+      if (isSasaranLevel() || !total) return;
       targetPos = Math.max(0, Math.min(total - 1, idx));
       dragBasePos = targetPos;
       tooltip.classList.remove("show");
@@ -1118,6 +1150,7 @@
     }
 
     function syncIndicators(list) {
+      if (isSasaranLevel()) { cardIndicatorsEl.innerHTML = ""; return; }
       if (!list.length) { cardCounterTextEl.textContent = "Card 0 dari 0"; cardIndicatorsEl.innerHTML = ""; return; }
       const active = Math.max(0, Math.min(list.length - 1, Math.round(targetPos)));
       const item = list[active];
@@ -1152,8 +1185,6 @@
         const scoreNum = parseNum(item.skor_kesesuaian);
         const pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
         const sumber = getSumberData(item) || "-";
-        const candidates = getImageCandidates(item.Image, kode);
-        const fetchPrio = idx === 0 ? ` fetchpriority="high"` : "";
 
         if (sasaranMode) {
           const sasaranNarasi = item.Sasaran || item.Tujuan || "-";
@@ -1161,25 +1192,26 @@
           const indSasaran = item.Indikator_Sasaran || "-";
           return `
             <article class="stage-card" data-kode="${escapeHtml(kode)}">
-              <div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" decoding="async"${fetchPrio} alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" onerror="handleCoverError(this);" /></div>
               <div class="card-body">
-                <div class="card-head">
-                  <h2 class="font-display" style="margin:0;font-size:17px;"># Sasaran ${escapeHtml(kode)}</h2>
-                  <div class="card-head-right">
-                    <span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span>
-                    <span class="status-badge ${statusClass(st)}">${st}</span>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="card-head">
+                    <h2 class="font-display" style="margin:0;font-size:16px;"># Sasaran ${escapeHtml(kode)}</h2>
+                    <div class="card-head-right">
+                      <span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span>
+                      <span class="status-badge ${statusClass(st)}">${st}</span>
+                    </div>
+                  </div>
+                  <div class="misi-box"><strong>Tujuan #${escapeHtml(item.Kode_Tujuan || "-")}:</strong> ${escapeHtml(tujuanInduk)}</div>
+                  <div style="font-size:13px;font-weight:500;">${escapeHtml(sasaranNarasi)}</div>
+                  <div class="kpi-grid single-col">
+                    <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI (70% Tujuan↔Sasaran • 30% Indikator)</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
+                  </div>
+                  <div style="font-size:12px;color:var(--text-muted);">
+                    <div><strong>Indikator Sasaran:</strong> ${escapeHtml(indSasaran)}</div>
+                    ${item.Kode_Indikator_Tujuan ? `<div style="margin-top:4px;font-size:11px;"><strong>Kode Indikator Tujuan:</strong> ${escapeHtml(item.Kode_Indikator_Tujuan)}</div>` : ""}
                   </div>
                 </div>
-                <div class="misi-box"><strong>Tujuan #${escapeHtml(item.Kode_Tujuan || "-")}:</strong> ${escapeHtml(tujuanInduk)}</div>
-                <div style="font-size:13px;font-weight:500;">${escapeHtml(sasaranNarasi)}</div>
-                <div class="kpi-grid single-col">
-                  <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI (70% Tujuan↔Sasaran • 30% Indikator)</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
-                </div>
-                <div style="font-size:12px;color:var(--text-muted);">
-                  <div><strong>Indikator Sasaran:</strong> ${escapeHtml(indSasaran)}</div>
-                  ${item.Kode_Indikator_Tujuan ? `<div style="margin-top:4px;font-size:11px;"><strong>Kode Indikator Tujuan:</strong> ${escapeHtml(item.Kode_Indikator_Tujuan)}</div>` : ""}
-                </div>
-                <div class="card-actions">
+                <div class="card-actions" style="margin-top:4px;">
                   <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode).replace(/'/g, "\\'")}')">✎ Edit</button>
                   <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode).replace(/'/g, "\\'")}')">Detail AI</button>
                   <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode).replace(/'/g, "\\'")}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
@@ -1189,6 +1221,8 @@
           `;
         }
 
+        const candidates = getImageCandidates(item.Image, kode);
+        const fetchPrio = idx === 0 ? ` fetchpriority="high"` : "";
         const details = getNormalizedDetails(item);
         const aggNum = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
         const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
@@ -1242,6 +1276,14 @@
     }
 
     function render(force = false) {
+      const sasaranMode = isSasaranLevel();
+      mainPanelEl?.classList.toggle("is-sasaran-mode", sasaranMode);
+      document.getElementById("stageHintText").textContent = sasaranMode
+        ? "Grid berderet proporsional • Tap bar skor untuk alasan AI"
+        : "Geser kartu • Tap bar skor untuk alasan AI";
+
+      if (sasaranMode && rafId) { cancelAnimationFrame(rafId); rafId = 0; isDragging = false; }
+
       syncParentFilterOptions();
       const list = getFilteredList();
       document.getElementById("totalCountText").textContent = list.length;
@@ -1257,6 +1299,7 @@
     }
 
     function applyCardTransforms() {
+      if (isSasaranLevel()) return false;
       const list = getFilteredList();
       if (!list.length) return false;
       const goal = isDragging ? dragBasePos : targetPos;
@@ -1288,13 +1331,13 @@
 
     function tickAnimation() {
       rafId = 0;
-      if (document.hidden) return;
+      if (document.hidden || isSasaranLevel()) return;
       const needsMore = applyCardTransforms();
       if (needsMore) rafId = requestAnimationFrame(tickAnimation);
     }
 
     function wakeAnimation() {
-      if (document.hidden) return;
+      if (document.hidden || isSasaranLevel()) return;
       applyCardTransforms();
       if (!rafId) rafId = requestAnimationFrame(tickAnimation);
     }
@@ -1305,6 +1348,7 @@
     });
 
     stageWrapEl.addEventListener("pointerdown", e => {
+      if (isSasaranLevel()) return;
       if (e.target.closest("button") || e.target.closest(".score-bar-trigger") || e.target.closest(".ind-accordion")) return;
       isDragging = true; dragPointerId = e.pointerId; dragStartX = e.clientX; dragBasePos = currentPos;
       stageWrapEl.classList.add("is-dragging");
@@ -1312,7 +1356,7 @@
       wakeAnimation();
     });
     stageWrapEl.addEventListener("pointermove", e => {
-      if (!isDragging || e.pointerId !== dragPointerId) return;
+      if (isSasaranLevel() || !isDragging || e.pointerId !== dragPointerId) return;
       const maxIdx = Math.max(0, getFilteredList().length - 1);
       dragBasePos = Math.max(-0.25, Math.min(maxIdx + 0.25, Math.round(currentPos) - (e.clientX - dragStartX) / 280));
       wakeAnimation();
@@ -1464,7 +1508,7 @@
       document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
       document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${escapeHtml(item.Tgl_Analisis || "-")}`;
       document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${kode} • Sumber Data : ${sumber}`;
-      document.getElementById("detailAiAlasan").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
+      document.getElementById("detailAiAlasanText").textContent = item.alasan_AI || "Belum ada alasan evaluasi AI.";
 
       if (sasaranMode) {
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • Indikator Sasaran: ${item.Indikator_Sasaran || "-"}`;
