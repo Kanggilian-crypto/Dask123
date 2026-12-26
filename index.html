@@ -618,7 +618,7 @@
             <textarea id="editSasaranText" rows="3" class="field-control"></textarea>
           </div>
           <div class="ms-wrap" id="indikatorSasaranMsWrap">
-            <label class="field-label">Indikator Sasaran (Refer tabel Indikator — tersimpan kode)</label>
+            <label class="field-label">Indikator Sasaran (Refer tabel Indikator — tersimpan hanya kode)</label>
             <button id="indikatorSasaranMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
               <span id="indikatorSasaranMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator sasaran...</span></span>
               <span>▾</span>
@@ -663,7 +663,7 @@
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
     const POLARITAS_OPTIONS = ["Maximize", "Minimize", "Stabil"];
-    const CACHE_PREFIX = "dask_cache_v1_";
+    const CACHE_PREFIX = "dask_cache_v2_";
     const CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24;
 
     const DEFAULT_INDIKATOR_SEED = [
@@ -957,6 +957,48 @@
       return String(raw || "").split(/[,;|]/).map(x => x.trim()).filter(Boolean);
     }
 
+    function extractIndikatorCodes(raw) {
+      if (Array.isArray(raw)) {
+        const out = [];
+        raw.forEach(v => {
+          extractIndikatorCodes(v).forEach(c => {
+            if (!out.some(x => normCode(x) === normCode(c))) out.push(c);
+          });
+        });
+        return out;
+      }
+      const str = String(raw ?? "").trim();
+      if (!str) return [];
+
+      const tokens = parseCodes(str);
+      if (tokens.length && tokens.every(t => /^(?:ind[-_.\s]*)?\d+(?:\.\d+)*$/i.test(t))) {
+        return tokens.map(t => t.replace(/^(?:ind[-_.\s]*)/i, "").trim());
+      }
+
+      const out = [];
+      str.split(/[;|]/).map(s => s.trim()).filter(Boolean).forEach(seg => {
+        const m = seg.match(/^(?:ind[-_.\s]*)?(\d+(?:\.\d+)*)\b/i);
+        if (m) {
+          if (!out.some(x => normCode(x) === normCode(m[1]))) out.push(m[1]);
+          return;
+        }
+        const low = seg.toLowerCase();
+        const hit = (indikatorCatalog || []).find(c => {
+          const nm = String(c.indikator ?? c.Indikator ?? "").trim().toLowerCase();
+          return nm && (low === nm || low.includes(nm));
+        });
+        const code = String(hit?.kode_indikator ?? hit?.Kode_Indikator ?? "").trim();
+        if (code && !out.some(x => normCode(x) === normCode(code))) out.push(code);
+      });
+      return out;
+    }
+
+    function getTujuanIndikatorCodes(item) {
+      const explicit = extractIndikatorCodes(item?.kode_indikator ?? item?.Kode_Indikator);
+      if (explicit.length) return explicit;
+      return extractIndikatorCodes(item?.Indikator ?? item?.indikator);
+    }
+
     function getCatalogOptions(extraCodes = [], levelFilter = "") {
       const seen = new Map();
       const lvlWant = String(levelFilter || "").trim().toLowerCase();
@@ -995,30 +1037,17 @@
 
     function resolveIndNames(codes, fallback) {
       const fb = String(fallback || "").trim();
-      const list = parseCodes(codes);
+      const list = extractIndikatorCodes(codes).length ? extractIndikatorCodes(codes) : extractIndikatorCodes(fb);
       if (!list.length) return fb || "-";
       const lookup = buildIndikatorLookup();
-      const names = list.map(c => lookup.get(normCode(c)) || lookup.get(c.toLowerCase())).filter(Boolean);
-      if (names.length) return names.join("; ");
-      if (fb && !/^[0-9,\s;|-]+$/.test(fb)) return fb;
-      return list.map(c => `Indikator #${c}`).join("; ");
+      const names = list.map(c => lookup.get(normCode(c)) || lookup.get(String(c).toLowerCase()) || `Indikator #${c}`);
+      return names.join("; ");
     }
 
     function getSasaranIndikatorCodes(item) {
-      const codes = parseCodes(item?.kode_indikator_sasaran ?? item?.Kode_Indikator_Sasaran);
+      const codes = extractIndikatorCodes(item?.kode_indikator_sasaran ?? item?.Kode_Indikator_Sasaran);
       if (codes.length) return codes;
-      const rawText = getSasaranRawNarrative(item);
-      if (!rawText) return [];
-      const parts = rawText.split(/[,;|]/).map(s => s.trim()).filter(Boolean);
-      const matched = [];
-      (indikatorCatalog || []).forEach(x => {
-        const code = String(x.kode_indikator ?? x.Kode_Indikator ?? "").trim();
-        const nama = String(x.indikator ?? x.Indikator ?? "").trim().toLowerCase();
-        if (code && nama && parts.some(p => p.toLowerCase() === nama || p.toLowerCase().includes(nama))) {
-          if (!matched.some(m => normCode(m) === normCode(code))) matched.push(code);
-        }
-      });
-      return matched;
+      return extractIndikatorCodes(getSasaranRawNarrative(item));
     }
 
     function getSiblingSasaran(item) {
@@ -1093,13 +1122,22 @@
         });
       }
       if (isSasaranLevel()) {
+        const sCodes = getSasaranIndikatorCodes(item);
+        if (sCodes.length) {
+          return sCodes.map(code => ({
+            kode_tujuan: String(ownerKode || getItemKode(item)),
+            kode_indikator: code,
+            indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
+            target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null
+          }));
+        }
         const rawNar = getSasaranRawNarrative(item);
         const parts = rawNar ? rawNar.split(/[;|]/).map(s => s.trim()).filter(Boolean) : [];
         if (parts.length) {
           return parts.map((nar, idx) => ({ kode_tujuan: String(ownerKode || getItemKode(item)), kode_indikator: String(idx + 1), indikator: nar, target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null }));
         }
       }
-      return parseCodes(item.kode_indikator).map(code => ({
+      return getTujuanIndikatorCodes(item).map(code => ({
         kode_tujuan: String(ownerKode || item.Kode || ""), kode_indikator: code,
         indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
         target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null
@@ -1281,7 +1319,7 @@
         const sumber = getSumberData(d);
         const hay = sasaranMode
           ? `${kode} ${kodeTujuan} ${d.Tujuan_Narasi || ""} ${d.Sasaran || d.Tujuan || ""} ${resolveIndNames(getSasaranIndikatorCodes(d), getSasaranRawNarrative(d))} ${sumber} ${d.alasan_AI || d["Alasan AI"] || ""}`
-          : `${kode} ${d.Misi} ${d.Tujuan} ${sumber} ${resolveIndNames(d.kode_indikator, d.Indikator)}`;
+          : `${kode} ${d.Misi} ${d.Tujuan} ${sumber} ${resolveIndNames(getTujuanIndikatorCodes(d), d.Indikator)}`;
         return okM && okS && (!q || hay.toLowerCase().includes(q));
       });
     }
@@ -1317,8 +1355,8 @@
         const skVal = d.skor_kesesuaian ?? d["Skor Kesesuaian"] ?? "";
         const alVal = d.alasan_AI ?? d["Alasan AI"] ?? "";
         return sasaranMode
-          ? `S:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${getSasaranRawNarrative(d)}:${getSumberData(d)}:${alVal}`
-          : `T:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Tujuan}:${getSumberData(d)}:${alVal}`;
+          ? `S:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${getSasaranIndikatorCodes(d).join(",")}:${getSumberData(d)}:${alVal}`
+          : `T:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Tujuan}:${getTujuanIndikatorCodes(d).join(",")}:${getSumberData(d)}:${alVal}`;
       }).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
@@ -1372,6 +1410,7 @@
 
         const candidates = getImageCandidates(item.Image, kode);
         const fetchPrio = idx === 0 ? ` fetchpriority="high"` : "";
+        const tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
         return `
           <article class="stage-card" data-kode="${escapeHtml(kode)}">
             <div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${escapeHtml(JSON.stringify(candidates))}' data-idx="0" decoding="async"${fetchPrio} alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" onerror="handleCoverError(this);" /></div>
@@ -1388,7 +1427,7 @@
               </div>
               <div style="font-size:12px;color:var(--text-muted);">
                 <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-                  <span><strong>Indikator:</strong> ${escapeHtml(resolveIndNames(item.kode_indikator, item.Indikator))}</span>
+                  <span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>
                   ${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}
                 </div>
                 ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
@@ -1653,7 +1692,7 @@
         document.getElementById("detailAiSaranIndikator").innerHTML = guidance.saranIndikator.map(rec => `<div class="suggestion-item"><strong>[${escapeHtml(rec.kode_indikator || "-")}] ${escapeHtml(rec.indikator || "")}</strong>${rec.alasan ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(rec.alasan)}</div>` : ""}</div>`).join("");
       } else {
         sasaranAiSection.style.display = "none"; applySuggestionBtn.style.display = "none";
-        document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(item.kode_indikator, item.Indikator)}`;
+        document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator)}`;
         document.getElementById("detailAiParentLabel").textContent = "NARASI MISI";
         document.getElementById("detailAiMisi").textContent = `Misi ke-${item.Kode_Misi || "-"}: ${item.Misi || "-"}`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI TUJUAN";
@@ -1711,7 +1750,7 @@
         selectEl.value = String(item.Kode_Misi || "1");
         document.getElementById("editTujuanText").value = item.Tujuan || "";
         editSumberDataInput.value = getSumberData(item);
-        selectedIndikatorCodes = parseCodes(item.kode_indikator);
+        selectedIndikatorCodes = getTujuanIndikatorCodes(item);
       }
 
       editCapaianDraft = new Map();
@@ -1735,7 +1774,8 @@
       const item = tujuanData.find(d => getItemKode(d) === String(kode));
       if (!item) return;
       const sasaranMode = isSasaranLevel();
-      const kodeInd = [...selectedIndikatorCodes];
+      const kodeInd = extractIndikatorCodes(selectedIndikatorCodes);
+      const kodeIndCsv = kodeInd.join(", ");
       const sumberData = (sasaranMode ? editSumberSasaranInput : editSumberDataInput).value.trim();
       const capaianItems = kodeInd.map(code => {
         const d = editCapaianDraft.get(normCode(code)) || {};
@@ -1747,11 +1787,14 @@
         const kodeTujuan = document.getElementById("editKodeTujuanSelect").value.trim();
         const sasaranText = document.getElementById("editSasaranText").value.trim();
         item.Kode_Tujuan = kodeTujuan; item.Sasaran = sasaranText; item.Tujuan = sasaranText;
-        item.kode_indikator_sasaran = kodeInd; item.Indikator_Sasaran = resolveIndNames(kodeInd, getSasaranRawNarrative(item));
+        item.kode_indikator_sasaran = kodeInd;
+        item.Kode_Indikator_Sasaran = kodeIndCsv;
+        item.Indikator_Sasaran = resolveIndNames(kodeInd, kodeIndCsv);
       } else {
         item.Kode_Misi = document.getElementById("editKodeMisiSelect").value;
         item.Tujuan = document.getElementById("editTujuanText").value.trim();
-        item.kode_indikator = kodeInd; item.Indikator = resolveIndNames(kodeInd, item.Indikator);
+        item.kode_indikator = kodeInd;
+        item.Indikator = resolveIndNames(kodeInd, kodeIndCsv);
       }
       item.Sumber_Data = sumberData;
       item.indikator_detail = capaianItems.map(c => ({ ...c, indikator: (editCapaianDraft.get(normCode(c.kode_indikator)) || {}).indikator || `Indikator #${c.kode_indikator}` }));
@@ -1766,8 +1809,8 @@
         await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(sasaranMode
-            ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Indikator_Sasaran: item.Indikator_Sasaran, Sumber_Data: sumberData }, capaian_items: capaianItems }
-            : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Sumber_Data: sumberData }, capaian_items: capaianItems })
+            ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Kode_Indikator_Sasaran: kodeIndCsv, Indikator_Sasaran: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems }
+            : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Indikator: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems })
         });
         showToast("Data & capaian tersimpan ke Sheet.");
         syncFromBackend(true);
