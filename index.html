@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#7e22ce" />
   <link rel="manifest" href="./code.json" />
-  <title>Dask — Evaluasi Tujuan &amp; Sasaran (Kinetic Glass Carousel &amp; Cascading)</title>
+  <title>Dask — Evaluasi Tujuan, Indikator &amp; Sasaran (Cascading 3-Node)</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,7 +82,7 @@
     .orb-2 { width: 44vw; height: 44vw; min-width: 180px; min-height: 180px; top: 18%; right: -10%; background: radial-gradient(circle, var(--bg-gradient-2), transparent 70%); }
     .orb-3 { width: 40vw; height: 40vw; min-width: 180px; min-height: 180px; bottom: -12%; left: 22%; background: radial-gradient(circle, var(--bg-gradient-3), transparent 70%); }
 
-    .container-main { max-width: 1760px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .container-main { max-width: 1820px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
 
     .glass-nav, .glass-panel, .local-header-bar {
       backdrop-filter: blur(var(--blur-main)) saturate(145%);
@@ -95,14 +95,8 @@
       background: var(--glass-bg-strong);
       border-radius: 20px;
       padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      position: sticky;
-      top: calc(4px + env(safe-area-inset-top));
-      z-index: 40;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: sticky; top: calc(4px + env(safe-area-inset-top)); z-index: 40; flex-wrap: wrap;
     }
     .nav-left, .nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -139,7 +133,6 @@
       border: 1px solid var(--input-border); border-radius: 9999px;
       padding: 6px 11px; min-height: 34px; font-size: 12px; outline: none;
     }
-    .glass-input:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .dd-wrap { position: relative; }
     .dd-trigger {
@@ -207,24 +200,25 @@
     .glass-panel.is-sasaran-mode .stage-footer { display: none; }
     .glass-panel.is-sasaran-mode .stage-card {
       position: relative; width: 100%; max-height: none; overflow: visible;
-      transform: none; opacity: 1; visibility: visible;
-      pointer-events: auto; z-index: auto;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transform: none; opacity: 1; visibility: visible; pointer-events: auto; z-index: auto;
       display: flex; flex-direction: column;
     }
-    .glass-panel.is-sasaran-mode .stage-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(126, 34, 206, 0.52);
-    }
 
-    /* Mode Cascading 2 Level terintegrasi */
+    /* Cascading 3-Node Flow: Tujuan -> Indikator Tujuan -> Sasaran */
     .cascade-board { display: none; flex-direction: column; gap: 12px; }
     .glass-panel.is-cascade-mode .cascade-board { display: flex; }
     .glass-panel.is-cascade-mode .stage-wrap,
     .glass-panel.is-cascade-mode .stage-footer { display: none; }
+
+    .cascade-legend {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 14px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border);
+      font-size: 11.5px; color: var(--text-secondary);
+    }
+
     .cascade-row {
       display: grid;
-      grid-template-columns: minmax(295px, 1fr) 32px minmax(340px, 1.45fr) 176px;
+      grid-template-columns: minmax(270px, 0.95fr) 24px minmax(290px, 1.05fr) 24px minmax(320px, 1.25fr);
       align-items: stretch;
       background: var(--glass-bg-subtle);
       border: 1px solid var(--glass-border);
@@ -232,7 +226,7 @@
       padding: 12px;
       box-shadow: var(--glass-shadow);
       content-visibility: auto;
-      contain-intrinsic-size: 300px;
+      contain-intrinsic-size: 340px;
       contain: layout style;
     }
     .cascade-col-head {
@@ -243,29 +237,62 @@
     .cascade-tujuan-card {
       height: 100%;
       background: linear-gradient(145deg, rgba(126,34,206,0.13), rgba(37,99,235,0.11)), var(--glass-bg-strong);
-      border: 1px solid rgba(126,34,206,0.32);
+      border: 1px solid rgba(126,34,206,0.34);
       border-radius: 16px; padding: 12px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
-    .cascade-connector { display: flex; align-items: center; justify-content: center; }
+    .cascade-connector { display: flex; align-items: center; justify-content: center; position: relative; }
     .cascade-connector-line {
       width: 100%; height: 2px;
       background: repeating-linear-gradient(90deg, var(--connector-color) 0 5px, transparent 5px 10px);
     }
+    .cascade-connector-arrow {
+      position: absolute; font-size: 11px; font-weight: 700; color: var(--accent-primary);
+      background: var(--glass-bg-strong); border-radius: 999px; padding: 0 3px;
+    }
+    .cascade-bridge-stack { display: flex; flex-direction: column; gap: 8px; }
+    .cascade-ind-node {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--input-border);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 14px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cascade-ind-node:hover { transform: translateY(-1px); border-color: var(--accent-primary); }
+    .cascade-ind-node.is-selected {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+      background: linear-gradient(135deg, rgba(126,34,206,0.08), rgba(37,99,235,0.08)), var(--glass-bg-strong);
+    }
+    .cascade-ind-node.is-orphan {
+      border-left-color: #d97706;
+      border-style: dashed;
+    }
     .cascade-sasaran-stack { display: flex; flex-direction: column; gap: 8px; }
+    .cascade-sasaran-group {
+      border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 8px 10px;
+      background: rgba(255,255,255,0.45);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    [data-theme="dark"] .cascade-sasaran-group { background: rgba(15,15,24,0.45); }
+    .cascade-sasaran-group.is-dimmed { opacity: 0.42; }
+    .cascade-sasaran-group.is-highlighted { border-color: var(--accent-secondary); box-shadow: 0 0 0 1.5px rgba(37,99,235,0.35); }
     .cascade-sasaran-card {
       background: var(--glass-bg-strong);
       border: 1px solid var(--glass-border);
       border-left: 3.5px solid var(--accent-secondary);
-      border-radius: 14px; padding: 10px 12px;
-      display: flex; flex-direction: column; gap: 6px;
+      border-radius: 12px; padding: 9px 11px;
+      display: flex; flex-direction: column; gap: 5px;
     }
-    .cascade-future-slot {
-      margin-top: 22px; border: 1.5px dashed var(--input-border); border-radius: 14px;
-      padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 4px; font-size: 11.5px; color: var(--text-muted);
-      background: rgba(126,34,206,0.03);
+    .bridge-chip {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--input-border);
     }
+    .bridge-chip.warn { background: rgba(245,158,11,0.16); color: #b45309; border-color: rgba(245,158,11,0.35); }
+    [data-theme="dark"] .bridge-chip.warn { color: #fbbf24; }
+
     .misi-ref-inline {
       display: flex; align-items: center; gap: 8px;
       border-left: 3px solid var(--accent-primary); background: var(--accent-soft);
@@ -278,8 +305,7 @@
 
     .stage-card {
       position: absolute; width: min(600px, 94vw); max-height: calc(100% - 6px);
-      overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
+      overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
       background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
       border-radius: 20px; box-shadow: var(--glass-shadow);
       will-change: transform, opacity; contain: layout style paint;
@@ -295,9 +321,9 @@
     .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 11px; padding: 7px 11px; font-size: 12px; line-height: 1.45; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 13px; padding: 8px 10px; }
-    .kpi-top { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; margin-bottom: 5px; }
-    .bar-track { height: 7px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
+    .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 13px; padding: 7px 9px; }
+    .kpi-top { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; margin-bottom: 4px; }
+    .bar-track { height: 6px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
     .tone-high { color: #059669; } .tone-mid { color: #d97706; } .tone-low { color: #dc2626; } .tone-na { color: var(--text-muted); }
@@ -315,10 +341,7 @@
     .stage-nav-btn.prev { left: 6px; } .stage-nav-btn.next { right: 6px; }
 
     .stage-footer { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 11.5px; width: 100%; }
-    .indicator-strip {
-      display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%;
-      justify-content: flex-start; gap: 6px; padding: 2px 4px 4px; scrollbar-width: thin;
-    }
+    .indicator-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; justify-content: flex-start; gap: 6px; padding: 2px 4px 4px; scrollbar-width: thin; }
     @media (min-width: 768px) { .indicator-strip { flex-wrap: wrap; justify-content: center; overflow-x: visible; } }
 
     .indicator-pill {
@@ -350,7 +373,6 @@
 
     .field-label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-secondary); }
     .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; min-height: 40px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); outline: none; }
-    .field-control:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(126,34,206,0.14); }
 
     .combo-wrap { position: relative; }
     .combo-row { display: flex; gap: 6px; align-items: center; }
@@ -370,7 +392,6 @@
     .ms-menu.open { display: flex; }
     .ms-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; max-height: 215px; }
     .ms-option { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border-radius: 10px; cursor: pointer; font-size: 12px; line-height: 1.35; color: var(--text-primary); }
-    .ms-option:hover { background: var(--accent-soft); }
     .ms-option input { margin-top: 2px; accent-color: var(--accent-primary); flex-shrink: 0; }
     .ms-code { font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
 
@@ -408,9 +429,9 @@
     .year-chip-flow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 12px; font-weight: 700; }
     .year-step-text { font-size: 12px; color: var(--text-muted); min-height: 18px; }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1180px) {
       .cascade-row { grid-template-columns: 1fr; gap: 10px; }
-      .cascade-connector, .cascade-future-slot { display: none; }
+      .cascade-connector { display: none; }
     }
     @media (max-width: 820px) {
       .edit-ind-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -421,10 +442,8 @@
       .orb { filter: blur(42px); opacity: 0.72; }
       .glass-nav { border-radius: 16px; padding: 5px 8px; gap: 5px; }
       .brand-sub, #fullscreenBtn, #quotaBadge { display: none; }
-      .nav-left, .nav-right { gap: 4px; }
       .local-header-bar { border-radius: 15px; padding: 6px 9px; gap: 6px; }
       .local-header-bar .toolbar-row:first-child { width: 100%; justify-content: space-between; }
-      #panelHeadingTitle { font-size: 14px !important; }
       .filter-toggle-btn { display: inline-flex; }
       .local-header-bar .toolbar-row:last-child { display: none; width: 100%; }
       .local-header-bar.filters-open .toolbar-row:last-child { display: flex; }
@@ -509,7 +528,7 @@
         </div>
       </div>
       <div class="nav-right">
-        <a id="openCascadeTabLink" href="?view=cascading" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass" title="Buka Cascading 2 Level di tab baru">Cascading 2L ↗</a>
+        <a id="openCascadeTabLink" href="?view=cascading" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass" title="Buka Cascading 3-Node di tab baru">Cascading 3-Node ↗</a>
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
         <span id="quotaBadge" class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
         <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh">⛶</button>
@@ -523,13 +542,13 @@
         <div class="tab-switcher" role="tablist" aria-label="Pilih Tab Evaluasi">
           <button type="button" id="tabBtnTujuan" class="tab-switch-btn is-active" data-tab-level="Tujuan" role="tab" aria-selected="true">Tujuan</button>
           <button type="button" id="tabBtnSasaran" class="tab-switch-btn" data-tab-level="Sasaran" role="tab" aria-selected="false">Sasaran</button>
-          <button type="button" id="tabBtnCascading" class="tab-switch-btn" data-view-mode="cascading" role="tab" aria-selected="false">Cascading 2L</button>
+          <button type="button" id="tabBtnCascading" class="tab-switch-btn" data-view-mode="cascading" role="tab" aria-selected="false">Cascading 3-Node</button>
         </div>
         <h1 id="panelHeadingTitle" class="font-display" style="margin:0;font-size:16px;">Evaluasi <span class="text-gradient">Tujuan</span></h1>
         <button id="filterToggleBtn" type="button" class="btn-secondary-glass filter-toggle-btn" aria-expanded="false">Filter</button>
       </div>
       <div class="toolbar-row">
-        <input id="searchInput" type="search" placeholder="Cari misi, tujuan, sasaran, indikator..." class="glass-input" style="width:200px;" />
+        <input id="searchInput" type="search" placeholder="Cari misi, tujuan, indikator, sasaran..." class="glass-input" style="width:210px;" />
         <select id="misiFilter" class="glass-input">
           <option value="ALL">Semua Misi</option>
         </select>
@@ -553,7 +572,7 @@
         <div id="stageCards" class="stage-cards-inner"></div>
         <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Kartu berikutnya">›</button>
       </div>
-      <div id="cascadeBoard" class="cascade-board" aria-label="Pohon Cascading 2 Level"></div>
+      <div id="cascadeBoard" class="cascade-board" aria-label="Pohon Cascading Tujuan ke Indikator Tujuan ke Sasaran"></div>
       <div class="stage-footer">
         <div id="cardCounterText" style="font-weight:600;color:var(--text-secondary);">Card 0 dari 0</div>
         <div id="cardIndicators" class="indicator-strip"></div>
@@ -614,7 +633,7 @@
     </div>
   </div>
 
-  <!-- Modal Edit (Tujuan & Sasaran) -->
+  <!-- Modal Edit -->
   <div id="editTujuanBackdrop" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header-pro">
@@ -630,7 +649,6 @@
 
       <form id="editTujuanForm" style="display:flex;flex-direction:column;gap:12px;">
         <input id="editTargetKode" type="hidden" />
-
         <div id="editTujuanFields">
           <div class="modal-grid-2">
             <div>
@@ -645,12 +663,10 @@
               </div>
             </div>
           </div>
-
           <div style="margin-top:12px;">
             <label class="field-label" for="editTujuanText">Rumusan Tujuan</label>
             <textarea id="editTujuanText" rows="3" class="field-control"></textarea>
           </div>
-
           <div class="ms-wrap" id="indikatorMsWrap" style="margin-top:12px;">
             <label class="field-label">Indikator (Pilih 1 atau lebih — tersimpan hanya kode)</label>
             <button id="indikatorMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
@@ -659,7 +675,6 @@
             </button>
             <input id="editIndikatorCsv" type="hidden" />
           </div>
-
           <div class="edit-ind-panel" style="margin-top:12px;">
             <button id="editIndToggleBtn" type="button" class="edit-ind-toggle" aria-expanded="false">
               <span>▸ Edit Target, Realisasi, Polaritas, Satuan &amp; Capaian (<span id="editIndCount">0</span>)</span>
@@ -688,9 +703,9 @@
             <textarea id="editSasaranText" rows="3" class="field-control"></textarea>
           </div>
           <div class="ms-wrap" id="indikatorSasaranMsWrap">
-            <label class="field-label">Indikator Sasaran (Refer tabel Indikator — tersimpan hanya kode)</label>
+            <label class="field-label">Indikator Sasaran / Rujukan Indikator Tujuan</label>
             <button id="indikatorSasaranMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
-              <span id="indikatorSasaranMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator sasaran...</span></span>
+              <span id="indikatorSasaranMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator...</span></span>
               <span>▾</span>
             </button>
           </div>
@@ -726,7 +741,6 @@
     </div>
   </div>
   <div id="floatingComboMenu" class="combo-menu" role="listbox"></div>
-
   <div id="toast" class="toast-glass"></div>
 
   <script>
@@ -735,12 +749,6 @@
     const POLARITAS_OPTIONS = ["Maximize", "Minimize", "Stabil"];
     const CACHE_PREFIX = "dask_cache_v2_";
     const CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24;
-
-    const CASCADE_LEVELS_CONFIG = [
-      { level: 1, key: "Tujuan", label: "Tujuan" },
-      { level: 2, key: "Sasaran", label: "Sasaran" }
-      // Ekspansi L3-L7: tambahkan objek di sini saat level baru diaktifkan
-    ];
 
     const DEFAULT_INDIKATOR_SEED = [
       { kode_indikator: "1", indikator: "Indeks Ketentraman dan Ketertiban Umum", level: "Tujuan" },
@@ -796,6 +804,7 @@
     let editCapaianDraft = new Map();
     let msTargetMode = "Tujuan";
     let detailModalKode = "";
+    let selectedCascadeBridgeKey = ""; // format: "<kodeTujuan>::<normIndCode>"
     const cascadeCollapsedMap = new Map();
 
     let activeSyncSeq = 0;
@@ -858,17 +867,10 @@
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => toast.classList.remove("show"), 3400);
     }
-
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-
-    function safeJsonParse(raw, fallback = null) {
-      try { return JSON.parse(raw); } catch (_) { return fallback; }
-    }
-
+    function safeJsonParse(raw, fallback = null) { try { return JSON.parse(raw); } catch (_) { return fallback; } }
     function cacheKey(level, tahun) { return `${CACHE_PREFIX}${level}_${tahun}`; }
     function loadCache(level, tahun) {
       try {
@@ -907,14 +909,10 @@
       });
       misiCatalog = Array.from(map.values()).sort((a, b) => Number(a.kode_misi) - Number(b.kode_misi) || String(a.kode_misi).localeCompare(String(b.kode_misi)));
     }
-
     function getMisiRef(kodeMisi) {
       const k = String(kodeMisi ?? "").trim();
-      const hit = misiCatalog.find(m => String(m.kode_misi).trim() === k);
-      if (hit) return hit;
-      return { kode_misi: k || "-", misi: k ? `Referensi Misi #${k}` : "Belum tertaut tabel Misi", image: "" };
+      return misiCatalog.find(m => String(m.kode_misi).trim() === k) || { kode_misi: k || "-", misi: k ? `Referensi Misi #${k}` : "Belum tertaut tabel Misi", image: "" };
     }
-
     function mergeIndikatorCatalog(incoming) {
       const map = new Map();
       DEFAULT_INDIKATOR_SEED.forEach(x => map.set(normCode(x.kode_indikator), { ...x }));
@@ -929,120 +927,6 @@
       });
       indikatorCatalog = Array.from(map.values());
     }
-
-    function normalizePolaritas(pol) {
-      const s = String(pol || "").trim().toLowerCase();
-      if (s === "minimize" || s === "min" || s === "negatif" || s === "menurun") return "Minimize";
-      if (s === "stabil" || s === "stable" || s === "tetap") return "Stabil";
-      return "Maximize";
-    }
-
-    function computeCapaianByPolaritas(target, realisasi, polaritas, explicitPct = null) {
-      const t = parseNum(target);
-      const r = parseNum(realisasi);
-      const pol = normalizePolaritas(polaritas);
-      if (t !== null && r !== null) {
-        if (pol === "Minimize") {
-          if (r === 0) return t === 0 ? 100 : 120;
-          if (t > 0) return Math.round((t / r) * 1000) / 10;
-        } else if (pol === "Stabil") {
-          if (t > 0) return Math.round(Math.max(0, (1 - Math.abs(r - t) / t) * 100) * 10) / 10;
-          return r === 0 ? 100 : 0;
-        } else if (t > 0) {
-          return Math.round((r / t) * 1000) / 10;
-        }
-      }
-      const p = parseNum(explicitPct);
-      return p !== null ? Math.round(p * 10) / 10 : null;
-    }
-
-    function computeAgregatFromDetails(details) {
-      const valid = (details || []).map(d => parseNum(d.capaian_pct)).filter(v => v !== null);
-      if (!valid.length) return null;
-      return Math.round((valid.reduce((a, b) => a + b, 0) / valid.length) * 10) / 10;
-    }
-
-    function calcAvg(nums) {
-      const valid = (nums || []).filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v)));
-      if (!valid.length) return null;
-      return Math.round((valid.reduce((a, b) => a + Number(b), 0) / valid.length) * 10) / 10;
-    }
-
-    function getSumberData(item) { return String(item?.Sumber_Data ?? item?.["Sumber Data"] ?? item?.sumber_data ?? "").trim(); }
-
-    function getUniqueSortedSumberData(extraValue = "") {
-      const set = new Set();
-      [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].forEach(d => { const val = getSumberData(d); if (val) set.add(val); });
-      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
-      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
-    }
-
-    function getUniqueSortedSatuan(extraValue = "") {
-      const set = new Set(["Indeks", "Persen", "Tahun", "Orang", "Unit", "Rupiah", "Poin"]);
-      (tujuanData || []).forEach(d => (d.indikator_detail || []).forEach(det => { const s = String(det?.satuan || "").trim(); if (s) set.add(s); }));
-      editCapaianDraft.forEach(det => { const s = String(det?.satuan || "").trim(); if (s) set.add(s); });
-      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
-      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
-    }
-
-    function openFloatingCombo(inputEl, anchorEl, optionsProvider, onSelect) {
-      const rect = (anchorEl || inputEl).getBoundingClientRect();
-      const width = Math.max(200, Math.min(window.innerWidth - 28, rect.width));
-      const left = Math.max(14, Math.min(window.innerWidth - width - 14, rect.left));
-      const spaceBelow = window.innerHeight - rect.bottom - 14;
-      const top = spaceBelow >= 170 ? rect.bottom + 5 : Math.max(14, rect.top - 215);
-
-      const q = String(inputEl.value || "").trim().toLowerCase();
-      const allOpts = optionsProvider(inputEl.value);
-      const filtered = q ? allOpts.filter(o => o.toLowerCase().includes(q)) : allOpts;
-      const rows = [];
-
-      if (q && !allOpts.some(o => o.toLowerCase() === q)) {
-        const typed = inputEl.value.trim();
-        rows.push(`<button type="button" class="combo-item active" data-val="${escapeHtml(typed)}"><span>Gunakan baru: "<strong>${escapeHtml(typed)}</strong>"</span><span class="combo-tag">Baru</span></button>`);
-      }
-      if (!filtered.length && !rows.length) {
-        rows.push(`<div style="padding:8px 10px;font-size:12px;color:var(--text-muted);">Ketik untuk menambah baru.</div>`);
-      } else {
-        filtered.forEach(opt => {
-          rows.push(`<button type="button" class="combo-item ${opt.toLowerCase() === q ? "active" : ""}" data-val="${escapeHtml(opt)}"><span>${escapeHtml(opt)}</span><span class="combo-tag">Tersimpan</span></button>`);
-        });
-      }
-
-      floatingComboMenu.innerHTML = rows.join("");
-      floatingComboMenu.style.width = `${width}px`;
-      floatingComboMenu.style.left = `${left}px`;
-      floatingComboMenu.style.top = `${top}px`;
-      floatingComboMenu.classList.add("open");
-      activeComboOwner = inputEl;
-
-      floatingComboMenu.querySelectorAll(".combo-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const val = btn.dataset.val || "";
-          inputEl.value = val;
-          if (typeof onSelect === "function") onSelect(val);
-          closeFloatingCombo();
-        });
-      });
-    }
-
-    function closeFloatingCombo() { floatingComboMenu.classList.remove("open"); activeComboOwner = null; }
-
-    editSumberDataInput.addEventListener("focus", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
-    editSumberDataInput.addEventListener("input", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
-    editSumberDataToggle.addEventListener("click", e => {
-      e.stopPropagation();
-      if (floatingComboMenu.classList.contains("open") && activeComboOwner === editSumberDataInput) closeFloatingCombo();
-      else { editSumberDataInput.focus(); openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, () => getUniqueSortedSumberData("")); }
-    });
-    editSumberSasaranInput.addEventListener("focus", () => openFloatingCombo(editSumberSasaranInput, editSumberSasaranInput.parentElement, getUniqueSortedSumberData));
-    editSumberSasaranInput.addEventListener("input", () => openFloatingCombo(editSumberSasaranInput, editSumberSasaranInput.parentElement, getUniqueSortedSumberData));
-    editSumberSasaranToggle.addEventListener("click", e => {
-      e.stopPropagation();
-      if (floatingComboMenu.classList.contains("open") && activeComboOwner === editSumberSasaranInput) closeFloatingCombo();
-      else { editSumberSasaranInput.focus(); openFloatingCombo(editSumberSasaranInput, editSumberSasaranInput.parentElement, () => getUniqueSortedSumberData("")); }
-    });
-
     function parseNum(v) {
       if (v === null || v === undefined || v === "") return null;
       if (typeof v === "number") return Number.isNaN(v) ? null : v;
@@ -1069,32 +953,22 @@
       if (Array.isArray(raw)) return raw.map(x => String(x || "").trim()).filter(Boolean);
       return String(raw || "").split(/[,;|]/).map(x => x.trim()).filter(Boolean);
     }
-
     function extractIndikatorCodes(raw) {
       if (Array.isArray(raw)) {
         const out = [];
-        raw.forEach(v => {
-          extractIndikatorCodes(v).forEach(c => {
-            if (!out.some(x => normCode(x) === normCode(c))) out.push(c);
-          });
-        });
+        raw.forEach(v => extractIndikatorCodes(v).forEach(c => { if (!out.some(x => normCode(x) === normCode(c))) out.push(c); }));
         return out;
       }
       const str = String(raw ?? "").trim();
       if (!str) return [];
-
       const tokens = parseCodes(str);
       if (tokens.length && tokens.every(t => /^(?:ind[-_.\s]*)?\d+(?:\.\d+)*$/i.test(t))) {
         return tokens.map(t => t.replace(/^(?:ind[-_.\s]*)/i, "").trim());
       }
-
       const out = [];
       str.split(/[;|]/).map(s => s.trim()).filter(Boolean).forEach(seg => {
         const m = seg.match(/^(?:ind[-_.\s]*)?(\d+(?:\.\d+)*)\b/i);
-        if (m) {
-          if (!out.some(x => normCode(x) === normCode(m[1]))) out.push(m[1]);
-          return;
-        }
+        if (m) { if (!out.some(x => normCode(x) === normCode(m[1]))) out.push(m[1]); return; }
         const low = seg.toLowerCase();
         const hit = (indikatorCatalog || []).find(c => {
           const nm = String(c.indikator ?? c.Indikator ?? "").trim().toLowerCase();
@@ -1105,13 +979,89 @@
       });
       return out;
     }
+    function normalizePolaritas(pol) {
+      const s = String(pol || "").trim().toLowerCase();
+      if (s === "minimize" || s === "min" || s === "negatif" || s === "menurun") return "Minimize";
+      if (s === "stabil" || s === "stable" || s === "tetap") return "Stabil";
+      return "Maximize";
+    }
+    function computeCapaianByPolaritas(target, realisasi, polaritas, explicitPct = null) {
+      const t = parseNum(target), r = parseNum(realisasi), pol = normalizePolaritas(polaritas);
+      if (t !== null && r !== null) {
+        if (pol === "Minimize") {
+          if (r === 0) return t === 0 ? 100 : 120;
+          if (t > 0) return Math.round((t / r) * 1000) / 10;
+        } else if (pol === "Stabil") {
+          if (t > 0) return Math.round(Math.max(0, (1 - Math.abs(r - t) / t) * 100) * 10) / 10;
+          return r === 0 ? 100 : 0;
+        } else if (t > 0) return Math.round((r / t) * 1000) / 10;
+      }
+      const p = parseNum(explicitPct);
+      return p !== null ? Math.round(p * 10) / 10 : null;
+    }
+    function computeAgregatFromDetails(details) {
+      const valid = (details || []).map(d => parseNum(d.capaian_pct)).filter(v => v !== null);
+      if (!valid.length) return null;
+      return Math.round((valid.reduce((a, b) => a + b, 0) / valid.length) * 10) / 10;
+    }
+    function calcAvg(nums) {
+      const valid = (nums || []).filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v)));
+      if (!valid.length) return null;
+      return Math.round((valid.reduce((a, b) => a + Number(b), 0) / valid.length) * 10) / 10;
+    }
+    function getSumberData(item) { return String(item?.Sumber_Data ?? item?.["Sumber Data"] ?? item?.sumber_data ?? "").trim(); }
+    function getUniqueSortedSumberData(extraValue = "") {
+      const set = new Set();
+      [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].forEach(d => { const val = getSumberData(d); if (val) set.add(val); });
+      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
+      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
+    }
+    function getUniqueSortedSatuan(extraValue = "") {
+      const set = new Set(["Indeks", "Persen", "Tahun", "Orang", "Unit", "Rupiah", "Poin"]);
+      (tujuanData || []).forEach(d => (d.indikator_detail || []).forEach(det => { const s = String(det?.satuan || "").trim(); if (s) set.add(s); }));
+      editCapaianDraft.forEach(det => { const s = String(det?.satuan || "").trim(); if (s) set.add(s); });
+      if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
+      return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
+    }
+
+    function openFloatingCombo(inputEl, anchorEl, optionsProvider, onSelect) {
+      const rect = (anchorEl || inputEl).getBoundingClientRect();
+      const width = Math.max(200, Math.min(window.innerWidth - 28, rect.width));
+      const left = Math.max(14, Math.min(window.innerWidth - width - 14, rect.left));
+      const spaceBelow = window.innerHeight - rect.bottom - 14;
+      const top = spaceBelow >= 170 ? rect.bottom + 5 : Math.max(14, rect.top - 215);
+      const q = String(inputEl.value || "").trim().toLowerCase();
+      const allOpts = optionsProvider(inputEl.value);
+      const filtered = q ? allOpts.filter(o => o.toLowerCase().includes(q)) : allOpts;
+      const rows = [];
+      if (q && !allOpts.some(o => o.toLowerCase() === q)) {
+        const typed = inputEl.value.trim();
+        rows.push(`<button type="button" class="combo-item active" data-val="${escapeHtml(typed)}"><span>Gunakan baru: "<strong>${escapeHtml(typed)}</strong>"</span><span class="combo-tag">Baru</span></button>`);
+      }
+      if (!filtered.length && !rows.length) rows.push(`<div style="padding:8px 10px;font-size:12px;color:var(--text-muted);">Ketik untuk menambah baru.</div>`);
+      else filtered.forEach(opt => rows.push(`<button type="button" class="combo-item ${opt.toLowerCase() === q ? "active" : ""}" data-val="${escapeHtml(opt)}"><span>${escapeHtml(opt)}</span><span class="combo-tag">Tersimpan</span></button>`));
+      floatingComboMenu.innerHTML = rows.join("");
+      floatingComboMenu.style.width = `${width}px`; floatingComboMenu.style.left = `${left}px`; floatingComboMenu.style.top = `${top}px`;
+      floatingComboMenu.classList.add("open"); activeComboOwner = inputEl;
+      floatingComboMenu.querySelectorAll(".combo-item").forEach(btn => btn.addEventListener("click", () => {
+        const val = btn.dataset.val || ""; inputEl.value = val;
+        if (typeof onSelect === "function") onSelect(val);
+        closeFloatingCombo();
+      }));
+    }
+    function closeFloatingCombo() { floatingComboMenu.classList.remove("open"); activeComboOwner = null; }
+
+    editSumberDataInput.addEventListener("focus", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
+    editSumberDataInput.addEventListener("input", () => openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, getUniqueSortedSumberData));
+    editSumberDataToggle.addEventListener("click", e => { e.stopPropagation(); if (floatingComboMenu.classList.contains("open") && activeComboOwner === editSumberDataInput) closeFloatingCombo(); else { editSumberDataInput.focus(); openFloatingCombo(editSumberDataInput, editSumberDataInput.parentElement, () => getUniqueSortedSumberData("")); } });
+    editSumberSasaranInput.addEventListener("focus", () => openFloatingCombo(editSumberSasaranInput, editSumberSasaranInput.parentElement, getUniqueSortedSumberData));
+    editSumberSasaranInput.addEventListener("input", () => openFloatingCombo(editSumberSasaranInput, editSumberSasaranInput.parentElement, getUniqueSortedSumberData));
+    editSumberSasaranToggle.addEventListener("click", e => { e.stopPropagation(); if (floatingComboMenu.classList.contains("open") && activeComboOwner === editSumberSasaranInput) closeFloatingCombo(); else { editSumberSasaranInput.focus(); openFloatingCombo(editSumberSasaranInput, editSumberSasaranInput.parentElement, () => getUniqueSortedSumberData("")); } });
 
     function getTujuanIndikatorCodes(item) {
       const explicit = extractIndikatorCodes(item?.kode_indikator ?? item?.Kode_Indikator);
-      if (explicit.length) return explicit;
-      return extractIndikatorCodes(item?.Indikator ?? item?.indikator);
+      return explicit.length ? explicit : extractIndikatorCodes(item?.Indikator ?? item?.indikator);
     }
-
     function getCatalogOptions(extraCodes = [], levelFilter = "") {
       const seen = new Map();
       const lvlWant = String(levelFilter || "").trim().toLowerCase();
@@ -1131,7 +1081,6 @@
       });
       return Array.from(seen.values());
     }
-
     function buildIndikatorLookup() {
       const map = new Map();
       (indikatorCatalog || []).forEach(x => {
@@ -1143,24 +1092,45 @@
       });
       return map;
     }
-
     function getSasaranRawNarrative(item) {
       return String(item?.Indikator_Sasaran ?? item?.["Indikator Sasaran"] ?? item?.indikator_sasaran ?? item?.Indikator ?? "").trim();
     }
-
     function resolveIndNames(codes, fallback) {
       const fb = String(fallback || "").trim();
       const list = extractIndikatorCodes(codes).length ? extractIndikatorCodes(codes) : extractIndikatorCodes(fb);
       if (!list.length) return fb || "-";
       const lookup = buildIndikatorLookup();
-      const names = list.map(c => lookup.get(normCode(c)) || lookup.get(String(c).toLowerCase()) || `Indikator #${c}`);
-      return names.join("; ");
+      return list.map(c => lookup.get(normCode(c)) || lookup.get(String(c).toLowerCase()) || `Indikator #${c}`).join("; ");
     }
-
     function getSasaranIndikatorCodes(item) {
       const codes = extractIndikatorCodes(item?.kode_indikator_sasaran ?? item?.Kode_Indikator_Sasaran);
-      if (codes.length) return codes;
-      return extractIndikatorCodes(getSasaranRawNarrative(item));
+      return codes.length ? codes : extractIndikatorCodes(getSasaranRawNarrative(item));
+    }
+    function getSasaranLinkedTujuanIndikatorCodes(item, parentTujuan) {
+      const direct = extractIndikatorCodes(
+        item?.kode_indikator_tujuan_ref ??
+        item?.Kode_Indikator_Tujuan_Ref ??
+        item?.kode_indikator_tujuan ??
+        item?.Kode_Indikator_Tujuan ??
+        item?.kode_indikator ??
+        item?.Kode_Indikator
+      );
+      const parentCodes = new Set(getTujuanIndikatorCodes(parentTujuan).map(normCode));
+      if (direct.length) {
+        const matched = direct.filter(c => parentCodes.has(normCode(c)));
+        return matched.length ? matched : direct;
+      }
+      // Fallback pencocokan narasi/kode Sasaran terhadap Indikator Tujuan induk
+      const raw = `${getSasaranRawNarrative(item)} ${item?.Sasaran || ""}`.toLowerCase();
+      const byMatch = [];
+      (parentTujuan ? getNormalizedDetails(parentTujuan, parentTujuan.Kode) : []).forEach(det => {
+        const nk = normCode(det.kode_indikator);
+        const label = String(det.indikator || "").toLowerCase();
+        if ((nk && new RegExp(`\\b(?:ind[-_.]*)?${nk}\\b`, "i").test(raw)) || (label.length >= 8 && raw.includes(label.slice(0, 18)))) {
+          byMatch.push(det.kode_indikator);
+        }
+      });
+      return byMatch;
     }
 
     function getSiblingSasaran(item) {
@@ -1170,54 +1140,30 @@
       const pool = cascadeSasaranCache.length ? cascadeSasaranCache : (tujuanData || []);
       return pool.filter(d => String(d.Kode_Tujuan ?? d["Kode Tujuan"] ?? "").trim() === parentCode && getItemKode(d) !== selfCode);
     }
-
     function buildSasaranAiGuidance(item) {
       const siblings = getSiblingSasaran(item);
       const currentCodes = getSasaranIndikatorCodes(item);
       const currentSet = new Set(currentCodes.map(normCode));
       const siblingUsedCodes = new Set();
       siblings.forEach(s => getSasaranIndikatorCodes(s).forEach(c => siblingUsedCodes.add(normCode(c))));
-
       const sasaranCatalog = getCatalogOptions([], "Sasaran");
       const currentText = String(item?.Sasaran || item?.Tujuan || "").trim();
       const parentText = String(item?.Tujuan_Narasi || "").trim();
       const tokens = `${parentText} ${currentText}`.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4);
-
-      const recommended = sasaranCatalog
-        .filter(opt => !currentSet.has(normCode(opt.code)))
-        .map(opt => {
-          const nameLow = opt.nama.toLowerCase();
-          let score = 0;
-          tokens.forEach(t => { if (nameLow.includes(t)) score += 2; });
-          if (!siblingUsedCodes.has(normCode(opt.code))) score += 1;
-          return { ...opt, score, unusedInSiblings: !siblingUsedCodes.has(normCode(opt.code)) };
-        })
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 3);
-
+      const recommended = sasaranCatalog.filter(opt => !currentSet.has(normCode(opt.code))).map(opt => {
+        const nameLow = opt.nama.toLowerCase();
+        let score = 0;
+        tokens.forEach(t => { if (nameLow.includes(t)) score += 2; });
+        if (!siblingUsedCodes.has(normCode(opt.code))) score += 1;
+        return { ...opt, score, unusedInSiblings: !siblingUsedCodes.has(normCode(opt.code)) };
+      }).sort((a, b) => b.score - a.score).slice(0, 3);
       const distItems = siblings.length
         ? siblings.map(s => `#${getItemKode(s)}: ${s.Sasaran || s.Tujuan || "-"} (Indikator: ${resolveIndNames(getSasaranIndikatorCodes(s), getSasaranRawNarrative(s))})`)
-        : ["Tidak ada Sasaran saudara pada Kode Tujuan yang sama; cakupan dievaluasi secara mandiri."];
-
-      const siblingCoverageNote = siblings.length
-        ? `Terdapat ${siblings.length} Sasaran saudara pada Tujuan #${item.Kode_Tujuan ?? item["Kode Tujuan"] ?? "-"}. Penilaian keselarasan mempertimbangkan pembagian cakupan antar-Sasaran.`
-        : "Penilaian mempertimbangkan konteks Tujuan induk dan indikator Sasaran aktif.";
-
-      const suggestedNarrative = item?.saran_narasi_sasaran
-        || (currentText ? `${currentText.replace(/\.$/, "")} secara terukur dan selaras dengan pembagian peran ${siblings.length ? siblings.length + " Sasaran saudara" : "Sasaran"} pada Tujuan #${item.Kode_Tujuan ?? item["Kode Tujuan"] ?? "-"}.` : "-");
-
-      const suggestedIndicators = Array.isArray(item?.saran_indikator_sasaran) && item.saran_indikator_sasaran.length
-        ? item.saran_indikator_sasaran
-        : recommended.map(r => ({
-            kode_indikator: r.code,
-            indikator: r.nama,
-            alasan: r.unusedInSiblings ? "Relevan & belum dipakai Sasaran saudara." : "Relevan dengan konteks indikator Sasaran aktif."
-          }));
-
+        : ["Tidak ada Sasaran saudara pada Kode Tujuan yang sama."];
       return {
-        distribusi: Array.isArray(item?.distribusi_keselarasan) && item.distribusi_keselarasan.length ? item.distribusi_keselarasan : [siblingCoverageNote, ...distItems],
-        saranNarasi: suggestedNarrative,
-        saranIndikator: suggestedIndicators
+        distribusi: Array.isArray(item?.distribusi_keselarasan) && item.distribusi_keselarasan.length ? item.distribusi_keselarasan : [`Terdapat ${siblings.length} Sasaran saudara pada Tujuan #${item.Kode_Tujuan ?? "-"}.`, ...distItems],
+        saranNarasi: item?.saran_narasi_sasaran || (currentText ? `${currentText.replace(/\.$/, "")} secara terukur selaras dengan Indikator Tujuan.` : "-"),
+        saranIndikator: Array.isArray(item?.saran_indikator_sasaran) && item.saran_indikator_sasaran.length ? item.saran_indikator_sasaran : recommended.map(r => ({ kode_indikator: r.code, indikator: r.nama, alasan: r.unusedInSiblings ? "Relevan & belum dipakai Sasaran saudara." : "Relevan dengan konteks indikator Sasaran aktif." }))
       };
     }
 
@@ -1228,34 +1174,16 @@
         return rawDetails.map(d => {
           const code = String(d.kode_indikator ?? d.Kode_Indikator ?? "").trim();
           const narasi = String(d.indikator ?? d.Indikator ?? "").trim() || lookup.get(normCode(code)) || `Indikator #${code}`;
-          const target = parseNum(d.target);
-          const realisasi = parseNum(d.realisasi);
-          const polaritas = normalizePolaritas(d.polaritas);
+          const target = parseNum(d.target), realisasi = parseNum(d.realisasi), polaritas = normalizePolaritas(d.polaritas);
           const pct = computeCapaianByPolaritas(target, realisasi, polaritas, d.capaian_pct);
           return { kode_tujuan: String(d.kode_tujuan || ownerKode || item.Kode || ""), kode_indikator: code || "-", indikator: narasi, target, realisasi, polaritas, satuan: String(d.satuan || ""), capaian_pct: pct };
         });
       }
       if (String(activeHierarchyLevel || "").toLowerCase() === "sasaran") {
         const sCodes = getSasaranIndikatorCodes(item);
-        if (sCodes.length) {
-          return sCodes.map(code => ({
-            kode_tujuan: String(ownerKode || getItemKode(item)),
-            kode_indikator: code,
-            indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
-            target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null
-          }));
-        }
-        const rawNar = getSasaranRawNarrative(item);
-        const parts = rawNar ? rawNar.split(/[;|]/).map(s => s.trim()).filter(Boolean) : [];
-        if (parts.length) {
-          return parts.map((nar, idx) => ({ kode_tujuan: String(ownerKode || getItemKode(item)), kode_indikator: String(idx + 1), indikator: nar, target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null }));
-        }
+        if (sCodes.length) return sCodes.map(code => ({ kode_tujuan: String(ownerKode || getItemKode(item)), kode_indikator: code, indikator: lookup.get(normCode(code)) || `Indikator #${code}`, target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null }));
       }
-      return getTujuanIndikatorCodes(item).map(code => ({
-        kode_tujuan: String(ownerKode || item.Kode || ""), kode_indikator: code,
-        indikator: lookup.get(normCode(code)) || `Indikator #${code}`,
-        target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null
-      }));
+      return getTujuanIndikatorCodes(item).map(code => ({ kode_tujuan: String(ownerKode || item.Kode || ""), kode_indikator: code, indikator: lookup.get(normCode(code)) || `Indikator #${code}`, target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null }));
     }
 
     function renderMsChips() {
@@ -1266,94 +1194,64 @@
         ? `<span style="color:var(--text-muted);">Pilih indikator...</span>`
         : selectedIndikatorCodes.map(code => {
             const nama = lookup.get(normCode(code)) || lookup.get(String(code).toLowerCase()) || "";
-            const titleAttr = nama ? ` title="${escapeHtml(code)} — ${escapeHtml(nama)}"` : "";
-            return `<span class="ms-chip"${titleAttr}>${escapeHtml(code)}<button type="button" class="ms-chip-remove" data-code="${escapeHtml(code)}" aria-label="Hapus ${escapeHtml(code)}">×</button></span>`;
+            return `<span class="ms-chip"${nama ? ` title="${escapeHtml(code)} — ${escapeHtml(nama)}"` : ""}>${escapeHtml(code)}<button type="button" class="ms-chip-remove" data-code="${escapeHtml(code)}">×</button></span>`;
           }).join("");
-      msChips.innerHTML = chipsHtml;
-      sasaranMsChips.innerHTML = chipsHtml;
+      msChips.innerHTML = chipsHtml; sasaranMsChips.innerHTML = chipsHtml;
       syncEditIndikatorDraftWithCodes();
     }
-
     document.addEventListener("click", e => {
       const rem = e.target.closest(".ms-chip-remove");
       if (rem) {
         e.stopPropagation();
-        const code = rem.dataset.code || "";
-        selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== normCode(code));
-        renderMsChips();
-        renderMsOptions();
+        selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== normCode(rem.dataset.code || ""));
+        renderMsChips(); renderMsOptions();
       }
     });
-
     function renderMsOptions() {
       const q = (msSearch.value || "").trim().toLowerCase();
       const lvlFilter = msTargetMode === "Sasaran" ? "Sasaran" : "";
       const options = getCatalogOptions(selectedIndikatorCodes, lvlFilter).filter(o => !q || o.code.toLowerCase().includes(q) || o.nama.toLowerCase().includes(q));
       if (!options.length) { msList.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--text-muted);">Tidak ada indikator cocok.</div>`; return; }
       const selectedSet = new Set(selectedIndikatorCodes.map(normCode));
-      msList.innerHTML = options.map(o => `
-        <label class="ms-option">
-          <input type="checkbox" ${selectedSet.has(normCode(o.code)) ? "checked" : ""} data-code="${escapeHtml(o.code)}" />
-          <span><span class="ms-code">[${escapeHtml(o.code)}]</span> ${escapeHtml(o.nama)}${o.level ? ` <span style="font-size:10px;color:var(--text-muted);">(${escapeHtml(o.level)})</span>` : ""}</span>
-        </label>
-      `).join("");
-      msList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener("change", () => {
-          const code = cb.dataset.code;
-          const key = normCode(code);
-          if (cb.checked) { if (!selectedIndikatorCodes.some(c => normCode(c) === key)) selectedIndikatorCodes.push(code); }
-          else selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== key);
-          renderMsChips();
-        });
-      });
+      msList.innerHTML = options.map(o => `<label class="ms-option"><input type="checkbox" ${selectedSet.has(normCode(o.code)) ? "checked" : ""} data-code="${escapeHtml(o.code)}" /><span><span class="ms-code">[${escapeHtml(o.code)}]</span> ${escapeHtml(o.nama)}</span></label>`).join("");
+      msList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener("change", () => {
+        const code = cb.dataset.code, key = normCode(code);
+        if (cb.checked) { if (!selectedIndikatorCodes.some(c => normCode(c) === key)) selectedIndikatorCodes.push(code); }
+        else selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== key);
+        renderMsChips();
+      }));
     }
-
     function syncEditIndikatorDraftWithCodes() {
-      const lookup = buildIndikatorLookup();
-      const nextMap = new Map();
+      const lookup = buildIndikatorLookup(), nextMap = new Map();
       selectedIndikatorCodes.forEach(code => {
         const key = normCode(code);
-        nextMap.set(key, editCapaianDraft.get(key) || {
-          kode_indikator: code, indikator: lookup.get(key) || lookup.get(String(code).toLowerCase()) || `Indikator #${code}`,
-          target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "", manualPct: false
-        });
+        nextMap.set(key, editCapaianDraft.get(key) || { kode_indikator: code, indikator: lookup.get(key) || `Indikator #${code}`, target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "", manualPct: false });
       });
-      editCapaianDraft = nextMap;
-      renderEditIndikatorRows();
+      editCapaianDraft = nextMap; renderEditIndikatorRows();
     }
-
     function renderEditIndikatorRows() {
-      const codes = selectedIndikatorCodes;
-      const sasaranMode = String(activeHierarchyLevel || "").toLowerCase() === "sasaran";
+      const codes = selectedIndikatorCodes, sasaranMode = String(activeHierarchyLevel || "").toLowerCase() === "sasaran";
       document.getElementById("editIndCount").textContent = String(codes.length);
       document.getElementById("editIndYearBadge").textContent = `Tahun ${activeTahun}`;
       document.getElementById("editSasaranIndCount").textContent = String(codes.length);
       document.getElementById("editSasaranIndYearBadge").textContent = `Tahun ${activeTahun}`;
       const bodyTarget = sasaranMode ? editSasaranIndBody : editIndBody;
-      if (!codes.length) {
-        bodyTarget.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">Pilih indikator terlebih dahulu.</div>`;
-        return;
-      }
+      if (!codes.length) { bodyTarget.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">Pilih indikator terlebih dahulu.</div>`; return; }
       bodyTarget.innerHTML = codes.map(code => {
-        const key = normCode(code);
-        const row = editCapaianDraft.get(key) || { kode_indikator: code, indikator: `Indikator #${code}`, target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "" };
+        const key = normCode(code), row = editCapaianDraft.get(key) || { kode_indikator: code, indikator: `Indikator #${code}`, target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "" };
         const polVal = normalizePolaritas(row.polaritas);
-        const polOptionsHtml = POLARITAS_OPTIONS.map(p => `<option value="${p}" ${polVal === p ? "selected" : ""}>${p}</option>`).join("");
         return `
           <div class="edit-ind-row" data-key="${escapeHtml(key)}">
             <div class="edit-ind-name">${escapeHtml(row.indikator)}<div class="edit-ind-sub">Kode: ${escapeHtml(code)}</div></div>
             <div class="edit-ind-field"><label>Target</label><input type="text" inputmode="decimal" class="edit-ind-input inp-target" value="${escapeHtml(row.target)}" placeholder="-" /></div>
             <div class="edit-ind-field"><label>Realisasi</label><input type="text" inputmode="decimal" class="edit-ind-input inp-realisasi" value="${escapeHtml(row.realisasi)}" placeholder="-" /></div>
-            <div class="edit-ind-field"><label>polaritas</label><select class="edit-ind-input sel-polaritas">${polOptionsHtml}</select></div>
-            <div class="edit-ind-field"><label>satuan</label><div class="combo-row" style="gap:3px;"><input type="text" class="edit-ind-input inp-satuan" value="${escapeHtml(row.satuan)}" placeholder="Pilih / ketik" autocomplete="off" /><button type="button" class="combo-toggle btn-satuan-toggle" style="padding:5px 7px;">▾</button></div></div>
+            <div class="edit-ind-field"><label>Polaritas</label><select class="edit-ind-input sel-polaritas">${POLARITAS_OPTIONS.map(p => `<option value="${p}" ${polVal === p ? "selected" : ""}>${p}</option>`).join("")}</select></div>
+            <div class="edit-ind-field"><label>Satuan</label><div class="combo-row" style="gap:3px;"><input type="text" class="edit-ind-input inp-satuan" value="${escapeHtml(row.satuan)}" placeholder="Pilih / ketik" autocomplete="off" /><button type="button" class="combo-toggle btn-satuan-toggle" style="padding:5px 7px;">▾</button></div></div>
             <div class="edit-ind-field"><label>Capaian (%)</label><input type="text" inputmode="decimal" class="edit-ind-input inp-capaian" value="${escapeHtml(row.capaian_pct)}" placeholder="-" /></div>
-          </div>
-        `;
+          </div>`;
       }).join("");
-
       bodyTarget.querySelectorAll(".edit-ind-row").forEach(el => {
-        const row = editCapaianDraft.get(el.dataset.key);
-        if (!row) return;
+        const row = editCapaianDraft.get(el.dataset.key); if (!row) return;
         const inpT = el.querySelector(".inp-target"), inpR = el.querySelector(".inp-realisasi"), selP = el.querySelector(".sel-polaritas"), inpS = el.querySelector(".inp-satuan"), btnS = el.querySelector(".btn-satuan-toggle"), inpC = el.querySelector(".inp-capaian");
         const recalcAuto = () => {
           row.target = inpT.value.trim(); row.realisasi = inpR.value.trim(); row.polaritas = normalizePolaritas(selP.value);
@@ -1367,9 +1265,8 @@
         inpC.addEventListener("input", () => { row.manualPct = true; row.capaian_pct = inpC.value.trim(); });
       });
     }
-
-    editIndToggleBtn.addEventListener("click", () => { const open = editIndBody.classList.toggle("open"); editIndToggleBtn.setAttribute("aria-expanded", String(open)); editIndToggleBtn.firstElementChild.firstChild.textContent = open ? "▾ " : "▸ "; });
-    editSasaranIndToggleBtn.addEventListener("click", () => { const open = editSasaranIndBody.classList.toggle("open"); editSasaranIndToggleBtn.setAttribute("aria-expanded", String(open)); editSasaranIndToggleBtn.firstElementChild.firstChild.textContent = open ? "▾ " : "▸ "; });
+    editIndToggleBtn.addEventListener("click", () => { const open = editIndBody.classList.toggle("open"); editIndToggleBtn.setAttribute("aria-expanded", String(open)); });
+    editSasaranIndToggleBtn.addEventListener("click", () => { const open = editSasaranIndBody.classList.toggle("open"); editSasaranIndToggleBtn.setAttribute("aria-expanded", String(open)); });
 
     function positionMsMenu(triggerEl) {
       const r = (triggerEl || msTrigger).getBoundingClientRect();
@@ -1379,9 +1276,8 @@
       const top = spaceBelow >= 240 ? r.bottom + 6 : Math.max(14, r.top - 296);
       msMenu.style.width = `${width}px`; msMenu.style.left = `${left}px`; msMenu.style.top = `${top}px`;
     }
-    function openMsMenu(triggerEl, mode = "Tujuan") { msTargetMode = mode; renderMsOptions(); positionMsMenu(triggerEl); msMenu.classList.add("open"); (triggerEl || msTrigger).setAttribute("aria-expanded", "true"); msSearch.focus(); }
-    function closeMsMenu() { msMenu.classList.remove("open"); msTrigger.setAttribute("aria-expanded", "false"); sasaranMsTrigger.setAttribute("aria-expanded", "false"); }
-
+    function openMsMenu(triggerEl, mode = "Tujuan") { msTargetMode = mode; renderMsOptions(); positionMsMenu(triggerEl); msMenu.classList.add("open"); msSearch.focus(); }
+    function closeMsMenu() { msMenu.classList.remove("open"); }
     msTrigger.addEventListener("click", e => { e.stopPropagation(); if (msMenu.classList.contains("open") && msTargetMode === "Tujuan") closeMsMenu(); else openMsMenu(msTrigger, "Tujuan"); });
     sasaranMsTrigger.addEventListener("click", e => { e.stopPropagation(); if (msMenu.classList.contains("open") && msTargetMode === "Sasaran") closeMsMenu(); else openMsMenu(sasaranMsTrigger, "Sasaran"); });
     msSearch.addEventListener("input", renderMsOptions);
@@ -1396,28 +1292,23 @@
     function toggleIndAccordion(i) { const el = document.getElementById(`ind-acc-${i}`); if (el) el.classList.toggle("open"); }
     function getImageCandidates(raw, kode) {
       const base = String(raw || "").trim().replace(/^\.\//, "").replace(/^Tujuan_Images\//i, "");
-      const list = [base, `${kode}. Image.jpeg`, `${kode}.jpg`, "Beranda.jpeg"].filter(Boolean);
-      return [...new Set(list)].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
+      return [...new Set([base, `${kode}. Image.jpeg`, `${kode}.jpg`, "Beranda.jpeg"].filter(Boolean))].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
     }
     function handleCoverError(img) {
       const c = safeJsonParse(img.dataset.candidates || "[]", []);
       const next = Number(img.dataset.idx || "0") + 1;
-      if (next < c.length) { img.dataset.idx = String(next); img.src = c[next]; }
-      else { img.onerror = null; img.style.opacity = "0"; }
+      if (next < c.length) { img.dataset.idx = String(next); img.src = c[next]; } else { img.onerror = null; img.style.opacity = "0"; }
     }
 
     function syncParentFilterOptions() {
       const sel = document.getElementById("misiFilter");
       const prev = sel.value;
-      if (isCascadeMode()) {
-        sel.innerHTML = `<option value="ALL">Semua Misi</option>` + misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi ${escapeHtml(m.kode_misi)}</option>`).join("");
-        sel.value = misiCatalog.some(m => String(m.kode_misi) === prev) ? prev : "ALL";
-      } else if (isSasaranLevel()) {
+      if (isSasaranLevel()) {
         const codes = [...new Set((tujuanData || []).map(d => String(d.Kode_Tujuan ?? d["Kode Tujuan"] ?? "").trim()).filter(Boolean))];
         sel.innerHTML = `<option value="ALL">Semua Tujuan</option>` + codes.map(c => `<option value="${escapeHtml(c)}">Tujuan #${escapeHtml(c)}</option>`).join("");
         sel.value = codes.includes(prev) ? prev : "ALL";
       } else {
-        sel.innerHTML = `<option value="ALL">Semua Misi</option>` + misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi ke-${escapeHtml(m.kode_misi)}</option>`).join("");
+        sel.innerHTML = `<option value="ALL">Semua Misi</option>` + misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi ${isCascadeMode() ? "" : "ke-"}${escapeHtml(m.kode_misi)}</option>`).join("");
         sel.value = misiCatalog.some(m => String(m.kode_misi) === prev) ? prev : "ALL";
       }
     }
@@ -1436,7 +1327,7 @@
         const okS = st === "ALL" || status === st;
         const sumber = getSumberData(d);
         const hay = sasaranMode
-          ? `${kode} ${kodeTujuan} ${d.Tujuan_Narasi || ""} ${d.Sasaran || d.Tujuan || ""} ${resolveIndNames(getSasaranIndikatorCodes(d), getSasaranRawNarrative(d))} ${sumber} ${d.alasan_AI || d["Alasan AI"] || ""}`
+          ? `${kode} ${kodeTujuan} ${d.Tujuan_Narasi || ""} ${d.Sasaran || d.Tujuan || ""} ${resolveIndNames(getSasaranIndikatorCodes(d), getSasaranRawNarrative(d))} ${sumber} ${d.alasan_AI || ""}`
           : `${kode} ${mRef.misi} ${d.Misi || ""} ${d.Tujuan || ""} ${sumber} ${resolveIndNames(getTujuanIndikatorCodes(d), d.Indikator)}`;
         return okM && okS && (!q || hay.toLowerCase().includes(q));
       });
@@ -1445,12 +1336,9 @@
     function goToIndex(idx, total) {
       if (isSasaranLevel() || isCascadeMode() || !total) return;
       targetPos = Math.max(0, Math.min(total - 1, idx));
-      dragBasePos = targetPos;
-      tooltip.classList.remove("show");
-      syncIndicators(getFilteredList());
-      wakeAnimation();
+      dragBasePos = targetPos; tooltip.classList.remove("show");
+      syncIndicators(getFilteredList()); wakeAnimation();
     }
-
     function syncIndicators(list) {
       if (isSasaranLevel() || isCascadeMode()) { cardIndicatorsEl.innerHTML = ""; return; }
       if (!list.length) { cardCounterTextEl.textContent = "Card 0 dari 0"; cardIndicatorsEl.innerHTML = ""; return; }
@@ -1464,19 +1352,14 @@
       }).join("");
       cardIndicatorsEl.querySelector(".indicator-pill.active")?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }
-
     function bindScoreTooltips(rootEl, pool) {
       const map = new Map((pool || []).map(d => [getItemKode(d), d]));
       rootEl.querySelectorAll(".score-bar-trigger").forEach(el => {
-        const it = map.get(String(el.dataset.kode));
-        if (!it) return;
+        const it = map.get(String(el.dataset.kode)); if (!it) return;
         el.addEventListener("click", e => {
           e.stopPropagation();
           tooltipBody.textContent = it.alasan_AI ?? it["Alasan AI"] ?? "Belum ada alasan AI.";
-          if (!isMobileView()) {
-            tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - 352, e.clientX - 150))}px`;
-            tooltip.style.top = `${Math.max(12, e.clientY - 96)}px`;
-          }
+          if (!isMobileView()) { tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - 352, e.clientX - 150))}px`; tooltip.style.top = `${Math.max(12, e.clientY - 96)}px`; }
           tooltip.classList.toggle("show");
         });
       });
@@ -1486,98 +1369,48 @@
       const sasaranMode = isSasaranLevel();
       const sig = list.map(d => {
         const kode = getItemKode(d);
-        const stVal = d.Status_AI ?? d["Status AI"] ?? "";
-        const skVal = d.skor_kesesuaian ?? d["Skor Kesesuaian"] ?? "";
-        const alVal = d.alasan_AI ?? d["Alasan AI"] ?? "";
         return sasaranMode
-          ? `S:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${getSasaranIndikatorCodes(d).join(",")}:${getSumberData(d)}:${alVal}`
-          : `T:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Kode_Misi}:${d.Tujuan}:${getTujuanIndikatorCodes(d).join(",")}:${getSumberData(d)}:${alVal}`;
+          ? `S:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${getSasaranIndikatorCodes(d).join(",")}:${getSumberData(d)}`
+          : `T:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Kode_Misi}:${d.Tujuan}:${getTujuanIndikatorCodes(d).join(",")}:${getSumberData(d)}`;
       }).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
       if (!list.length) { stageCardsEl.innerHTML = `<div class="glass-panel">Tidak ada data sesuai filter.</div>`; return; }
-
       const sisa = typeof quota.remaining === "number" ? quota.remaining : 500;
       stageCardsEl.innerHTML = list.map((item, idx) => {
-        const kode = getItemKode(item);
-        const st = normalizeStatus(item.Status_AI ?? item["Status AI"]);
-        const isDone = st === "SELESAI";
-        const scoreNum = parseNum(item.skor_kesesuaian ?? item["Skor Kesesuaian"]);
-        const pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
-        const sumber = getSumberData(item) || "-";
-        const details = getNormalizedDetails(item, kode);
+        const kode = getItemKode(item), st = normalizeStatus(item.Status_AI ?? item["Status AI"]), isDone = st === "SELESAI";
+        const scoreNum = parseNum(item.skor_kesesuaian ?? item["Skor Kesesuaian"]), pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
+        const sumber = getSumberData(item) || "-", details = getNormalizedDetails(item, kode);
         const aggNum = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
         const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
-
         if (sasaranMode) {
           const indNarasi = resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item));
           return `
-            <article class="stage-card" data-kode="${escapeHtml(kode)}">
-              <div class="card-body" style="height:100%;justify-content:space-between;">
-                <div style="display:flex;flex-direction:column;gap:9px;">
-                  <div class="card-head">
-                    <h2 class="font-display" style="margin:0;font-size:16px;"># Sasaran ${escapeHtml(kode)}</h2>
-                    <div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div>
-                  </div>
-                  <div class="misi-box"><strong>Tujuan #${escapeHtml(String(item.Kode_Tujuan ?? item["Kode Tujuan"] ?? "-"))}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div>
-                  <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Sasaran || item.Tujuan || "-")}</div>
-                  <div class="kpi-grid">
-                    <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
-                    <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI (70/30)</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
-                  </div>
-                  <div style="font-size:12px;color:var(--text-muted);">
-                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-                      <span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span>
-                      ${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}
-                    </div>
-                    ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
-                  </div>
-                </div>
-                <div class="card-actions" style="margin-top:4px;">
-                  <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode).replace(/'/g, "\\'")}')">✎ Edit</button>
-                  <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode).replace(/'/g, "\\'")}')">Detail AI</button>
-                  <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode).replace(/'/g, "\\'")}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
-                </div>
-              </div>
-            </article>
-          `;
-        }
-
-        const mRef = getMisiRef(item.Kode_Misi);
-        const candidates = getImageCandidates(item.Image, kode);
-        const fetchPrio = idx === 0 ? ` fetchpriority="high"` : "";
-        const tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
-        return `
-          <article class="stage-card" data-kode="${escapeHtml(kode)}">
-            <div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${escapeHtml(JSON.stringify(candidates))}' data-idx="0" decoding="async"${fetchPrio} alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" onerror="handleCoverError(this);" /></div>
-            <div class="card-body">
-              <div class="card-head">
-                <h2 class="font-display" style="margin:0;font-size:17px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}</h2>
-                <div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div>
-              </div>
-              <div class="misi-box"><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div>
-              <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div>
+            <article class="stage-card" data-kode="${escapeHtml(kode)}"><div class="card-body" style="height:100%;justify-content:space-between;"><div style="display:flex;flex-direction:column;gap:9px;">
+              <div class="card-head"><h2 class="font-display" style="margin:0;font-size:16px;"># Sasaran ${escapeHtml(kode)}</h2><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div>
+              <div class="misi-box"><strong>Tujuan #${escapeHtml(String(item.Kode_Tujuan ?? "-"))}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div>
+              <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Sasaran || item.Tujuan || "-")}</div>
               <div class="kpi-grid">
-                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
+                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
                 <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
               </div>
-              <div style="font-size:12px;color:var(--text-muted);">
-                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-                  <span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>
-                  ${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}
-                </div>
-                ${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}
-              </div>
-              <div class="card-actions">
-                <button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode).replace(/'/g, "\\'")}')">✎ Edit</button>
-                <button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode).replace(/'/g, "\\'")}')">Detail AI</button>
-                <button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode).replace(/'/g, "\\'")}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>
-              </div>
+              <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}</div>
+            </div><div class="card-actions" style="margin-top:4px;"><button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode)}')">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode)}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div></div></article>`;
+        }
+        const mRef = getMisiRef(item.Kode_Misi), candidates = getImageCandidates(item.Image, kode), tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
+        return `
+          <article class="stage-card" data-kode="${escapeHtml(kode)}"><div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${escapeHtml(JSON.stringify(candidates))}' data-idx="0" decoding="async" alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" onerror="handleCoverError(this);" /></div><div class="card-body">
+            <div class="card-head"><h2 class="font-display" style="margin:0;font-size:17px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}</h2><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div>
+            <div class="misi-box"><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div>
+            <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div>
+            <div class="kpi-grid">
+              <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
+              <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
             </div>
-          </article>
-        `;
+            <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}</div>
+            <div class="card-actions"><button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode)}')">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode)}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div>
+          </div></article>`;
       }).join("");
-
       bindScoreTooltips(stageCardsEl, list);
     }
 
@@ -1594,95 +1427,156 @@
         const mRef = getMisiRef(km);
         const okM = misiKode === "ALL" || km === misiKode;
         const okS = st === "ALL" || normalizeStatus(t.Status_AI ?? t["Status AI"]) === st;
-        const hay = `${t.Kode || ""} ${km} ${mRef.misi} ${t.Tujuan || ""} ${getSumberData(t)}`.toLowerCase();
+        const indText = resolveIndNames(getTujuanIndikatorCodes(t), t.Indikator).toLowerCase();
+        const hay = `${t.Kode || ""} ${km} ${mRef.misi} ${t.Tujuan || ""} ${indText} ${getSumberData(t)}`.toLowerCase();
         return okM && okS && (!q || hay.includes(q));
       });
 
-      const groupedSasaran = new Map();
       const visibleSasaran = sPool.filter(s => {
         const okS = st === "ALL" || normalizeStatus(s.Status_AI ?? s["Status AI"]) === st;
-        const hay = `${getItemKode(s)} ${s.Sasaran || s.Tujuan || ""} ${getSumberData(s)}`.toLowerCase();
+        const hay = `${getItemKode(s)} ${s.Sasaran || s.Tujuan || ""} ${getSasaranRawNarrative(s)} ${getSumberData(s)}`.toLowerCase();
         return okS && (!q || hay.includes(q));
       });
+
+      // Kelompokkan Sasaran per Kode_Tujuan sekali saja (O(n))
+      const sasaranByTujuan = new Map();
       for (const s of visibleSasaran) {
-        const k = String(s.Kode_Tujuan ?? s["Kode Tujuan"] ?? "").trim();
-        if (!k) continue;
-        if (!groupedSasaran.has(k)) groupedSasaran.set(k, []);
-        groupedSasaran.get(k).push(s);
+        const kt = String(s.Kode_Tujuan ?? s["Kode Tujuan"] ?? "").trim();
+        if (!kt) continue;
+        if (!sasaranByTujuan.has(kt)) sasaranByTujuan.set(kt, []);
+        sasaranByTujuan.get(kt).push(s);
       }
 
       document.getElementById("totalCountText").textContent = String(filteredTujuan.length);
       document.getElementById("totalUnitLabel").textContent = `Tujuan (${visibleSasaran.length} Sasaran)`;
-      const aiVals = [
-        ...filteredTujuan.map(d => { const v = parseNum(d.skor_kesesuaian ?? d["Skor Kesesuaian"]); return v !== null ? v * 100 : null; }),
-        ...visibleSasaran.map(d => { const v = parseNum(d.skor_kesesuaian ?? d["Skor Kesesuaian"]); return v !== null ? v * 100 : null; })
-      ];
-      const avgAi = calcAvg(aiVals);
+      const avgAi = calcAvg([
+        ...filteredTujuan.map(d => { const v = parseNum(d.skor_kesesuaian); return v !== null ? v * 100 : null; }),
+        ...visibleSasaran.map(d => { const v = parseNum(d.skor_kesesuaian); return v !== null ? v * 100 : null; })
+      ]);
       document.getElementById("avgScoreText").textContent = avgAi !== null ? `${avgAi}%` : "-";
 
       if (!filteredTujuan.length) {
-        cascadeBoardEl.innerHTML = `<div class="glass-panel" style="text-align:center;color:var(--text-muted);">Tidak ada data Tujuan untuk tampilan Cascading 2 Level.</div>`;
+        cascadeBoardEl.innerHTML = `<div class="glass-panel" style="text-align:center;color:var(--text-muted);">Tidak ada data Tujuan untuk Cascading 3-Node.</div>`;
         return;
       }
 
-      const frag = document.createDocumentFragment();
-      const wrap = document.createElement("div");
-      wrap.style.display = "flex";
-      wrap.style.flexDirection = "column";
-      wrap.style.gap = "12px";
+      const legendHtml = `
+        <div class="cascade-legend">
+          <div><strong>Alur Aktif:</strong> Tujuan → <strong>Indikator Tujuan</strong> → Sasaran ${selectedCascadeBridgeKey ? `<span class="bridge-chip" style="margin-left:6px;">Fokus: ${escapeHtml(selectedCascadeBridgeKey)}</span>` : ""}</div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${selectedCascadeBridgeKey ? `<button type="button" id="clearBridgeFocusBtn" class="btn-secondary-glass" style="padding:3px 9px;min-height:26px;font-size:11px;">Lepas Fokus Indikator</button>` : `<span>Klik Indikator Tujuan untuk menyorot Sasaran pengampunya</span>`}
+          </div>
+        </div>
+      `;
 
-      wrap.innerHTML = filteredTujuan.map(t => {
+      const rowsHtml = filteredTujuan.map(t => {
         const kodeT = String(t.Kode || "").trim();
         const km = String(t.Kode_Misi ?? t["Kode Misi"] ?? "").trim();
         const mRef = getMisiRef(km);
         const stT = normalizeStatus(t.Status_AI ?? t["Status AI"]);
-        const aggT = t.agregat_capaian !== undefined ? parseNum(t.agregat_capaian) : computeAgregatFromDetails(getNormalizedDetails(t, kodeT));
-        const aiT = parseNum(t.skor_kesesuaian ?? t["Skor Kesesuaian"]);
+        const details = getNormalizedDetails(t, kodeT);
+        const aggT = t.agregat_capaian !== undefined ? parseNum(t.agregat_capaian) : computeAgregatFromDetails(details);
+        const aiT = parseNum(t.skor_kesesuaian);
         const pctT = aiT !== null ? Math.max(0, Math.min(100, Math.round(aiT * 100))) : null;
-        const children = groupedSasaran.get(kodeT) || [];
         const isCollapsed = cascadeCollapsedMap.get(kodeT) === true;
-        const childAvgAgg = calcAvg(children.map(c => parseNum(c.agregat_capaian)));
 
-        const imgHtml = mRef.image
-          ? `<img src="${escapeHtml(mRef.image)}" alt="Misi ${escapeHtml(mRef.kode_misi)}" decoding="async" onerror="this.style.display='none';" />`
-          : "";
+        const linkedSasaranAll = sasaranByTujuan.get(kodeT) || [];
+        // Bangun bucket Indikator Tujuan sebagai jembatan (bridge)
+        const bridgeMap = new Map();
+        details.forEach(det => {
+          const nk = normCode(det.kode_indikator) || det.indikator.toLowerCase();
+          bridgeMap.set(nk, { key: `${kodeT}::${nk}`, kode: det.kode_indikator, nama: det.indikator, polaritas: det.polaritas, satuan: det.satuan, capaian: det.capaian_pct, sasaran: [] });
+        });
 
-        const childrenHtml = isCollapsed
-          ? `<div class="cascade-sasaran-card" style="color:var(--text-muted);font-size:12px;">${children.length} Sasaran diringkas.</div>`
-          : (children.length ? children.map(s => {
-              const kodeS = getItemKode(s);
-              const stS = normalizeStatus(s.Status_AI ?? s["Status AI"]);
-              const aggS = parseNum(s.agregat_capaian);
-              const aiS = parseNum(s.skor_kesesuaian ?? s["Skor Kesesuaian"]);
-              const pctS = aiS !== null ? Math.max(0, Math.min(100, Math.round(aiS * 100))) : null;
+        const unmappedSasaran = [];
+        linkedSasaranAll.forEach(s => {
+          const refCodes = getSasaranLinkedTujuanIndikatorCodes(s, t);
+          let matchedAny = false;
+          refCodes.forEach(rc => {
+            const nk = normCode(rc);
+            if (bridgeMap.has(nk)) {
+              bridgeMap.get(nk).sasaran.push(s);
+              matchedAny = true;
+            }
+          });
+          if (!matchedAny) {
+            if (bridgeMap.size === 1) {
+              bridgeMap.values().next().value.sasaran.push(s);
+            } else {
+              unmappedSasaran.push(s);
+            }
+          }
+        });
+
+        const bridges = Array.from(bridgeMap.values());
+        const coveredCount = bridges.filter(b => b.sasaran.length > 0).length;
+
+        const bridgeHtml = isCollapsed
+          ? `<div class="cascade-ind-node" style="color:var(--text-muted);font-size:12px;">${bridges.length} Indikator Tujuan diringkas (${coveredCount}/${bridges.length} terampu).</div>`
+          : (bridges.length ? bridges.map(b => {
+              const isSel = selectedCascadeBridgeKey === b.key;
               return `
-                <article class="cascade-sasaran-card">
+                <div class="cascade-ind-node ${isSel ? "is-selected" : ""}" data-bridge-key="${escapeHtml(b.key)}">
                   <div class="card-head">
-                    <strong style="font-size:12.5px;">Sasaran ${escapeHtml(kodeS)}</strong>
-                    <div class="card-head-right"><span class="source-pill">${escapeHtml(getSumberData(s) || "-")}</span><span class="status-badge ${statusClass(stS)}">${stS}</span></div>
+                    <span class="bridge-chip">IND #${escapeHtml(b.kode)}</span>
+                    <span class="bridge-chip ${b.sasaran.length ? "" : "warn"}">${b.sasaran.length} Sasaran</span>
                   </div>
-                  <div style="font-size:12.5px;line-height:1.4;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div>
-                  <div class="kpi-grid">
-                    <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggS)}">${aggS !== null ? aggS + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggS ?? 0)}%;background:${barGradientByPct(aggS)};"></div></div></div>
-                    <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeS)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctS)}">${pctS !== null ? pctS + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctS ?? 0}%;background:${barGradientByPct(pctS)};"></div></div></div>
+                  <div style="font-size:12px;font-weight:600;line-height:1.35;">${escapeHtml(b.nama)}</div>
+                  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);">
+                    <span>${escapeHtml(b.polaritas)} • ${escapeHtml(b.satuan || "-")}</span>
+                    <strong class="${toneByPct(b.capaian)}">${b.capaian !== null ? b.capaian + "%" : "N/A"}</strong>
                   </div>
-                </article>
+                </div>
               `;
-            }).join("") : `<div class="cascade-sasaran-card" style="color:var(--text-muted);font-size:12px;">Belum ada Sasaran terhubung ke Tujuan #${escapeHtml(kodeT)}.</div>`);
+            }).join("") : `<div class="cascade-ind-node is-orphan" style="font-size:12px;color:var(--text-muted);">Belum ada Indikator Tujuan terdaftar pada Tujuan #${escapeHtml(kodeT)}.</div>`);
+
+        const sasaranGroupsHtml = isCollapsed
+          ? `<div class="cascade-sasaran-card" style="color:var(--text-muted);font-size:12px;">${linkedSasaranAll.length} Sasaran terkait diringkas.</div>`
+          : [
+              ...bridges.map(b => {
+                const hasFocus = Boolean(selectedCascadeBridgeKey);
+                const isMatch = selectedCascadeBridgeKey === b.key;
+                const grpClass = hasFocus ? (isMatch ? "is-highlighted" : "is-dimmed") : "";
+                const itemsHtml = b.sasaran.length
+                  ? b.sasaran.map(s => {
+                      const ks = getItemKode(s), stS = normalizeStatus(s.Status_AI), aggS = parseNum(s.agregat_capaian), aiS = parseNum(s.skor_kesesuaian);
+                      const pctS = aiS !== null ? Math.max(0, Math.min(100, Math.round(aiS * 100))) : null;
+                      return `
+                        <article class="cascade-sasaran-card">
+                          <div class="card-head">
+                            <strong style="font-size:12px;">Sasaran ${escapeHtml(ks)}</strong>
+                            <div class="card-head-right"><span class="source-pill">${escapeHtml(getSumberData(s) || "-")}</span><span class="status-badge ${statusClass(stS)}">${stS}</span></div>
+                          </div>
+                          <div style="font-size:12px;line-height:1.38;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div>
+                          <div class="kpi-grid">
+                            <div class="kpi-box"><div class="kpi-top"><span>Agregat</span><strong class="${toneByPct(aggS)}">${aggS !== null ? aggS + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggS ?? 0)}%;background:${barGradientByPct(aggS)};"></div></div></div>
+                            <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(ks)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctS)}">${pctS !== null ? pctS + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctS ?? 0}%;background:${barGradientByPct(pctS)};"></div></div></div>
+                          </div>
+                        </article>`;
+                    }).join("")
+                  : `<div style="font-size:11.5px;color:var(--text-muted);padding:4px;">Belum ada Sasaran menopang Indikator #${escapeHtml(b.kode)}.</div>`;
+                return `<div class="cascade-sasaran-group ${grpClass}"><div style="font-size:10.5px;font-weight:700;color:var(--accent-primary);">Menopang IND #${escapeHtml(b.kode)} • ${escapeHtml(b.nama)}</div>${itemsHtml}</div>`;
+              }),
+              ...(unmappedSasaran.length ? [`
+                <div class="cascade-sasaran-group" style="border-style:dashed;border-color:#d97706;">
+                  <div style="font-size:10.5px;font-weight:700;color:#b45309;">Perlu Pemetaan Indikator (Fallback Tujuan #${escapeHtml(kodeT)})</div>
+                  ${unmappedSasaran.map(s => `<article class="cascade-sasaran-card"><div class="card-head"><strong style="font-size:12px;">Sasaran ${escapeHtml(getItemKode(s))}</strong><span class="bridge-chip warn">Belum Taut Indikator</span></div><div style="font-size:12px;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div></article>`).join("")}
+                </div>
+              `] : [])
+            ].join("");
+
+        const imgHtml = mRef.image ? `<img src="${escapeHtml(mRef.image)}" alt="Misi ${escapeHtml(mRef.kode_misi)}" decoding="async" onerror="this.style.display='none';" />` : "";
 
         return `
           <div class="cascade-row">
             <div>
               <div class="cascade-col-head">
-                <span>Level 1 • Tujuan</span>
-                <button type="button" class="btn-secondary-glass cascade-toggle-btn" data-kode="${escapeHtml(kodeT)}" style="padding:2px 8px;min-height:24px;font-size:10.5px;">${isCollapsed ? "▸ Buka" : "▾ Ringkas"} (${children.length})</button>
+                <span>1. Tujuan</span>
+                <button type="button" class="btn-secondary-glass cascade-toggle-btn" data-kode="${escapeHtml(kodeT)}" style="padding:2px 8px;min-height:24px;font-size:10.5px;">${isCollapsed ? "▸ Buka" : "▾ Ringkas"}</button>
               </div>
               <article class="cascade-tujuan-card">
                 <div style="display:flex;flex-direction:column;gap:7px;">
-                  <div class="card-head">
-                    <strong class="font-display" style="font-size:15px;"># Tujuan ${escapeHtml(kodeT)}</strong>
-                    <span class="status-badge ${statusClass(stT)}">${stT}</span>
-                  </div>
+                  <div class="card-head"><strong class="font-display" style="font-size:15px;"># Tujuan ${escapeHtml(kodeT)}</strong><span class="status-badge ${statusClass(stT)}">${stT}</span></div>
                   <div class="misi-ref-inline">${imgHtml}<div><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div></div>
                   <div style="font-size:13px;font-weight:600;line-height:1.42;">${escapeHtml(t.Tujuan || "-")}</div>
                 </div>
@@ -1692,28 +1586,40 @@
                     <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div>
                   </div>
                   <div class="card-actions">
+                    <span class="source-pill">Cakupan: ${coveredCount}/${bridges.length} Ind</span>
                     <span class="source-pill">Sumber: ${escapeHtml(getSumberData(t) || "-")}</span>
-                    <span class="source-pill">Rata L2: ${childAvgAgg !== null ? childAvgAgg + "%" : "N/A"}</span>
                   </div>
                 </div>
               </article>
             </div>
-            <div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div></div>
+            <div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div>
             <div>
-              <div class="cascade-col-head"><span>Level 2 • Sasaran</span><span>${children.length} Item</span></div>
-              <div class="cascade-sasaran-stack">${childrenHtml}</div>
+              <div class="cascade-col-head"><span>2. Indikator Tujuan</span><span>${bridges.length} Ind</span></div>
+              <div class="cascade-bridge-stack">${bridgeHtml}</div>
             </div>
-            <div class="cascade-future-slot">
-              <strong style="color:var(--accent-primary);">+ L3–L7</strong>
-              <span>Slot ekspansi hierarki</span>
+            <div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div>
+            <div>
+              <div class="cascade-col-head"><span>3. Sasaran Pengampu</span><span>${linkedSasaranAll.length} Item</span></div>
+              <div class="cascade-sasaran-stack">${sasaranGroupsHtml}</div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
 
+      const frag = document.createDocumentFragment();
+      const wrap = document.createElement("div");
+      wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px";
+      wrap.innerHTML = legendHtml + rowsHtml;
       frag.appendChild(wrap);
       cascadeBoardEl.replaceChildren(frag);
 
+      document.getElementById("clearBridgeFocusBtn")?.addEventListener("click", () => { selectedCascadeBridgeKey = ""; renderCascadingBoard(); });
+      cascadeBoardEl.querySelectorAll(".cascade-ind-node[data-bridge-key]").forEach(node => {
+        node.addEventListener("click", () => {
+          const k = node.dataset.bridgeKey || "";
+          selectedCascadeBridgeKey = selectedCascadeBridgeKey === k ? "" : k;
+          renderCascadingBoard();
+        });
+      });
       cascadeBoardEl.querySelectorAll(".cascade-toggle-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const k = btn.dataset.kode;
@@ -1725,23 +1631,20 @@
     }
 
     function render(force = false) {
-      const cascadeMode = isCascadeMode();
-      const sasaranMode = isSasaranLevel();
+      const cascadeMode = isCascadeMode(), sasaranMode = isSasaranLevel();
       mainPanelEl?.classList.toggle("is-cascade-mode", cascadeMode);
       mainPanelEl?.classList.toggle("is-sasaran-mode", sasaranMode);
       cascadeExpandAllBtn.style.display = cascadeMode ? "" : "none";
       syncParentFilterOptions();
 
       if (cascadeMode) {
-        document.getElementById("stageHintText").textContent = "Cascading 2 Level • Referensi tabel Misi • Tap bar skor untuk alasan AI";
-        document.getElementById("activeLevelHint").textContent = `Mode: Cascading 2L • ${activeTahun}`;
+        document.getElementById("stageHintText").textContent = "Cascading 3-Node: Tujuan → Indikator Tujuan → Sasaran • Klik Indikator untuk fokus";
+        document.getElementById("activeLevelHint").textContent = `Mode: Cascading 3-Node • ${activeTahun}`;
         renderCascadingBoard();
         return;
       }
 
-      document.getElementById("stageHintText").textContent = sasaranMode
-        ? "Grid berderet proporsional • Tap bar skor untuk alasan AI"
-        : "Geser kiri/kanan untuk kartu • Scroll vertikal bebas";
+      document.getElementById("stageHintText").textContent = sasaranMode ? "Grid berderet proporsional • Tap bar skor untuk alasan AI" : "Geser kiri/kanan untuk kartu • Scroll vertikal bebas";
       if (sasaranMode && rafId) { cancelAnimationFrame(rafId); rafId = 0; gestureActive = false; gestureLocked = null; }
       const list = getFilteredList();
       document.getElementById("totalCountText").textContent = list.length;
@@ -1751,54 +1654,37 @@
       document.getElementById("quotaText").textContent = quota.remaining ?? 500;
       document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
       if (force) renderedSig = "";
-      rebuildCards(list);
-      syncIndicators(list);
-      wakeAnimation();
+      rebuildCards(list); syncIndicators(list); wakeAnimation();
     }
 
     function applyCardTransforms() {
       if (isSasaranLevel() || isCascadeMode()) return false;
-      const list = getFilteredList();
-      if (!list.length) return false;
+      const list = getFilteredList(); if (!list.length) return false;
       const goal = (gestureActive && gestureLocked === "x") ? dragBasePos : targetPos;
       currentPos += (goal - currentPos) * ((gestureActive && gestureLocked === "x") ? 0.34 : 0.16);
-      const mobile = isMobileView();
-      const spread = mobile ? 106 : 68;
-      const cards = stageCardsEl.querySelectorAll(".stage-card");
+      const mobile = isMobileView(), spread = mobile ? 106 : 68, cards = stageCardsEl.querySelectorAll(".stage-card");
       for (let idx = 0; idx < cards.length; idx++) {
-        const card = cards[idx];
-        const off = idx - currentPos;
-        const abs = Math.abs(off);
-        const isCenter = abs < 0.32;
+        const card = cards[idx], off = idx - currentPos, abs = Math.abs(off), isCenter = abs < 0.32;
         card.classList.toggle("is-center", isCenter);
         if (mobile) {
           if (abs > 0.65) { card.style.opacity = "0"; card.style.visibility = "hidden"; card.style.pointerEvents = "none"; continue; }
-          card.style.visibility = "visible";
-          card.style.zIndex = isCenter ? "40" : "10";
-          card.style.opacity = isCenter ? "1" : "0.35";
-          card.style.pointerEvents = isCenter ? "auto" : "none";
+          card.style.visibility = "visible"; card.style.zIndex = isCenter ? "40" : "10"; card.style.opacity = isCenter ? "1" : "0.35"; card.style.pointerEvents = isCenter ? "auto" : "none";
           card.style.transform = `translate3d(${(off * spread).toFixed(1)}%, 0, 0)`;
         } else {
           if (abs > 1.15) { card.style.opacity = "0"; card.style.visibility = "hidden"; card.style.pointerEvents = "none"; continue; }
-          card.style.visibility = "visible";
-          card.style.zIndex = String(Math.round(40 - abs * 12));
-          card.style.opacity = isCenter ? "1" : "0.62";
-          card.style.pointerEvents = abs < 0.85 ? "auto" : "none";
+          card.style.visibility = "visible"; card.style.zIndex = String(Math.round(40 - abs * 12)); card.style.opacity = isCenter ? "1" : "0.62"; card.style.pointerEvents = abs < 0.85 ? "auto" : "none";
           card.style.transform = `translate3d(${(off * spread).toFixed(1)}%, ${(abs * 6).toFixed(1)}px, ${(-Math.min(100, abs * 80)).toFixed(0)}px) scale(${Math.max(0.84, 1 - abs * 0.15).toFixed(3)})`;
         }
       }
       return (gestureActive && gestureLocked === "x") || Math.abs(goal - currentPos) > 0.004;
     }
-
     function tickAnimation() { rafId = 0; if (!document.hidden && !isSasaranLevel() && !isCascadeMode() && applyCardTransforms()) rafId = requestAnimationFrame(tickAnimation); }
     function wakeAnimation() { if (!document.hidden && !isSasaranLevel() && !isCascadeMode()) { applyCardTransforms(); if (!rafId) rafId = requestAnimationFrame(tickAnimation); } }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) wakeAnimation(); else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } });
 
     stageWrapEl.addEventListener("pointerdown", e => {
-      if (isSasaranLevel() || isCascadeMode() || (e.pointerType === "mouse" && e.button !== 0)) return;
-      if (e.target.closest("button, input, select, textarea, .score-bar-trigger, .ind-accordion")) return;
-      gestureActive = true; gestureLocked = null; dragPointerId = e.pointerId;
-      dragStartX = e.clientX; dragStartY = e.clientY; dragBasePos = currentPos;
+      if (isSasaranLevel() || isCascadeMode() || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest("button, input, select, textarea, .score-bar-trigger, .ind-accordion")) return;
+      gestureActive = true; gestureLocked = null; dragPointerId = e.pointerId; dragStartX = e.clientX; dragStartY = e.clientY; dragBasePos = currentPos;
     });
     stageWrapEl.addEventListener("pointermove", e => {
       if (isSasaranLevel() || isCascadeMode() || !gestureActive || e.pointerId !== dragPointerId) return;
@@ -1806,120 +1692,68 @@
       if (!gestureLocked) {
         if (Math.hypot(dx, dy) < 10) return;
         gestureLocked = Math.abs(dx) > Math.abs(dy) * 1.25 ? "x" : "y";
-        if (gestureLocked === "x") {
-          stageWrapEl.classList.add("is-dragging");
-          try { stageWrapEl.setPointerCapture(e.pointerId); } catch (_) {}
-        }
+        if (gestureLocked === "x") { stageWrapEl.classList.add("is-dragging"); try { stageWrapEl.setPointerCapture(e.pointerId); } catch (_) {} }
       }
-      if (gestureLocked === "x") {
-        const maxIdx = Math.max(0, getFilteredList().length - 1);
-        dragBasePos = Math.max(-0.25, Math.min(maxIdx + 0.25, Math.round(currentPos) - dx / 250));
-        wakeAnimation();
-      }
+      if (gestureLocked === "x") { dragBasePos = Math.max(-0.25, Math.min(Math.max(0, getFilteredList().length - 1) + 0.25, Math.round(currentPos) - dx / 250)); wakeAnimation(); }
     });
     function finishDrag(e) {
       if (!gestureActive || (e && e.pointerId !== dragPointerId)) return;
-      const wasHorizontal = gestureLocked === "x";
-      gestureActive = false; gestureLocked = null; dragPointerId = null;
-      stageWrapEl.classList.remove("is-dragging");
+      const wasHorizontal = gestureLocked === "x"; gestureActive = false; gestureLocked = null; dragPointerId = null; stageWrapEl.classList.remove("is-dragging");
       if (!wasHorizontal) return;
-      const maxIdx = Math.max(0, getFilteredList().length - 1);
-      const anchor = Math.round(currentPos);
-      const diff = dragBasePos - anchor;
+      const maxIdx = Math.max(0, getFilteredList().length - 1), anchor = Math.round(currentPos), diff = dragBasePos - anchor;
       targetPos = Math.max(0, Math.min(maxIdx, anchor + (diff > 0.2 ? 1 : diff < -0.2 ? -1 : 0)));
-      syncIndicators(getFilteredList());
-      wakeAnimation();
+      syncIndicators(getFilteredList()); wakeAnimation();
     }
-    stageWrapEl.addEventListener("pointerup", finishDrag);
-    stageWrapEl.addEventListener("pointercancel", finishDrag);
+    stageWrapEl.addEventListener("pointerup", finishDrag); stageWrapEl.addEventListener("pointercancel", finishDrag);
 
     function setYearTransitionState(isOpen, fromYear = activeTahun, toYear = activeTahun, stepMsg = "") {
-      clearTimeout(overlayHideTimer);
-      topSyncBar.classList.toggle("active", isOpen);
-      syncDot.classList.toggle("is-syncing", isOpen);
-      mainPanelEl?.classList.toggle("stage-panel-dimmed", isOpen);
-      tahunSelectEl.disabled = isOpen; syncBtnEl.disabled = isOpen;
-      if (isOpen) {
-        yearFromBadge.textContent = String(fromYear); yearToBadge.textContent = String(toYear); yearRingLabel.textContent = String(toYear);
-        if (stepMsg) yearStepText.textContent = stepMsg;
-        yearOverlay.classList.add("open");
-      } else overlayHideTimer = setTimeout(() => yearOverlay.classList.remove("open"), 160);
+      clearTimeout(overlayHideTimer); topSyncBar.classList.toggle("active", isOpen); syncDot.classList.toggle("is-syncing", isOpen);
+      mainPanelEl?.classList.toggle("stage-panel-dimmed", isOpen); tahunSelectEl.disabled = isOpen; syncBtnEl.disabled = isOpen;
+      if (isOpen) { yearFromBadge.textContent = String(fromYear); yearToBadge.textContent = String(toYear); yearRingLabel.textContent = String(toYear); if (stepMsg) yearStepText.textContent = stepMsg; yearOverlay.classList.add("open"); }
+      else overlayHideTimer = setTimeout(() => yearOverlay.classList.remove("open"), 160);
     }
-
-    async function parseApiJson(res) {
-      const text = await res.text();
-      const parsed = safeJsonParse(text, null);
-      if (!parsed || typeof parsed !== "object") throw new Error("Respons backend bukan JSON valid.");
-      return parsed;
-    }
-
+    async function parseApiJson(res) { const text = await res.text(); const parsed = safeJsonParse(text, null); if (!parsed || typeof parsed !== "object") throw new Error("Respons backend bukan JSON valid."); return parsed; }
     async function fetchLevelPayload(level, tahun, signal) {
       const url = new URL(APPS_SCRIPT_WEB_APP_URL);
-      url.searchParams.set("action", "get_dashboard");
-      url.searchParams.set("level", level);
-      url.searchParams.set("tahun", String(tahun));
-      url.searchParams.set("_t", String(Date.now()));
+      url.searchParams.set("action", "get_dashboard"); url.searchParams.set("level", level); url.searchParams.set("tahun", String(tahun)); url.searchParams.set("_t", String(Date.now()));
       if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
-      const res = await fetch(url.toString(), { signal });
-      const data = await parseApiJson(res);
+      const res = await fetch(url.toString(), { signal }); const data = await parseApiJson(res);
       if (!data.ok || !Array.isArray(data.items)) throw new Error(`Respons ${level} tidak valid.`);
       return data;
     }
-
     async function ensureCascadeData(signal) {
-      const cT = loadCache("Tujuan", activeTahun);
-      const cS = loadCache("Sasaran", activeTahun);
-      const cM = loadCache("Misi", activeTahun);
+      const cT = loadCache("Tujuan", activeTahun), cS = loadCache("Sasaran", activeTahun), cM = loadCache("Misi", activeTahun);
       if (cM?.items?.length) normalizeMisiCatalog(cM.items);
       if (cT?.items?.length) { cascadeTujuanCache = cT.items; if (Array.isArray(cT.misi_list)) normalizeMisiCatalog(cT.misi_list); }
       if (cS?.items?.length) cascadeSasaranCache = cS.items;
-
-      const [resT, resS] = await Promise.allSettled([
-        fetchLevelPayload("Tujuan", activeTahun, signal),
-        fetchLevelPayload("Sasaran", activeTahun, signal)
-      ]);
+      const [resT, resS] = await Promise.allSettled([fetchLevelPayload("Tujuan", activeTahun, signal), fetchLevelPayload("Sasaran", activeTahun, signal)]);
       if (resT.status === "fulfilled") {
         cascadeTujuanCache = resT.value.items;
         if (Array.isArray(resT.value.misi_list) && resT.value.misi_list.length) normalizeMisiCatalog(resT.value.misi_list);
         if (Array.isArray(resT.value.indikator_list) && resT.value.indikator_list.length) mergeIndikatorCatalog(resT.value.indikator_list);
         saveCache("Tujuan", activeTahun, resT.value);
       }
-      if (resS.status === "fulfilled") {
-        cascadeSasaranCache = resS.value.items;
-        saveCache("Sasaran", activeTahun, resS.value);
-      }
-      fetchLevelPayload("Misi", activeTahun, signal).then(resM => {
-        if (Array.isArray(resM.items) && resM.items.length) {
-          normalizeMisiCatalog(resM.items);
-          saveCache("Misi", activeTahun, resM);
-          render(true);
-        }
-      }).catch(() => {});
+      if (resS.status === "fulfilled") { cascadeSasaranCache = resS.value.items; saveCache("Sasaran", activeTahun, resS.value); }
+      fetchLevelPayload("Misi", activeTahun, signal).then(resM => { if (Array.isArray(resM.items) && resM.items.length) { normalizeMisiCatalog(resM.items); saveCache("Misi", activeTahun, resM); render(true); } }).catch(() => {});
     }
-
     async function syncFromBackend(silent = false, options = {}) {
       const { fromYear = activeTahun, toYear = activeTahun, isYearSwitch = false } = options;
-      const statusEl = document.getElementById("syncStatusText");
-      const reqSeq = ++activeSyncSeq;
+      const statusEl = document.getElementById("syncStatusText"), reqSeq = ++activeSyncSeq;
       if (activeSyncController) { try { activeSyncController.abort(); } catch (_) {} }
-      const controller = new AbortController();
-      activeSyncController = controller;
+      const controller = new AbortController(); activeSyncController = controller;
       const timeoutId = setTimeout(() => controller.abort(), 12000);
       statusEl.textContent = isYearSwitch ? `Memuat data ${toYear}...` : "Menyinkronkan...";
       if (isYearSwitch) setYearTransitionState(true, fromYear, toYear, `Mengambil capaian & polaritas ${toYear}...`);
       else { topSyncBar.classList.add("active"); syncDot.classList.add("is-syncing"); }
       try {
         if (isCascadeMode()) {
-          await ensureCascadeData(controller.signal);
-          if (reqSeq !== activeSyncSeq) return;
+          await ensureCascadeData(controller.signal); if (reqSeq !== activeSyncSeq) return;
           tujuanData = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData;
-          statusEl.textContent = `Terhubung • Cascading ${activeTahun}`;
-          render(true);
-          if (!silent) showToast(`Cascading 2 level tahun ${activeTahun} tersinkron.`);
+          statusEl.textContent = `Terhubung • Cascading 3-Node ${activeTahun}`; render(true);
+          if (!silent) showToast(`Cascading 3-node tahun ${activeTahun} tersinkron.`);
           return;
         }
-        const data = await fetchLevelPayload(activeHierarchyLevel, activeTahun, controller.signal);
-        if (reqSeq !== activeSyncSeq) return;
+        const data = await fetchLevelPayload(activeHierarchyLevel, activeTahun, controller.signal); if (reqSeq !== activeSyncSeq) return;
         if (Array.isArray(data.misi_list) && data.misi_list.length) normalizeMisiCatalog(data.misi_list);
         if (Array.isArray(data.tujuan_list) && data.tujuan_list.length) tujuanCatalog = data.tujuan_list;
         if (Array.isArray(data.indikator_list) && data.indikator_list.length) mergeIndikatorCatalog(data.indikator_list);
@@ -1928,13 +1762,11 @@
         if (String(activeHierarchyLevel).toLowerCase() === "sasaran") cascadeSasaranCache = data.items;
         if (data.quota) quota = data.quota;
         saveCache(activeHierarchyLevel, activeTahun, data);
-        statusEl.textContent = `Terhubung • Tahun ${activeTahun}`;
-        render(true);
+        statusEl.textContent = `Terhubung • Tahun ${activeTahun}`; render(true);
         if (!silent) showToast(`Data ${activeHierarchyLevel} tahun ${activeTahun} tersinkron.`);
       } catch (err) {
         if (err?.name === "AbortError" && reqSeq !== activeSyncSeq) return;
-        statusEl.textContent = err?.name === "AbortError" ? "Timeout • Cache Lokal" : "Cache Lokal • Cek GAS";
-        render(true);
+        statusEl.textContent = err?.name === "AbortError" ? "Timeout • Cache Lokal" : "Cache Lokal • Cek GAS"; render(true);
         if (!silent) showToast(err?.name === "AbortError" ? "Koneksi lambat, memakai cache lokal." : "Sync gagal: " + err.message);
       } finally {
         clearTimeout(timeoutId);
@@ -1943,130 +1775,84 @@
     }
 
     async function evaluateAI(kode) {
-      const item = tujuanData.find(d => getItemKode(d) === String(kode));
-      if (!item) return;
+      const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
-      item.Status_AI = "ANTRI";
-      render(true);
+      item.Status_AI = "ANTRI"; render(true);
       try {
         const indCodes = getSasaranIndikatorCodes(item);
         const payload = sasaranMode
-          ? {
-              action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode,
-              kode_tujuan: String(item.Kode_Tujuan ?? item["Kode Tujuan"] ?? ""), tujuan_narasi: item.Tujuan_Narasi || "",
-              sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes,
-              indikator_sasaran: resolveIndNames(indCodes, getSasaranRawNarrative(item)),
-              sibling_sasaran: getSiblingSasaran(item).map(s => ({ kode_sasaran: getItemKode(s), sasaran: s.Sasaran || s.Tujuan || "", kode_indikator_sasaran: getSasaranIndikatorCodes(s), indikator_sasaran: resolveIndNames(getSasaranIndikatorCodes(s), getSasaranRawNarrative(s)) })),
-              active_indikator_catalog: indikatorCatalog, request_suggestions: true, sumber_data: getSumberData(item), token: API_TOKEN || undefined
-            }
+          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_sasaran: resolveIndNames(indCodes, getSasaranRawNarrative(item)), sibling_sasaran: getSiblingSasaran(item).map(s => ({ kode_sasaran: getItemKode(s), sasaran: s.Sasaran || s.Tujuan || "" })), active_indikator_catalog: indikatorCatalog, request_suggestions: true, sumber_data: getSumberData(item), token: API_TOKEN || undefined }
           : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined };
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const data = await parseApiJson(res);
         if (res.ok && data.ok) {
-          item.skor_kesesuaian = parseNum(data.skor_kesesuaian);
-          item.alasan_AI = data.alasan_AI ?? item.alasan_AI;
-          if (sasaranMode) {
-            if (data.saran_narasi_sasaran) item.saran_narasi_sasaran = data.saran_narasi_sasaran;
-            if (Array.isArray(data.saran_indikator_sasaran)) item.saran_indikator_sasaran = data.saran_indikator_sasaran;
-            if (Array.isArray(data.distribusi_keselarasan)) item.distribusi_keselarasan = data.distribusi_keselarasan;
-          }
-          item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI");
-          item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
-          if (data.quota) quota = data.quota;
-          saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
+          item.skor_kesesuaian = parseNum(data.skor_kesesuaian); item.alasan_AI = data.alasan_AI ?? item.alasan_AI;
+          if (sasaranMode) { if (data.saran_narasi_sasaran) item.saran_narasi_sasaran = data.saran_narasi_sasaran; if (Array.isArray(data.saran_indikator_sasaran)) item.saran_indikator_sasaran = data.saran_indikator_sasaran; if (Array.isArray(data.distribusi_keselarasan)) item.distribusi_keselarasan = data.distribusi_keselarasan; }
+          item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI"); item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
+          if (data.quota) quota = data.quota; saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
           showToast(`Evaluasi #${kode} selesai.`);
         } else { item.Status_AI = "GAGAL"; showToast(data.message || "Evaluasi gagal."); }
       } catch (err) { item.Status_AI = "GAGAL"; showToast("Evaluasi gagal: " + err.message); }
       render(true);
     }
 
-    const detailAiBackdrop = document.getElementById("detailAiBackdrop");
-    const sasaranAiSection = document.getElementById("detailSasaranAiSection");
-    const applySuggestionBtn = document.getElementById("applySuggestionToEditBtn");
-
+    const detailAiBackdrop = document.getElementById("detailAiBackdrop"), sasaranAiSection = document.getElementById("detailSasaranAiSection"), applySuggestionBtn = document.getElementById("applySuggestionToEditBtn");
     function openDetailAiModal(kode) {
-      const pool = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache];
-      const item = pool.find(d => getItemKode(d) === String(kode));
-      if (!item) return;
+      const item = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(kode)); if (!item) return;
       detailModalKode = String(kode);
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
-      const st = normalizeStatus(item.Status_AI ?? item["Status AI"]);
-      const s = parseNum(item.skor_kesesuaian ?? item["Skor Kesesuaian"]);
-      const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
-      const sumber = getSumberData(item) || "-";
-      const details = getNormalizedDetails(item, kode);
-      const agg = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
-
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", st = normalizeStatus(item.Status_AI), s = parseNum(item.skor_kesesuaian), pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
+      const sumber = getSumberData(item) || "-", details = getNormalizedDetails(item, kode), agg = item.agregat_capaian !== undefined ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
       document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${kode}`;
       document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
-      document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${escapeHtml(item.Tgl_Analisis ?? item["Tgl Analisis"] ?? "-")}`;
+      document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${escapeHtml(item.Tgl_Analisis ?? "-")}`;
       document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${kode} • Sumber Data : ${sumber}`;
-      document.getElementById("detailAiAlasanText").textContent = item.alasan_AI ?? item["Alasan AI"] ?? "Belum ada alasan evaluasi AI.";
-      document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong> (${item.capaian_terisi || 0}/${item.capaian_total || details.length})`;
-
+      document.getElementById("detailAiAlasanText").textContent = item.alasan_AI ?? "Belum ada alasan evaluasi AI.";
+      document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong>`;
       if (sasaranMode) {
-        const guidance = buildSasaranAiGuidance(item);
-        document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • Indikator Sasaran: ${resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item))}`;
-        document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK";
-        document.getElementById("detailAiMisi").textContent = `Tujuan #${String(item.Kode_Tujuan ?? item["Kode Tujuan"] ?? "-")}: ${item.Tujuan_Narasi || "-"}`;
-        document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN";
-        document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
+        const g = buildSasaranAiGuidance(item);
+        document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item))}`;
+        document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK"; document.getElementById("detailAiMisi").textContent = `Tujuan #${String(item.Kode_Tujuan ?? "-")}: ${item.Tujuan_Narasi || "-"}`;
+        document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN"; document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
         sasaranAiSection.style.display = "flex"; applySuggestionBtn.style.display = "inline-flex";
-        document.getElementById("detailAiDistribusi").innerHTML = guidance.distribusi.map(line => `<div class="suggestion-item">${escapeHtml(line)}</div>`).join("");
-        document.getElementById("detailAiSaranNarasi").textContent = guidance.saranNarasi;
-        document.getElementById("detailAiSaranIndikator").innerHTML = guidance.saranIndikator.map(rec => `<div class="suggestion-item"><strong>[${escapeHtml(rec.kode_indikator || "-")}] ${escapeHtml(rec.indikator || "")}</strong>${rec.alasan ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(rec.alasan)}</div>` : ""}</div>`).join("");
+        document.getElementById("detailAiDistribusi").innerHTML = g.distribusi.map(line => `<div class="suggestion-item">${escapeHtml(line)}</div>`).join("");
+        document.getElementById("detailAiSaranNarasi").textContent = g.saranNarasi;
+        document.getElementById("detailAiSaranIndikator").innerHTML = g.saranIndikator.map(rec => `<div class="suggestion-item"><strong>[${escapeHtml(rec.kode_indikator || "-")}] ${escapeHtml(rec.indikator || "")}</strong></div>`).join("");
       } else {
         const mRef = getMisiRef(item.Kode_Misi);
         sasaranAiSection.style.display = "none"; applySuggestionBtn.style.display = "none";
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator)}`;
-        document.getElementById("detailAiParentLabel").textContent = "REFERENSI TABEL MISI";
-        document.getElementById("detailAiMisi").textContent = `Ref Misi #${mRef.kode_misi}: ${mRef.misi}`;
-        document.getElementById("detailAiMainLabel").textContent = "NARASI TUJUAN";
-        document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
+        document.getElementById("detailAiParentLabel").textContent = "REFERENSI TABEL MISI"; document.getElementById("detailAiMisi").textContent = `Ref Misi #${mRef.kode_misi}: ${mRef.misi}`;
+        document.getElementById("detailAiMainLabel").textContent = "NARASI TUJUAN"; document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
       }
-      document.getElementById("detailAiIndikator").innerHTML = details.length
-        ? details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: <strong>${fmtNum(d.target)}</strong></div><div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div></div>`).join("")
-        : `<div class="detail-box">-</div>`;
+      document.getElementById("detailAiIndikator").innerHTML = details.length ? details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong></div><div>Target: <strong>${fmtNum(d.target)}</strong></div><div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div></div>`).join("") : `<div class="detail-box">-</div>`;
       detailAiBackdrop.classList.add("open");
     }
-
     applySuggestionBtn.addEventListener("click", () => {
-      const item = tujuanData.find(d => getItemKode(d) === detailModalKode);
-      if (!item || String(activeHierarchyLevel).toLowerCase() !== "sasaran") return;
-      const guidance = buildSasaranAiGuidance(item);
-      detailAiBackdrop.classList.remove("open");
-      openEditModal(detailModalKode);
-      if (guidance.saranNarasi && guidance.saranNarasi !== "-") document.getElementById("editSasaranText").value = guidance.saranNarasi;
+      const item = tujuanData.find(d => getItemKode(d) === detailModalKode); if (!item) return;
+      const g = buildSasaranAiGuidance(item); detailAiBackdrop.classList.remove("open"); openEditModal(detailModalKode);
+      if (g.saranNarasi && g.saranNarasi !== "-") document.getElementById("editSasaranText").value = g.saranNarasi;
       const set = new Set(selectedIndikatorCodes.map(normCode));
-      guidance.saranIndikator.map(r => String(r.kode_indikator || "").trim()).filter(Boolean).forEach(c => { if (!set.has(normCode(c))) { selectedIndikatorCodes.push(c); set.add(normCode(c)); } });
-      renderMsChips();
-      showToast("Saran narasi & indikator diterapkan ke form Edit.");
+      g.saranIndikator.map(r => String(r.kode_indikator || "").trim()).filter(Boolean).forEach(c => { if (!set.has(normCode(c))) { selectedIndikatorCodes.push(c); set.add(normCode(c)); } });
+      renderMsChips(); showToast("Saran diterapkan ke form Edit.");
     });
-
     document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
     document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
     detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) detailAiBackdrop.classList.remove("open"); });
 
     const editBackdrop = document.getElementById("editTujuanBackdrop");
     function openEditModal(kode) {
-      const item = tujuanData.find(d => getItemKode(d) === String(kode));
-      if (!item) return;
+      const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       document.getElementById("editTargetKode").value = String(kode);
       document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${kode}`;
-      const rawSt = String(item.Status_AI ?? item["Status AI"] ?? "").trim();
-      document.getElementById("editStatusPill").textContent = `Status_AI: ${rawSt || "(Kosong → SIAP)"}`;
-      document.getElementById("editModalSubtitle").textContent = `Tahun ${activeTahun} • Kode: ${kode} • Sumber Data : ${getSumberData(item) || "-"}`;
+      document.getElementById("editStatusPill").textContent = `Status_AI: ${String(item.Status_AI ?? "").trim() || "(Kosong → SIAP)"}`;
       document.getElementById("editTujuanFields").style.display = sasaranMode ? "none" : "block";
       document.getElementById("editSasaranFields").style.display = sasaranMode ? "flex" : "none";
       closeFloatingCombo();
-
       if (sasaranMode) {
         const tSel = document.getElementById("editKodeTujuanSelect");
-        tSel.innerHTML = (tujuanCatalog.length
-          ? tujuanCatalog.map(t => `<option value="${escapeHtml(t.kode_tujuan)}">#${escapeHtml(t.kode_tujuan)} — ${escapeHtml(t.tujuan || "")}</option>`)
-          : [...new Set((tujuanData || []).map(d => String(d.Kode_Tujuan ?? d["Kode Tujuan"] ?? "").trim()).filter(Boolean))].map(c => `<option value="${escapeHtml(c)}">Tujuan #${escapeHtml(c)}</option>`)).join("");
-        tSel.value = String(item.Kode_Tujuan ?? item["Kode Tujuan"] ?? "");
+        tSel.innerHTML = (tujuanCatalog.length ? tujuanCatalog.map(t => `<option value="${escapeHtml(t.kode_tujuan)}">#${escapeHtml(t.kode_tujuan)} — ${escapeHtml(t.tujuan || "")}</option>`) : [...new Set((tujuanData || []).map(d => String(d.Kode_Tujuan ?? "").trim()).filter(Boolean))].map(c => `<option value="${escapeHtml(c)}">Tujuan #${escapeHtml(c)}</option>`)).join("");
+        tSel.value = String(item.Kode_Tujuan ?? "");
         document.getElementById("editSasaranText").value = item.Sasaran || item.Tujuan || "";
         editSumberSasaranInput.value = getSumberData(item);
         selectedIndikatorCodes = getSasaranIndikatorCodes(item);
@@ -2078,16 +1864,9 @@
         editSumberDataInput.value = getSumberData(item);
         selectedIndikatorCodes = getTujuanIndikatorCodes(item);
       }
-
       editCapaianDraft = new Map();
-      getNormalizedDetails(item, kode).forEach(d => editCapaianDraft.set(normCode(d.kode_indikator), {
-        kode_indikator: d.kode_indikator, indikator: d.indikator, target: d.target ?? "", realisasi: d.realisasi ?? "",
-        polaritas: normalizePolaritas(d.polaritas), satuan: d.satuan || "", capaian_pct: d.capaian_pct ?? "", manualPct: false
-      }));
-      msSearch.value = "";
-      renderMsChips();
-      closeMsMenu();
-      editBackdrop.classList.add("open");
+      getNormalizedDetails(item, kode).forEach(d => editCapaianDraft.set(normCode(d.kode_indikator), { kode_indikator: d.kode_indikator, indikator: d.indikator, target: d.target ?? "", realisasi: d.realisasi ?? "", polaritas: normalizePolaritas(d.polaritas), satuan: d.satuan || "", capaian_pct: d.capaian_pct ?? "", manualPct: false }));
+      msSearch.value = ""; renderMsChips(); closeMsMenu(); editBackdrop.classList.add("open");
     }
     function closeEditModal() { closeMsMenu(); closeFloatingCombo(); editBackdrop.classList.remove("open"); }
     document.getElementById("closeEditTujuanBtn").addEventListener("click", closeEditModal);
@@ -2096,113 +1875,61 @@
 
     document.getElementById("editTujuanForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const kode = document.getElementById("editTargetKode").value;
-      const item = tujuanData.find(d => getItemKode(d) === String(kode));
-      if (!item) return;
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
-      const kodeInd = extractIndikatorCodes(selectedIndikatorCodes);
-      const kodeIndCsv = kodeInd.join(", ");
+      const kode = document.getElementById("editTargetKode").value, item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", kodeInd = extractIndikatorCodes(selectedIndikatorCodes), kodeIndCsv = kodeInd.join(", ");
       const sumberData = (sasaranMode ? editSumberSasaranInput : editSumberDataInput).value.trim();
       const capaianItems = kodeInd.map(code => {
-        const d = editCapaianDraft.get(normCode(code)) || {};
-        const pol = normalizePolaritas(d.polaritas);
+        const d = editCapaianDraft.get(normCode(code)) || {}, pol = normalizePolaritas(d.polaritas);
         return { [sasaranMode ? "kode_sasaran" : "kode_tujuan"]: String(kode), kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), polaritas: pol, satuan: String(d.satuan || "").trim(), capaian_pct: computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct) };
       });
-
       if (sasaranMode) {
-        const kodeTujuan = document.getElementById("editKodeTujuanSelect").value.trim();
-        const sasaranText = document.getElementById("editSasaranText").value.trim();
-        item.Kode_Tujuan = kodeTujuan; item.Sasaran = sasaranText; item.Tujuan = sasaranText;
-        item.kode_indikator_sasaran = kodeInd;
-        item.Kode_Indikator_Sasaran = kodeIndCsv;
-        item.Indikator_Sasaran = resolveIndNames(kodeInd, kodeIndCsv);
+        item.Kode_Tujuan = document.getElementById("editKodeTujuanSelect").value.trim();
+        item.Sasaran = document.getElementById("editSasaranText").value.trim(); item.Tujuan = item.Sasaran;
+        item.kode_indikator_sasaran = kodeInd; item.Kode_Indikator_Sasaran = kodeIndCsv; item.Indikator_Sasaran = resolveIndNames(kodeInd, kodeIndCsv);
       } else {
-        item.Kode_Misi = document.getElementById("editKodeMisiSelect").value;
-        item.Misi = getMisiRef(item.Kode_Misi).misi;
-        item.Tujuan = document.getElementById("editTujuanText").value.trim();
-        item.kode_indikator = kodeInd;
-        item.Indikator = resolveIndNames(kodeInd, kodeIndCsv);
+        item.Kode_Misi = document.getElementById("editKodeMisiSelect").value; item.Misi = getMisiRef(item.Kode_Misi).misi;
+        item.Tujuan = document.getElementById("editTujuanText").value.trim(); item.kode_indikator = kodeInd; item.Indikator = resolveIndNames(kodeInd, kodeIndCsv);
       }
       item.Sumber_Data = sumberData;
       item.indikator_detail = capaianItems.map(c => ({ ...c, indikator: (editCapaianDraft.get(normCode(c.kode_indikator)) || {}).indikator || `Indikator #${c.kode_indikator}` }));
       item.agregat_capaian = computeAgregatFromDetails(item.indikator_detail);
-      item.capaian_terisi = item.indikator_detail.filter(x => x.capaian_pct !== null).length;
-      item.capaian_total = item.indikator_detail.length;
-      if (!String(item.Status_AI ?? item["Status AI"] ?? "").trim()) item.Status_AI = "SIAP";
-
+      if (!String(item.Status_AI ?? "").trim()) item.Status_AI = "SIAP";
       saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
       closeEditModal(); render(true);
       try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(sasaranMode
-            ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Kode_Indikator_Sasaran: kodeIndCsv, Indikator_Sasaran: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems }
-            : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Indikator: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems })
-        });
-        showToast("Data & capaian tersimpan ke Sheet.");
-        syncFromBackend(true);
+        await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(sasaranMode ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Kode_Indikator_Sasaran: kodeIndCsv, Indikator_Sasaran: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems } : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Indikator: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems }) });
+        showToast("Data & capaian tersimpan ke Sheet."); syncFromBackend(true);
       } catch (_) { showToast("Tersimpan lokal."); }
     });
 
     const btnThemeToggle = document.getElementById("btnThemeToggle");
-    btnThemeToggle.addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
-      htmlEl.setAttribute("data-theme", next);
-      btnThemeToggle.textContent = next === "dark" ? "☀" : "☾";
-    });
-    filterToggleBtnEl.addEventListener("click", () => {
-      const open = localHeaderBarEl.classList.toggle("filters-open");
-      filterToggleBtnEl.setAttribute("aria-expanded", String(open));
-    });
-    document.getElementById("fullscreenBtn").addEventListener("click", async () => {
-      try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.(); else await document.exitFullscreen?.(); }
-      catch (_) { showToast("Gunakan Add to Home Screen untuk layar penuh."); }
-    });
+    btnThemeToggle.addEventListener("click", () => { const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light"; htmlEl.setAttribute("data-theme", next); btnThemeToggle.textContent = next === "dark" ? "☀" : "☾"; });
+    filterToggleBtnEl.addEventListener("click", () => { const open = localHeaderBarEl.classList.toggle("filters-open"); filterToggleBtnEl.setAttribute("aria-expanded", String(open)); });
+    document.getElementById("fullscreenBtn").addEventListener("click", async () => { try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.(); else await document.exitFullscreen?.(); } catch (_) { showToast("Gunakan Add to Home Screen untuk layar penuh."); } });
 
-    function syncUrlViewParam() {
-      try {
-        const url = new URL(location.href);
-        if (activeViewMode === "cascading") url.searchParams.set("view", "cascading");
-        else url.searchParams.delete("view");
-        history.replaceState(null, "", url.toString());
-      } catch (_) {}
-    }
-
+    function syncUrlViewParam() { try { const url = new URL(location.href); if (activeViewMode === "cascading") url.searchParams.set("view", "cascading"); else url.searchParams.delete("view"); history.replaceState(null, "", url.toString()); } catch (_) {} }
     function setViewMode(mode, sync = true) {
-      activeViewMode = mode === "cascading" ? "cascading" : "carousel";
-      syncUrlViewParam();
+      activeViewMode = mode === "cascading" ? "cascading" : "carousel"; syncUrlViewParam();
       document.getElementById("tabBtnCascading")?.classList.toggle("is-active", activeViewMode === "cascading");
-      document.getElementById("tabBtnCascading")?.setAttribute("aria-selected", String(activeViewMode === "cascading"));
       if (activeViewMode === "cascading") {
-        document.getElementById("tabBtnTujuan")?.classList.remove("is-active");
-        document.getElementById("tabBtnSasaran")?.classList.remove("is-active");
-        document.getElementById("activeStageLevelText").textContent = "Cascading 2L";
-        document.getElementById("panelHeadingTitle").innerHTML = `Cascading 2 Level <span class="text-gradient">Tujuan → Sasaran</span>`;
-        document.getElementById("misiFilter").value = "ALL";
-        render(true);
+        document.getElementById("tabBtnTujuan")?.classList.remove("is-active"); document.getElementById("tabBtnSasaran")?.classList.remove("is-active");
+        document.getElementById("activeStageLevelText").textContent = "Cascading 3-Node";
+        document.getElementById("panelHeadingTitle").innerHTML = `Cascading <span class="text-gradient">Tujuan → Indikator → Sasaran</span>`;
+        document.getElementById("misiFilter").value = "ALL"; render(true);
         if (sync) syncFromBackend(true);
-      } else {
-        switchHierarchyLevel(activeHierarchyLevel, sync);
-      }
+      } else switchHierarchyLevel(activeHierarchyLevel, sync);
     }
-
     function switchHierarchyLevel(nextLevel, sync = true) {
-      activeViewMode = "carousel";
-      syncUrlViewParam();
-      activeHierarchyLevel = nextLevel;
-      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
-      document.getElementById("activeStageLevelText").textContent = `Tab ${activeHierarchyLevel}`;
+      activeViewMode = "carousel"; selectedCascadeBridgeKey = ""; syncUrlViewParam(); activeHierarchyLevel = nextLevel;
+      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel; document.getElementById("activeStageLevelText").textContent = `Tab ${activeHierarchyLevel}`;
       document.getElementById("panelHeadingTitle").innerHTML = `Evaluasi <span class="text-gradient">${activeHierarchyLevel}</span>`;
       document.querySelectorAll("#hierarchyMenu .dd-item").forEach(x => x.classList.toggle("is-selected", x.dataset.value === activeHierarchyLevel));
       document.getElementById("tabBtnTujuan")?.classList.toggle("is-active", activeHierarchyLevel === "Tujuan");
       document.getElementById("tabBtnSasaran")?.classList.toggle("is-active", activeHierarchyLevel === "Sasaran");
       document.getElementById("tabBtnCascading")?.classList.remove("is-active");
-      document.getElementById("misiFilter").value = "ALL";
-      targetPos = 0; currentPos = 0;
-      const cached = loadCache(activeHierarchyLevel, activeTahun);
-      if (cached) tujuanData = cached.items;
-      render(true);
-      if (sync) syncFromBackend(false);
+      document.getElementById("misiFilter").value = "ALL"; targetPos = 0; currentPos = 0;
+      const cached = loadCache(activeHierarchyLevel, activeTahun); if (cached) tujuanData = cached.items;
+      render(true); if (sync) syncFromBackend(false);
     }
 
     const ddBtn = document.getElementById("hierarchyDdBtn"), ddMenu = document.getElementById("hierarchyMenu");
@@ -2230,32 +1957,25 @@
     document.getElementById("prevCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) - 1 < 0 ? t - 1 : Math.round(targetPos) - 1, t); });
     document.getElementById("nextCardBtn").addEventListener("click", () => { const t = getFilteredList().length; if (t) goToIndex(Math.round(targetPos) + 1 >= t ? 0 : Math.round(targetPos) + 1, t); });
     syncBtnEl.addEventListener("click", () => syncFromBackend(false));
-
     tahunSelectEl.addEventListener("change", e => {
-      const prevYear = activeTahun, nextYear = Number(e.target.value);
-      if (nextYear === prevYear) return;
-      activeTahun = nextYear; targetPos = 0; currentPos = 0;
-      const cached = loadCache(activeHierarchyLevel, activeTahun);
-      if (cached) { tujuanData = cached.items; render(true); }
+      const prevYear = activeTahun, nextYear = Number(e.target.value); if (nextYear === prevYear) return;
+      activeTahun = nextYear; targetPos = 0; currentPos = 0; selectedCascadeBridgeKey = "";
+      const cached = loadCache(activeHierarchyLevel, activeTahun); if (cached) { tujuanData = cached.items; render(true); }
       syncFromBackend(false, { fromYear: prevYear, toYear: nextYear, isYearSwitch: true });
     });
-
     ["searchInput", "misiFilter", "statusFilter"].forEach(id => document.getElementById(id).addEventListener("input", () => { targetPos = 0; currentPos = 0; render(true); }));
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
       document.getElementById("searchInput").value = ""; document.getElementById("misiFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL";
-      targetPos = 0; currentPos = 0; render(true);
+      selectedCascadeBridgeKey = ""; targetPos = 0; currentPos = 0; render(true);
     });
 
-    const initialCache = loadCache(activeHierarchyLevel, activeTahun);
-    const initialMisiCache = loadCache("Misi", activeTahun);
+    const initialCache = loadCache(activeHierarchyLevel, activeTahun), initialMisiCache = loadCache("Misi", activeTahun);
     if (initialMisiCache?.items?.length) normalizeMisiCatalog(initialMisiCache.items);
     if (initialCache) {
       if (Array.isArray(initialCache.misi_list) && initialCache.misi_list.length) normalizeMisiCatalog(initialCache.misi_list);
       if (Array.isArray(initialCache.tujuan_list) && initialCache.tujuan_list.length) tujuanCatalog = initialCache.tujuan_list;
       if (Array.isArray(initialCache.indikator_list) && initialCache.indikator_list.length) mergeIndikatorCatalog(initialCache.indikator_list);
-      tujuanData = initialCache.items;
-      cascadeTujuanCache = initialCache.items;
-      if (initialCache.quota) quota = initialCache.quota;
+      tujuanData = initialCache.items; cascadeTujuanCache = initialCache.items; if (initialCache.quota) quota = initialCache.quota;
     }
     const initialSasaranCache = loadCache("Sasaran", activeTahun);
     if (initialSasaranCache?.items?.length) cascadeSasaranCache = initialSasaranCache.items;
