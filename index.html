@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#7e22ce" />
   <link rel="manifest" href="./code.json" />
-  <title>Dask — Evaluasi Tujuan &amp; Sasaran (Kinetic Glass Carousel)</title>
+  <title>Dask — Evaluasi Tujuan &amp; Sasaran (Kinetic Glass Carousel &amp; Cascading)</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,6 +31,7 @@
       --input-bg: rgba(255, 255, 255, 0.94);
       --input-border: rgba(196, 181, 253, 0.75);
       --bar-track: rgba(126, 34, 206, 0.12);
+      --connector-color: rgba(126, 34, 206, 0.36);
       --blur-main: 14px;
     }
     [data-theme="dark"] {
@@ -53,6 +54,7 @@
       --input-bg: rgba(15, 15, 24, 0.88);
       --input-border: rgba(192, 132, 252, 0.28);
       --bar-track: rgba(255, 255, 255, 0.12);
+      --connector-color: rgba(192, 132, 252, 0.42);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -128,6 +130,7 @@
       background: var(--glass-bg-strong); color: var(--text-primary);
       border: 1px solid var(--glass-border); border-radius: 9999px;
       padding: 6px 11px; min-height: 34px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .btn-secondary-glass:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -212,6 +215,65 @@
     .glass-panel.is-sasaran-mode .stage-card:hover {
       transform: translateY(-3px);
       border-color: rgba(126, 34, 206, 0.52);
+    }
+
+    /* Mode Cascading 2 Level terintegrasi */
+    .cascade-board { display: none; flex-direction: column; gap: 12px; }
+    .glass-panel.is-cascade-mode .cascade-board { display: flex; }
+    .glass-panel.is-cascade-mode .stage-wrap,
+    .glass-panel.is-cascade-mode .stage-footer { display: none; }
+    .cascade-row {
+      display: grid;
+      grid-template-columns: minmax(295px, 1fr) 32px minmax(340px, 1.45fr) 176px;
+      align-items: stretch;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--glass-shadow);
+      content-visibility: auto;
+      contain-intrinsic-size: 300px;
+      contain: layout style;
+    }
+    .cascade-col-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .cascade-tujuan-card {
+      height: 100%;
+      background: linear-gradient(145deg, rgba(126,34,206,0.13), rgba(37,99,235,0.11)), var(--glass-bg-strong);
+      border: 1px solid rgba(126,34,206,0.32);
+      border-radius: 16px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .cascade-connector { display: flex; align-items: center; justify-content: center; }
+    .cascade-connector-line {
+      width: 100%; height: 2px;
+      background: repeating-linear-gradient(90deg, var(--connector-color) 0 5px, transparent 5px 10px);
+    }
+    .cascade-sasaran-stack { display: flex; flex-direction: column; gap: 8px; }
+    .cascade-sasaran-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-left: 3.5px solid var(--accent-secondary);
+      border-radius: 14px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .cascade-future-slot {
+      margin-top: 22px; border: 1.5px dashed var(--input-border); border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 4px; font-size: 11.5px; color: var(--text-muted);
+      background: rgba(126,34,206,0.03);
+    }
+    .misi-ref-inline {
+      display: flex; align-items: center; gap: 8px;
+      border-left: 3px solid var(--accent-primary); background: var(--accent-soft);
+      border-radius: 10px; padding: 6px 9px; font-size: 11.5px; line-height: 1.38;
+    }
+    .misi-ref-inline img {
+      width: 26px; height: 26px; border-radius: 7px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid var(--glass-border); background: #fff;
     }
 
     .stage-card {
@@ -346,6 +408,10 @@
     .year-chip-flow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 12px; font-weight: 700; }
     .year-step-text { font-size: 12px; color: var(--text-muted); min-height: 18px; }
 
+    @media (max-width: 1080px) {
+      .cascade-row { grid-template-columns: 1fr; gap: 10px; }
+      .cascade-connector, .cascade-future-slot { display: none; }
+    }
     @media (max-width: 820px) {
       .edit-ind-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .edit-ind-name { grid-column: 1 / -1; }
@@ -443,6 +509,7 @@
         </div>
       </div>
       <div class="nav-right">
+        <a id="openCascadeTabLink" href="?view=cascading" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass" title="Buka Cascading 2 Level di tab baru">Cascading 2L ↗</a>
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
         <span id="quotaBadge" class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
         <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh">⛶</button>
@@ -456,6 +523,7 @@
         <div class="tab-switcher" role="tablist" aria-label="Pilih Tab Evaluasi">
           <button type="button" id="tabBtnTujuan" class="tab-switch-btn is-active" data-tab-level="Tujuan" role="tab" aria-selected="true">Tujuan</button>
           <button type="button" id="tabBtnSasaran" class="tab-switch-btn" data-tab-level="Sasaran" role="tab" aria-selected="false">Sasaran</button>
+          <button type="button" id="tabBtnCascading" class="tab-switch-btn" data-view-mode="cascading" role="tab" aria-selected="false">Cascading 2L</button>
         </div>
         <h1 id="panelHeadingTitle" class="font-display" style="margin:0;font-size:16px;">Evaluasi <span class="text-gradient">Tujuan</span></h1>
         <button id="filterToggleBtn" type="button" class="btn-secondary-glass filter-toggle-btn" aria-expanded="false">Filter</button>
@@ -463,11 +531,12 @@
       <div class="toolbar-row">
         <input id="searchInput" type="search" placeholder="Cari misi, tujuan, sasaran, indikator..." class="glass-input" style="width:200px;" />
         <select id="misiFilter" class="glass-input">
-          <option value="ALL">Semua Misi</option><option value="1">Misi ke-1</option><option value="2">Misi ke-2</option><option value="3">Misi ke-3</option><option value="4">Misi ke-4</option><option value="5">Misi ke-5</option>
+          <option value="ALL">Semua Misi</option>
         </select>
         <select id="statusFilter" class="glass-input">
           <option value="ALL">Semua Status</option><option value="SELESAI">SELESAI</option><option value="SIAP">SIAP</option><option value="ANTRI">ANTRI</option><option value="GAGAL">GAGAL</option>
         </select>
+        <button id="cascadeExpandAllBtn" type="button" class="btn-secondary-glass" style="display:none;">Ringkas Semua</button>
         <button id="clearFiltersBtn" type="button" class="btn-secondary-glass">Reset</button>
         <span class="badge-glass"><strong id="totalCountText">0</strong> <span id="totalUnitLabel">Tujuan</span></span>
         <span class="badge-glass">Rata-rata: <strong id="avgScoreText">-</strong></span>
@@ -484,6 +553,7 @@
         <div id="stageCards" class="stage-cards-inner"></div>
         <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Kartu berikutnya">›</button>
       </div>
+      <div id="cascadeBoard" class="cascade-board" aria-label="Pohon Cascading 2 Level"></div>
       <div class="stage-footer">
         <div id="cardCounterText" style="font-weight:600;color:var(--text-secondary);">Card 0 dari 0</div>
         <div id="cardIndicators" class="indicator-strip"></div>
@@ -512,7 +582,7 @@
         <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">AGREGAT CAPAIAN</div><div id="detailAiAgregat">-</div></div>
         <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">KODE / LEVEL / SUMBER</div><div id="detailAiKodeLevel">-</div></div>
       </div>
-      <div class="detail-box"><div id="detailAiParentLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI MISI</div><div id="detailAiMisi">-</div></div>
+      <div class="detail-box"><div id="detailAiParentLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">REFERENSI TABEL MISI</div><div id="detailAiMisi">-</div></div>
       <div class="detail-box"><div id="detailAiMainLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI TUJUAN</div><div id="detailAiTujuan">-</div></div>
       <div class="detail-box"><div id="detailAiAlasan" style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasanText" style="white-space:pre-line;">-</div></div>
 
@@ -564,7 +634,7 @@
         <div id="editTujuanFields">
           <div class="modal-grid-2">
             <div>
-              <label class="field-label" for="editKodeMisiSelect">Misi (Kode_Misi)</label>
+              <label class="field-label" for="editKodeMisiSelect">Misi (Refer Tabel Misi)</label>
               <select id="editKodeMisiSelect" class="field-control"></select>
             </div>
             <div class="combo-wrap" id="sumberComboWrap">
@@ -666,6 +736,12 @@
     const CACHE_PREFIX = "dask_cache_v2_";
     const CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24;
 
+    const CASCADE_LEVELS_CONFIG = [
+      { level: 1, key: "Tujuan", label: "Tujuan" },
+      { level: 2, key: "Sasaran", label: "Sasaran" }
+      // Ekspansi L3-L7: tambahkan objek di sini saat level baru diaktifkan
+    ];
+
     const DEFAULT_INDIKATOR_SEED = [
       { kode_indikator: "1", indikator: "Indeks Ketentraman dan Ketertiban Umum", level: "Tujuan" },
       { kode_indikator: "2", indikator: "Indeks Pembangunan Manusia (IPM)", level: "Tujuan" },
@@ -695,18 +771,23 @@
       { kode_indikator: "26", indikator: "Indeks Perlindungan Anak", level: "Sasaran" }
     ];
 
-    let misiCatalog = [
-      { kode_misi: "1", misi: "Misi ke-1" },
-      { kode_misi: "2", misi: "Misi ke-2" },
-      { kode_misi: "3", misi: "Misi ke-3" },
-      { kode_misi: "4", misi: "Misi ke-4" },
-      { kode_misi: "5", misi: "Misi ke-5" }
+    const FALLBACK_MISI_ROWS = [
+      { kode_misi: "1", misi: "Memantapkan Tata Kelola Pemerintahan & Kehidupan Masyarakat", image: "Misi_Images/1.Image.120843.png" },
+      { kode_misi: "2", misi: "Meningkatkan Sumber Daya Manusia (SDM) Melalui Pelayanan Pendidikan Dan Kesehatan Yang Berkualitas dan Merata", image: "" },
+      { kode_misi: "3", misi: "Penguatan Reformasi Birokrasi Melalui Transformasi Digital Untuk Meningkatkan Pelayanan Publik Dan Tata Kelola Pemerintahan Yang Efektif", image: "" },
+      { kode_misi: "4", misi: "Mewujudkan Kesinambungan Pembangunan Dan Pemerataan Infrastruktur Yang Maju Dan Berkualitas", image: "" },
+      { kode_misi: "5", misi: "Membangun Perekonomian Berbasis Pemberdayaan Masyarakat Dan Potensi Unggulan Lokal Berwawasan Lingkungan Yang Berkelanjutan", image: "" }
     ];
+
+    let misiCatalog = FALLBACK_MISI_ROWS.slice();
     let tujuanCatalog = [];
     let indikatorCatalog = DEFAULT_INDIKATOR_SEED.slice();
     let tujuanData = [];
+    let cascadeTujuanCache = [];
+    let cascadeSasaranCache = [];
     let quota = { limit: 500, used: 0, remaining: 500 };
     let activeHierarchyLevel = "Tujuan";
+    let activeViewMode = new URLSearchParams(location.search).get("view") === "cascading" ? "cascading" : "carousel";
     let activeTahun = 2026;
     let currentPos = 0, targetPos = 0;
     let gestureActive = false, gestureLocked = null, dragStartX = 0, dragStartY = 0, dragBasePos = 0, dragPointerId = null;
@@ -715,6 +796,7 @@
     let editCapaianDraft = new Map();
     let msTargetMode = "Tujuan";
     let detailModalKode = "";
+    const cascadeCollapsedMap = new Map();
 
     let activeSyncSeq = 0;
     let activeSyncController = null;
@@ -724,6 +806,8 @@
     const htmlEl = document.documentElement;
     const stageWrapEl = document.getElementById("stageWrap");
     const stageCardsEl = document.getElementById("stageCards");
+    const cascadeBoardEl = document.getElementById("cascadeBoard");
+    const cascadeExpandAllBtn = document.getElementById("cascadeExpandAllBtn");
     const cardIndicatorsEl = document.getElementById("cardIndicators");
     const cardCounterTextEl = document.getElementById("cardCounterText");
     const tooltip = document.getElementById("aiTooltip");
@@ -764,7 +848,8 @@
     let activeComboOwner = null;
 
     function isMobileView() { return window.innerWidth <= 640; }
-    function isSasaranLevel() { return String(activeHierarchyLevel || "").trim().toLowerCase() === "sasaran"; }
+    function isSasaranLevel() { return activeViewMode === "carousel" && String(activeHierarchyLevel || "").trim().toLowerCase() === "sasaran"; }
+    function isCascadeMode() { return activeViewMode === "cascading"; }
     function getItemKode(item) { return String(item?.Kode_Sasaran ?? item?.["Kode Sasaran"] ?? item?.Kode ?? "").trim(); }
 
     function showToast(msg) {
@@ -806,6 +891,28 @@
           quota: payload.quota || quota
         }));
       } catch (_) {}
+    }
+
+    function normalizeMisiCatalog(rows) {
+      if (!Array.isArray(rows) || !rows.length) return;
+      const map = new Map();
+      FALLBACK_MISI_ROWS.forEach(m => map.set(String(m.kode_misi), { ...m }));
+      rows.forEach(r => {
+        const kode = String(r.kode_misi ?? r.Kode_Misi ?? r.Kode ?? r.kode ?? "").trim();
+        if (!kode) return;
+        const prev = map.get(kode) || { kode_misi: kode, misi: `Misi ke-${kode}`, image: "" };
+        const teks = String(r.misi ?? r.Misi ?? r.Narasi_Misi ?? "").trim();
+        const img = String(r.image ?? r.Image ?? "").trim();
+        map.set(kode, { kode_misi: kode, misi: teks || prev.misi, image: img || prev.image });
+      });
+      misiCatalog = Array.from(map.values()).sort((a, b) => Number(a.kode_misi) - Number(b.kode_misi) || String(a.kode_misi).localeCompare(String(b.kode_misi)));
+    }
+
+    function getMisiRef(kodeMisi) {
+      const k = String(kodeMisi ?? "").trim();
+      const hit = misiCatalog.find(m => String(m.kode_misi).trim() === k);
+      if (hit) return hit;
+      return { kode_misi: k || "-", misi: k ? `Referensi Misi #${k}` : "Belum tertaut tabel Misi", image: "" };
     }
 
     function mergeIndikatorCatalog(incoming) {
@@ -855,11 +962,17 @@
       return Math.round((valid.reduce((a, b) => a + b, 0) / valid.length) * 10) / 10;
     }
 
+    function calcAvg(nums) {
+      const valid = (nums || []).filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v)));
+      if (!valid.length) return null;
+      return Math.round((valid.reduce((a, b) => a + Number(b), 0) / valid.length) * 10) / 10;
+    }
+
     function getSumberData(item) { return String(item?.Sumber_Data ?? item?.["Sumber Data"] ?? item?.sumber_data ?? "").trim(); }
 
     function getUniqueSortedSumberData(extraValue = "") {
       const set = new Set();
-      (tujuanData || []).forEach(d => { const val = getSumberData(d); if (val) set.add(val); });
+      [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].forEach(d => { const val = getSumberData(d); if (val) set.add(val); });
       if (String(extraValue || "").trim()) set.add(String(extraValue).trim());
       return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
     }
@@ -1054,7 +1167,8 @@
       const parentCode = String(item?.Kode_Tujuan ?? item?.["Kode Tujuan"] ?? "").trim();
       const selfCode = getItemKode(item);
       if (!parentCode) return [];
-      return (tujuanData || []).filter(d => String(d.Kode_Tujuan ?? d["Kode Tujuan"] ?? "").trim() === parentCode && getItemKode(d) !== selfCode);
+      const pool = cascadeSasaranCache.length ? cascadeSasaranCache : (tujuanData || []);
+      return pool.filter(d => String(d.Kode_Tujuan ?? d["Kode Tujuan"] ?? "").trim() === parentCode && getItemKode(d) !== selfCode);
     }
 
     function buildSasaranAiGuidance(item) {
@@ -1121,7 +1235,7 @@
           return { kode_tujuan: String(d.kode_tujuan || ownerKode || item.Kode || ""), kode_indikator: code || "-", indikator: narasi, target, realisasi, polaritas, satuan: String(d.satuan || ""), capaian_pct: pct };
         });
       }
-      if (isSasaranLevel()) {
+      if (String(activeHierarchyLevel || "").toLowerCase() === "sasaran") {
         const sCodes = getSasaranIndikatorCodes(item);
         if (sCodes.length) {
           return sCodes.map(code => ({
@@ -1210,7 +1324,7 @@
 
     function renderEditIndikatorRows() {
       const codes = selectedIndikatorCodes;
-      const sasaranMode = isSasaranLevel();
+      const sasaranMode = String(activeHierarchyLevel || "").toLowerCase() === "sasaran";
       document.getElementById("editIndCount").textContent = String(codes.length);
       document.getElementById("editIndYearBadge").textContent = `Tahun ${activeTahun}`;
       document.getElementById("editSasaranIndCount").textContent = String(codes.length);
@@ -1295,13 +1409,16 @@
     function syncParentFilterOptions() {
       const sel = document.getElementById("misiFilter");
       const prev = sel.value;
-      if (isSasaranLevel()) {
+      if (isCascadeMode()) {
+        sel.innerHTML = `<option value="ALL">Semua Misi</option>` + misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi ${escapeHtml(m.kode_misi)}</option>`).join("");
+        sel.value = misiCatalog.some(m => String(m.kode_misi) === prev) ? prev : "ALL";
+      } else if (isSasaranLevel()) {
         const codes = [...new Set((tujuanData || []).map(d => String(d.Kode_Tujuan ?? d["Kode Tujuan"] ?? "").trim()).filter(Boolean))];
         sel.innerHTML = `<option value="ALL">Semua Tujuan</option>` + codes.map(c => `<option value="${escapeHtml(c)}">Tujuan #${escapeHtml(c)}</option>`).join("");
         sel.value = codes.includes(prev) ? prev : "ALL";
       } else {
-        sel.innerHTML = `<option value="ALL">Semua Misi</option><option value="1">Misi ke-1</option><option value="2">Misi ke-2</option><option value="3">Misi ke-3</option><option value="4">Misi ke-4</option><option value="5">Misi ke-5</option>`;
-        sel.value = ["ALL", "1", "2", "3", "4", "5"].includes(prev) ? prev : "ALL";
+        sel.innerHTML = `<option value="ALL">Semua Misi</option>` + misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi ke-${escapeHtml(m.kode_misi)}</option>`).join("");
+        sel.value = misiCatalog.some(m => String(m.kode_misi) === prev) ? prev : "ALL";
       }
     }
 
@@ -1314,18 +1431,19 @@
         const kode = getItemKode(d);
         const status = normalizeStatus(d.Status_AI ?? d["Status AI"]);
         const kodeTujuan = String(d.Kode_Tujuan ?? d["Kode Tujuan"] ?? "").trim();
+        const mRef = getMisiRef(d.Kode_Misi);
         const okM = misi === "ALL" || (sasaranMode ? kodeTujuan === misi : String(d.Kode_Misi) === misi);
         const okS = st === "ALL" || status === st;
         const sumber = getSumberData(d);
         const hay = sasaranMode
           ? `${kode} ${kodeTujuan} ${d.Tujuan_Narasi || ""} ${d.Sasaran || d.Tujuan || ""} ${resolveIndNames(getSasaranIndikatorCodes(d), getSasaranRawNarrative(d))} ${sumber} ${d.alasan_AI || d["Alasan AI"] || ""}`
-          : `${kode} ${d.Misi} ${d.Tujuan} ${sumber} ${resolveIndNames(getTujuanIndikatorCodes(d), d.Indikator)}`;
+          : `${kode} ${mRef.misi} ${d.Misi || ""} ${d.Tujuan || ""} ${sumber} ${resolveIndNames(getTujuanIndikatorCodes(d), d.Indikator)}`;
         return okM && okS && (!q || hay.toLowerCase().includes(q));
       });
     }
 
     function goToIndex(idx, total) {
-      if (isSasaranLevel() || !total) return;
+      if (isSasaranLevel() || isCascadeMode() || !total) return;
       targetPos = Math.max(0, Math.min(total - 1, idx));
       dragBasePos = targetPos;
       tooltip.classList.remove("show");
@@ -1334,7 +1452,7 @@
     }
 
     function syncIndicators(list) {
-      if (isSasaranLevel()) { cardIndicatorsEl.innerHTML = ""; return; }
+      if (isSasaranLevel() || isCascadeMode()) { cardIndicatorsEl.innerHTML = ""; return; }
       if (!list.length) { cardCounterTextEl.textContent = "Card 0 dari 0"; cardIndicatorsEl.innerHTML = ""; return; }
       const active = Math.max(0, Math.min(list.length - 1, Math.round(targetPos)));
       const item = list[active];
@@ -1347,6 +1465,23 @@
       cardIndicatorsEl.querySelector(".indicator-pill.active")?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }
 
+    function bindScoreTooltips(rootEl, pool) {
+      const map = new Map((pool || []).map(d => [getItemKode(d), d]));
+      rootEl.querySelectorAll(".score-bar-trigger").forEach(el => {
+        const it = map.get(String(el.dataset.kode));
+        if (!it) return;
+        el.addEventListener("click", e => {
+          e.stopPropagation();
+          tooltipBody.textContent = it.alasan_AI ?? it["Alasan AI"] ?? "Belum ada alasan AI.";
+          if (!isMobileView()) {
+            tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - 352, e.clientX - 150))}px`;
+            tooltip.style.top = `${Math.max(12, e.clientY - 96)}px`;
+          }
+          tooltip.classList.toggle("show");
+        });
+      });
+    }
+
     function rebuildCards(list) {
       const sasaranMode = isSasaranLevel();
       const sig = list.map(d => {
@@ -1356,7 +1491,7 @@
         const alVal = d.alasan_AI ?? d["Alasan AI"] ?? "";
         return sasaranMode
           ? `S:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${getSasaranIndikatorCodes(d).join(",")}:${getSumberData(d)}:${alVal}`
-          : `T:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Tujuan}:${getTujuanIndikatorCodes(d).join(",")}:${getSumberData(d)}:${alVal}`;
+          : `T:${kode}:${stVal}:${skVal}:${d.agregat_capaian}:${d.Kode_Misi}:${d.Tujuan}:${getTujuanIndikatorCodes(d).join(",")}:${getSumberData(d)}:${alVal}`;
       }).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
@@ -1408,6 +1543,7 @@
           `;
         }
 
+        const mRef = getMisiRef(item.Kode_Misi);
         const candidates = getImageCandidates(item.Image, kode);
         const fetchPrio = idx === 0 ? ` fetchpriority="high"` : "";
         const tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
@@ -1419,7 +1555,7 @@
                 <h2 class="font-display" style="margin:0;font-size:17px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}</h2>
                 <div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div>
               </div>
-              <div class="misi-box"><strong>Misi ke-${escapeHtml(item.Kode_Misi || "-")}:</strong> ${escapeHtml(item.Misi || "-")}</div>
+              <div class="misi-box"><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div>
               <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div>
               <div class="kpi-grid">
                 <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun} (${item.capaian_terisi || 0}/${item.capaian_total || details.length})</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
@@ -1442,30 +1578,171 @@
         `;
       }).join("");
 
-      const map = new Map(list.map(d => [getItemKode(d), d]));
-      stageCardsEl.querySelectorAll(".score-bar-trigger").forEach(el => {
-        const it = map.get(String(el.dataset.kode));
-        if (!it) return;
-        el.addEventListener("click", e => {
-          e.stopPropagation();
-          tooltipBody.textContent = it.alasan_AI ?? it["Alasan AI"] ?? "Belum ada alasan AI.";
-          if (!isMobileView()) {
-            tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - 352, e.clientX - 150))}px`;
-            tooltip.style.top = `${Math.max(12, e.clientY - 96)}px`;
-          }
-          tooltip.classList.toggle("show");
+      bindScoreTooltips(stageCardsEl, list);
+    }
+
+    function renderCascadingBoard() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const misiKode = document.getElementById("misiFilter").value;
+      const st = document.getElementById("statusFilter").value;
+
+      const tPool = cascadeTujuanCache.length ? cascadeTujuanCache : (String(activeHierarchyLevel).toLowerCase() === "tujuan" ? tujuanData : []);
+      const sPool = cascadeSasaranCache.length ? cascadeSasaranCache : (String(activeHierarchyLevel).toLowerCase() === "sasaran" ? tujuanData : []);
+
+      const filteredTujuan = tPool.filter(t => {
+        const km = String(t.Kode_Misi ?? t["Kode Misi"] ?? "").trim();
+        const mRef = getMisiRef(km);
+        const okM = misiKode === "ALL" || km === misiKode;
+        const okS = st === "ALL" || normalizeStatus(t.Status_AI ?? t["Status AI"]) === st;
+        const hay = `${t.Kode || ""} ${km} ${mRef.misi} ${t.Tujuan || ""} ${getSumberData(t)}`.toLowerCase();
+        return okM && okS && (!q || hay.includes(q));
+      });
+
+      const groupedSasaran = new Map();
+      const visibleSasaran = sPool.filter(s => {
+        const okS = st === "ALL" || normalizeStatus(s.Status_AI ?? s["Status AI"]) === st;
+        const hay = `${getItemKode(s)} ${s.Sasaran || s.Tujuan || ""} ${getSumberData(s)}`.toLowerCase();
+        return okS && (!q || hay.includes(q));
+      });
+      for (const s of visibleSasaran) {
+        const k = String(s.Kode_Tujuan ?? s["Kode Tujuan"] ?? "").trim();
+        if (!k) continue;
+        if (!groupedSasaran.has(k)) groupedSasaran.set(k, []);
+        groupedSasaran.get(k).push(s);
+      }
+
+      document.getElementById("totalCountText").textContent = String(filteredTujuan.length);
+      document.getElementById("totalUnitLabel").textContent = `Tujuan (${visibleSasaran.length} Sasaran)`;
+      const aiVals = [
+        ...filteredTujuan.map(d => { const v = parseNum(d.skor_kesesuaian ?? d["Skor Kesesuaian"]); return v !== null ? v * 100 : null; }),
+        ...visibleSasaran.map(d => { const v = parseNum(d.skor_kesesuaian ?? d["Skor Kesesuaian"]); return v !== null ? v * 100 : null; })
+      ];
+      const avgAi = calcAvg(aiVals);
+      document.getElementById("avgScoreText").textContent = avgAi !== null ? `${avgAi}%` : "-";
+
+      if (!filteredTujuan.length) {
+        cascadeBoardEl.innerHTML = `<div class="glass-panel" style="text-align:center;color:var(--text-muted);">Tidak ada data Tujuan untuk tampilan Cascading 2 Level.</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      const wrap = document.createElement("div");
+      wrap.style.display = "flex";
+      wrap.style.flexDirection = "column";
+      wrap.style.gap = "12px";
+
+      wrap.innerHTML = filteredTujuan.map(t => {
+        const kodeT = String(t.Kode || "").trim();
+        const km = String(t.Kode_Misi ?? t["Kode Misi"] ?? "").trim();
+        const mRef = getMisiRef(km);
+        const stT = normalizeStatus(t.Status_AI ?? t["Status AI"]);
+        const aggT = t.agregat_capaian !== undefined ? parseNum(t.agregat_capaian) : computeAgregatFromDetails(getNormalizedDetails(t, kodeT));
+        const aiT = parseNum(t.skor_kesesuaian ?? t["Skor Kesesuaian"]);
+        const pctT = aiT !== null ? Math.max(0, Math.min(100, Math.round(aiT * 100))) : null;
+        const children = groupedSasaran.get(kodeT) || [];
+        const isCollapsed = cascadeCollapsedMap.get(kodeT) === true;
+        const childAvgAgg = calcAvg(children.map(c => parseNum(c.agregat_capaian)));
+
+        const imgHtml = mRef.image
+          ? `<img src="${escapeHtml(mRef.image)}" alt="Misi ${escapeHtml(mRef.kode_misi)}" decoding="async" onerror="this.style.display='none';" />`
+          : "";
+
+        const childrenHtml = isCollapsed
+          ? `<div class="cascade-sasaran-card" style="color:var(--text-muted);font-size:12px;">${children.length} Sasaran diringkas.</div>`
+          : (children.length ? children.map(s => {
+              const kodeS = getItemKode(s);
+              const stS = normalizeStatus(s.Status_AI ?? s["Status AI"]);
+              const aggS = parseNum(s.agregat_capaian);
+              const aiS = parseNum(s.skor_kesesuaian ?? s["Skor Kesesuaian"]);
+              const pctS = aiS !== null ? Math.max(0, Math.min(100, Math.round(aiS * 100))) : null;
+              return `
+                <article class="cascade-sasaran-card">
+                  <div class="card-head">
+                    <strong style="font-size:12.5px;">Sasaran ${escapeHtml(kodeS)}</strong>
+                    <div class="card-head-right"><span class="source-pill">${escapeHtml(getSumberData(s) || "-")}</span><span class="status-badge ${statusClass(stS)}">${stS}</span></div>
+                  </div>
+                  <div style="font-size:12.5px;line-height:1.4;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div>
+                  <div class="kpi-grid">
+                    <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggS)}">${aggS !== null ? aggS + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggS ?? 0)}%;background:${barGradientByPct(aggS)};"></div></div></div>
+                    <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeS)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctS)}">${pctS !== null ? pctS + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctS ?? 0}%;background:${barGradientByPct(pctS)};"></div></div></div>
+                  </div>
+                </article>
+              `;
+            }).join("") : `<div class="cascade-sasaran-card" style="color:var(--text-muted);font-size:12px;">Belum ada Sasaran terhubung ke Tujuan #${escapeHtml(kodeT)}.</div>`);
+
+        return `
+          <div class="cascade-row">
+            <div>
+              <div class="cascade-col-head">
+                <span>Level 1 • Tujuan</span>
+                <button type="button" class="btn-secondary-glass cascade-toggle-btn" data-kode="${escapeHtml(kodeT)}" style="padding:2px 8px;min-height:24px;font-size:10.5px;">${isCollapsed ? "▸ Buka" : "▾ Ringkas"} (${children.length})</button>
+              </div>
+              <article class="cascade-tujuan-card">
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div class="card-head">
+                    <strong class="font-display" style="font-size:15px;"># Tujuan ${escapeHtml(kodeT)}</strong>
+                    <span class="status-badge ${statusClass(stT)}">${stT}</span>
+                  </div>
+                  <div class="misi-ref-inline">${imgHtml}<div><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div></div>
+                  <div style="font-size:13px;font-weight:600;line-height:1.42;">${escapeHtml(t.Tujuan || "-")}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div class="kpi-grid">
+                    <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggT)}">${aggT !== null ? aggT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggT ?? 0)}%;background:${barGradientByPct(aggT)};"></div></div></div>
+                    <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div>
+                  </div>
+                  <div class="card-actions">
+                    <span class="source-pill">Sumber: ${escapeHtml(getSumberData(t) || "-")}</span>
+                    <span class="source-pill">Rata L2: ${childAvgAgg !== null ? childAvgAgg + "%" : "N/A"}</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div></div>
+            <div>
+              <div class="cascade-col-head"><span>Level 2 • Sasaran</span><span>${children.length} Item</span></div>
+              <div class="cascade-sasaran-stack">${childrenHtml}</div>
+            </div>
+            <div class="cascade-future-slot">
+              <strong style="color:var(--accent-primary);">+ L3–L7</strong>
+              <span>Slot ekspansi hierarki</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      frag.appendChild(wrap);
+      cascadeBoardEl.replaceChildren(frag);
+
+      cascadeBoardEl.querySelectorAll(".cascade-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.kode;
+          cascadeCollapsedMap.set(k, !(cascadeCollapsedMap.get(k) === true));
+          renderCascadingBoard();
         });
       });
+      bindScoreTooltips(cascadeBoardEl, [...filteredTujuan, ...visibleSasaran]);
     }
 
     function render(force = false) {
+      const cascadeMode = isCascadeMode();
       const sasaranMode = isSasaranLevel();
+      mainPanelEl?.classList.toggle("is-cascade-mode", cascadeMode);
       mainPanelEl?.classList.toggle("is-sasaran-mode", sasaranMode);
+      cascadeExpandAllBtn.style.display = cascadeMode ? "" : "none";
+      syncParentFilterOptions();
+
+      if (cascadeMode) {
+        document.getElementById("stageHintText").textContent = "Cascading 2 Level • Referensi tabel Misi • Tap bar skor untuk alasan AI";
+        document.getElementById("activeLevelHint").textContent = `Mode: Cascading 2L • ${activeTahun}`;
+        renderCascadingBoard();
+        return;
+      }
+
       document.getElementById("stageHintText").textContent = sasaranMode
         ? "Grid berderet proporsional • Tap bar skor untuk alasan AI"
         : "Geser kiri/kanan untuk kartu • Scroll vertikal bebas";
       if (sasaranMode && rafId) { cancelAnimationFrame(rafId); rafId = 0; gestureActive = false; gestureLocked = null; }
-      syncParentFilterOptions();
       const list = getFilteredList();
       document.getElementById("totalCountText").textContent = list.length;
       document.getElementById("totalUnitLabel").textContent = activeHierarchyLevel;
@@ -1480,7 +1757,7 @@
     }
 
     function applyCardTransforms() {
-      if (isSasaranLevel()) return false;
+      if (isSasaranLevel() || isCascadeMode()) return false;
       const list = getFilteredList();
       if (!list.length) return false;
       const goal = (gestureActive && gestureLocked === "x") ? dragBasePos : targetPos;
@@ -1513,18 +1790,18 @@
       return (gestureActive && gestureLocked === "x") || Math.abs(goal - currentPos) > 0.004;
     }
 
-    function tickAnimation() { rafId = 0; if (!document.hidden && !isSasaranLevel() && applyCardTransforms()) rafId = requestAnimationFrame(tickAnimation); }
-    function wakeAnimation() { if (!document.hidden && !isSasaranLevel()) { applyCardTransforms(); if (!rafId) rafId = requestAnimationFrame(tickAnimation); } }
+    function tickAnimation() { rafId = 0; if (!document.hidden && !isSasaranLevel() && !isCascadeMode() && applyCardTransforms()) rafId = requestAnimationFrame(tickAnimation); }
+    function wakeAnimation() { if (!document.hidden && !isSasaranLevel() && !isCascadeMode()) { applyCardTransforms(); if (!rafId) rafId = requestAnimationFrame(tickAnimation); } }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) wakeAnimation(); else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } });
 
     stageWrapEl.addEventListener("pointerdown", e => {
-      if (isSasaranLevel() || e.pointerType === "mouse" && e.button !== 0) return;
+      if (isSasaranLevel() || isCascadeMode() || (e.pointerType === "mouse" && e.button !== 0)) return;
       if (e.target.closest("button, input, select, textarea, .score-bar-trigger, .ind-accordion")) return;
       gestureActive = true; gestureLocked = null; dragPointerId = e.pointerId;
       dragStartX = e.clientX; dragStartY = e.clientY; dragBasePos = currentPos;
     });
     stageWrapEl.addEventListener("pointermove", e => {
-      if (isSasaranLevel() || !gestureActive || e.pointerId !== dragPointerId) return;
+      if (isSasaranLevel() || isCascadeMode() || !gestureActive || e.pointerId !== dragPointerId) return;
       const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
       if (!gestureLocked) {
         if (Math.hypot(dx, dy) < 10) return;
@@ -1576,6 +1853,50 @@
       return parsed;
     }
 
+    async function fetchLevelPayload(level, tahun, signal) {
+      const url = new URL(APPS_SCRIPT_WEB_APP_URL);
+      url.searchParams.set("action", "get_dashboard");
+      url.searchParams.set("level", level);
+      url.searchParams.set("tahun", String(tahun));
+      url.searchParams.set("_t", String(Date.now()));
+      if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
+      const res = await fetch(url.toString(), { signal });
+      const data = await parseApiJson(res);
+      if (!data.ok || !Array.isArray(data.items)) throw new Error(`Respons ${level} tidak valid.`);
+      return data;
+    }
+
+    async function ensureCascadeData(signal) {
+      const cT = loadCache("Tujuan", activeTahun);
+      const cS = loadCache("Sasaran", activeTahun);
+      const cM = loadCache("Misi", activeTahun);
+      if (cM?.items?.length) normalizeMisiCatalog(cM.items);
+      if (cT?.items?.length) { cascadeTujuanCache = cT.items; if (Array.isArray(cT.misi_list)) normalizeMisiCatalog(cT.misi_list); }
+      if (cS?.items?.length) cascadeSasaranCache = cS.items;
+
+      const [resT, resS] = await Promise.allSettled([
+        fetchLevelPayload("Tujuan", activeTahun, signal),
+        fetchLevelPayload("Sasaran", activeTahun, signal)
+      ]);
+      if (resT.status === "fulfilled") {
+        cascadeTujuanCache = resT.value.items;
+        if (Array.isArray(resT.value.misi_list) && resT.value.misi_list.length) normalizeMisiCatalog(resT.value.misi_list);
+        if (Array.isArray(resT.value.indikator_list) && resT.value.indikator_list.length) mergeIndikatorCatalog(resT.value.indikator_list);
+        saveCache("Tujuan", activeTahun, resT.value);
+      }
+      if (resS.status === "fulfilled") {
+        cascadeSasaranCache = resS.value.items;
+        saveCache("Sasaran", activeTahun, resS.value);
+      }
+      fetchLevelPayload("Misi", activeTahun, signal).then(resM => {
+        if (Array.isArray(resM.items) && resM.items.length) {
+          normalizeMisiCatalog(resM.items);
+          saveCache("Misi", activeTahun, resM);
+          render(true);
+        }
+      }).catch(() => {});
+    }
+
     async function syncFromBackend(silent = false, options = {}) {
       const { fromYear = activeTahun, toYear = activeTahun, isYearSwitch = false } = options;
       const statusEl = document.getElementById("syncStatusText");
@@ -1588,20 +1909,23 @@
       if (isYearSwitch) setYearTransitionState(true, fromYear, toYear, `Mengambil capaian & polaritas ${toYear}...`);
       else { topSyncBar.classList.add("active"); syncDot.classList.add("is-syncing"); }
       try {
-        const url = new URL(APPS_SCRIPT_WEB_APP_URL);
-        url.searchParams.set("action", "get_dashboard");
-        url.searchParams.set("level", activeHierarchyLevel);
-        url.searchParams.set("tahun", String(activeTahun));
-        url.searchParams.set("_t", String(Date.now()));
-        if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
-        const res = await fetch(url.toString(), { signal: controller.signal });
-        const data = await parseApiJson(res);
+        if (isCascadeMode()) {
+          await ensureCascadeData(controller.signal);
+          if (reqSeq !== activeSyncSeq) return;
+          tujuanData = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData;
+          statusEl.textContent = `Terhubung • Cascading ${activeTahun}`;
+          render(true);
+          if (!silent) showToast(`Cascading 2 level tahun ${activeTahun} tersinkron.`);
+          return;
+        }
+        const data = await fetchLevelPayload(activeHierarchyLevel, activeTahun, controller.signal);
         if (reqSeq !== activeSyncSeq) return;
-        if (!data.ok || !Array.isArray(data.items)) throw new Error("Respons tidak valid.");
-        if (Array.isArray(data.misi_list) && data.misi_list.length) misiCatalog = data.misi_list;
+        if (Array.isArray(data.misi_list) && data.misi_list.length) normalizeMisiCatalog(data.misi_list);
         if (Array.isArray(data.tujuan_list) && data.tujuan_list.length) tujuanCatalog = data.tujuan_list;
         if (Array.isArray(data.indikator_list) && data.indikator_list.length) mergeIndikatorCatalog(data.indikator_list);
         tujuanData = data.items;
+        if (String(activeHierarchyLevel).toLowerCase() === "tujuan") cascadeTujuanCache = data.items;
+        if (String(activeHierarchyLevel).toLowerCase() === "sasaran") cascadeSasaranCache = data.items;
         if (data.quota) quota = data.quota;
         saveCache(activeHierarchyLevel, activeTahun, data);
         statusEl.textContent = `Terhubung • Tahun ${activeTahun}`;
@@ -1621,7 +1945,7 @@
     async function evaluateAI(kode) {
       const item = tujuanData.find(d => getItemKode(d) === String(kode));
       if (!item) return;
-      const sasaranMode = isSasaranLevel();
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       item.Status_AI = "ANTRI";
       render(true);
       try {
@@ -1635,7 +1959,7 @@
               sibling_sasaran: getSiblingSasaran(item).map(s => ({ kode_sasaran: getItemKode(s), sasaran: s.Sasaran || s.Tujuan || "", kode_indikator_sasaran: getSasaranIndikatorCodes(s), indikator_sasaran: resolveIndNames(getSasaranIndikatorCodes(s), getSasaranRawNarrative(s)) })),
               active_indikator_catalog: indikatorCatalog, request_suggestions: true, sumber_data: getSumberData(item), token: API_TOKEN || undefined
             }
-          : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: item.Misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined };
+          : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined };
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const data = await parseApiJson(res);
         if (res.ok && data.ok) {
@@ -1661,10 +1985,11 @@
     const applySuggestionBtn = document.getElementById("applySuggestionToEditBtn");
 
     function openDetailAiModal(kode) {
-      const item = tujuanData.find(d => getItemKode(d) === String(kode));
+      const pool = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache];
+      const item = pool.find(d => getItemKode(d) === String(kode));
       if (!item) return;
       detailModalKode = String(kode);
-      const sasaranMode = isSasaranLevel();
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       const st = normalizeStatus(item.Status_AI ?? item["Status AI"]);
       const s = parseNum(item.skor_kesesuaian ?? item["Skor Kesesuaian"]);
       const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
@@ -1691,10 +2016,11 @@
         document.getElementById("detailAiSaranNarasi").textContent = guidance.saranNarasi;
         document.getElementById("detailAiSaranIndikator").innerHTML = guidance.saranIndikator.map(rec => `<div class="suggestion-item"><strong>[${escapeHtml(rec.kode_indikator || "-")}] ${escapeHtml(rec.indikator || "")}</strong>${rec.alasan ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(rec.alasan)}</div>` : ""}</div>`).join("");
       } else {
+        const mRef = getMisiRef(item.Kode_Misi);
         sasaranAiSection.style.display = "none"; applySuggestionBtn.style.display = "none";
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator)}`;
-        document.getElementById("detailAiParentLabel").textContent = "NARASI MISI";
-        document.getElementById("detailAiMisi").textContent = `Misi ke-${item.Kode_Misi || "-"}: ${item.Misi || "-"}`;
+        document.getElementById("detailAiParentLabel").textContent = "REFERENSI TABEL MISI";
+        document.getElementById("detailAiMisi").textContent = `Ref Misi #${mRef.kode_misi}: ${mRef.misi}`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI TUJUAN";
         document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
       }
@@ -1706,7 +2032,7 @@
 
     applySuggestionBtn.addEventListener("click", () => {
       const item = tujuanData.find(d => getItemKode(d) === detailModalKode);
-      if (!item || !isSasaranLevel()) return;
+      if (!item || String(activeHierarchyLevel).toLowerCase() !== "sasaran") return;
       const guidance = buildSasaranAiGuidance(item);
       detailAiBackdrop.classList.remove("open");
       openEditModal(detailModalKode);
@@ -1725,7 +2051,7 @@
     function openEditModal(kode) {
       const item = tujuanData.find(d => getItemKode(d) === String(kode));
       if (!item) return;
-      const sasaranMode = isSasaranLevel();
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       document.getElementById("editTargetKode").value = String(kode);
       document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${kode}`;
       const rawSt = String(item.Status_AI ?? item["Status AI"] ?? "").trim();
@@ -1746,7 +2072,7 @@
         selectedIndikatorCodes = getSasaranIndikatorCodes(item);
       } else {
         const selectEl = document.getElementById("editKodeMisiSelect");
-        selectEl.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">${escapeHtml(m.misi)}</option>`).join("");
+        selectEl.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi #${escapeHtml(m.kode_misi)} — ${escapeHtml(m.misi)}</option>`).join("");
         selectEl.value = String(item.Kode_Misi || "1");
         document.getElementById("editTujuanText").value = item.Tujuan || "";
         editSumberDataInput.value = getSumberData(item);
@@ -1773,7 +2099,7 @@
       const kode = document.getElementById("editTargetKode").value;
       const item = tujuanData.find(d => getItemKode(d) === String(kode));
       if (!item) return;
-      const sasaranMode = isSasaranLevel();
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       const kodeInd = extractIndikatorCodes(selectedIndikatorCodes);
       const kodeIndCsv = kodeInd.join(", ");
       const sumberData = (sasaranMode ? editSumberSasaranInput : editSumberDataInput).value.trim();
@@ -1792,6 +2118,7 @@
         item.Indikator_Sasaran = resolveIndNames(kodeInd, kodeIndCsv);
       } else {
         item.Kode_Misi = document.getElementById("editKodeMisiSelect").value;
+        item.Misi = getMisiRef(item.Kode_Misi).misi;
         item.Tujuan = document.getElementById("editTujuanText").value.trim();
         item.kode_indikator = kodeInd;
         item.Indikator = resolveIndNames(kodeInd, kodeIndCsv);
@@ -1832,7 +2159,36 @@
       catch (_) { showToast("Gunakan Add to Home Screen untuk layar penuh."); }
     });
 
-    function switchHierarchyLevel(nextLevel) {
+    function syncUrlViewParam() {
+      try {
+        const url = new URL(location.href);
+        if (activeViewMode === "cascading") url.searchParams.set("view", "cascading");
+        else url.searchParams.delete("view");
+        history.replaceState(null, "", url.toString());
+      } catch (_) {}
+    }
+
+    function setViewMode(mode, sync = true) {
+      activeViewMode = mode === "cascading" ? "cascading" : "carousel";
+      syncUrlViewParam();
+      document.getElementById("tabBtnCascading")?.classList.toggle("is-active", activeViewMode === "cascading");
+      document.getElementById("tabBtnCascading")?.setAttribute("aria-selected", String(activeViewMode === "cascading"));
+      if (activeViewMode === "cascading") {
+        document.getElementById("tabBtnTujuan")?.classList.remove("is-active");
+        document.getElementById("tabBtnSasaran")?.classList.remove("is-active");
+        document.getElementById("activeStageLevelText").textContent = "Cascading 2L";
+        document.getElementById("panelHeadingTitle").innerHTML = `Cascading 2 Level <span class="text-gradient">Tujuan → Sasaran</span>`;
+        document.getElementById("misiFilter").value = "ALL";
+        render(true);
+        if (sync) syncFromBackend(true);
+      } else {
+        switchHierarchyLevel(activeHierarchyLevel, sync);
+      }
+    }
+
+    function switchHierarchyLevel(nextLevel, sync = true) {
+      activeViewMode = "carousel";
+      syncUrlViewParam();
       activeHierarchyLevel = nextLevel;
       document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
       document.getElementById("activeStageLevelText").textContent = `Tab ${activeHierarchyLevel}`;
@@ -1840,12 +2196,13 @@
       document.querySelectorAll("#hierarchyMenu .dd-item").forEach(x => x.classList.toggle("is-selected", x.dataset.value === activeHierarchyLevel));
       document.getElementById("tabBtnTujuan")?.classList.toggle("is-active", activeHierarchyLevel === "Tujuan");
       document.getElementById("tabBtnSasaran")?.classList.toggle("is-active", activeHierarchyLevel === "Sasaran");
+      document.getElementById("tabBtnCascading")?.classList.remove("is-active");
       document.getElementById("misiFilter").value = "ALL";
       targetPos = 0; currentPos = 0;
       const cached = loadCache(activeHierarchyLevel, activeTahun);
       if (cached) tujuanData = cached.items;
       render(true);
-      syncFromBackend(false);
+      if (sync) syncFromBackend(false);
     }
 
     const ddBtn = document.getElementById("hierarchyDdBtn"), ddMenu = document.getElementById("hierarchyMenu");
@@ -1853,6 +2210,15 @@
     ddMenu.querySelectorAll(".dd-item").forEach(btn => btn.addEventListener("click", () => { ddMenu.classList.remove("open"); switchHierarchyLevel(btn.dataset.value); }));
     document.getElementById("tabBtnTujuan").addEventListener("click", () => switchHierarchyLevel("Tujuan"));
     document.getElementById("tabBtnSasaran").addEventListener("click", () => switchHierarchyLevel("Sasaran"));
+    document.getElementById("tabBtnCascading").addEventListener("click", () => setViewMode("cascading", true));
+
+    cascadeExpandAllBtn.addEventListener("click", () => {
+      const pool = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData;
+      const allCollapsed = pool.length > 0 && pool.every(t => cascadeCollapsedMap.get(String(t.Kode || "").trim()) === true);
+      pool.forEach(t => cascadeCollapsedMap.set(String(t.Kode || "").trim(), !allCollapsed));
+      cascadeExpandAllBtn.textContent = !allCollapsed ? "Buka Semua" : "Ringkas Semua";
+      renderCascadingBoard();
+    });
 
     document.addEventListener("click", e => {
       if (!e.target.closest("#hierarchyDropdownWrap")) ddMenu.classList.remove("open");
@@ -1881,14 +2247,20 @@
     });
 
     const initialCache = loadCache(activeHierarchyLevel, activeTahun);
+    const initialMisiCache = loadCache("Misi", activeTahun);
+    if (initialMisiCache?.items?.length) normalizeMisiCatalog(initialMisiCache.items);
     if (initialCache) {
-      if (Array.isArray(initialCache.misi_list) && initialCache.misi_list.length) misiCatalog = initialCache.misi_list;
+      if (Array.isArray(initialCache.misi_list) && initialCache.misi_list.length) normalizeMisiCatalog(initialCache.misi_list);
       if (Array.isArray(initialCache.tujuan_list) && initialCache.tujuan_list.length) tujuanCatalog = initialCache.tujuan_list;
       if (Array.isArray(initialCache.indikator_list) && initialCache.indikator_list.length) mergeIndikatorCatalog(initialCache.indikator_list);
       tujuanData = initialCache.items;
+      cascadeTujuanCache = initialCache.items;
       if (initialCache.quota) quota = initialCache.quota;
     }
-    render(true);
+    const initialSasaranCache = loadCache("Sasaran", activeTahun);
+    if (initialSasaranCache?.items?.length) cascadeSasaranCache = initialSasaranCache.items;
+
+    setViewMode(activeViewMode, false);
     syncFromBackend(true);
   </script>
 </body>
