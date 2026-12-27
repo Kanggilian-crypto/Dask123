@@ -204,7 +204,6 @@
       display: flex; flex-direction: column;
     }
 
-    /* Cascading 3-Node Flow: Tujuan -> Indikator Tujuan -> Sasaran */
     .cascade-board { display: none; flex-direction: column; gap: 12px; }
     .glass-panel.is-cascade-mode .cascade-board { display: flex; }
     .glass-panel.is-cascade-mode .stage-wrap,
@@ -265,10 +264,7 @@
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
       background: linear-gradient(135deg, rgba(126,34,206,0.08), rgba(37,99,235,0.08)), var(--glass-bg-strong);
     }
-    .cascade-ind-node.is-orphan {
-      border-left-color: #d97706;
-      border-style: dashed;
-    }
+    .cascade-ind-node.is-orphan { border-left-color: #d97706; border-style: dashed; }
     .cascade-sasaran-stack { display: flex; flex-direction: column; gap: 8px; }
     .cascade-sasaran-group {
       border: 1px solid var(--glass-border);
@@ -388,9 +384,9 @@
     .ms-chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
     .ms-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--input-border); }
     .ms-chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 700; padding: 0 2px; line-height: 1; }
-    .ms-menu { position: fixed; z-index: 120; display: none; flex-direction: column; gap: 6px; max-height: 290px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 16px; padding: 10px; box-shadow: var(--glass-shadow-active); }
+    .ms-menu { position: fixed; z-index: 120; display: none; flex-direction: column; gap: 6px; max-height: 300px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 16px; padding: 10px; box-shadow: var(--glass-shadow-active); }
     .ms-menu.open { display: flex; }
-    .ms-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; max-height: 215px; }
+    .ms-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; max-height: 225px; }
     .ms-option { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border-radius: 10px; cursor: pointer; font-size: 12px; line-height: 1.35; color: var(--text-primary); }
     .ms-option input { margin-top: 2px; accent-color: var(--accent-primary); flex-shrink: 0; }
     .ms-code { font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
@@ -698,16 +694,25 @@
               </div>
             </div>
           </div>
+          <div class="ms-wrap" id="indikatorTujuanRefWrap">
+            <label class="field-label">Acuan Indikator Tujuan (Kode &amp; Narasi — tersimpan hanya kode)</label>
+            <button id="indikatorTujuanRefTrigger" type="button" class="ms-trigger" aria-expanded="false">
+              <span id="indikatorTujuanRefChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator tujuan acuan...</span></span>
+              <span>▾</span>
+            </button>
+            <input id="editKodeIndikatorTujuanCsv" type="hidden" />
+          </div>
           <div>
             <label class="field-label" for="editSasaranText">Rumusan Sasaran</label>
             <textarea id="editSasaranText" rows="3" class="field-control"></textarea>
           </div>
           <div class="ms-wrap" id="indikatorSasaranMsWrap">
-            <label class="field-label">Indikator Sasaran / Rujukan Indikator Tujuan</label>
+            <label class="field-label">Indikator Sasaran (Pilih 1 atau lebih — tersimpan hanya kode)</label>
             <button id="indikatorSasaranMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
-              <span id="indikatorSasaranMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator...</span></span>
+              <span id="indikatorSasaranMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator sasaran...</span></span>
               <span>▾</span>
             </button>
+            <input id="editKodeIndikatorSasaranCsv" type="hidden" />
           </div>
           <div class="edit-ind-panel">
             <button id="editSasaranIndToggleBtn" type="button" class="edit-ind-toggle" aria-expanded="false">
@@ -719,7 +724,7 @@
         </div>
 
         <div class="modal-footer-pro">
-          <span id="editFooterHint" style="font-size:11px;color:var(--text-muted);">Agregasi otomatis sesuai polaritas • Status_AI hanya diisi "SIAP" jika kosong.</span>
+          <span id="editFooterHint" style="font-size:11px;color:var(--text-muted);">Agregasi otomatis sesuai polaritas • Kode indikator disimpan terpisah dari narasi • Status_AI hanya diisi "SIAP" jika kosong.</span>
           <div style="display:flex;gap:8px;">
             <button id="cancelEditTujuanBtn" type="button" class="btn-secondary-glass">Batal</button>
             <button type="submit" class="btn-primary-glass">Simpan &amp; Sync</button>
@@ -800,11 +805,15 @@
     let currentPos = 0, targetPos = 0;
     let gestureActive = false, gestureLocked = null, dragStartX = 0, dragStartY = 0, dragBasePos = 0, dragPointerId = null;
     let renderedSig = "";
-    let selectedIndikatorCodes = [];
+
+    // State terpisah agar tidak saling menimpa antar-kolom/modal
+    let selectedTujuanIndikatorCodes = [];
+    let selectedSasaranIndikatorCodes = [];
+    let selectedTujuanRefCodes = [];
     let editCapaianDraft = new Map();
-    let msTargetMode = "Tujuan";
+    let msTargetMode = "Tujuan"; // "Tujuan" | "Sasaran" | "TujuanRef"
     let detailModalKode = "";
-    let selectedCascadeBridgeKey = ""; // format: "<kodeTujuan>::<normIndCode>"
+    let selectedCascadeBridgeKey = "";
     const cascadeCollapsedMap = new Map();
 
     let activeSyncSeq = 0;
@@ -838,13 +847,17 @@
 
     const msTrigger = document.getElementById("indikatorMsTrigger");
     const sasaranMsTrigger = document.getElementById("indikatorSasaranMsTrigger");
+    const tujuanRefMsTrigger = document.getElementById("indikatorTujuanRefTrigger");
     const msMenu = document.getElementById("indikatorMsMenu");
     const msSearch = document.getElementById("indikatorMsSearch");
     const msList = document.getElementById("indikatorMsList");
     const msChips = document.getElementById("indikatorMsChips");
     const sasaranMsChips = document.getElementById("indikatorSasaranMsChips");
+    const tujuanRefMsChips = document.getElementById("indikatorTujuanRefChips");
     const msCount = document.getElementById("indikatorMsCount");
     const editIndCsvInput = document.getElementById("editIndikatorCsv");
+    const editKodeIndTujuanCsvInput = document.getElementById("editKodeIndikatorTujuanCsv");
+    const editKodeIndSasaranCsvInput = document.getElementById("editKodeIndikatorSasaranCsv");
     const editSumberDataInput = document.getElementById("editSumberDataInput");
     const editSumberDataToggle = document.getElementById("editSumberDataToggle");
     const editSumberSasaranInput = document.getElementById("editSumberSasaranInput");
@@ -860,6 +873,28 @@
     function isSasaranLevel() { return activeViewMode === "carousel" && String(activeHierarchyLevel || "").trim().toLowerCase() === "sasaran"; }
     function isCascadeMode() { return activeViewMode === "cascading"; }
     function getItemKode(item) { return String(item?.Kode_Sasaran ?? item?.["Kode Sasaran"] ?? item?.Kode ?? "").trim(); }
+
+    function findItemByKode(kode) {
+      const target = String(kode ?? "").trim();
+      if (!target) return null;
+      return (tujuanData || []).find(d => getItemKode(d) === target)
+        || (cascadeSasaranCache || []).find(d => getItemKode(d) === target)
+        || (cascadeTujuanCache || []).find(d => getItemKode(d) === target)
+        || null;
+    }
+
+    function safeUrl(raw) {
+      const s = String(raw ?? "").trim();
+      if (!s) return "";
+      if (/^(?:javascript|data|vbscript):/i.test(s)) return "";
+      try {
+        const decoded = decodeURI(s);
+        if (/^(?:javascript|data|vbscript):/i.test(decoded)) return "";
+        return /^https?:\/\//i.test(decoded) ? decoded : encodeURI(decoded.replace(/^\.\//, ""));
+      } catch (_) {
+        return "";
+      }
+    }
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -1062,14 +1097,45 @@
       const explicit = extractIndikatorCodes(item?.kode_indikator ?? item?.Kode_Indikator);
       return explicit.length ? explicit : extractIndikatorCodes(item?.Indikator ?? item?.indikator);
     }
-    function getCatalogOptions(extraCodes = [], levelFilter = "") {
+    function getTujuanOptionsForParent(kodeTujuan) {
+      const kt = String(kodeTujuan ?? "").trim();
+      const pool = [...(tujuanCatalog || []), ...(cascadeTujuanCache || [])];
+      const map = new Map();
+      pool.forEach(t => {
+        const k = String(t.kode_tujuan ?? t.Kode ?? "").trim();
+        if (!k) return;
+        if (kt && k !== kt) return;
+        const details = Array.isArray(t.indikator_detail) ? t.indikator_detail : [];
+        details.forEach(d => {
+          const code = String(d.kode_indikator ?? d.Kode_Indikator ?? "").trim();
+          if (!code) return;
+          const nk = normCode(code);
+          if (!map.has(nk)) {
+            map.set(nk, { code, nama: String(d.indikator ?? d.Indikator ?? `Indikator #${code}`).trim(), level: "Tujuan" });
+          }
+        });
+        extractIndikatorCodes(t.kode_indikator ?? t.Kode_Indikator ?? t.Indikator).forEach(code => {
+          const nk = normCode(code);
+          if (!map.has(nk)) {
+            map.set(nk, { code, nama: `Indikator #${code}`, level: "Tujuan" });
+          }
+        });
+      });
+      return Array.from(map.values());
+    }
+    function getCatalogOptions(extraCodes = [], levelFilter = "", parentTujuanCode = "") {
       const seen = new Map();
       const lvlWant = String(levelFilter || "").trim().toLowerCase();
+      if (lvlWant === "tujuanref") {
+        getTujuanOptionsForParent(parentTujuanCode).forEach(o => seen.set(normCode(o.code), o));
+      }
       (indikatorCatalog || []).forEach(x => {
         const code = String(x.kode_indikator ?? x.Kode_Indikator ?? "").trim();
         const nama = String(x.indikator ?? x.Indikator ?? "").trim();
         const lvl = String(x.level ?? x.Level ?? "").trim().toLowerCase();
-        if (!code || (lvlWant && lvl && lvl !== lvlWant)) return;
+        if (!code) return;
+        if (lvlWant === "sasaran" && lvl && lvl !== "sasaran") return;
+        if (lvlWant === "tujuanref" && lvl && lvl !== "tujuan") return;
         const key = normCode(code);
         if (!seen.has(key)) seen.set(key, { code, nama: nama || `Indikator #${code}`, level: x.level || x.Level || "" });
       });
@@ -1089,6 +1155,9 @@
         if (!k || !nama) return;
         map.set(k.toLowerCase(), nama);
         map.set(normCode(k), nama);
+      });
+      getTujuanOptionsForParent("").forEach(o => {
+        if (!map.has(normCode(o.code))) map.set(normCode(o.code), o.nama);
       });
       return map;
     }
@@ -1110,8 +1179,8 @@
       const direct = extractIndikatorCodes(
         item?.kode_indikator_tujuan_ref ??
         item?.Kode_Indikator_Tujuan_Ref ??
-        item?.kode_indikator_tujuan ??
         item?.Kode_Indikator_Tujuan ??
+        item?.kode_indikator_tujuan ??
         item?.kode_indikator ??
         item?.Kode_Indikator
       );
@@ -1120,7 +1189,6 @@
         const matched = direct.filter(c => parentCodes.has(normCode(c)));
         return matched.length ? matched : direct;
       }
-      // Fallback pencocokan narasi/kode Sasaran terhadap Indikator Tujuan induk
       const raw = `${getSasaranRawNarrative(item)} ${item?.Sasaran || ""}`.toLowerCase();
       const byMatch = [];
       (parentTujuan ? getNormalizedDetails(parentTujuan, parentTujuan.Kode) : []).forEach(det => {
@@ -1186,54 +1254,96 @@
       return getTujuanIndikatorCodes(item).map(code => ({ kode_tujuan: String(ownerKode || item.Kode || ""), kode_indikator: code, indikator: lookup.get(normCode(code)) || `Indikator #${code}`, target: null, realisasi: null, polaritas: "Maximize", satuan: "", capaian_pct: null }));
     }
 
+    function renderChipsInto(container, codes, lookup, mode) {
+      if (!codes.length) {
+        container.innerHTML = `<span style="color:var(--text-muted);">Pilih indikator...</span>`;
+        return;
+      }
+      container.innerHTML = codes.map(code => {
+        const nama = lookup.get(normCode(code)) || lookup.get(String(code).toLowerCase()) || "";
+        const label = mode === "TujuanRef" && nama ? `${escapeHtml(code)} — ${escapeHtml(nama)}` : escapeHtml(code);
+        return `<span class="ms-chip"${nama ? ` title="${escapeHtml(code)} — ${escapeHtml(nama)}"` : ""}>${label}<button type="button" class="ms-chip-remove" data-mode="${escapeHtml(mode)}" data-code="${escapeHtml(code)}">×</button></span>`;
+      }).join("");
+    }
+
     function renderMsChips() {
-      editIndCsvInput.value = selectedIndikatorCodes.join(",");
-      msCount.textContent = `${selectedIndikatorCodes.length} dipilih`;
       const lookup = buildIndikatorLookup();
-      const chipsHtml = !selectedIndikatorCodes.length
-        ? `<span style="color:var(--text-muted);">Pilih indikator...</span>`
-        : selectedIndikatorCodes.map(code => {
-            const nama = lookup.get(normCode(code)) || lookup.get(String(code).toLowerCase()) || "";
-            return `<span class="ms-chip"${nama ? ` title="${escapeHtml(code)} — ${escapeHtml(nama)}"` : ""}>${escapeHtml(code)}<button type="button" class="ms-chip-remove" data-code="${escapeHtml(code)}">×</button></span>`;
-          }).join("");
-      msChips.innerHTML = chipsHtml; sasaranMsChips.innerHTML = chipsHtml;
+      editIndCsvInput.value = selectedTujuanIndikatorCodes.join(",");
+      editKodeIndTujuanCsvInput.value = selectedTujuanRefCodes.join(",");
+      editKodeIndSasaranCsvInput.value = selectedSasaranIndikatorCodes.join(",");
+
+      renderChipsInto(msChips, selectedTujuanIndikatorCodes, lookup, "Tujuan");
+      renderChipsInto(tujuanRefMsChips, selectedTujuanRefCodes, lookup, "TujuanRef");
+      renderChipsInto(sasaranMsChips, selectedSasaranIndikatorCodes, lookup, "Sasaran");
+
+      const activeCodes = msTargetMode === "TujuanRef"
+        ? selectedTujuanRefCodes
+        : (msTargetMode === "Sasaran" ? selectedSasaranIndikatorCodes : selectedTujuanIndikatorCodes);
+      msCount.textContent = `${activeCodes.length} dipilih`;
       syncEditIndikatorDraftWithCodes();
     }
+
     document.addEventListener("click", e => {
       const rem = e.target.closest(".ms-chip-remove");
       if (rem) {
         e.stopPropagation();
-        selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== normCode(rem.dataset.code || ""));
-        renderMsChips(); renderMsOptions();
+        const mode = rem.dataset.mode || "Tujuan";
+        const codeKey = normCode(rem.dataset.code || "");
+        if (mode === "TujuanRef") {
+          selectedTujuanRefCodes = selectedTujuanRefCodes.filter(c => normCode(c) !== codeKey);
+        } else if (mode === "Sasaran") {
+          selectedSasaranIndikatorCodes = selectedSasaranIndikatorCodes.filter(c => normCode(c) !== codeKey);
+        } else {
+          selectedTujuanIndikatorCodes = selectedTujuanIndikatorCodes.filter(c => normCode(c) !== codeKey);
+        }
+        renderMsChips();
+        if (msMenu.classList.contains("open")) renderMsOptions();
       }
     });
+
     function renderMsOptions() {
       const q = (msSearch.value || "").trim().toLowerCase();
-      const lvlFilter = msTargetMode === "Sasaran" ? "Sasaran" : "";
-      const options = getCatalogOptions(selectedIndikatorCodes, lvlFilter).filter(o => !q || o.code.toLowerCase().includes(q) || o.nama.toLowerCase().includes(q));
-      if (!options.length) { msList.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--text-muted);">Tidak ada indikator cocok.</div>`; return; }
-      const selectedSet = new Set(selectedIndikatorCodes.map(normCode));
+      const parentTujuanCode = document.getElementById("editKodeTujuanSelect")?.value || "";
+      const extra = msTargetMode === "TujuanRef"
+        ? selectedTujuanRefCodes
+        : (msTargetMode === "Sasaran" ? selectedSasaranIndikatorCodes : selectedTujuanIndikatorCodes);
+      const lvlFilter = msTargetMode === "TujuanRef" ? "TujuanRef" : (msTargetMode === "Sasaran" ? "Sasaran" : "");
+      const options = getCatalogOptions(extra, lvlFilter, parentTujuanCode)
+        .filter(o => !q || o.code.toLowerCase().includes(q) || o.nama.toLowerCase().includes(q));
+      if (!options.length) {
+        msList.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--text-muted);">Tidak ada indikator cocok.</div>`;
+        return;
+      }
+      const selectedSet = new Set(extra.map(normCode));
       msList.innerHTML = options.map(o => `<label class="ms-option"><input type="checkbox" ${selectedSet.has(normCode(o.code)) ? "checked" : ""} data-code="${escapeHtml(o.code)}" /><span><span class="ms-code">[${escapeHtml(o.code)}]</span> ${escapeHtml(o.nama)}</span></label>`).join("");
       msList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener("change", () => {
         const code = cb.dataset.code, key = normCode(code);
-        if (cb.checked) { if (!selectedIndikatorCodes.some(c => normCode(c) === key)) selectedIndikatorCodes.push(code); }
-        else selectedIndikatorCodes = selectedIndikatorCodes.filter(c => normCode(c) !== key);
+        const updateArr = arr => cb.checked
+          ? (arr.some(c => normCode(c) === key) ? arr : [...arr, code])
+          : arr.filter(c => normCode(c) !== key);
+        if (msTargetMode === "TujuanRef") selectedTujuanRefCodes = updateArr(selectedTujuanRefCodes);
+        else if (msTargetMode === "Sasaran") selectedSasaranIndikatorCodes = updateArr(selectedSasaranIndikatorCodes);
+        else selectedTujuanIndikatorCodes = updateArr(selectedTujuanIndikatorCodes);
         renderMsChips();
       }));
     }
+
     function syncEditIndikatorDraftWithCodes() {
+      const sasaranMode = String(activeHierarchyLevel || "").toLowerCase() === "sasaran";
+      const codes = sasaranMode ? selectedSasaranIndikatorCodes : selectedTujuanIndikatorCodes;
       const lookup = buildIndikatorLookup(), nextMap = new Map();
-      selectedIndikatorCodes.forEach(code => {
+      codes.forEach(code => {
         const key = normCode(code);
         nextMap.set(key, editCapaianDraft.get(key) || { kode_indikator: code, indikator: lookup.get(key) || `Indikator #${code}`, target: "", realisasi: "", polaritas: "Maximize", satuan: "", capaian_pct: "", manualPct: false });
       });
       editCapaianDraft = nextMap; renderEditIndikatorRows();
     }
     function renderEditIndikatorRows() {
-      const codes = selectedIndikatorCodes, sasaranMode = String(activeHierarchyLevel || "").toLowerCase() === "sasaran";
-      document.getElementById("editIndCount").textContent = String(codes.length);
+      const sasaranMode = String(activeHierarchyLevel || "").toLowerCase() === "sasaran";
+      const codes = sasaranMode ? selectedSasaranIndikatorCodes : selectedTujuanIndikatorCodes;
+      document.getElementById("editIndCount").textContent = String(selectedTujuanIndikatorCodes.length);
       document.getElementById("editIndYearBadge").textContent = `Tahun ${activeTahun}`;
-      document.getElementById("editSasaranIndCount").textContent = String(codes.length);
+      document.getElementById("editSasaranIndCount").textContent = String(selectedSasaranIndikatorCodes.length);
       document.getElementById("editSasaranIndYearBadge").textContent = `Tahun ${activeTahun}`;
       const bodyTarget = sasaranMode ? editSasaranIndBody : editIndBody;
       if (!codes.length) { bodyTarget.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">Pilih indikator terlebih dahulu.</div>`; return; }
@@ -1273,17 +1383,37 @@
       const width = Math.min(window.innerWidth - 28, Math.max(300, r.width));
       const left = Math.max(14, Math.min(window.innerWidth - width - 14, r.left));
       const spaceBelow = window.innerHeight - r.bottom - 14;
-      const top = spaceBelow >= 240 ? r.bottom + 6 : Math.max(14, r.top - 296);
+      const top = spaceBelow >= 240 ? r.bottom + 6 : Math.max(14, r.top - 306);
       msMenu.style.width = `${width}px`; msMenu.style.left = `${left}px`; msMenu.style.top = `${top}px`;
     }
-    function openMsMenu(triggerEl, mode = "Tujuan") { msTargetMode = mode; renderMsOptions(); positionMsMenu(triggerEl); msMenu.classList.add("open"); msSearch.focus(); }
+    function openMsMenu(triggerEl, mode = "Tujuan") {
+      msTargetMode = mode;
+      renderMsOptions();
+      positionMsMenu(triggerEl);
+      msMenu.classList.add("open");
+      msSearch.focus();
+      const activeCodes = mode === "TujuanRef" ? selectedTujuanRefCodes : (mode === "Sasaran" ? selectedSasaranIndikatorCodes : selectedTujuanIndikatorCodes);
+      msCount.textContent = `${activeCodes.length} dipilih`;
+    }
     function closeMsMenu() { msMenu.classList.remove("open"); }
     msTrigger.addEventListener("click", e => { e.stopPropagation(); if (msMenu.classList.contains("open") && msTargetMode === "Tujuan") closeMsMenu(); else openMsMenu(msTrigger, "Tujuan"); });
+    tujuanRefMsTrigger.addEventListener("click", e => { e.stopPropagation(); if (msMenu.classList.contains("open") && msTargetMode === "TujuanRef") closeMsMenu(); else openMsMenu(tujuanRefMsTrigger, "TujuanRef"); });
     sasaranMsTrigger.addEventListener("click", e => { e.stopPropagation(); if (msMenu.classList.contains("open") && msTargetMode === "Sasaran") closeMsMenu(); else openMsMenu(sasaranMsTrigger, "Sasaran"); });
     msSearch.addEventListener("input", renderMsOptions);
-    document.getElementById("indikatorMsClearBtn").addEventListener("click", () => { selectedIndikatorCodes = []; renderMsChips(); renderMsOptions(); });
+    document.getElementById("indikatorMsClearBtn").addEventListener("click", () => {
+      if (msTargetMode === "TujuanRef") selectedTujuanRefCodes = [];
+      else if (msTargetMode === "Sasaran") selectedSasaranIndikatorCodes = [];
+      else selectedTujuanIndikatorCodes = [];
+      renderMsChips(); renderMsOptions();
+    });
     document.getElementById("indikatorMsDoneBtn").addEventListener("click", closeMsMenu);
-    window.addEventListener("resize", () => { if (msMenu.classList.contains("open")) positionMsMenu(msTargetMode === "Sasaran" ? sasaranMsTrigger : msTrigger); closeFloatingCombo(); wakeAnimation(); }, { passive: true });
+    window.addEventListener("resize", () => {
+      if (msMenu.classList.contains("open")) {
+        const trg = msTargetMode === "TujuanRef" ? tujuanRefMsTrigger : (msTargetMode === "Sasaran" ? sasaranMsTrigger : msTrigger);
+        positionMsMenu(trg);
+      }
+      closeFloatingCombo(); wakeAnimation();
+    }, { passive: true });
 
     function toneByPct(pct) { if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "tone-na"; const n = Number(pct); return n >= 80 ? "tone-high" : (n >= 60 ? "tone-mid" : "tone-low"); }
     function barGradientByPct(pct) { if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "rgba(148,163,184,0.45)"; const n = Number(pct); return n >= 80 ? "linear-gradient(90deg,#10b981,#059669)" : (n >= 60 ? "linear-gradient(90deg,#f59e0b,#eab308)" : "linear-gradient(90deg,#ef4444,#dc2626)"); }
@@ -1292,7 +1422,7 @@
     function toggleIndAccordion(i) { const el = document.getElementById(`ind-acc-${i}`); if (el) el.classList.toggle("open"); }
     function getImageCandidates(raw, kode) {
       const base = String(raw || "").trim().replace(/^\.\//, "").replace(/^Tujuan_Images\//i, "");
-      return [...new Set([base, `${kode}. Image.jpeg`, `${kode}.jpg`, "Beranda.jpeg"].filter(Boolean))].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
+      return [...new Set([base, `${kode}. Image.jpeg`, `${kode}.jpg`, "Beranda.jpeg"].filter(Boolean))].map(safeUrl).filter(Boolean);
     }
     function handleCoverError(img) {
       const c = safeJsonParse(img.dataset.candidates || "[]", []);
@@ -1348,8 +1478,11 @@
       cardIndicatorsEl.innerHTML = list.map((d, i) => {
         const s = parseNum(d.skor_kesesuaian ?? d["Skor Kesesuaian"]);
         const pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
-        return `<button type="button" class="indicator-pill ${i === active ? "active" : ""}" onclick="goToIndex(${i},${list.length})"><span class="pill-dot" style="background:${dotColorByPct(pct)};"></span>${i + 1} • ${pct !== null ? pct + "%" : "N/A"}</button>`;
+        return `<button type="button" class="indicator-pill ${i === active ? "active" : ""}" data-nav-idx="${i}" data-nav-total="${list.length}"><span class="pill-dot" style="background:${dotColorByPct(pct)};"></span>${i + 1} • ${pct !== null ? pct + "%" : "N/A"}</button>`;
       }).join("");
+      cardIndicatorsEl.querySelectorAll(".indicator-pill").forEach(btn => {
+        btn.addEventListener("click", () => goToIndex(Number(btn.dataset.navIdx), Number(btn.dataset.navTotal)));
+      });
       cardIndicatorsEl.querySelector(".indicator-pill.active")?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }
     function bindScoreTooltips(rootEl, pool) {
@@ -1370,7 +1503,7 @@
       const sig = list.map(d => {
         const kode = getItemKode(d);
         return sasaranMode
-          ? `S:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${getSasaranIndikatorCodes(d).join(",")}:${getSumberData(d)}`
+          ? `S:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Sasaran || d.Tujuan}:${getSasaranIndikatorCodes(d).join(",")}:${getSasaranLinkedTujuanIndikatorCodes(d).join(",")}:${getSumberData(d)}`
           : `T:${kode}:${d.Status_AI}:${d.skor_kesesuaian}:${d.agregat_capaian}:${d.Kode_Misi}:${d.Tujuan}:${getTujuanIndikatorCodes(d).join(",")}:${getSumberData(d)}`;
       }).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
@@ -1394,12 +1527,12 @@
                 <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
                 <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
               </div>
-              <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}</div>
-            </div><div class="card-actions" style="margin-top:4px;"><button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode)}')">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode)}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div></div></article>`;
+              <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass btn-acc-toggle" data-acc-idx="${idx}" style="padding:4px 9px;font-size:10px;min-height:30px;">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div>
+            </div><div class="card-actions" style="margin-top:4px;"><button type="button" class="btn-secondary-glass btn-edit" data-action="edit" data-kode="${escapeHtml(kode)}">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" data-action="detail" data-kode="${escapeHtml(kode)}">Detail AI</button><button type="button" class="btn-primary-glass" data-action="eval" data-kode="${escapeHtml(kode)}" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""}>${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div></div></article>`;
         }
         const mRef = getMisiRef(item.Kode_Misi), candidates = getImageCandidates(item.Image, kode), tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
         return `
-          <article class="stage-card" data-kode="${escapeHtml(kode)}"><div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${escapeHtml(JSON.stringify(candidates))}' data-idx="0" decoding="async" alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" onerror="handleCoverError(this);" /></div><div class="card-body">
+          <article class="stage-card" data-kode="${escapeHtml(kode)}"><div class="card-cover"><img src="${candidates[0] || ""}" data-candidates='${escapeHtml(JSON.stringify(candidates))}' data-idx="0" decoding="async" alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" /></div><div class="card-body">
             <div class="card-head"><h2 class="font-display" style="margin:0;font-size:17px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}</h2><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div>
             <div class="misi-box"><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div>
             <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div>
@@ -1407,10 +1540,20 @@
               <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div>
               <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
             </div>
-            <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}</div>
-            <div class="card-actions"><button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode)}')">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode)}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div>
+            <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass btn-acc-toggle" data-acc-idx="${idx}" style="padding:4px 9px;font-size:10px;min-height:30px;">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div>
+            <div class="card-actions"><button type="button" class="btn-secondary-glass btn-edit" data-action="edit" data-kode="${escapeHtml(kode)}">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" data-action="detail" data-kode="${escapeHtml(kode)}">Detail AI</button><button type="button" class="btn-primary-glass" data-action="eval" data-kode="${escapeHtml(kode)}" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""}>${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div>
           </div></article>`;
       }).join("");
+      stageCardsEl.querySelectorAll(".card-cover img").forEach(img => img.addEventListener("error", () => handleCoverError(img)));
+      stageCardsEl.querySelectorAll(".btn-acc-toggle").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); toggleIndAccordion(Number(btn.dataset.accIdx)); }));
+      stageCardsEl.querySelectorAll(".ind-accordion").forEach(acc => acc.addEventListener("click", e => e.stopPropagation()));
+      stageCardsEl.querySelectorAll("[data-action]").forEach(btn => btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const kode = btn.dataset.kode || "";
+        if (btn.dataset.action === "edit") openEditModal(kode);
+        else if (btn.dataset.action === "detail") openDetailAiModal(kode);
+        else if (btn.dataset.action === "eval") evaluateAI(kode);
+      }));
       bindScoreTooltips(stageCardsEl, list);
     }
 
@@ -1438,7 +1581,6 @@
         return okS && (!q || hay.includes(q));
       });
 
-      // Kelompokkan Sasaran per Kode_Tujuan sekali saja (O(n))
       const sasaranByTujuan = new Map();
       for (const s of visibleSasaran) {
         const kt = String(s.Kode_Tujuan ?? s["Kode Tujuan"] ?? "").trim();
@@ -1454,6 +1596,9 @@
         ...visibleSasaran.map(d => { const v = parseNum(d.skor_kesesuaian); return v !== null ? v * 100 : null; })
       ]);
       document.getElementById("avgScoreText").textContent = avgAi !== null ? `${avgAi}%` : "-";
+
+      const allCollapsed = filteredTujuan.length > 0 && filteredTujuan.every(t => cascadeCollapsedMap.get(String(t.Kode || "").trim()) === true);
+      cascadeExpandAllBtn.textContent = allCollapsed ? "Buka Semua" : "Ringkas Semua";
 
       if (!filteredTujuan.length) {
         cascadeBoardEl.innerHTML = `<div class="glass-panel" style="text-align:center;color:var(--text-muted);">Tidak ada data Tujuan untuk Cascading 3-Node.</div>`;
@@ -1481,7 +1626,6 @@
         const isCollapsed = cascadeCollapsedMap.get(kodeT) === true;
 
         const linkedSasaranAll = sasaranByTujuan.get(kodeT) || [];
-        // Bangun bucket Indikator Tujuan sebagai jembatan (bridge)
         const bridgeMap = new Map();
         details.forEach(det => {
           const nk = normCode(det.kode_indikator) || det.indikator.toLowerCase();
@@ -1500,11 +1644,8 @@
             }
           });
           if (!matchedAny) {
-            if (bridgeMap.size === 1) {
-              bridgeMap.values().next().value.sasaran.push(s);
-            } else {
-              unmappedSasaran.push(s);
-            }
+            if (bridgeMap.size === 1) bridgeMap.values().next().value.sasaran.push(s);
+            else unmappedSasaran.push(s);
           }
         });
 
@@ -1565,7 +1706,8 @@
               `] : [])
             ].join("");
 
-        const imgHtml = mRef.image ? `<img src="${escapeHtml(mRef.image)}" alt="Misi ${escapeHtml(mRef.kode_misi)}" decoding="async" onerror="this.style.display='none';" />` : "";
+        const safeMisiImg = safeUrl(mRef.image);
+        const imgHtml = safeMisiImg ? `<img src="${escapeHtml(safeMisiImg)}" alt="Misi ${escapeHtml(mRef.kode_misi)}" decoding="async" />` : "";
 
         return `
           <div class="cascade-row">
@@ -1583,7 +1725,7 @@
                 <div style="display:flex;flex-direction:column;gap:7px;">
                   <div class="kpi-grid">
                     <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggT)}">${aggT !== null ? aggT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggT ?? 0)}%;background:${barGradientByPct(aggT)};"></div></div></div>
-                    <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div>
+                    <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctS + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div>
                   </div>
                   <div class="card-actions">
                     <span class="source-pill">Cakupan: ${coveredCount}/${bridges.length} Ind</span>
@@ -1602,7 +1744,7 @@
               <div class="cascade-col-head"><span>3. Sasaran Pengampu</span><span>${linkedSasaranAll.length} Item</span></div>
               <div class="cascade-sasaran-stack">${sasaranGroupsHtml}</div>
             </div>
-          </div>`;
+          </div>`.replace("pctS + \"%\"", "pctT + \"%\"");
       }).join("");
 
       const frag = document.createDocumentFragment();
@@ -1612,6 +1754,7 @@
       frag.appendChild(wrap);
       cascadeBoardEl.replaceChildren(frag);
 
+      cascadeBoardEl.querySelectorAll(".misi-ref-inline img").forEach(img => img.addEventListener("error", () => { img.style.display = "none"; }));
       document.getElementById("clearBridgeFocusBtn")?.addEventListener("click", () => { selectedCascadeBridgeKey = ""; renderCascadingBoard(); });
       cascadeBoardEl.querySelectorAll(".cascade-ind-node[data-bridge-key]").forEach(node => {
         node.addEventListener("click", () => {
@@ -1729,6 +1872,7 @@
       const [resT, resS] = await Promise.allSettled([fetchLevelPayload("Tujuan", activeTahun, signal), fetchLevelPayload("Sasaran", activeTahun, signal)]);
       if (resT.status === "fulfilled") {
         cascadeTujuanCache = resT.value.items;
+        if (Array.isArray(resT.value.tujuan_list) && resT.value.tujuan_list.length) tujuanCatalog = resT.value.tujuan_list;
         if (Array.isArray(resT.value.misi_list) && resT.value.misi_list.length) normalizeMisiCatalog(resT.value.misi_list);
         if (Array.isArray(resT.value.indikator_list) && resT.value.indikator_list.length) mergeIndikatorCatalog(resT.value.indikator_list);
         saveCache("Tujuan", activeTahun, resT.value);
@@ -1775,13 +1919,14 @@
     }
 
     async function evaluateAI(kode) {
-      const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
+      const item = findItemByKode(kode); if (!item) return;
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       item.Status_AI = "ANTRI"; render(true);
       try {
         const indCodes = getSasaranIndikatorCodes(item);
+        const refCodes = getSasaranLinkedTujuanIndikatorCodes(item);
         const payload = sasaranMode
-          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_sasaran: resolveIndNames(indCodes, getSasaranRawNarrative(item)), sibling_sasaran: getSiblingSasaran(item).map(s => ({ kode_sasaran: getItemKode(s), sasaran: s.Sasaran || s.Tujuan || "" })), active_indikator_catalog: indikatorCatalog, request_suggestions: true, sumber_data: getSumberData(item), token: API_TOKEN || undefined }
+          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), kode_indikator_tujuan_ref: refCodes, tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_sasaran: resolveIndNames(indCodes, getSasaranRawNarrative(item)), sibling_sasaran: getSiblingSasaran(item).map(s => ({ kode_sasaran: getItemKode(s), sasaran: s.Sasaran || s.Tujuan || "" })), active_indikator_catalog: indikatorCatalog, request_suggestions: true, sumber_data: getSumberData(item), token: API_TOKEN || undefined }
           : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined };
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const data = await parseApiJson(res);
@@ -1798,7 +1943,7 @@
 
     const detailAiBackdrop = document.getElementById("detailAiBackdrop"), sasaranAiSection = document.getElementById("detailSasaranAiSection"), applySuggestionBtn = document.getElementById("applySuggestionToEditBtn");
     function openDetailAiModal(kode) {
-      const item = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(kode)); if (!item) return;
+      const item = findItemByKode(kode); if (!item) return;
       detailModalKode = String(kode);
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", st = normalizeStatus(item.Status_AI), s = parseNum(item.skor_kesesuaian), pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
       const sumber = getSumberData(item) || "-", details = getNormalizedDetails(item, kode), agg = item.agregat_capaian !== undefined ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
@@ -1810,7 +1955,8 @@
       document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong>`;
       if (sasaranMode) {
         const g = buildSasaranAiGuidance(item);
-        document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item))}`;
+        const refCodes = getSasaranLinkedTujuanIndikatorCodes(item);
+        document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • Acuan Ind. Tujuan: ${refCodes.length ? refCodes.join(", ") : "-"} • ${resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item))}`;
         document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK"; document.getElementById("detailAiMisi").textContent = `Tujuan #${String(item.Kode_Tujuan ?? "-")}: ${item.Tujuan_Narasi || "-"}`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN"; document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
         sasaranAiSection.style.display = "flex"; applySuggestionBtn.style.display = "inline-flex";
@@ -1828,11 +1974,11 @@
       detailAiBackdrop.classList.add("open");
     }
     applySuggestionBtn.addEventListener("click", () => {
-      const item = tujuanData.find(d => getItemKode(d) === detailModalKode); if (!item) return;
+      const item = findItemByKode(detailModalKode); if (!item) return;
       const g = buildSasaranAiGuidance(item); detailAiBackdrop.classList.remove("open"); openEditModal(detailModalKode);
       if (g.saranNarasi && g.saranNarasi !== "-") document.getElementById("editSasaranText").value = g.saranNarasi;
-      const set = new Set(selectedIndikatorCodes.map(normCode));
-      g.saranIndikator.map(r => String(r.kode_indikator || "").trim()).filter(Boolean).forEach(c => { if (!set.has(normCode(c))) { selectedIndikatorCodes.push(c); set.add(normCode(c)); } });
+      const set = new Set(selectedSasaranIndikatorCodes.map(normCode));
+      g.saranIndikator.map(r => String(r.kode_indikator || "").trim()).filter(Boolean).forEach(c => { if (!set.has(normCode(c))) { selectedSasaranIndikatorCodes.push(c); set.add(normCode(c)); } });
       renderMsChips(); showToast("Saran diterapkan ke form Edit.");
     });
     document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
@@ -1841,7 +1987,7 @@
 
     const editBackdrop = document.getElementById("editTujuanBackdrop");
     function openEditModal(kode) {
-      const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
+      const item = findItemByKode(kode); if (!item) return;
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       document.getElementById("editTargetKode").value = String(kode);
       document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${kode}`;
@@ -1855,14 +2001,15 @@
         tSel.value = String(item.Kode_Tujuan ?? "");
         document.getElementById("editSasaranText").value = item.Sasaran || item.Tujuan || "";
         editSumberSasaranInput.value = getSumberData(item);
-        selectedIndikatorCodes = getSasaranIndikatorCodes(item);
+        selectedTujuanRefCodes = getSasaranLinkedTujuanIndikatorCodes(item);
+        selectedSasaranIndikatorCodes = getSasaranIndikatorCodes(item);
       } else {
         const selectEl = document.getElementById("editKodeMisiSelect");
         selectEl.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi #${escapeHtml(m.kode_misi)} — ${escapeHtml(m.misi)}</option>`).join("");
         selectEl.value = String(item.Kode_Misi || "1");
         document.getElementById("editTujuanText").value = item.Tujuan || "";
         editSumberDataInput.value = getSumberData(item);
-        selectedIndikatorCodes = getTujuanIndikatorCodes(item);
+        selectedTujuanIndikatorCodes = getTujuanIndikatorCodes(item);
       }
       editCapaianDraft = new Map();
       getNormalizedDetails(item, kode).forEach(d => editCapaianDraft.set(normCode(d.kode_indikator), { kode_indikator: d.kode_indikator, indikator: d.indikator, target: d.target ?? "", realisasi: d.realisasi ?? "", polaritas: normalizePolaritas(d.polaritas), satuan: d.satuan || "", capaian_pct: d.capaian_pct ?? "", manualPct: false }));
@@ -1875,21 +2022,68 @@
 
     document.getElementById("editTujuanForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const kode = document.getElementById("editTargetKode").value, item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", kodeInd = extractIndikatorCodes(selectedIndikatorCodes), kodeIndCsv = kodeInd.join(", ");
+      const kode = document.getElementById("editTargetKode").value, item = findItemByKode(kode); if (!item) return;
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       const sumberData = (sasaranMode ? editSumberSasaranInput : editSumberDataInput).value.trim();
+
+      if (sasaranMode) {
+        const kodeIndTujuanRef = extractIndikatorCodes(selectedTujuanRefCodes);
+        const kodeIndSasaran = extractIndikatorCodes(selectedSasaranIndikatorCodes);
+        const kodeIndTujuanCsv = kodeIndTujuanRef.join(", ");
+        const kodeIndSasaranCsv = kodeIndSasaran.join(", ");
+        const capaianItems = kodeIndSasaran.map(code => {
+          const d = editCapaianDraft.get(normCode(code)) || {}, pol = normalizePolaritas(d.polaritas);
+          return { kode_sasaran: String(kode), kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), polaritas: pol, satuan: String(d.satuan || "").trim(), capaian_pct: computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct) };
+        });
+
+        item.Kode_Tujuan = document.getElementById("editKodeTujuanSelect").value.trim();
+        item.Sasaran = document.getElementById("editSasaranText").value.trim();
+        item.Tujuan = item.Sasaran;
+        // Simpan HANYA kode pada kolom acuan indikator tujuan & indikator sasaran
+        item.kode_indikator_tujuan_ref = kodeIndTujuanRef;
+        item.Kode_Indikator_Tujuan_Ref = kodeIndTujuanCsv;
+        item.Kode_Indikator_Tujuan = kodeIndTujuanCsv;
+        item.kode_indikator_sasaran = kodeIndSasaran;
+        item.Kode_Indikator_Sasaran = kodeIndSasaranCsv;
+        item.Indikator_Sasaran = kodeIndSasaranCsv;
+        item.Sumber_Data = sumberData;
+        item.indikator_detail = capaianItems.map(c => ({ ...c, indikator: (editCapaianDraft.get(normCode(c.kode_indikator)) || {}).indikator || `Indikator #${c.kode_indikator}` }));
+        item.agregat_capaian = computeAgregatFromDetails(item.indikator_detail);
+        if (!String(item.Status_AI ?? "").trim()) item.Status_AI = "SIAP";
+        saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
+        closeEditModal(); render(true);
+        try {
+          await fetch(APPS_SCRIPT_WEB_APP_URL, {
+            method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined,
+              item: {
+                Kode_Sasaran: kode,
+                Kode_Tujuan: item.Kode_Tujuan,
+                Kode_Indikator_Tujuan: kodeIndTujuanCsv,
+                Kode_Indikator_Tujuan_Ref: kodeIndTujuanCsv,
+                kode_indikator_tujuan_ref: kodeIndTujuanRef,
+                kode_indikator_sasaran: kodeIndSasaran,
+                Kode_Indikator_Sasaran: kodeIndSasaranCsv,
+                Indikator_Sasaran: kodeIndSasaranCsv,
+                Sasaran: item.Sasaran,
+                Sumber_Data: sumberData
+              },
+              capaian_items: capaianItems
+            })
+          });
+          showToast("Data & capaian Sasaran tersimpan ke Sheet (kode saja)."); syncFromBackend(true);
+        } catch (_) { showToast("Tersimpan lokal."); }
+        return;
+      }
+
+      const kodeInd = extractIndikatorCodes(selectedTujuanIndikatorCodes), kodeIndCsv = kodeInd.join(", ");
       const capaianItems = kodeInd.map(code => {
         const d = editCapaianDraft.get(normCode(code)) || {}, pol = normalizePolaritas(d.polaritas);
-        return { [sasaranMode ? "kode_sasaran" : "kode_tujuan"]: String(kode), kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), polaritas: pol, satuan: String(d.satuan || "").trim(), capaian_pct: computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct) };
+        return { kode_tujuan: String(kode), kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), polaritas: pol, satuan: String(d.satuan || "").trim(), capaian_pct: computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct) };
       });
-      if (sasaranMode) {
-        item.Kode_Tujuan = document.getElementById("editKodeTujuanSelect").value.trim();
-        item.Sasaran = document.getElementById("editSasaranText").value.trim(); item.Tujuan = item.Sasaran;
-        item.kode_indikator_sasaran = kodeInd; item.Kode_Indikator_Sasaran = kodeIndCsv; item.Indikator_Sasaran = resolveIndNames(kodeInd, kodeIndCsv);
-      } else {
-        item.Kode_Misi = document.getElementById("editKodeMisiSelect").value; item.Misi = getMisiRef(item.Kode_Misi).misi;
-        item.Tujuan = document.getElementById("editTujuanText").value.trim(); item.kode_indikator = kodeInd; item.Indikator = resolveIndNames(kodeInd, kodeIndCsv);
-      }
+      item.Kode_Misi = document.getElementById("editKodeMisiSelect").value; item.Misi = getMisiRef(item.Kode_Misi).misi;
+      item.Tujuan = document.getElementById("editTujuanText").value.trim(); item.kode_indikator = kodeInd; item.Indikator = kodeIndCsv;
       item.Sumber_Data = sumberData;
       item.indikator_detail = capaianItems.map(c => ({ ...c, indikator: (editCapaianDraft.get(normCode(c.kode_indikator)) || {}).indikator || `Indikator #${c.kode_indikator}` }));
       item.agregat_capaian = computeAgregatFromDetails(item.indikator_detail);
@@ -1897,7 +2091,7 @@
       saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
       closeEditModal(); render(true);
       try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(sasaranMode ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Kode_Indikator_Sasaran: kodeIndCsv, Indikator_Sasaran: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems } : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Indikator: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems }) });
+        await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Indikator: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems }) });
         showToast("Data & capaian tersimpan ke Sheet."); syncFromBackend(true);
       } catch (_) { showToast("Tersimpan lokal."); }
     });
@@ -1950,7 +2144,7 @@
     document.addEventListener("click", e => {
       if (!e.target.closest("#hierarchyDropdownWrap")) ddMenu.classList.remove("open");
       if (!e.target.closest(".score-bar-trigger") && !e.target.closest("#aiTooltip")) tooltip.classList.remove("show");
-      if (!e.target.closest("#indikatorMsWrap, #indikatorSasaranMsWrap, #indikatorMsMenu")) closeMsMenu();
+      if (!e.target.closest("#indikatorMsWrap, #indikatorSasaranMsWrap, #indikatorTujuanRefWrap, #indikatorMsMenu")) closeMsMenu();
       if (!e.target.closest("#sumberComboWrap, #sumberSasaranComboWrap, .edit-ind-field, #floatingComboMenu")) closeFloatingCombo();
     });
 
