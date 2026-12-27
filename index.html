@@ -142,7 +142,7 @@
       color: var(--text-primary); cursor: pointer; font-size: 11.5px; font-weight: 700;
     }
     .dd-menu {
-      position: absolute; top: calc(100% + 6px); left: 0; min-width: 205px; padding: 6px;
+      position: absolute; top: calc(100% + 6px); left: 0; min-width: 225px; padding: 6px;
       border-radius: 16px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
       display: none; z-index: 70; box-shadow: var(--glass-shadow-active);
     }
@@ -150,9 +150,12 @@
     .dd-item {
       width: 100%; border: 0; background: transparent; color: var(--text-secondary);
       padding: 9px 11px; border-radius: 11px; text-align: left; font-size: 12px;
-      display: flex; justify-content: space-between; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
     }
     .dd-item.is-selected { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; font-weight: 600; }
+    .dd-item.is-readonly { opacity: 0.72; }
+    .dd-tag { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--text-muted); white-space: nowrap; }
+    .dd-item.is-selected .dd-tag { background: rgba(255,255,255,0.22); color: #fff; }
 
     .local-header-bar {
       background: linear-gradient(135deg, rgba(126,34,206,0.07), rgba(37,99,235,0.06)), var(--glass-bg-strong);
@@ -357,6 +360,7 @@
     .st-siap { background: rgba(126,34,206,0.15); color: var(--accent-primary); }
     .st-antri { background: rgba(245,158,11,0.16); color: #d97706; }
     .st-gagal { background: rgba(244,63,94,0.15); color: #e11d48; }
+    .st-readonly { background: rgba(100,116,139,0.18); color: var(--text-secondary); }
 
     .ai-tooltip { display: none; position: fixed; z-index: 95; width: min(340px, calc(100vw - 24px)); background: var(--glass-bg-strong); border: 1px solid var(--accent-primary); border-radius: 16px; padding: 11px 13px; font-size: 12px; pointer-events: none; box-shadow: var(--glass-shadow-active); }
     .ai-tooltip.show { display: block; }
@@ -511,13 +515,13 @@
           <div class="dd-wrap" id="hierarchyDropdownWrap">
             <button id="hierarchyDdBtn" type="button" class="dd-trigger"><span id="hierarchyLabel">Tujuan</span><span>▾</span></button>
             <div id="hierarchyMenu" class="dd-menu">
-              <button type="button" class="dd-item is-selected" data-value="Tujuan"><span>Tujuan</span><span>L1</span></button>
-              <button type="button" class="dd-item" data-value="Sasaran"><span>Sasaran</span><span>L2</span></button>
-              <button type="button" class="dd-item" data-value="Urusan"><span>Urusan</span><span>L3</span></button>
-              <button type="button" class="dd-item" data-value="Bidang Urusan"><span>Bidang Urusan</span><span>L4</span></button>
-              <button type="button" class="dd-item" data-value="Program"><span>Program</span><span>L5</span></button>
-              <button type="button" class="dd-item" data-value="Kegiatan"><span>Kegiatan</span><span>L6</span></button>
-              <button type="button" class="dd-item" data-value="Sub Kegiatan"><span>Sub Kegiatan</span><span>L7</span></button>
+              <button type="button" class="dd-item is-selected" data-value="Tujuan"><span>Tujuan</span><span class="dd-tag">L1</span></button>
+              <button type="button" class="dd-item" data-value="Sasaran"><span>Sasaran</span><span class="dd-tag">L2</span></button>
+              <button type="button" class="dd-item is-readonly" data-value="Urusan" data-readonly="1"><span>Urusan</span><span class="dd-tag">L3 • Read-Only</span></button>
+              <button type="button" class="dd-item is-readonly" data-value="Bidang Urusan" data-readonly="1"><span>Bidang Urusan</span><span class="dd-tag">L4 • Read-Only</span></button>
+              <button type="button" class="dd-item is-readonly" data-value="Program" data-readonly="1"><span>Program</span><span class="dd-tag">L5 • Read-Only</span></button>
+              <button type="button" class="dd-item is-readonly" data-value="Kegiatan" data-readonly="1"><span>Kegiatan</span><span class="dd-tag">L6 • Read-Only</span></button>
+              <button type="button" class="dd-item is-readonly" data-value="Sub Kegiatan" data-readonly="1"><span>Sub Kegiatan</span><span class="dd-tag">L7 • Read-Only</span></button>
             </div>
           </div>
           <select id="tahunSelect" class="glass-input" title="Filter Tahun Global">
@@ -668,7 +672,7 @@
             <textarea id="editTujuanText" rows="3" class="field-control"></textarea>
           </div>
           <div class="ms-wrap" id="indikatorMsWrap" style="margin-top:12px;">
-            <label class="field-label">Indikator (Pilih 1 atau lebih — tersimpan hanya kode)</label>
+            <label class="field-label">Indikator (Pilih 1 atau lebih — tersimpan kode terstruktur)</label>
             <button id="indikatorMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
               <span id="indikatorMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator...</span></span>
               <span>▾</span>
@@ -703,7 +707,7 @@
             <textarea id="editSasaranText" rows="3" class="field-control"></textarea>
           </div>
           <div class="ms-wrap" id="indikatorSasaranMsWrap">
-            <label class="field-label">Indikator Sasaran / Rujukan Indikator Tujuan</label>
+            <label class="field-label">Indikator Sasaran / Rujukan Indikator Tujuan (kode terstruktur)</label>
             <button id="indikatorSasaranMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
               <span id="indikatorSasaranMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator...</span></span>
               <span>▾</span>
@@ -749,6 +753,7 @@
     const POLARITAS_OPTIONS = ["Maximize", "Minimize", "Stabil"];
     const CACHE_PREFIX = "dask_cache_v2_";
     const CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24;
+    const READONLY_LEVELS = new Set(["urusan", "bidang urusan", "program", "kegiatan", "sub kegiatan"]);
 
     const DEFAULT_INDIKATOR_SEED = [
       { kode_indikator: "1", indikator: "Indeks Ketentraman dan Ketertiban Umum", level: "Tujuan" },
@@ -804,7 +809,7 @@
     let editCapaianDraft = new Map();
     let msTargetMode = "Tujuan";
     let detailModalKode = "";
-    let selectedCascadeBridgeKey = ""; // format: "<kodeTujuan>::<normIndCode>"
+    let selectedCascadeBridgeKey = "";
     const cascadeCollapsedMap = new Map();
 
     let activeSyncSeq = 0;
@@ -857,6 +862,7 @@
     let activeComboOwner = null;
 
     function isMobileView() { return window.innerWidth <= 640; }
+    function isReadOnlyLevel(level = activeHierarchyLevel) { return READONLY_LEVELS.has(String(level || "").trim().toLowerCase()); }
     function isSasaranLevel() { return activeViewMode === "carousel" && String(activeHierarchyLevel || "").trim().toLowerCase() === "sasaran"; }
     function isCascadeMode() { return activeViewMode === "cascading"; }
     function getItemKode(item) { return String(item?.Kode_Sasaran ?? item?.["Kode Sasaran"] ?? item?.Kode ?? "").trim(); }
@@ -944,6 +950,7 @@
       return u === "DONE" ? "SELESAI" : u;
     }
     function statusClass(s) {
+      if (s === "READ-ONLY") return "st-readonly";
       if (s === "SELESAI") return "st-selesai";
       if (s === "ANTRI") return "st-antri";
       if (s === "GAGAL" || s === "KUOTA_HABIS") return "st-gagal";
@@ -1366,6 +1373,7 @@
 
     function rebuildCards(list) {
       const sasaranMode = isSasaranLevel();
+      const readOnly = isReadOnlyLevel(activeHierarchyLevel);
       const sig = list.map(d => {
         const kode = getItemKode(d);
         return sasaranMode
@@ -1374,14 +1382,23 @@
       }).join("|");
       if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
       renderedSig = sig;
-      if (!list.length) { stageCardsEl.innerHTML = `<div class="glass-panel">Tidak ada data sesuai filter.</div>`; return; }
+      if (!list.length) {
+        stageCardsEl.innerHTML = readOnly
+          ? `<div class="glass-panel" style="text-align:center;color:var(--text-muted);">Level <strong>${escapeHtml(activeHierarchyLevel)}</strong> berstatus <strong>Read-Only / Segera Hadir</strong> dan belum tersedia di Sheet tahun ${activeTahun}.</div>`
+          : `<div class="glass-panel">Tidak ada data sesuai filter.</div>`;
+        return;
+      }
       const sisa = typeof quota.remaining === "number" ? quota.remaining : 500;
       stageCardsEl.innerHTML = list.map((item, idx) => {
-        const kode = getItemKode(item), st = normalizeStatus(item.Status_AI ?? item["Status AI"]), isDone = st === "SELESAI";
+        const kode = getItemKode(item), st = readOnly ? "READ-ONLY" : normalizeStatus(item.Status_AI ?? item["Status AI"]), isDone = st === "SELESAI";
         const scoreNum = parseNum(item.skor_kesesuaian ?? item["Skor Kesesuaian"]), pct = scoreNum !== null ? Math.max(0, Math.min(100, Math.round(scoreNum * 100))) : null;
         const sumber = getSumberData(item) || "-", details = getNormalizedDetails(item, kode);
         const aggNum = item.agregat_capaian !== undefined && item.agregat_capaian !== null ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
         const rows = details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("");
+        const actionButtons = readOnly
+          ? `<button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" disabled>Read-Only</button>`
+          : `<button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode)}')">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode)}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button>`;
+
         if (sasaranMode) {
           const indNarasi = resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item));
           return `
@@ -1394,7 +1411,7 @@
                 <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
               </div>
               <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}</div>
-            </div><div class="card-actions" style="margin-top:4px;"><button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode)}')">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode)}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div></div></article>`;
+            </div><div class="card-actions" style="margin-top:4px;">${actionButtons}</div></div></article>`;
         }
         const mRef = getMisiRef(item.Kode_Misi), candidates = getImageCandidates(item.Image, kode), tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
         return `
@@ -1407,7 +1424,7 @@
               <div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div>
             </div>
             <div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" onclick="event.stopPropagation();toggleIndAccordion(${idx})">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion" onclick="event.stopPropagation()">${rows}</div>` : ""}</div>
-            <div class="card-actions"><button type="button" class="btn-secondary-glass btn-edit" onclick="event.stopPropagation();openEditModal('${escapeHtml(kode)}')">✎ Edit</button><button type="button" class="btn-secondary-glass btn-detail-ai" onclick="event.stopPropagation();openDetailAiModal('${escapeHtml(kode)}')">Detail AI</button><button type="button" class="btn-primary-glass" ${isDone || st === "ANTRI" || sisa <= 0 ? "disabled" : ""} onclick="event.stopPropagation();evaluateAI('${escapeHtml(kode)}')">${isDone ? "✓ Selesai" : "Evaluasi AI"}</button></div>
+            <div class="card-actions">${actionButtons}</div>
           </div></article>`;
       }).join("");
       bindScoreTooltips(stageCardsEl, list);
@@ -1641,7 +1658,10 @@
         return;
       }
 
-      document.getElementById("stageHintText").textContent = sasaranMode ? "Grid berderet proporsional • Tap bar skor untuk alasan AI" : "Geser kiri/kanan untuk kartu • Scroll vertikal bebas";
+      const readOnly = isReadOnlyLevel(activeHierarchyLevel);
+      document.getElementById("stageHintText").textContent = readOnly
+        ? `Level ${activeHierarchyLevel} berstatus Read-Only / Segera Hadir di Sheet`
+        : (sasaranMode ? "Grid berderet proporsional • Tap bar skor untuk alasan AI" : "Geser kiri/kanan untuk kartu • Scroll vertikal bebas");
       if (sasaranMode && rafId) { cancelAnimationFrame(rafId); rafId = 0; gestureActive = false; gestureLocked = null; }
       const list = getFilteredList();
       document.getElementById("totalCountText").textContent = list.length;
@@ -1649,7 +1669,7 @@
       const scored = list.map(d => parseNum(d.skor_kesesuaian ?? d["Skor Kesesuaian"])).filter(n => n !== null);
       document.getElementById("avgScoreText").textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b, 0) / scored.length) * 100)}%` : "-";
       document.getElementById("quotaText").textContent = quota.remaining ?? 500;
-      document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
+      document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel}${readOnly ? " (Read-Only)" : ""} • ${activeTahun}`;
       if (force) renderedSig = "";
       rebuildCards(list); syncIndicators(list); wakeAnimation();
     }
@@ -1709,13 +1729,19 @@
       if (isOpen) { yearFromBadge.textContent = String(fromYear); yearToBadge.textContent = String(toYear); yearRingLabel.textContent = String(toYear); if (stepMsg) yearStepText.textContent = stepMsg; yearOverlay.classList.add("open"); }
       else overlayHideTimer = setTimeout(() => yearOverlay.classList.remove("open"), 160);
     }
-    async function parseApiJson(res) { const text = await res.text(); const parsed = safeJsonParse(text, null); if (!parsed || typeof parsed !== "object") throw new Error("Respons backend bukan JSON valid."); return parsed; }
+    async function parseApiJson(res) {
+      const text = await res.text();
+      const parsed = safeJsonParse(text, null);
+      if (!parsed || typeof parsed !== "object") throw new Error(`Respons backend bukan JSON valid (HTTP ${res.status}).`);
+      return parsed;
+    }
     async function fetchLevelPayload(level, tahun, signal) {
       const url = new URL(APPS_SCRIPT_WEB_APP_URL);
       url.searchParams.set("action", "get_dashboard"); url.searchParams.set("level", level); url.searchParams.set("tahun", String(tahun)); url.searchParams.set("_t", String(Date.now()));
       if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
-      const res = await fetch(url.toString(), { signal }); const data = await parseApiJson(res);
-      if (!data.ok || !Array.isArray(data.items)) throw new Error(`Respons ${level} tidak valid.`);
+      const res = await fetch(url.toString(), { signal });
+      const data = await parseApiJson(res);
+      if (!res.ok || !data.ok || !Array.isArray(data.items)) throw new Error(data.message || `Respons ${level} tidak valid.`);
       return data;
     }
     async function ensureCascadeData(signal) {
@@ -1723,15 +1749,27 @@
       if (cM?.items?.length) normalizeMisiCatalog(cM.items);
       if (cT?.items?.length) { cascadeTujuanCache = cT.items; if (Array.isArray(cT.misi_list)) normalizeMisiCatalog(cT.misi_list); }
       if (cS?.items?.length) cascadeSasaranCache = cS.items;
-      const [resT, resS] = await Promise.allSettled([fetchLevelPayload("Tujuan", activeTahun, signal), fetchLevelPayload("Sasaran", activeTahun, signal)]);
+
+      const [resM, resT, resS] = await Promise.allSettled([
+        fetchLevelPayload("Misi", activeTahun, signal),
+        fetchLevelPayload("Tujuan", activeTahun, signal),
+        fetchLevelPayload("Sasaran", activeTahun, signal)
+      ]);
+      if (resM.status === "fulfilled" && resM.value.items.length) {
+        normalizeMisiCatalog(resM.value.items);
+        saveCache("Misi", activeTahun, resM.value);
+      }
       if (resT.status === "fulfilled") {
         cascadeTujuanCache = resT.value.items;
         if (Array.isArray(resT.value.misi_list) && resT.value.misi_list.length) normalizeMisiCatalog(resT.value.misi_list);
         if (Array.isArray(resT.value.indikator_list) && resT.value.indikator_list.length) mergeIndikatorCatalog(resT.value.indikator_list);
+        if (resT.value.quota) quota = resT.value.quota;
         saveCache("Tujuan", activeTahun, resT.value);
       }
-      if (resS.status === "fulfilled") { cascadeSasaranCache = resS.value.items; saveCache("Sasaran", activeTahun, resS.value); }
-      fetchLevelPayload("Misi", activeTahun, signal).then(resM => { if (Array.isArray(resM.items) && resM.items.length) { normalizeMisiCatalog(resM.items); saveCache("Misi", activeTahun, resM); render(true); } }).catch(() => {});
+      if (resS.status === "fulfilled") {
+        cascadeSasaranCache = resS.value.items;
+        saveCache("Sasaran", activeTahun, resS.value);
+      }
     }
     async function syncFromBackend(silent = false, options = {}) {
       const { fromYear = activeTahun, toYear = activeTahun, isYearSwitch = false } = options;
@@ -1746,10 +1784,12 @@
         if (isCascadeMode()) {
           await ensureCascadeData(controller.signal); if (reqSeq !== activeSyncSeq) return;
           tujuanData = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData;
-          statusEl.textContent = `Terhubung • Cascading 3-Node ${activeTahun}`; render(true);
+          statusEl.textContent = `Terhubung • Cascading 3-Node ${activeTahun}`;
+          render(true);
           if (!silent) showToast(`Cascading 3-node tahun ${activeTahun} tersinkron.`);
           return;
         }
+        const readOnly = isReadOnlyLevel(activeHierarchyLevel);
         const data = await fetchLevelPayload(activeHierarchyLevel, activeTahun, controller.signal); if (reqSeq !== activeSyncSeq) return;
         if (Array.isArray(data.misi_list) && data.misi_list.length) normalizeMisiCatalog(data.misi_list);
         if (Array.isArray(data.tujuan_list) && data.tujuan_list.length) tujuanCatalog = data.tujuan_list;
@@ -1759,11 +1799,17 @@
         if (String(activeHierarchyLevel).toLowerCase() === "sasaran") cascadeSasaranCache = data.items;
         if (data.quota) quota = data.quota;
         saveCache(activeHierarchyLevel, activeTahun, data);
-        statusEl.textContent = `Terhubung • Tahun ${activeTahun}`; render(true);
+        statusEl.textContent = readOnly ? `Read-Only • ${activeHierarchyLevel} ${activeTahun}` : `Terhubung • Tahun ${activeTahun}`;
+        render(true);
         if (!silent) showToast(`Data ${activeHierarchyLevel} tahun ${activeTahun} tersinkron.`);
       } catch (err) {
         if (err?.name === "AbortError" && reqSeq !== activeSyncSeq) return;
-        statusEl.textContent = err?.name === "AbortError" ? "Timeout • Cache Lokal" : "Cache Lokal • Cek GAS"; render(true);
+        if (isReadOnlyLevel(activeHierarchyLevel) && !tujuanData.length) {
+          statusEl.textContent = `Read-Only • ${activeHierarchyLevel} (Segera Hadir)`;
+        } else {
+          statusEl.textContent = err?.name === "AbortError" ? "Timeout • Cache Lokal" : "Cache Lokal • Cek GAS";
+        }
+        render(true);
         if (!silent) showToast(err?.name === "AbortError" ? "Koneksi lambat, memakai cache lokal." : "Sync gagal: " + err.message);
       } finally {
         clearTimeout(timeoutId);
@@ -1772,14 +1818,15 @@
     }
 
     async function evaluateAI(kode) {
+      if (isReadOnlyLevel(activeHierarchyLevel)) { showToast(`Level ${activeHierarchyLevel} berstatus Read-Only.`); return; }
       const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       item.Status_AI = "ANTRI"; render(true);
       try {
-        const indCodes = getSasaranIndikatorCodes(item);
+        const indCodes = extractIndikatorCodes(sasaranMode ? getSasaranIndikatorCodes(item) : getTujuanIndikatorCodes(item));
         const payload = sasaranMode
-          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_sasaran: resolveIndNames(indCodes, getSasaranRawNarrative(item)), sibling_sasaran: getSiblingSasaran(item).map(s => ({ kode_sasaran: getItemKode(s), sasaran: s.Sasaran || s.Tujuan || "" })), active_indikator_catalog: indikatorCatalog, request_suggestions: true, sumber_data: getSumberData(item), token: API_TOKEN || undefined }
-          : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, sumber_data: getSumberData(item), token: API_TOKEN || undefined };
+          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, sibling_sasaran: getSiblingSasaran(item).map(s => ({ kode_sasaran: getItemKode(s), sasaran: s.Sasaran || s.Tujuan || "" })), request_suggestions: true, sumber_data: getSumberData(item), token: API_TOKEN || undefined }
+          : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, kode_indikator: indCodes, sumber_data: getSumberData(item), token: API_TOKEN || undefined };
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const data = await parseApiJson(res);
         if (res.ok && data.ok) {
@@ -1797,7 +1844,7 @@
     function openDetailAiModal(kode) {
       const item = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(kode)); if (!item) return;
       detailModalKode = String(kode);
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", st = normalizeStatus(item.Status_AI), s = parseNum(item.skor_kesesuaian), pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", st = isReadOnlyLevel(activeHierarchyLevel) ? "READ-ONLY" : normalizeStatus(item.Status_AI), s = parseNum(item.skor_kesesuaian), pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
       const sumber = getSumberData(item) || "-", details = getNormalizedDetails(item, kode), agg = item.agregat_capaian !== undefined ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
       document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${kode}`;
       document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
@@ -1810,7 +1857,7 @@
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item))}`;
         document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK"; document.getElementById("detailAiMisi").textContent = `Tujuan #${String(item.Kode_Tujuan ?? "-")}: ${item.Tujuan_Narasi || "-"}`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN"; document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
-        sasaranAiSection.style.display = "flex"; applySuggestionBtn.style.display = "inline-flex";
+        sasaranAiSection.style.display = "flex"; applySuggestionBtn.style.display = isReadOnlyLevel(activeHierarchyLevel) ? "none" : "inline-flex";
         document.getElementById("detailAiDistribusi").innerHTML = g.distribusi.map(line => `<div class="suggestion-item">${escapeHtml(line)}</div>`).join("");
         document.getElementById("detailAiSaranNarasi").textContent = g.saranNarasi;
         document.getElementById("detailAiSaranIndikator").innerHTML = g.saranIndikator.map(rec => `<div class="suggestion-item"><strong>[${escapeHtml(rec.kode_indikator || "-")}] ${escapeHtml(rec.indikator || "")}</strong></div>`).join("");
@@ -1838,6 +1885,7 @@
 
     const editBackdrop = document.getElementById("editTujuanBackdrop");
     function openEditModal(kode) {
+      if (isReadOnlyLevel(activeHierarchyLevel)) { showToast(`Level ${activeHierarchyLevel} berstatus Read-Only.`); return; }
       const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
       document.getElementById("editTargetKode").value = String(kode);
@@ -1873,11 +1921,16 @@
     document.getElementById("editTujuanForm").addEventListener("submit", async e => {
       e.preventDefault();
       const kode = document.getElementById("editTargetKode").value, item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", kodeInd = extractIndikatorCodes(selectedIndikatorCodes), kodeIndCsv = kodeInd.join(", ");
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
+      const kodeInd = extractIndikatorCodes(selectedIndikatorCodes);
+      const kodeIndCsv = kodeInd.join(",");
       const sumberData = (sasaranMode ? editSumberSasaranInput : editSumberDataInput).value.trim();
       const capaianItems = kodeInd.map(code => {
         const d = editCapaianDraft.get(normCode(code)) || {}, pol = normalizePolaritas(d.polaritas);
-        return { [sasaranMode ? "kode_sasaran" : "kode_tujuan"]: String(kode), kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), polaritas: pol, satuan: String(d.satuan || "").trim(), capaian_pct: computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct) };
+        const entry = { kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), polaritas: pol, satuan: String(d.satuan || "").trim(), capaian_pct: computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct) };
+        if (sasaranMode) entry.kode_sasaran = String(kode);
+        else entry.kode_tujuan = String(kode);
+        return entry;
       });
       if (sasaranMode) {
         item.Kode_Tujuan = document.getElementById("editKodeTujuanSelect").value.trim();
@@ -1894,9 +1947,17 @@
       saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
       closeEditModal(); render(true);
       try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(sasaranMode ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Kode_Indikator_Sasaran: kodeIndCsv, Indikator_Sasaran: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems } : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Indikator: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems }) });
-        showToast("Data & capaian tersimpan ke Sheet."); syncFromBackend(true);
-      } catch (_) { showToast("Tersimpan lokal."); }
+        const payload = sasaranMode
+          ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, token: API_TOKEN || undefined, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Kode_Indikator_Sasaran: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems }
+          : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, token: API_TOKEN || undefined, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Kode_Indikator: kodeIndCsv, Sumber_Data: sumberData }, capaian_items: capaianItems };
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const data = await parseApiJson(res);
+        if (!res.ok || !data.ok) throw new Error(data.message || "Gagal menyimpan ke Sheet.");
+        showToast("Data & capaian tersimpan ke Sheet.");
+        syncFromBackend(true);
+      } catch (err) {
+        showToast("Tersimpan lokal (" + err.message + ").");
+      }
     });
 
     const btnThemeToggle = document.getElementById("btnThemeToggle");
@@ -1918,15 +1979,20 @@
     }
     function switchHierarchyLevel(nextLevel, sync = true) {
       activeViewMode = "carousel"; selectedCascadeBridgeKey = ""; syncUrlViewParam(); activeHierarchyLevel = nextLevel;
-      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel; document.getElementById("activeStageLevelText").textContent = `Tab ${activeHierarchyLevel}`;
+      const readOnly = isReadOnlyLevel(activeHierarchyLevel);
+      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
+      document.getElementById("activeStageLevelText").textContent = readOnly ? `${activeHierarchyLevel} • Read-Only` : `Tab ${activeHierarchyLevel}`;
       document.getElementById("panelHeadingTitle").innerHTML = `Evaluasi <span class="text-gradient">${activeHierarchyLevel}</span>`;
       document.querySelectorAll("#hierarchyMenu .dd-item").forEach(x => x.classList.toggle("is-selected", x.dataset.value === activeHierarchyLevel));
       document.getElementById("tabBtnTujuan")?.classList.toggle("is-active", activeHierarchyLevel === "Tujuan");
       document.getElementById("tabBtnSasaran")?.classList.toggle("is-active", activeHierarchyLevel === "Sasaran");
       document.getElementById("tabBtnCascading")?.classList.remove("is-active");
       document.getElementById("misiFilter").value = "ALL"; targetPos = 0; currentPos = 0;
-      const cached = loadCache(activeHierarchyLevel, activeTahun); if (cached) tujuanData = cached.items;
-      render(true); if (sync) syncFromBackend(false);
+      const cached = loadCache(activeHierarchyLevel, activeTahun);
+      tujuanData = cached ? cached.items : [];
+      render(true);
+      if (readOnly) showToast(`${activeHierarchyLevel} berstatus Read-Only / Segera Hadir.`);
+      if (sync) syncFromBackend(readOnly);
     }
 
     const ddBtn = document.getElementById("hierarchyDdBtn"), ddMenu = document.getElementById("hierarchyMenu");
