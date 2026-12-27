@@ -1120,7 +1120,6 @@
         const matched = direct.filter(c => parentCodes.has(normCode(c)));
         return matched.length ? matched : direct;
       }
-      // Fallback pencocokan narasi/kode Sasaran terhadap Indikator Tujuan induk
       const raw = `${getSasaranRawNarrative(item)} ${item?.Sasaran || ""}`.toLowerCase();
       const byMatch = [];
       (parentTujuan ? getNormalizedDetails(parentTujuan, parentTujuan.Kode) : []).forEach(det => {
@@ -1438,7 +1437,6 @@
         return okS && (!q || hay.includes(q));
       });
 
-      // Kelompokkan Sasaran per Kode_Tujuan sekali saja (O(n))
       const sasaranByTujuan = new Map();
       for (const s of visibleSasaran) {
         const kt = String(s.Kode_Tujuan ?? s["Kode Tujuan"] ?? "").trim();
@@ -1481,7 +1479,6 @@
         const isCollapsed = cascadeCollapsedMap.get(kodeT) === true;
 
         const linkedSasaranAll = sasaranByTujuan.get(kodeT) || [];
-        // Bangun bucket Indikator Tujuan sebagai jembatan (bridge)
         const bridgeMap = new Map();
         details.forEach(det => {
           const nk = normCode(det.kode_indikator) || det.indikator.toLowerCase();
