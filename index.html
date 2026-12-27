@@ -30,7 +30,7 @@
       --glass-shadow-active: 0 24px 60px rgba(76, 29, 149, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.98);
       --input-bg: rgba(255, 255, 255, 0.94);
       --input-border: rgba(196, 181, 253, 0.75);
-      --bar-track: rgba(126, 34, 206, 0.12);
+      --bar-track: rgba(126, 34, 206, 0.14);
       --connector-color: rgba(126, 34, 206, 0.36);
       --blur-main: 14px;
     }
@@ -53,474 +53,131 @@
       --glass-shadow-active: 0 28px 68px rgba(126, 34, 206, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
       --input-bg: rgba(15, 15, 24, 0.88);
       --input-border: rgba(192, 132, 252, 0.28);
-      --bar-track: rgba(255, 255, 255, 0.12);
+      --bar-track: rgba(255, 255, 255, 0.14);
       --connector-color: rgba(192, 132, 252, 0.42);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; overflow-x: clip; }
     body {
-      margin: 0;
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg-base);
-      color: var(--text-primary);
-      min-height: 100dvh;
+      margin: 0; font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-base); color: var(--text-primary); min-height: 100dvh;
       padding: calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
       overflow-x: clip;
     }
-
     .font-display { font-family: 'Outfit', 'Inter', sans-serif; }
-    .text-gradient {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .ambient-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-    .orb { position: absolute; border-radius: 9999px; filter: blur(60px); transform: translateZ(0); }
-    .orb-1 { width: 48vw; height: 48vw; min-width: 200px; min-height: 200px; top: -10%; left: -8%; background: radial-gradient(circle, var(--bg-gradient-1), transparent 70%); }
-    .orb-2 { width: 44vw; height: 44vw; min-width: 180px; min-height: 180px; top: 18%; right: -10%; background: radial-gradient(circle, var(--bg-gradient-2), transparent 70%); }
-    .orb-3 { width: 40vw; height: 40vw; min-width: 180px; min-height: 180px; bottom: -12%; left: 22%; background: radial-gradient(circle, var(--bg-gradient-3), transparent 70%); }
-
+    .text-gradient { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .container-main { max-width: 1820px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
 
-    .glass-nav, .glass-panel, .local-header-bar {
-      backdrop-filter: blur(var(--blur-main)) saturate(145%);
-      -webkit-backdrop-filter: blur(var(--blur-main)) saturate(145%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-    }
-
-    .glass-nav {
-      background: var(--glass-bg-strong);
-      border-radius: 20px;
-      padding: 6px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      position: sticky; top: calc(4px + env(safe-area-inset-top)); z-index: 40; flex-wrap: wrap;
-    }
+    .glass-nav, .glass-panel, .local-header-bar { backdrop-filter: blur(var(--blur-main)) saturate(145%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+    .glass-nav { background: var(--glass-bg-strong); border-radius: 20px; padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 4px; z-index: 40; flex-wrap: wrap; }
     .nav-left, .nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .logo-box {
-      width: 30px; height: 30px; border-radius: 9999px; background: #fff;
-      border: 1px solid rgba(126,34,206,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-    }
+    .brand-group { display: flex; align-items: center; gap: 8px; }
+    .logo-box { width: 30px; height: 30px; border-radius: 9999px; background: #fff; border: 1px solid rgba(126,34,206,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
-    .brand-title { font-weight: 700; font-size: 13px; line-height: 1.1; white-space: nowrap; }
-    .brand-sub { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
+    .brand-title { font-weight: 700; font-size: 13px; }
+    .brand-sub { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--text-muted); }
 
-    .badge-glass {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: var(--accent-soft); color: var(--accent-primary);
-      border: 1px solid var(--glass-border); border-radius: 9999px;
-      padding: 4px 10px; font-size: 11px; font-weight: 600; white-space: nowrap;
-    }
-    .btn-primary-glass {
-      background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff;
-      border: 1px solid rgba(255,255,255,0.28); border-radius: 9999px;
-      padding: 8px 14px; min-height: 36px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
+    .badge-glass { display: inline-flex; align-items: center; gap: 5px; background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--glass-border); border-radius: 9999px; padding: 4px 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .btn-primary-glass { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; border: 1px solid rgba(255,255,255,0.28); border-radius: 9999px; padding: 8px 14px; min-height: 36px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .btn-primary-glass:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-secondary-glass {
-      background: var(--glass-bg-strong); color: var(--text-primary);
-      border: 1px solid var(--glass-border); border-radius: 9999px;
-      padding: 6px 11px; min-height: 34px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    }
-    .btn-secondary-glass:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-danger-glass {
-      background: rgba(239, 68, 68, 0.12); color: #dc2626;
-      border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 9999px;
-      padding: 6px 11px; min-height: 34px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    }
-    [data-theme="dark"] .btn-danger-glass { color: #f87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.35); }
-
-    .glass-input {
-      background: var(--input-bg); color: var(--text-primary);
-      border: 1px solid var(--input-border); border-radius: 9999px;
-      padding: 6px 11px; min-height: 34px; font-size: 12px; outline: none;
-    }
+    .btn-secondary-glass { background: var(--glass-bg-strong); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 9999px; padding: 6px 11px; min-height: 34px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .glass-input { background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); border-radius: 9999px; padding: 6px 11px; min-height: 34px; font-size: 12px; outline: none; }
 
     .dd-wrap { position: relative; }
-    .dd-trigger {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 10px; min-height: 34px; border-radius: 9999px;
-      background: var(--accent-soft); border: 1px solid var(--input-border);
-      color: var(--text-primary); cursor: pointer; font-size: 11.5px; font-weight: 700;
-    }
-    .dd-trigger.is-module {
-      background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14));
-      border-color: rgba(126,34,206,0.38);
-      color: var(--accent-primary);
-    }
-    .dd-menu {
-      position: absolute; top: calc(100% + 6px); left: 0; min-width: 235px; padding: 6px;
-      border-radius: 16px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
-      display: none; z-index: 70; box-shadow: var(--glass-shadow-active);
-    }
+    .dd-trigger { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; min-height: 34px; border-radius: 9999px; background: var(--accent-soft); border: 1px solid var(--input-border); color: var(--text-primary); cursor: pointer; font-size: 11.5px; font-weight: 700; }
+    .dd-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 230px; padding: 6px; border-radius: 16px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); display: none; z-index: 70; box-shadow: var(--glass-shadow-active); }
     .dd-menu.open { display: block; }
-    .dd-item {
-      width: 100%; border: 0; background: transparent; color: var(--text-secondary);
-      padding: 9px 11px; border-radius: 11px; text-align: left; font-size: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
-    }
+    .dd-item { width: 100%; border: 0; background: transparent; color: var(--text-secondary); padding: 9px 11px; border-radius: 11px; text-align: left; font-size: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .dd-item.is-selected { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; font-weight: 600; }
-    .dd-item.is-readonly { opacity: 0.72; }
-    .dd-tag { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--text-muted); white-space: nowrap; }
-    .dd-item.is-selected .dd-tag { background: rgba(255,255,255,0.22); color: #fff; }
 
-    .local-header-bar {
-      background: linear-gradient(135deg, rgba(126,34,206,0.07), rgba(37,99,235,0.06)), var(--glass-bg-strong);
-      border-radius: 18px; padding: 8px 12px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .header-top-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .filter-drawer {
-      display: none; flex-wrap: wrap; align-items: center; gap: 6px;
-      padding-top: 8px; border-top: 1px dashed rgba(126,34,206,0.22);
-    }
+    .local-header-bar { background: linear-gradient(135deg, rgba(126,34,206,0.07), rgba(37,99,235,0.06)), var(--glass-bg-strong); border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .header-top-row, .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .toolbar-row { justify-content: flex-start; gap: 6px; }
+    .filter-drawer { display: none; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px dashed rgba(126,34,206,0.22); }
     .local-header-bar.filters-open .filter-drawer { display: flex; }
 
     .tab-pill { padding: 4px 10px; border-radius: 9999px; font-size: 10.5px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7e22ce, #2563eb); }
-    .tab-switcher { display: inline-flex; align-items: center; gap: 3px; padding: 2px; border-radius: 9999px; background: var(--accent-soft); border: 1px solid var(--input-border); }
+    .tab-switcher { display: inline-flex; gap: 3px; padding: 2px; border-radius: 9999px; background: var(--accent-soft); border: 1px solid var(--input-border); }
     .tab-switch-btn { border: 0; background: transparent; color: var(--text-secondary); padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .tab-switch-btn.is-active { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; }
 
-    .glass-panel {
-      background: var(--glass-bg); border-radius: 20px; padding: 10px 12px;
-      transition: opacity 0.22s ease; contain: layout style;
-    }
-    .stage-panel-dimmed { opacity: 0.62; }
-    .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 11.5px; color: var(--text-muted); }
+    .glass-panel { background: var(--glass-bg); border-radius: 20px; padding: 12px; }
+    .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; font-size: 11.5px; color: var(--text-muted); }
 
-    /* Matriks CRUD Master Indikator */
-    .matrix-add-drawer {
-      margin-bottom: 12px; padding: 12px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(126,34,206,0.08), rgba(37,99,235,0.07)), var(--glass-bg-subtle);
-      border: 1px solid var(--input-border); display: none;
-    }
-    .matrix-add-drawer.open { display: block; }
-    .matrix-add-grid {
-      display: grid; grid-template-columns: 105px minmax(200px, 1.8fr) 135px 135px 130px auto;
-      gap: 8px; align-items: center;
-    }
-    .matrix-group-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 13px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(126,34,206,0.10), rgba(37,99,235,0.08)), var(--glass-bg-strong);
-      border: 1px solid var(--glass-border); margin: 12px 0 7px;
-      font-family: 'Outfit', 'Inter', sans-serif; font-size: 13.5px; font-weight: 700;
-    }
-    .matrix-table-wrap {
-      overflow-x: auto; border-radius: 16px; border: 1px solid var(--glass-border);
-      background: var(--glass-bg-strong); box-shadow: var(--glass-shadow);
-    }
-    .matrix-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    .matrix-table th {
-      padding: 10px 12px; text-align: left; font-size: 10.5px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
-      background: var(--accent-soft); border-bottom: 1px solid var(--input-border); white-space: nowrap;
-    }
-    .matrix-table td { padding: 9px 12px; border-bottom: 1px solid rgba(126,34,206,0.10); vertical-align: middle; }
-    .matrix-table tr:last-child td { border-bottom: 0; }
-    .matrix-table tbody tr:hover { background: rgba(126,34,206,0.04); }
-    .matrix-inline-input {
-      width: 100%; border-radius: 10px; padding: 6px 9px; min-height: 34px;
-      font-size: 12px; background: var(--input-bg); color: var(--text-primary);
-      border: 1px solid var(--input-border); outline: none;
-    }
-    .matrix-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .matrix-actions .btn-secondary-glass,
-    .matrix-actions .btn-danger-glass,
-    .matrix-actions .btn-primary-glass { min-height: 30px; padding: 4px 10px; font-size: 11px; }
-
-    .stage-wrap {
-      position: relative; width: 100%; min-height: 520px; height: clamp(500px, 68dvh, 660px);
-      display: flex; align-items: center; justify-content: center;
-      overflow: visible; perspective: 1600px; cursor: grab;
-      touch-action: pan-y pinch-zoom; contain: layout style;
-    }
-    .stage-wrap.is-dragging { cursor: grabbing; touch-action: none; }
-    .stage-cards-inner {
-      position: relative; width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; border-radius: 18px;
-    }
-
-    .glass-panel.is-sasaran-mode { transition: none; }
-    .glass-panel.is-sasaran-mode .stage-wrap {
-      height: auto; min-height: 220px; overflow: visible; perspective: none;
-      cursor: default; touch-action: auto; display: block;
-    }
-    .glass-panel.is-sasaran-mode .stage-cards-inner {
-      position: static; width: 100%; height: auto; overflow: visible;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 14px; align-items: stretch;
-    }
-    .glass-panel.is-sasaran-mode .stage-nav-btn,
-    .glass-panel.is-sasaran-mode .stage-footer { display: none; }
-    .glass-panel.is-sasaran-mode .stage-card {
-      position: relative; width: 100%; max-height: none; overflow: hidden;
-      transform: none; opacity: 1; visibility: visible; pointer-events: auto; z-index: 1;
-      display: flex; flex-direction: column;
-      content-visibility: auto; contain-intrinsic-size: 300px;
-    }
-
-    /* Penanda Kursor pada Kartu Sasaran */
-    .stage-card.is-sasaran-card {
-      --mx: 50%; --my: 50%;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .stage-card.is-sasaran-card::before {
-      content: ""; position: absolute; inset: 0; border-radius: 20px;
-      pointer-events: none; opacity: 0; transition: opacity 0.24s ease;
-      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(126, 34, 206, 0.16), rgba(37, 99, 235, 0.08) 42%, transparent 72%);
-      z-index: 0;
-    }
-    .stage-card.is-sasaran-card > .card-body { position: relative; z-index: 1; }
-    .sasaran-cursor-pill {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
-      font-size: 10px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7e22ce, #2563eb);
-      opacity: 0; transform: translateY(3px) scale(0.95); transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    @media (hover: hover) {
-      .stage-card.is-sasaran-card:hover { transform: translateY(-4px); border-color: rgba(126, 34, 206, 0.65); box-shadow: 0 22px 48px rgba(76, 29, 149, 0.18), 0 0 0 1.5px rgba(126, 34, 206, 0.35); }
-      .stage-card.is-sasaran-card:hover::before, .stage-card.is-sasaran-card:focus-within::before { opacity: 1; }
-      .stage-card.is-sasaran-card:hover .sasaran-cursor-pill, .stage-card.is-sasaran-card:focus-within .sasaran-cursor-pill { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .cascade-board { display: none; flex-direction: column; gap: 12px; }
-    .glass-panel.is-cascade-mode .cascade-board { display: flex; }
-    .glass-panel.is-cascade-mode .stage-wrap,
-    .glass-panel.is-cascade-mode .stage-footer { display: none; }
-
-    .cascade-legend {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 12px; border-radius: 14px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border);
-      font-size: 11.5px; color: var(--text-secondary);
-    }
-    .cascade-row {
-      display: grid;
-      grid-template-columns: minmax(270px, 0.95fr) 24px minmax(290px, 1.05fr) 24px minmax(320px, 1.25fr);
-      align-items: stretch;
-      background: var(--glass-bg-subtle); border: 1px solid var(--glass-border);
-      border-radius: 18px; padding: 12px; box-shadow: var(--glass-shadow);
-      content-visibility: auto; contain-intrinsic-size: 340px; contain: layout style;
-    }
-    .cascade-col-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-muted);
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .cascade-tujuan-card {
-      height: 100%;
-      background: linear-gradient(145deg, rgba(126,34,206,0.13), rgba(37,99,235,0.11)), var(--glass-bg-strong);
-      border: 1px solid rgba(126,34,206,0.34); border-radius: 16px; padding: 12px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-    }
-    .cascade-connector { display: flex; align-items: center; justify-content: center; position: relative; }
-    .cascade-connector-line { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, var(--connector-color) 0 5px, transparent 5px 10px); }
-    .cascade-connector-arrow { position: absolute; font-size: 11px; font-weight: 700; color: var(--accent-primary); background: var(--glass-bg-strong); border-radius: 999px; padding: 0 3px; }
-    .cascade-bridge-stack, .cascade-sasaran-stack { display: flex; flex-direction: column; gap: 8px; }
-    .cascade-ind-node {
-      background: var(--glass-bg-strong); border: 1px solid var(--input-border); border-left: 4px solid var(--accent-primary);
-      border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
-    }
-    .cascade-ind-node.is-selected { border-color: var(--accent-secondary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22); }
-    .cascade-ind-node.is-orphan { border-left-color: #d97706; border-style: dashed; }
-    .cascade-sasaran-group { border: 1px solid var(--glass-border); border-radius: 14px; padding: 8px 10px; background: rgba(255,255,255,0.45); display: flex; flex-direction: column; gap: 6px; }
-    [data-theme="dark"] .cascade-sasaran-group { background: rgba(15,15,24,0.45); }
-    .cascade-sasaran-group.is-dimmed { opacity: 0.42; }
-    .cascade-sasaran-group.is-highlighted { border-color: var(--accent-secondary); box-shadow: 0 0 0 1.5px rgba(37,99,235,0.35); }
-    .cascade-sasaran-card { background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-left: 3.5px solid var(--accent-secondary); border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; }
-    .bridge-chip { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--input-border); }
-    .bridge-chip.warn { background: rgba(245,158,11,0.16); color: #b45309; border-color: rgba(245,158,11,0.35); }
-    .review-flag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(239,68,68,0.14); color: #dc2626; border: 1px solid rgba(239,68,68,0.32); }
-    [data-theme="dark"] .review-flag { color: #f87171; }
-    .misi-ref-inline { display: flex; align-items: center; gap: 8px; border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 10px; padding: 6px 9px; font-size: 11.5px; line-height: 1.38; }
-    .misi-ref-inline img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--glass-border); background: #fff; }
-
-    .stage-card {
-      position: absolute; width: min(600px, 94vw); max-height: calc(100% - 6px);
-      overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
-      background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
-      border-radius: 20px; box-shadow: var(--glass-shadow);
-      will-change: transform, opacity; contain: layout style paint;
-    }
-    .stage-card.is-center { border-color: var(--accent-primary); box-shadow: var(--glass-shadow-active); }
-
-    .card-cover { height: 144px; overflow: hidden; background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14)); border-radius: 20px 20px 0 0; }
+    .stage-cards-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .stage-card { background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--glass-shadow); overflow: hidden; display: flex; flex-direction: column; }
+    .card-cover { height: 132px; overflow: hidden; background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.14)); }
     .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-body { padding: 13px 15px; display: flex; flex-direction: column; gap: 9px; }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .card-head-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .meta-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 10.5px; color: var(--text-muted); }
-    .source-pill { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--text-secondary); border: 1px solid var(--input-border); }
-    .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 11px; padding: 7px 11px; font-size: 12px; line-height: 1.45; }
+    .card-body { padding: 13px 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .meta-strip { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 10.5px; color: var(--text-muted); }
+    .misi-box { border-left: 3px solid var(--accent-primary); background: var(--accent-soft); border-radius: 11px; padding: 7px 11px; font-size: 12px; line-height: 1.4; }
+    .alasan-preview { font-size: 11.5px; color: var(--text-secondary); background: var(--glass-bg-subtle); border-radius: 10px; padding: 7px 10px; line-height: 1.42; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .kpi-box { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 13px; padding: 7px 9px; }
-    .kpi-top { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; margin-bottom: 4px; }
-    .bar-track { height: 6px; border-radius: 999px; background: var(--bar-track); overflow: hidden; }
+    .kpi-top { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; margin-bottom: 5px; }
+    .bar-track { position: relative; height: 18px; border-radius: 999px; background: var(--bar-track); overflow: hidden; display: flex; align-items: center; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-
-    .tone-high { color: #059669; } .tone-mid { color: #d97706; } .tone-low { color: #dc2626; } .tone-na { color: var(--text-muted); }
-    [data-theme="dark"] .tone-high { color: #34d399; } [data-theme="dark"] .tone-mid { color: #fbbf24; } [data-theme="dark"] .tone-low { color: #f87171; }
-
-    .ind-accordion { display: none; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 13px; background: var(--input-bg); border: 1px solid var(--input-border); max-height: 175px; overflow-y: auto; }
-    .ind-accordion.open { display: flex; }
-    .ind-detail-row { display: grid; grid-template-columns: 1.6fr repeat(3, minmax(68px, 0.75fr)); gap: 8px; align-items: center; font-size: 11px; padding: 7px 9px; border-radius: 10px; background: var(--accent-soft); }
-
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .card-actions > button { flex: 1 1 120px; border-radius: 12px; padding: 9px 12px; min-height: 40px; }
-    .card-actions > .btn-edit, .card-actions > .btn-detail-ai { flex: 0 0 auto; }
-
-    .stage-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 60; width: 40px; height: 40px; border-radius: 9999px; font-size: 20px; }
-    .stage-nav-btn.prev { left: 6px; } .stage-nav-btn.next { right: 6px; }
-
-    .stage-footer { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(126,34,206,0.14); font-size: 11.5px; width: 100%; }
-    .indicator-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; justify-content: flex-start; gap: 6px; padding: 2px 4px 4px; scrollbar-width: thin; }
-    @media (min-width: 768px) { .indicator-strip { flex-wrap: wrap; justify-content: center; overflow-x: visible; } }
-
-    .indicator-pill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; min-height: 30px;
-      border-radius: 999px; font-size: 11px; font-weight: 700; flex-shrink: 0;
-      border: 1px solid var(--glass-border); background: var(--glass-bg-strong); color: var(--text-primary); cursor: pointer;
-    }
-    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce, #2563eb) !important; color: #fff !important; }
-    .pill-dot { width: 7px; height: 7px; border-radius: 999px; }
+    .bar-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.45); }
+    .bar-label.is-empty { color: var(--text-muted); text-shadow: none; }
 
     .status-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .st-selesai { background: rgba(16,185,129,0.15); color: #059669; }
     .st-siap { background: rgba(126,34,206,0.15); color: var(--accent-primary); }
     .st-antri { background: rgba(245,158,11,0.16); color: #d97706; }
     .st-gagal { background: rgba(244,63,94,0.15); color: #e11d48; }
-    .st-readonly { background: rgba(100,116,139,0.18); color: var(--text-secondary); }
+    .review-flag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(239,68,68,0.14); color: #dc2626; }
 
-    .ai-tooltip { display: none; position: fixed; z-index: 95; width: min(340px, calc(100vw - 24px)); background: var(--glass-bg-strong); border: 1px solid var(--accent-primary); border-radius: 16px; padding: 11px 13px; font-size: 12px; pointer-events: none; box-shadow: var(--glass-shadow-active); }
-    .ai-tooltip.show { display: block; }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; }
+    .card-actions > .btn-secondary-glass { flex: 0 0 auto; }
+    .card-actions > .btn-primary-glass { flex: 1; }
+
+    .cascade-board { display: none; flex-direction: column; gap: 12px; }
+    .glass-panel.is-cascade-mode .stage-cards-inner { display: none; }
+    .glass-panel.is-cascade-mode .cascade-board { display: flex; }
+    .cascade-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 16px; padding: 12px; }
+    .cascade-col { background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 12px; background: rgba(10,12,24,0.58); backdrop-filter: blur(8px); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(880px, 100%); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 11px; box-shadow: var(--glass-shadow-active); }
-    .modal-header-pro { position: sticky; top: 0; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 11px 13px; border-radius: 16px; background: linear-gradient(135deg, rgba(126,34,206,0.12), rgba(37,99,235,0.1)), var(--glass-bg-strong); border: 1px solid var(--input-border); }
-    .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .detail-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .modal-card { width: min(880px, 100%); max-height: 90dvh; overflow-y: auto; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .detail-box { border-radius: 13px; padding: 10px 12px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); font-size: 12.5px; line-height: 1.5; }
-    .suggestion-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-    .suggestion-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 12px; }
-
-    .field-label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-secondary); }
-    .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; min-height: 40px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); outline: none; }
-
-    .toast-glass { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 150; width: min(420px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); }
-    .toast-glass.show { opacity: 1; transform: translate(-50%, 0); }
-    .dot-quota { width: 7px; height: 7px; border-radius: 999px; background: #10b981; display: inline-block; }
-
-    .top-sync-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 140; pointer-events: none; opacity: 0; transition: opacity 0.22s ease; overflow: hidden; }
-    .top-sync-bar.active { opacity: 1; }
-    .top-sync-bar::after { content: ""; position: absolute; inset: 0; width: 48%; background: linear-gradient(90deg, transparent, #7e22ce, #2563eb, #38bdf8, transparent); animation: syncSlide 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-    @keyframes syncSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
-    .sync-dot { width: 7px; height: 7px; border-radius: 999px; background: #10b981; display: inline-block; }
-    .sync-dot.is-syncing { background: #7e22ce; animation: pulseRing 1.15s infinite; }
-    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(126,34,206,0.55); } 70% { box-shadow: 0 0 0 9px rgba(126,34,206,0); } 100% { box-shadow: 0 0 0 0 rgba(126,34,206,0); } }
-
-    .year-transition-overlay { position: fixed; inset: 0; z-index: 125; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(10, 14, 28, 0.28); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.22s ease, visibility 0.22s ease; }
-    .year-transition-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
-    .year-transition-card { width: min(390px, 100%); padding: 20px 22px; border-radius: 24px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-    .year-ring-wrap { position: relative; width: 58px; height: 58px; display: grid; place-items: center; }
-    .year-ring { position: absolute; inset: 0; border-radius: 999px; border: 3px solid transparent; border-top-color: #7e22ce; border-right-color: #2563eb; animation: ringSpin 0.85s linear infinite; }
-    .year-ring-inner { font-family: 'Outfit', 'Inter', sans-serif; font-size: 13px; font-weight: 700; color: var(--accent-primary); }
-    @keyframes ringSpin { to { transform: rotate(360deg); } }
-    .year-chip-flow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 12px; font-weight: 700; }
-    .year-step-text { font-size: 12px; color: var(--text-muted); min-height: 18px; }
-
-    @media (max-width: 1180px) {
-      .cascade-row { grid-template-columns: 1fr; gap: 10px; }
-      .cascade-connector { display: none; }
-      .cascade-col-head { position: sticky; top: 56px; z-index: 5; background: var(--glass-bg-strong); padding: 4px 8px; border-radius: 8px; }
-      .matrix-add-grid { grid-template-columns: 95px 1fr 125px 125px; }
-    }
-    @media (max-width: 640px) {
-      :root { --blur-main: 8px; }
-      .orb { filter: blur(42px); opacity: 0.72; }
-      .glass-nav { border-radius: 16px; padding: 5px 8px; gap: 5px; }
-      .brand-sub, #fullscreenBtn, #quotaBadge { display: none; }
-      .glass-panel.is-sasaran-mode .stage-cards-inner { grid-template-columns: 1fr; }
-      .stage-wrap { height: auto; min-height: 440px; padding-bottom: 44px; }
-      .stage-cards-inner { min-height: 430px; }
-      .stage-card { position: relative; max-height: none; overflow: visible; }
-      .stage-card:not(.is-center) { position: absolute; top: 0; left: 50%; margin-left: calc(min(600px, 94vw) / -2); max-height: 420px; overflow: hidden; }
-      .stage-nav-btn { width: 34px; height: 34px; font-size: 18px; top: auto; bottom: 4px; transform: none; }
-      .stage-nav-btn.prev { left: 4px; } .stage-nav-btn.next { right: 4px; }
-      .card-cover { height: 112px; }
-      .card-body { padding: 11px 12px; gap: 7px; }
-      .kpi-grid, .modal-grid-2, .detail-meta-grid, .matrix-add-grid { grid-template-columns: 1fr; }
-      .ind-detail-row { grid-template-columns: 1fr 1fr; }
-      .modal-backdrop { align-items: flex-end; padding: 0; }
-      .modal-card { width: 100%; max-height: 90dvh; border-radius: 22px 22px 0 0; padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); }
-      .card-actions > button { flex: 1 1 calc(50% - 4px); }
-      .card-actions > .btn-primary-glass { flex: 1 1 100%; }
-      .ai-tooltip.show { left: 12px !important; right: 12px !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; top: auto !important; width: auto; pointer-events: auto; }
-    }
+    .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field-control { width: 100%; border-radius: 12px; padding: 9px 12px; font-size: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--input-border); }
+    .suggestion-item { padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 12px; margin-top: 6px; }
+    .toast-glass { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 150; padding: 10px 16px; border-radius: 14px; font-size: 12px; display: none; background: var(--glass-bg-strong); border: 1px solid var(--accent-primary); }
+    .toast-glass.show { display: block; }
+    @media (max-width: 900px) { .cascade-row { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .stage-cards-inner, .modal-grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div id="topSyncBar" class="top-sync-bar" aria-hidden="true"></div>
-  <div id="yearTransitionOverlay" class="year-transition-overlay" role="status" aria-live="polite">
-    <div class="year-transition-card">
-      <div class="year-ring-wrap"><div class="year-ring"></div><span id="yearRingLabel" class="year-ring-inner">2027</span></div>
-      <div class="font-display" style="font-size:16px;font-weight:700;">Memuat Data Tahun Anggaran</div>
-      <div class="year-chip-flow"><span id="yearFromBadge">2026</span><span style="color:var(--accent-primary);">→</span><span id="yearToBadge">2027</span></div>
-      <div id="yearStepText" class="year-step-text">Menghubungkan ke Google Sheets &amp; agregasi capaian...</div>
-    </div>
-  </div>
-  <div class="ambient-canvas"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
-
   <div class="container-main">
     <nav class="glass-nav">
       <div class="nav-left">
         <div class="brand-group">
-          <div class="logo-box"><img src="LOGO.png" alt="Logo" decoding="async" onerror="this.style.display='none';" /></div>
+          <div class="logo-box"><img src="LOGO.png" alt="Logo" onerror="this.style.display='none';" /></div>
           <div>
             <div class="font-display brand-title">Dask • Evaluasi AI</div>
-            <div class="brand-sub"><span id="syncDot" class="sync-dot"></span><span id="syncStatusText">Mode Demo • Siap Sync</span></div>
+            <div class="brand-sub"><span id="syncStatusText">Siap Sync</span></div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-          <div class="dd-wrap" id="moduleDropdownWrap">
-            <button id="moduleDdBtn" type="button" class="dd-trigger is-module"><span id="moduleLabel">Evaluasi</span><span>▾</span></button>
-            <div id="moduleMenu" class="dd-menu">
-              <button type="button" class="dd-item is-selected" data-module="evaluasi"><span>Evaluasi &amp; Cascading</span><span class="dd-tag">Utama</span></button>
-              <button type="button" class="dd-item" data-module="matriks_indikator"><span>Matriks Indikator</span><span class="dd-tag">CRUD Master</span></button>
-            </div>
+        <div class="dd-wrap" id="hierarchyDropdownWrap">
+          <button id="hierarchyDdBtn" type="button" class="dd-trigger"><span id="hierarchyLabel">Tujuan</span><span>▾</span></button>
+          <div id="hierarchyMenu" class="dd-menu">
+            <button type="button" class="dd-item is-selected" data-value="Tujuan"><span>Tujuan</span><span>L1</span></button>
+            <button type="button" class="dd-item" data-value="Sasaran"><span>Sasaran</span><span>L2</span></button>
           </div>
-          <div class="dd-wrap" id="hierarchyDropdownWrap">
-            <button id="hierarchyDdBtn" type="button" class="dd-trigger"><span id="hierarchyLabel">Tujuan</span><span>▾</span></button>
-            <div id="hierarchyMenu" class="dd-menu">
-              <button type="button" class="dd-item is-selected" data-value="Tujuan"><span>Tujuan</span><span class="dd-tag">L1</span></button>
-              <button type="button" class="dd-item" data-value="Sasaran"><span>Sasaran</span><span class="dd-tag">L2</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Urusan" data-readonly="1"><span>Urusan</span><span class="dd-tag">L3 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Bidang Urusan" data-readonly="1"><span>Bidang Urusan</span><span class="dd-tag">L4 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Program" data-readonly="1"><span>Program</span><span class="dd-tag">L5 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Kegiatan" data-readonly="1"><span>Kegiatan</span><span class="dd-tag">L6 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Sub Kegiatan" data-readonly="1"><span>Sub Kegiatan</span><span class="dd-tag">L7 • Read-Only</span></button>
-            </div>
-          </div>
-          <select id="tahunSelect" class="glass-input" title="Filter Tahun Global">
-            <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
-          </select>
         </div>
+        <select id="tahunSelect" class="glass-input">
+          <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
+        </select>
       </div>
       <div class="nav-right">
-        <a id="openCascadeTabLink" href="?view=cascading" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass">Cascading 3-Node ↗</a>
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
-        <span id="quotaBadge" class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
-        <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh">⛶</button>
-        <button id="btnThemeToggle" type="button" class="btn-secondary-glass" title="Ganti Tema">☾</button>
+        <button id="btnThemeToggle" type="button" class="btn-secondary-glass">☾</button>
       </div>
     </nav>
 
@@ -537,7 +194,7 @@
         </div>
         <div class="toolbar-row">
           <input id="searchInput" type="search" placeholder="Cari misi, tujuan, sasaran..." class="glass-input" style="width:210px;" />
-          <button id="filterToggleBtn" type="button" class="btn-secondary-glass" aria-expanded="false">⚙ Filter</button>
+          <button id="filterToggleBtn" type="button" class="btn-secondary-glass">⚙ Filter</button>
           <span class="badge-glass"><strong id="totalCountText">0</strong> <span id="totalUnitLabel">Tujuan</span></span>
           <span class="badge-glass">Avg AI: <strong id="avgScoreText">-</strong></span>
         </div>
@@ -548,119 +205,47 @@
           <option value="ALL">Semua Status</option><option value="SELESAI">SELESAI</option><option value="SIAP">SIAP</option><option value="ANTRI">ANTRI</option><option value="GAGAL">GAGAL</option>
         </select>
         <label class="badge-glass" style="cursor:pointer;"><input id="onlyReviewCheckbox" type="checkbox" style="margin:0;" /> Perlu Review Manusia</label>
-        <button id="cascadeExpandAllBtn" type="button" class="btn-secondary-glass" style="display:none;">Ringkas Semua</button>
         <button id="clearFiltersBtn" type="button" class="btn-secondary-glass">Reset Filter</button>
       </div>
     </section>
 
     <section id="evalStagePanel" class="glass-panel">
       <div class="stage-top">
-        <span id="stageHintText">Geser kiri/kanan untuk kartu • Scroll vertikal bebas</span>
+        <span>Penilaian AI mempertimbangkan portofolio indikator dalam satu rumpun Tujuan/Sasaran</span>
         <span id="activeLevelHint" class="badge-glass">Mode: Tujuan • 2026</span>
       </div>
-      <div id="stageWrap" class="stage-wrap">
-        <button id="prevCardBtn" type="button" class="stage-nav-btn prev btn-secondary-glass" aria-label="Sebelumnya">‹</button>
-        <div id="stageCards" class="stage-cards-inner"></div>
-        <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Berikutnya">›</button>
-      </div>
+      <div id="stageCards" class="stage-cards-inner"></div>
       <div id="cascadeBoard" class="cascade-board"></div>
-      <div class="stage-footer">
-        <div id="cardCounterText" style="font-weight:600;color:var(--text-secondary);">Card 0 dari 0</div>
-        <div id="cardIndicators" class="indicator-strip"></div>
-      </div>
-    </section>
-
-    <section id="indikatorMatrixPanel" class="glass-panel" style="display:none;">
-      <div class="local-header-bar" style="margin-bottom:10px;padding:8px 12px;">
-        <div class="header-top-row">
-          <div class="toolbar-row">
-            <span class="tab-pill">Master Indikator</span>
-            <h2 class="font-display" style="margin:0;font-size:16px;">Matriks <span class="text-gradient">Indikator per Level</span></h2>
-            <span class="badge-glass"><strong id="matrixTotalCount">0</strong> Indikator</span>
-          </div>
-          <div class="toolbar-row">
-            <input id="matrixSearchInput" type="search" placeholder="Cari kode, indikator, satuan..." class="glass-input" style="width:200px;" />
-            <select id="matrixLevelFilter" class="glass-input">
-              <option value="ALL">Semua Level</option><option value="Tujuan">Tujuan</option><option value="Sasaran">Sasaran</option><option value="Lintas">Lintas</option>
-            </select>
-            <button id="matrixAddToggleBtn" type="button" class="btn-primary-glass">+ Tambah</button>
-          </div>
-        </div>
-      </div>
-      <div id="matrixAddDrawer" class="matrix-add-drawer">
-        <div class="matrix-add-grid">
-          <input id="newIndKode" type="text" class="matrix-inline-input" placeholder="Kode (auto)" />
-          <input id="newIndNama" type="text" class="matrix-inline-input" placeholder="Nama indikator baru..." />
-          <select id="newIndLevel" class="matrix-inline-input"><option value="Tujuan">Tujuan</option><option value="Sasaran">Sasaran</option><option value="Lintas">Lintas</option></select>
-          <select id="newIndPolaritas" class="matrix-inline-input"><option value="Maximize">Maximize</option><option value="Minimize">Minimize</option><option value="Stabil">Stabil</option></select>
-          <input id="newIndSatuan" type="text" class="matrix-inline-input" placeholder="Satuan (Indeks, %)" />
-          <div class="matrix-actions"><button id="saveNewIndBtn" type="button" class="btn-primary-glass">Simpan</button><button id="cancelNewIndBtn" type="button" class="btn-secondary-glass">Batal</button></div>
-        </div>
-      </div>
-      <div id="indikatorMatrixGroups"></div>
     </section>
   </div>
 
-  <div id="aiTooltip" class="ai-tooltip">
-    <div style="font-size:10px;font-weight:700;color:var(--accent-primary);margin-bottom:4px;">ALASAN EVALUASI AI</div>
-    <div id="tooltipBody"></div>
-  </div>
-
-  <!-- Modal Detail AI + Human-in-the-Loop -->
   <div id="detailAiBackdrop" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-header-pro">
-        <div>
-          <h2 id="detailAiTitle" class="font-display" style="margin:0;font-size:18px;">Detail Hasil Evaluasi AI</h2>
-          <div id="detailAiSubtitle" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"></div>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 id="detailAiTitle" class="font-display" style="margin:0;font-size:18px;">Detail Hasil Evaluasi AI</h2>
         <button id="closeDetailAiBtn" type="button" class="btn-secondary-glass">✕</button>
       </div>
-      <div class="detail-meta-grid">
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">STATUS &amp; REVIEW</div><div id="detailAiStatus">-</div></div>
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">SKOR AI &amp; TANGGAL</div><div id="detailAiScoreDate">-</div></div>
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">AGREGAT CAPAIAN</div><div id="detailAiAgregat">-</div></div>
-        <div class="detail-box"><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);">KODE / LEVEL / SUMBER</div><div id="detailAiKodeLevel">-</div></div>
-      </div>
-      <div class="detail-box"><div id="detailAiParentLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">REFERENSI INDUK</div><div id="detailAiMisi">-</div></div>
-      <div class="detail-box"><div id="detailAiMainLabel" style="font-size:11px;font-weight:700;color:var(--accent-primary);">NARASI</div><div id="detailAiTujuan">-</div></div>
-      <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">ALASAN EVALUASI AI</div><div id="detailAiAlasanText" style="white-space:pre-line;">-</div></div>
-
-      <div id="detailSasaranAiSection" style="display:none;flex-direction:column;gap:8px;">
-        <div class="detail-box">
-          <div style="font-size:11px;font-weight:700;color:var(--accent-primary);">DISTRIBUSI KESELARASAN ANTAR-SASARAN</div>
-          <div id="detailAiDistribusi" class="suggestion-list">-</div>
-        </div>
-        <div class="modal-grid-2">
-          <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">SARAN NARASI SASARAN</div><div id="detailAiSaranNarasi">-</div></div>
-          <div class="detail-box"><div style="font-size:11px;font-weight:700;color:var(--accent-primary);">SARAN INDIKATOR SASARAN</div><div id="detailAiSaranIndikator" class="suggestion-list">-</div></div>
-        </div>
-      </div>
-
-      <div class="detail-box" style="border-color:rgba(37,99,235,0.35);">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-secondary);margin-bottom:6px;">VALIDASI ANALIS (SKOR FINAL &amp; CATATAN REVIEWER)</div>
-        <div class="modal-grid-2">
-          <div>
-            <label class="field-label" for="finalScoreInput">Skor Final (0.00 – 1.00)</label>
-            <input id="finalScoreInput" type="number" step="0.01" min="0" max="1" class="field-control" placeholder="Kosongkan jika ikut Skor AI" />
-          </div>
-          <div>
-            <label class="field-label" for="reviewerNoteInput">Catatan Reviewer</label>
-            <input id="reviewerNoteInput" type="text" class="field-control" placeholder="Catatan berita acara / persetujuan..." />
-          </div>
-        </div>
-        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
-          <button id="saveFinalReviewBtn" type="button" class="btn-secondary-glass">✓ Simpan Skor Final</button>
-        </div>
-      </div>
-
+      <div class="detail-box"><strong>Referensi Induk:</strong> <span id="detailAiMisi">-</span></div>
+      <div class="detail-box"><strong>Narasi Eksisting:</strong> <span id="detailAiTujuan">-</span></div>
+      <div class="detail-box"><strong>Ulasan Evaluasi AI (Portofolio):</strong> <div id="detailAiAlasanText">-</div></div>
+      <div class="detail-box"><strong>Saran Perubahan Narasi:</strong> <div id="detailAiSaranNarasi">-</div></div>
+      <div class="detail-box"><strong>Saran Indikator Kinerja Daerah:</strong> <div id="detailAiSaranIndikator">-</div></div>
       <div class="detail-box">
-        <div style="font-size:11px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;">RINCIAN INDIKATOR</div>
-        <div id="detailAiIndikator" style="display:flex;flex-direction:column;gap:6px;">-</div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
-        <button id="applySuggestionToEditBtn" type="button" class="btn-secondary-glass" style="display:none;">✎ Terapkan Saran</button>
-        <button id="closeDetailAiFooterBtn" type="button" class="btn-primary-glass">Tutup</button>
+        <strong>Validasi Analis (Tersimpan ke Sheet)</strong>
+        <div class="modal-grid-2" style="margin-top:8px;">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Skor Final (0.00 – 1.00)</label>
+            <input id="finalScoreInput" type="number" step="0.01" min="0" max="1" class="field-control" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Catatan Reviewer</label>
+            <input id="reviewerNoteInput" type="text" class="field-control" />
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;gap:8px;">
+          <button id="applySuggestionBtn" type="button" class="btn-secondary-glass">✎ Terapkan Saran Narasi</button>
+          <button id="saveFinalReviewBtn" type="button" class="btn-primary-glass">✓ Simpan Skor Final</button>
+        </div>
       </div>
     </div>
   </div>
@@ -669,232 +254,166 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
-    const CACHE_PREFIX = "dask_cache_v4_";
-    const READONLY_LEVELS = new Set(["urusan", "bidang urusan", "program", "kegiatan", "sub kegiatan"]);
-    const FALLBACK_MISI = [
-      { kode_misi: "1", misi: "Memantapkan Tata Kelola Pemerintahan & Kehidupan Masyarakat", image: "1. Image.jpeg" },
-      { kode_misi: "2", misi: "Meningkatkan SDM Melalui Pendidikan & Kesehatan Berkualitas", image: "2. Image.jpeg" },
-      { kode_misi: "3", misi: "Reformasi Birokrasi & Transformasi Digital", image: "3. Image.jpeg" },
-      { kode_misi: "4", misi: "Infrastruktur Daerah Maju & Merata", image: "4. Image.jpeg" },
-      { kode_misi: "5", misi: "Ekonomi Berbasis Potensi Lokal & Berkelanjutan", image: "5. Image.jpeg" }
-    ];
+    let misiCatalog = [], tujuanData = [], cascadeTujuanCache = [], cascadeSasaranCache = [];
+    let activeHierarchyLevel = "Tujuan", activeViewMode = "carousel", activeTahun = 2026, detailModalKode = "";
 
-    let misiCatalog = FALLBACK_MISI.slice(), indikatorCatalog = [], tujuanData = [];
-    let cascadeTujuanCache = [], cascadeSasaranCache = [], filteredCache = null;
-    let activeModule = "evaluasi", activeHierarchyLevel = "Tujuan";
-    let activeViewMode = new URLSearchParams(location.search).get("view") === "cascading" ? "cascading" : "carousel";
-    let activeTahun = 2026, currentPos = 0, targetPos = 0, renderedSig = "";
-    let quota = { remaining: 500 }, detailModalKode = "", selectedCascadeBridgeKey = "";
-    const cascadeCollapsedMap = new Map();
-
-    const localHeaderBarEl = document.getElementById("localHeaderBar");
-    const filterToggleBtnEl = document.getElementById("filterToggleBtn");
-    const mainPanelEl = document.getElementById("evalStagePanel");
-    const matrixPanelEl = document.getElementById("indikatorMatrixPanel");
-    const stageCardsEl = document.getElementById("stageCards");
-    const cascadeBoardEl = document.getElementById("cascadeBoard");
-    const tooltip = document.getElementById("aiTooltip");
-    const toast = document.getElementById("toast");
-
-    const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const parseNum = v => { if (v === null || v === undefined || v === "") return null; const n = Number(String(v).replace(",", ".")); return Number.isNaN(n) ? null : n; };
-    const normCode = v => String(v || "").trim().toLowerCase().replace(/^(ind|i)[-_.\s]*/i, "").replace(/^0+/, "") || String(v || "").trim().toLowerCase();
-    const normalizeStatus = s => { const u = String(s || "SIAP").trim().toUpperCase(); return u === "DONE" ? "SELESAI" : u; };
-    const statusClass = s => s === "SELESAI" ? "st-selesai" : s === "ANTRI" ? "st-antri" : s === "GAGAL" ? "st-gagal" : s === "READ-ONLY" ? "st-readonly" : "st-siap";
-    const toneByPct = p => p === null || p === undefined ? "tone-na" : p >= 80 ? "tone-high" : p >= 60 ? "tone-mid" : "tone-low";
-    const barByPct = p => p === null || p === undefined ? "rgba(148,163,184,.45)" : p >= 80 ? "linear-gradient(90deg,#10b981,#059669)" : p >= 60 ? "linear-gradient(90deg,#f59e0b,#eab308)" : "linear-gradient(90deg,#ef4444,#dc2626)";
     const getItemKode = d => String(d?.Kode_Sasaran ?? d?.Kode ?? "").trim();
+    const normalizeStatus = s => { const u = String(s || "SIAP").trim().toUpperCase(); return u === "DONE" ? "SELESAI" : u; };
+    const statusClass = s => s === "SELESAI" ? "st-selesai" : s === "ANTRI" ? "st-antri" : s === "GAGAL" ? "st-gagal" : "st-siap";
+    const barByPct = p => p === null ? "rgba(148,163,184,0.35)" : p >= 80 ? "linear-gradient(90deg,#10b981,#059669)" : p >= 60 ? "linear-gradient(90deg,#f59e0b,#eab308)" : "linear-gradient(90deg,#ef4444,#dc2626)";
     const isSasaranMode = () => activeViewMode === "carousel" && activeHierarchyLevel.toLowerCase() === "sasaran";
     const isCascadeMode = () => activeViewMode === "cascading";
-    const isReadOnly = () => READONLY_LEVELS.has(activeHierarchyLevel.toLowerCase());
-    const getMisiRef = k => misiCatalog.find(m => String(m.kode_misi) === String(k ?? "").trim()) || { kode_misi: k || "-", misi: "Referensi Misi", image: "" };
+    const getMisiRef = k => misiCatalog.find(m => String(m.kode_misi ?? m.Kode_Misi) === String(k ?? "").trim()) || { kode_misi: k || "-", misi: "Referensi Misi" };
 
-    function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(showToast._t); showToast._t = setTimeout(() => toast.classList.remove("show"), 3200); }
-    function cacheKey(lvl, yr) { return `${CACHE_PREFIX}${lvl}_${yr}`; }
-    function loadCache(lvl, yr) { try { const p = JSON.parse(localStorage.getItem(cacheKey(lvl, yr)) || "null"); return p && Array.isArray(p.items) ? p : null; } catch (_) { return null; } }
-    function saveCache(lvl, yr, items) { try { localStorage.setItem(cacheKey(lvl, yr), JSON.stringify({ ts: Date.now(), items })); } catch (_) {} }
-
-    function getFilteredList(useCache = false) {
-      if (useCache && Array.isArray(filteredCache)) return filteredCache;
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const parentVal = document.getElementById("misiFilter").value;
-      const stVal = document.getElementById("statusFilter").value;
-      const onlyReview = document.getElementById("onlyReviewCheckbox").checked;
-      const sas = isSasaranMode();
-      filteredCache = tujuanData.filter(d => {
-        const st = normalizeStatus(d.Status_AI);
-        if (stVal !== "ALL" && st !== stVal) return false;
-        if (onlyReview && !d.perlu_review_manusia) return false;
-        if (parentVal !== "ALL") {
-          const cmp = sas ? String(d.Kode_Tujuan ?? "").trim() : String(d.Kode_Misi ?? "").trim();
-          if (cmp !== parentVal) return false;
-        }
-        const hay = `${getItemKode(d)} ${d.Tujuan || ""} ${d.Sasaran || ""} ${d.Tujuan_Narasi || ""} ${d.Sumber_Data || ""} ${d.alasan_AI || ""}`.toLowerCase();
-        return !q || hay.includes(q);
-      });
-      return filteredCache;
+    function getAgregatValue(item) {
+      const direct = parseNum(item.agregat_capaian ?? item.Agregat_Capaian ?? item.capaian_pct ?? item.persen_capaian);
+      if (direct !== null) return direct;
+      const det = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
+      const nums = det.map(d => parseNum(d.capaian_pct)).filter(n => n !== null);
+      if (!nums.length) return null;
+      return Math.round((nums.reduce((a, b) => a + b, 0) / nums.length) * 10) / 10;
     }
 
-    function syncFilterOptions() {
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function syncStageChrome() {
+      const sas = isSasaranMode(), cas = isCascadeMode();
+      const label = cas ? "Cascading 3-Node" : activeHierarchyLevel;
+      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
+      document.getElementById("activeStageLevelText").textContent = `Tab ${label}`;
+      document.getElementById("panelHeadingTitle").innerHTML = `Evaluasi <span class="text-gradient">${esc(label)}</span>`;
+      document.getElementById("totalUnitLabel").textContent = activeHierarchyLevel;
+      document.getElementById("activeLevelHint").textContent = `Mode: ${label} • ${activeTahun}`;
+      document.getElementById("tabBtnTujuan").classList.toggle("is-active", !cas && activeHierarchyLevel === "Tujuan");
+      document.getElementById("tabBtnSasaran").classList.toggle("is-active", !cas && activeHierarchyLevel === "Sasaran");
+      document.getElementById("tabBtnCascading").classList.toggle("is-active", cas);
+      document.title = `Dask — Evaluasi ${label} (${activeTahun})`;
+
       const sel = document.getElementById("misiFilter"), prev = sel.value;
-      if (isSasaranMode()) {
+      if (sas) {
         const codes = [...new Set(tujuanData.map(d => String(d.Kode_Tujuan ?? "").trim()).filter(Boolean))];
-        sel.innerHTML = `<option value="ALL">Semua Tujuan</option>` + codes.map(c => `<option value="${escapeHtml(c)}">Tujuan #${escapeHtml(c)}</option>`).join("");
+        sel.innerHTML = `<option value="ALL">Semua Tujuan</option>` + codes.map(c => `<option value="${esc(c)}">Tujuan #${esc(c)}</option>`).join("");
         sel.value = codes.includes(prev) ? prev : "ALL";
       } else {
-        sel.innerHTML = `<option value="ALL">Semua Misi</option>` + misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi #${escapeHtml(m.kode_misi)}</option>`).join("");
-        sel.value = misiCatalog.some(m => String(m.kode_misi) === prev) ? prev : "ALL";
+        sel.innerHTML = `<option value="ALL">Semua Misi</option>` + misiCatalog.map(m => { const k = m.kode_misi ?? m.Kode_Misi; return `<option value="${esc(k)}">Misi #${esc(k)}</option>`; }).join("");
+        sel.value = [...sel.options].some(o => o.value === prev) ? prev : "ALL";
       }
     }
 
-    function renderCards(list) {
-      const sas = isSasaranMode(), ro = isReadOnly();
-      const sig = list.map(d => `${getItemKode(d)}:${d.Status_AI}:${d.skor_kesesuaian}:${d.skor_final ?? ""}:${d.perlu_review_manusia ? 1 : 0}`).join("|");
-      if (sig === renderedSig && stageCardsEl.children.length === list.length) return;
-      renderedSig = sig;
-      if (!list.length) {
-        stageCardsEl.innerHTML = `<div class="glass-panel" style="text-align:center;color:var(--text-muted);">${ro ? "Level Read-Only / belum ada data di Sheet." : "Tidak ada data sesuai filter."}</div>`;
-        return;
-      }
-      stageCardsEl.innerHTML = list.map((item, idx) => {
-        const kode = getItemKode(item), st = ro ? "READ-ONLY" : normalizeStatus(item.Status_AI);
-        const aiScore = parseNum(item.skor_kesesuaian), finalScore = parseNum(item.skor_final);
-        const effectiveScore = finalScore !== null ? finalScore : aiScore;
-        const pct = effectiveScore !== null ? Math.max(0, Math.min(100, Math.round(effectiveScore * 100))) : null;
-        const agg = parseNum(item.agregat_capaian);
-        const reviewFlag = item.perlu_review_manusia ? `<span class="review-flag">Review AI</span>` : "";
-        const metaLine = `<div class="meta-strip"><span>Sumber: <strong>${escapeHtml(item.Sumber_Data || "-")}</strong></span><span>Update: ${escapeHtml(item.Tgl_Analisis || "-")}</span></div>`;
-        const parentBox = sas
-          ? `<div class="misi-box"><strong>Tujuan #${escapeHtml(item.Kode_Tujuan || "-")}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div>`
-          : `<div class="misi-box"><strong>Ref Misi #${escapeHtml(getMisiRef(item.Kode_Misi).kode_misi)}:</strong> ${escapeHtml(getMisiRef(item.Kode_Misi).misi)}</div>`;
-        const cover = sas ? "" : `<div class="card-cover"><img src="${encodeURI(kode + ". Image.jpeg")}" alt="${escapeHtml(kode)}" onerror="this.parentElement.style.display='none';" /></div>`;
-
-        return `
-          <article class="stage-card ${sas ? "is-sasaran-card" : ""}" data-kode="${escapeHtml(kode)}">
-            ${cover}
-            <div class="card-body">
-              <div class="card-head">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <h2 class="font-display" style="margin:0;font-size:16px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}</h2>
-                  ${sas ? `<span class="sasaran-cursor-pill">⌖ Fokus Sasaran</span>` : ""}
-                </div>
-                <div class="card-head-right">${reviewFlag}<span class="status-badge ${statusClass(st)}">${st}</span></div>
-              </div>
-              ${metaLine}
-              ${parentBox}
-              <div style="font-size:13px;font-weight:500;">${escapeHtml(item.Sasaran || item.Tujuan || "-")}</div>
-              <div class="kpi-grid">
-                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, agg ?? 0)}%;background:${barByPct(agg)};"></div></div></div>
-                <div class="kpi-box score-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>${finalScore !== null ? "Skor Final" : "Skor AI"}</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barByPct(pct)};"></div></div></div>
-              </div>
-              <div class="card-actions">
-                <button type="button" class="btn-secondary-glass btn-detail-ai" data-act="detail" data-kode="${escapeHtml(kode)}">Detail &amp; Review</button>
-                <button type="button" class="btn-primary-glass" data-act="eval" data-kode="${escapeHtml(kode)}" ${ro || st === "ANTRI" ? "disabled" : ""}>${st === "SELESAI" ? "↻ Evaluasi Ulang" : "Evaluasi AI"}</button>
-              </div>
-            </div>
-          </article>`;
-      }).join("");
-
-      stageCardsEl.querySelectorAll(".stage-card.is-sasaran-card").forEach(card => {
-        card.addEventListener("pointermove", e => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
-          card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
-        }, { passive: true });
-      });
-      stageCardsEl.querySelectorAll(".score-trigger").forEach(el => el.addEventListener("click", e => {
-        const it = list.find(x => getItemKode(x) === el.dataset.kode);
-        document.getElementById("tooltipBody").textContent = it?.alasan_AI || "Belum ada alasan AI.";
-        tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - 352, e.clientX - 140))}px`;
-        tooltip.style.top = `${Math.max(12, e.clientY - 90)}px`;
-        tooltip.classList.add("show");
-      }));
+    function renderBar(label, pct) {
+      const txt = pct === null ? "N/A" : `${Math.round(pct)}%`;
+      return `
+        <div class="kpi-box">
+          <div class="kpi-top"><span>${esc(label)}</span><strong>${txt}</strong></div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct === null ? 0 : Math.max(0, Math.min(100, pct))}%;background:${barByPct(pct)};"></div>
+            <span class="bar-label ${pct === null ? "is-empty" : ""}">${txt}</span>
+          </div>
+        </div>`;
     }
 
     function renderCascade() {
       const tPool = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData;
       const sPool = cascadeSasaranCache;
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filteredT = tPool.filter(t => !q || `${t.Kode || ""} ${t.Tujuan || ""}`.toLowerCase().includes(q));
-      const legend = `<div class="cascade-legend"><strong>Alur Vertikal/Horizontal:</strong> Tujuan → Indikator Tujuan → Sasaran ${selectedCascadeBridgeKey ? `<button id="clearBridgeBtn" class="btn-secondary-glass" style="padding:2px 8px;min-height:24px;">Lepas Fokus</button>` : ""}</div>`;
-      const rows = filteredT.map(t => {
-        const kt = String(t.Kode || "").trim(), mRef = getMisiRef(t.Kode_Misi), collapsed = cascadeCollapsedMap.get(kt) === true;
-        const details = Array.isArray(t.indikator_detail) ? t.indikator_detail : [];
+      document.getElementById("cascadeBoard").innerHTML = tPool.map(t => {
+        const kt = String(t.Kode || "").trim();
+        const det = Array.isArray(t.indikator_detail) ? t.indikator_detail : [];
         const linkedS = sPool.filter(s => String(s.Kode_Tujuan || "").trim() === kt);
         return `
           <div class="cascade-row">
-            <div>
-              <div class="cascade-col-head"><span>1. Tujuan</span><button type="button" class="btn-secondary-glass c-toggle" data-kt="${escapeHtml(kt)}" style="padding:2px 8px;min-height:24px;font-size:10px;">${collapsed ? "▸ Buka" : "▾ Ringkas"}</button></div>
-              <div class="cascade-tujuan-card">
-                <div><strong># Tujuan ${escapeHtml(kt)}</strong><div style="font-size:11px;color:var(--text-muted);margin:3px 0;">Misi #${escapeHtml(mRef.kode_misi)}: ${escapeHtml(mRef.misi)}</div><div style="font-size:13px;font-weight:600;">${escapeHtml(t.Tujuan || "-")}</div></div>
-              </div>
-            </div>
-            <div class="cascade-connector"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div>
-            <div>
-              <div class="cascade-col-head"><span>2. Indikator</span><span>${details.length}</span></div>
-              <div class="cascade-bridge-stack">${collapsed ? `<div class="cascade-ind-node">Diringkas</div>` : (details.map(d => {
-                const key = `${kt}::${normCode(d.kode_indikator)}`;
-                return `<div class="cascade-ind-node ${selectedCascadeBridgeKey === key ? "is-selected" : ""}" data-key="${escapeHtml(key)}"><span class="bridge-chip">IND #${escapeHtml(d.kode_indikator)}</span><div style="font-size:12px;font-weight:600;">${escapeHtml(d.indikator || "-")}</div></div>`;
-              }).join("") || `<div class="cascade-ind-node is-orphan">Belum ada indikator</div>`)}</div>
-            </div>
-            <div class="cascade-connector"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div>
-            <div>
-              <div class="cascade-col-head"><span>3. Sasaran</span><span>${linkedS.length}</span></div>
-              <div class="cascade-sasaran-stack">${collapsed ? `<div class="cascade-sasaran-card">Diringkas</div>` : (linkedS.map(s => `<div class="cascade-sasaran-card"><strong style="font-size:12px;">Sasaran ${escapeHtml(getItemKode(s))}</strong><div style="font-size:12px;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div></div>`).join("") || `<div class="cascade-sasaran-card" style="color:var(--text-muted);">Belum ada sasaran</div>`)}</div>
-            </div>
+            <div class="cascade-col"><strong>1. Tujuan #${esc(kt)}</strong><div>${esc(t.Tujuan || "-")}</div></div>
+            <div class="cascade-col"><strong>2. Indikator (${det.length})</strong>${det.map(d => `<div class="suggestion-item">${esc(d.indikator || d.kode_indikator)}</div>`).join("") || "<em>-</em>"}</div>
+            <div class="cascade-col"><strong>3. Sasaran (${linkedS.length})</strong>${linkedS.map(s => `<div class="suggestion-item">Sasaran #${esc(getItemKode(s))}: ${esc(s.Sasaran || s.Tujuan || "-")}</div>`).join("") || "<em>-</em>"}</div>
           </div>`;
       }).join("");
-      cascadeBoardEl.innerHTML = legend + rows;
-      document.getElementById("clearBridgeBtn")?.addEventListener("click", () => { selectedCascadeBridgeKey = ""; renderCascade(); });
-      cascadeBoardEl.querySelectorAll(".cascade-ind-node[data-key]").forEach(el => el.addEventListener("click", () => { selectedCascadeBridgeKey = selectedCascadeBridgeKey === el.dataset.key ? "" : el.dataset.key; renderCascade(); }));
-      cascadeBoardEl.querySelectorAll(".c-toggle").forEach(btn => btn.addEventListener("click", () => { cascadeCollapsedMap.set(btn.dataset.kt, !cascadeCollapsedMap.get(btn.dataset.kt)); renderCascade(); }));
     }
 
-    function applyTransforms() {
-      if (isSasaranMode() || isCascadeMode()) return;
-      const list = getFilteredList(true), cards = stageCardsEl.querySelectorAll(".stage-card");
-      const mobile = window.innerWidth <= 640;
-      cards.forEach((card, i) => {
-        const off = i - targetPos, abs = Math.abs(off), center = abs < 0.35;
-        card.classList.toggle("is-center", center);
-        if (mobile) {
-          card.style.opacity = center ? "1" : "0";
-          card.style.pointerEvents = center ? "auto" : "none";
-          card.style.transform = `translate3d(${off * 100}%,0,0)`;
-        } else {
-          card.style.opacity = abs > 1.2 ? "0" : (center ? "1" : "0.62");
-          card.style.pointerEvents = abs < 0.85 ? "auto" : "none";
-          card.style.zIndex = String(Math.round(40 - abs * 12));
-          card.style.transform = `translate3d(${off * 66}%,${abs * 6}px,${-Math.min(100, abs * 80)}px) scale(${Math.max(0.84, 1 - abs * 0.15)})`;
+    function render() {
+      syncStageChrome();
+      const panel = document.getElementById("evalStagePanel");
+      const cas = isCascadeMode();
+      panel.classList.toggle("is-cascade-mode", cas);
+      if (cas) { renderCascade(); return; }
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const pVal = document.getElementById("misiFilter").value;
+      const sVal = document.getElementById("statusFilter").value;
+      const onlyRev = document.getElementById("onlyReviewCheckbox").checked;
+      const sas = isSasaranMode();
+
+      const list = tujuanData.filter(d => {
+        const st = normalizeStatus(d.Status_AI);
+        if (sVal !== "ALL" && st !== sVal) return false;
+        if (onlyRev && !d.perlu_review_manusia) return false;
+        if (pVal !== "ALL") {
+          const cmp = sas ? String(d.Kode_Tujuan ?? "").trim() : String(d.Kode_Misi ?? "").trim();
+          if (cmp !== pVal) return false;
         }
+        const hay = `${getItemKode(d)} ${d.Tujuan || ""} ${d.Sasaran || ""} ${d.Tujuan_Narasi || ""} ${d.alasan_AI || ""}`.toLowerCase();
+        return !q || hay.includes(q);
       });
-      const active = list[Math.max(0, Math.min(list.length - 1, Math.round(targetPos)))];
-      document.getElementById("cardCounterText").textContent = list.length ? `Card ${Math.round(targetPos) + 1} dari ${list.length} • #${getItemKode(active)}` : "Card 0 dari 0";
-      document.getElementById("cardIndicators").innerHTML = list.map((d, i) => `<button type="button" class="indicator-pill ${i === Math.round(targetPos) ? "active" : ""}" data-idx="${i}">${i + 1}</button>`).join("");
-    }
 
-    function render(force = false) {
-      if (force) filteredCache = null;
-      const cascade = isCascadeMode(), sas = isSasaranMode();
-      mainPanelEl.classList.toggle("is-cascade-mode", cascade);
-      mainPanelEl.classList.toggle("is-sasaran-mode", sas);
-      document.getElementById("cascadeExpandAllBtn").style.display = cascade ? "" : "none";
-      syncFilterOptions();
-      if (cascade) { renderCascade(); return; }
-      const list = getFilteredList(true);
       document.getElementById("totalCountText").textContent = String(list.length);
-      document.getElementById("totalUnitLabel").textContent = activeHierarchyLevel;
       const scores = list.map(d => parseNum(d.skor_final ?? d.skor_kesesuaian)).filter(n => n !== null);
-      document.getElementById("avgScoreText").textContent = scores.length ? `${Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100)}%` : "-";
-      document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel} • ${activeTahun}`;
-      if (force) renderedSig = "";
-      renderCards(list);
-      applyTransforms();
+      document.getElementById("avgScoreText").textContent = scores.length ? `${Math.round((scores.reduce((a,b)=>a+b,0)/scores.length)*100)}%` : "-";
+
+      const cardsEl = document.getElementById("stageCards");
+      if (!list.length) {
+        cardsEl.innerHTML = `<div class="detail-box" style="grid-column:1/-1;text-align:center;">Tidak ada data sesuai filter.</div>`;
+        return;
+      }
+
+      cardsEl.innerHTML = list.map(item => {
+        const kode = getItemKode(item);
+        const st = normalizeStatus(item.Status_AI);
+        const aiScore = parseNum(item.skor_kesesuaian);
+        const finalScore = parseNum(item.skor_final);
+        const effScore = finalScore !== null ? finalScore : aiScore;
+        const scorePct = effScore !== null ? Math.max(0, Math.min(100, effScore * 100)) : null;
+        const aggPct = getAgregatValue(item);
+        const indCount = Array.isArray(item.indikator_detail) ? item.indikator_detail.length : 0;
+        const parentBox = sas
+          ? `<div class="misi-box"><strong>Tujuan #${esc(item.Kode_Tujuan || "-")}:</strong> ${esc(item.Tujuan_Narasi || "-")}</div>`
+          : `<div class="misi-box"><strong>Ref Misi #${esc(getMisiRef(item.Kode_Misi).kode_misi)}:</strong> ${esc(getMisiRef(item.Kode_Misi).misi)}</div>`;
+        const cover = sas ? "" : `<div class="card-cover"><img src="${encodeURI(kode + ". Image.jpeg")}" alt="${esc(kode)}" onerror="this.parentElement.style.display='none';" /></div>`;
+
+        return `
+          <article class="stage-card">
+            ${cover}
+            <div class="card-body">
+              <div class="card-head">
+                <h2 class="font-display" style="margin:0;font-size:15.5px;"># ${esc(activeHierarchyLevel)} ${esc(kode)}</h2>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <span class="badge-glass">${indCount} Ind.</span>
+                  ${item.perlu_review_manusia ? `<span class="review-flag">Review AI</span>` : ""}
+                  <span class="status-badge ${statusClass(st)}">${st}</span>
+                </div>
+              </div>
+              <div class="meta-strip"><span>Sumber: <strong>${esc(item.Sumber_Data || "-")}</strong></span><span>Update: ${esc(item.Tgl_Analisis || "-")}</span></div>
+              ${parentBox}
+              <div style="font-size:13px;font-weight:600;">${esc(item.Sasaran || item.Tujuan || "-")}</div>
+              <div class="kpi-grid">
+                ${renderBar(`Agregat ${activeTahun}`, aggPct)}
+                ${renderBar(finalScore !== null ? "Skor Final" : "Skor AI", scorePct)}
+              </div>
+              <div class="alasan-preview">${item.alasan_AI ? esc(item.alasan_AI) : "<em>Belum ada ulasan evaluasi AI.</em>"}</div>
+              <div class="card-actions">
+                <button type="button" class="btn-secondary-glass" data-act="detail" data-kode="${esc(kode)}">Detail &amp; Saran</button>
+                <button type="button" class="btn-primary-glass" data-act="eval" data-kode="${esc(kode)}" ${st === "ANTRI" ? "disabled" : ""}>${st === "SELESAI" ? "↻ Evaluasi Ulang" : "Evaluasi AI"}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
     }
 
-    async function syncBackend(silent = false) {
-      const bar = document.getElementById("topSyncBar"), dot = document.getElementById("syncDot");
-      bar.classList.add("active"); dot.classList.add("is-syncing");
+    async function syncBackend() {
+      document.getElementById("syncStatusText").textContent = "Menyinkronkan...";
       try {
         const url = new URL(APPS_SCRIPT_WEB_APP_URL);
         url.searchParams.set("action", "get_dashboard");
@@ -904,168 +423,144 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.message || "Gagal sync");
         if (Array.isArray(data.misi_list) && data.misi_list.length) misiCatalog = data.misi_list;
-        if (Array.isArray(data.indikator_list)) indikatorCatalog = data.indikator_list;
         tujuanData = data.items || [];
         if (activeHierarchyLevel === "Tujuan") cascadeTujuanCache = tujuanData;
         if (activeHierarchyLevel === "Sasaran") cascadeSasaranCache = tujuanData;
-        saveCache(activeHierarchyLevel, activeTahun, tujuanData);
         document.getElementById("syncStatusText").textContent = `Terhubung • ${activeTahun}`;
-        render(true);
-        if (!silent) showToast("Data tersinkron.");
+        render();
       } catch (err) {
-        document.getElementById("syncStatusText").textContent = "Cache Lokal";
-        render(true);
-        if (!silent) showToast("Sync gagal: " + err.message);
-      } finally { bar.classList.remove("active"); dot.classList.remove("is-syncing"); }
+        document.getElementById("syncStatusText").textContent = "Mode Lokal";
+        render();
+        showToast("Sync gagal: " + err.message);
+      }
     }
 
     async function evaluateItem(kode) {
       const item = tujuanData.find(d => getItemKode(d) === kode);
       if (!item) return;
-      item.Status_AI = "ANTRI"; render(true);
+      item.Status_AI = "ANTRI";
+      render();
       try {
-        const sas = activeHierarchyLevel === "Sasaran";
         const payload = {
-          action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode,
-          kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan,
-          kode_tujuan: item.Kode_Tujuan, tujuan_narasi: item.Tujuan_Narasi, sasaran: item.Sasaran || item.Tujuan,
-          sumber_data: item.Sumber_Data || ""
+          action: "evaluate",
+          level: activeHierarchyLevel,
+          tahun: activeTahun,
+          kode,
+          kode_misi: item.Kode_Misi,
+          misi: getMisiRef(item.Kode_Misi).misi,
+          tujuan: item.Tujuan,
+          kode_tujuan: item.Kode_Tujuan,
+          tujuan_narasi: item.Tujuan_Narasi,
+          sasaran: item.Sasaran || item.Tujuan,
+          sumber_data: item.Sumber_Data || "",
+          indikator_detail: Array.isArray(item.indikator_detail) ? item.indikator_detail : []
         };
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
         const data = await res.json();
         if (!data.ok) throw new Error(data.message || "Evaluasi gagal");
         item.skor_kesesuaian = parseNum(data.skor_kesesuaian);
-        item.alasan_AI = data.alasan_AI;
+        item.alasan_AI = data.alasan_AI || "";
         item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI");
-        item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
+        item.Tgl_Analisis = data.Tgl_Analisis || "";
+        item.saran_narasi = data.saran_narasi || "";
+        item.saran_indikator = data.saran_indikator || [];
         item.perlu_review_manusia = Boolean(data.perlu_review_manusia);
-        if (sas) {
-          item.saran_narasi_sasaran = data.saran_narasi_sasaran || "";
-          item.saran_indikator_sasaran = data.saran_indikator_sasaran || [];
-        }
-        saveCache(activeHierarchyLevel, activeTahun, tujuanData);
-        render(true);
+        render();
         showToast(`Evaluasi #${kode} selesai.`);
-      } catch (err) { item.Status_AI = "GAGAL"; render(true); showToast(err.message); }
+      } catch (err) {
+        item.Status_AI = "GAGAL";
+        render();
+        showToast(err.message);
+      }
     }
 
-    const detailBackdrop = document.getElementById("detailAiBackdrop");
     function openDetailModal(kode) {
       const item = [...tujuanData, ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === kode);
       if (!item) return;
       detailModalKode = kode;
       const sas = activeHierarchyLevel === "Sasaran";
-      const aiScore = parseNum(item.skor_kesesuaian);
-      document.getElementById("detailAiTitle").textContent = `Detail & Review — ${activeHierarchyLevel} #${kode}`;
-      document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun}`;
-      document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(normalizeStatus(item.Status_AI))}">${normalizeStatus(item.Status_AI)}</span> ${item.perlu_review_manusia ? `<span class="review-flag">Perlu Review</span>` : ""}`;
-      document.getElementById("detailAiScoreDate").textContent = `${aiScore !== null ? Math.round(aiScore * 100) + "%" : "N/A"} • ${item.Tgl_Analisis || "-"}`;
-      document.getElementById("detailAiAgregat").textContent = item.agregat_capaian != null ? `${item.agregat_capaian}%` : "N/A";
-      document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • #${kode} • ${item.Sumber_Data || "-"}`;
+      document.getElementById("detailAiTitle").textContent = `Detail & Saran — ${activeHierarchyLevel} #${kode}`;
       document.getElementById("detailAiMisi").textContent = sas ? `Tujuan #${item.Kode_Tujuan || "-"}: ${item.Tujuan_Narasi || "-"}` : `Misi #${item.Kode_Misi || "-"}: ${getMisiRef(item.Kode_Misi).misi}`;
       document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
-      document.getElementById("detailAiAlasanText").textContent = item.alasan_AI || "Belum ada alasan AI.";
+      document.getElementById("detailAiAlasanText").textContent = item.alasan_AI || "Belum ada ulasan AI.";
+      document.getElementById("detailAiSaranNarasi").textContent = item.saran_narasi || "Belum ada saran narasi.";
+      const sInd = Array.isArray(item.saran_indikator) ? item.saran_indikator : [];
+      document.getElementById("detailAiSaranIndikator").innerHTML = sInd.length
+        ? sInd.map(x => `<div class="suggestion-item"><strong>${esc(x.indikator || "")}</strong> (${esc(x.satuan || "-")}) — ${esc(x.alasan || "")}</div>`).join("")
+        : "Belum ada saran indikator.";
       document.getElementById("finalScoreInput").value = item.skor_final ?? "";
       document.getElementById("reviewerNoteInput").value = item.catatan_reviewer ?? "";
-
-      const sasSec = document.getElementById("detailSasaranAiSection");
-      sasSec.style.display = sas ? "flex" : "none";
-      if (sas) {
-        const sibs = cascadeSasaranCache.filter(s => String(s.Kode_Tujuan) === String(item.Kode_Tujuan) && getItemKode(s) !== kode);
-        document.getElementById("detailAiDistribusi").innerHTML = sibs.length ? sibs.map(s => `<div class="suggestion-item"><span>Sasaran #${escapeHtml(getItemKode(s))}: ${escapeHtml(s.Sasaran || "-")}</span><span class="status-badge ${statusClass(normalizeStatus(s.Status_AI))}">${normalizeStatus(s.Status_AI)}</span></div>`).join("") : `<div class="suggestion-item">Tidak ada sasaran saudara.</div>`;
-        document.getElementById("detailAiSaranNarasi").textContent = item.saran_narasi_sasaran || "-";
-        const sInd = Array.isArray(item.saran_indikator_sasaran) ? item.saran_indikator_sasaran : [];
-        document.getElementById("detailAiSaranIndikator").innerHTML = sInd.length ? sInd.map(x => `<div class="suggestion-item">${escapeHtml(typeof x === "string" ? x : `${x.kode_indikator}: ${x.alasan}`)}</div>`).join("") : `<div class="suggestion-item">-</div>`;
-      }
-      const det = Array.isArray(item.indikator_detail) ? item.indikator_detail : [];
-      document.getElementById("detailAiIndikator").innerHTML = det.length ? det.map(d => `<div class="ind-detail-row"><strong>${escapeHtml(d.indikator || d.kode_indikator)}</strong><span>Target: ${d.target ?? "-"}</span><span>Real: ${d.realisasi ?? "-"}</span><span>${d.capaian_pct ?? "-"}%</span></div>`).join("") : "-";
-      detailBackdrop.classList.add("open");
+      document.getElementById("detailAiBackdrop").classList.add("open");
     }
 
-    document.getElementById("saveFinalReviewBtn").addEventListener("click", () => {
+    document.getElementById("applySuggestionBtn").addEventListener("click", () => {
       const item = tujuanData.find(d => getItemKode(d) === detailModalKode);
-      if (!item) return;
-      const val = parseNum(document.getElementById("finalScoreInput").value);
-      item.skor_final = val !== null ? Math.max(0, Math.min(1, val)) : null;
-      item.catatan_reviewer = document.getElementById("reviewerNoteInput").value.trim();
-      saveCache(activeHierarchyLevel, activeTahun, tujuanData);
-      render(true);
-      showToast("Skor Final & catatan reviewer disimpan.");
+      if (!item || !item.saran_narasi) return showToast("Belum ada saran narasi untuk diterapkan.");
+      if (activeHierarchyLevel === "Sasaran") item.Sasaran = item.saran_narasi;
+      else item.Tujuan = item.saran_narasi;
+      render();
+      openDetailModal(detailModalKode);
+      showToast("Saran narasi diterapkan ke tampilan (ingat simpan ke Sheet jika final).");
     });
 
-    stageCardsEl.addEventListener("click", e => {
+    document.getElementById("saveFinalReviewBtn").addEventListener("click", async () => {
+      const item = tujuanData.find(d => getItemKode(d) === detailModalKode);
+      if (!item) return;
+      const skorFinal = parseNum(document.getElementById("finalScoreInput").value);
+      const catatan = document.getElementById("reviewerNoteInput").value.trim();
+      item.skor_final = skorFinal;
+      item.catatan_reviewer = catatan;
+      render();
+      try {
+        await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_review", level: activeHierarchyLevel, kode: detailModalKode, skor_final: skorFinal, catatan_reviewer: catatan })
+        });
+        showToast("Skor Final & catatan tersimpan ke Sheet.");
+      } catch (err) {
+        showToast("Gagal simpan ke Sheet: " + err.message);
+      }
+    });
+
+    document.getElementById("stageCards").addEventListener("click", e => {
       const btn = e.target.closest("[data-act]");
       if (!btn) return;
       if (btn.dataset.act === "detail") openDetailModal(btn.dataset.kode);
       if (btn.dataset.act === "eval") evaluateItem(btn.dataset.kode);
     });
-    document.getElementById("cardIndicators").addEventListener("click", e => {
-      const b = e.target.closest("[data-idx]");
-      if (b) { targetPos = Number(b.dataset.idx); applyTransforms(); }
-    });
-    document.getElementById("prevCardBtn").addEventListener("click", () => { const n = getFilteredList(true).length; if (n) { targetPos = (Math.round(targetPos) - 1 + n) % n; applyTransforms(); } });
-    document.getElementById("nextCardBtn").addEventListener("click", () => { const n = getFilteredList(true).length; if (n) { targetPos = (Math.round(targetPos) + 1) % n; applyTransforms(); } });
-    filterToggleBtnEl.addEventListener("click", () => localHeaderBarEl.classList.toggle("filters-open"));
-    ["searchInput", "misiFilter", "statusFilter", "onlyReviewCheckbox"].forEach(id => document.getElementById(id).addEventListener("input", () => { targetPos = 0; render(true); }));
+    document.getElementById("tabBtnTujuan").addEventListener("click", () => { activeViewMode = "carousel"; activeHierarchyLevel = "Tujuan"; syncStageChrome(); syncBackend(); });
+    document.getElementById("tabBtnSasaran").addEventListener("click", () => { activeViewMode = "carousel"; activeHierarchyLevel = "Sasaran"; syncStageChrome(); syncBackend(); });
+    document.getElementById("tabBtnCascading").addEventListener("click", () => { activeViewMode = "cascading"; syncStageChrome(); syncBackend(); });
+    document.querySelectorAll("#hierarchyMenu .dd-item").forEach(b => b.addEventListener("click", () => {
+      activeViewMode = "carousel"; activeHierarchyLevel = b.dataset.value;
+      document.getElementById("hierarchyMenu").classList.remove("open");
+      syncStageChrome(); syncBackend();
+    }));
+    document.getElementById("hierarchyDdBtn").addEventListener("click", e => { e.stopPropagation(); document.getElementById("hierarchyMenu").classList.toggle("open"); });
+    document.addEventListener("click", e => { if (!e.target.closest("#hierarchyDropdownWrap")) document.getElementById("hierarchyMenu").classList.remove("open"); });
+    document.getElementById("filterToggleBtn").addEventListener("click", () => document.getElementById("localHeaderBar").classList.toggle("filters-open"));
+    ["searchInput", "misiFilter", "statusFilter", "onlyReviewCheckbox"].forEach(id => document.getElementById(id).addEventListener("input", render));
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
       document.getElementById("searchInput").value = ""; document.getElementById("misiFilter").value = "ALL";
       document.getElementById("statusFilter").value = "ALL"; document.getElementById("onlyReviewCheckbox").checked = false;
-      targetPos = 0; render(true);
+      render();
     });
-    document.getElementById("tahunSelect").addEventListener("change", e => { activeTahun = Number(e.target.value); targetPos = 0; syncBackend(false); });
-    document.getElementById("syncBtn").addEventListener("click", () => syncBackend(false));
+    document.getElementById("tahunSelect").addEventListener("change", e => { activeTahun = Number(e.target.value); syncBackend(); });
+    document.getElementById("syncBtn").addEventListener("click", syncBackend);
     document.getElementById("btnThemeToggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
     });
-    document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailBackdrop.classList.remove("open"));
-    document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailBackdrop.classList.remove("open"));
-    detailBackdrop.addEventListener("click", e => { if (e.target === detailBackdrop) detailBackdrop.classList.remove("open"); });
+    document.getElementById("closeDetailAiBtn").addEventListener("click", () => document.getElementById("detailAiBackdrop").classList.remove("open"));
+    document.getElementById("detailAiBackdrop").addEventListener("click", e => { if (e.target.id === "detailAiBackdrop") e.currentTarget.classList.remove("open"); });
 
-    // Dropdown Modul & Hierarki
-    const modBtn = document.getElementById("moduleDdBtn"), modMenu = document.getElementById("moduleMenu");
-    const hBtn = document.getElementById("hierarchyDdBtn"), hMenu = document.getElementById("hierarchyMenu");
-    modBtn.addEventListener("click", e => { e.stopPropagation(); modMenu.classList.toggle("open"); hMenu.classList.remove("open"); });
-    hBtn.addEventListener("click", e => { e.stopPropagation(); hMenu.classList.toggle("open"); modMenu.classList.remove("open"); });
-    document.addEventListener("click", e => {
-      if (!e.target.closest("#moduleDropdownWrap")) modMenu.classList.remove("open");
-      if (!e.target.closest("#hierarchyDropdownWrap")) hMenu.classList.remove("open");
-      if (!e.target.closest(".score-trigger")) tooltip.classList.remove("show");
-    });
-    modMenu.querySelectorAll(".dd-item").forEach(b => b.addEventListener("click", () => {
-      activeModule = b.dataset.module;
-      document.getElementById("moduleLabel").textContent = activeModule === "matriks_indikator" ? "Matriks Indikator" : "Evaluasi";
-      localHeaderBarEl.style.display = activeModule === "matriks_indikator" ? "none" : "";
-      mainPanelEl.style.display = activeModule === "matriks_indikator" ? "none" : "";
-      matrixPanelEl.style.display = activeModule === "matriks_indikator" ? "" : "none";
-      modMenu.classList.remove("open");
-    }));
-    hMenu.querySelectorAll(".dd-item").forEach(b => b.addEventListener("click", () => {
-      activeViewMode = "carousel"; activeHierarchyLevel = b.dataset.value;
-      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
-      document.getElementById("panelHeadingTitle").innerHTML = `Evaluasi <span class="text-gradient">${escapeHtml(activeHierarchyLevel)}</span>`;
-      document.getElementById("tabBtnTujuan").classList.toggle("is-active", activeHierarchyLevel === "Tujuan");
-      document.getElementById("tabBtnSasaran").classList.toggle("is-active", activeHierarchyLevel === "Sasaran");
-      document.getElementById("tabBtnCascading").classList.remove("is-active");
-      targetPos = 0; hMenu.classList.remove("open");
-      const cached = loadCache(activeHierarchyLevel, activeTahun);
-      tujuanData = cached ? cached.items : [];
-      render(true); syncBackend(true);
-    }));
-    document.getElementById("tabBtnTujuan").addEventListener("click", () => { activeViewMode = "carousel"; activeHierarchyLevel = "Tujuan"; render(true); syncBackend(true); });
-    document.getElementById("tabBtnSasaran").addEventListener("click", () => { activeViewMode = "carousel"; activeHierarchyLevel = "Sasaran"; render(true); syncBackend(true); });
-    document.getElementById("tabBtnCascading").addEventListener("click", () => {
-      activeViewMode = "cascading";
-      document.getElementById("tabBtnTujuan").classList.remove("is-active");
-      document.getElementById("tabBtnSasaran").classList.remove("is-active");
-      document.getElementById("tabBtnCascading").classList.add("is-active");
-      render(true); syncBackend(true);
-    });
-
-    const bootCache = loadCache(activeHierarchyLevel, activeTahun);
-    if (bootCache) tujuanData = bootCache.items;
-    render(true);
-    syncBackend(true);
+    syncStageChrome();
+    syncBackend();
   </script>
 </body>
 </html>
