@@ -872,7 +872,7 @@
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
     const API_TOKEN = "";
-    const CACHE_PREFIX = "dask_cache_v3_";
+    const CACHE_PREFIX = "dask_cache_v4_";
     const CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24;
     const READONLY_LEVELS = new Set(["urusan", "bidang urusan", "program", "kegiatan", "sub kegiatan"]);
 
@@ -892,7 +892,7 @@
     ];
 
     const FALLBACK_MISI_ROWS = [
-      { kode_misi: "1", misi: "Memantapkan Tata Kelola Pemerintahan & Kehidupan Masyarakat", image: "1. Image.jpeg" },
+      { kode_misi: "1", misi: "Memantapkan Tata Kelola Pemerintahan & Kehidupan Masyarakat", image: "Misi_Images/1.Image.120843.png" },
       { kode_misi: "2", misi: "Meningkatkan Sumber Daya Manusia (SDM) Melalui Pelayanan Pendidikan Dan Kesehatan Yang Berkualitas dan Merata", image: "2. Image.jpeg" },
       { kode_misi: "3", misi: "Penguatan Reformasi Birokrasi Melalui Transformasi Digital Untuk Meningkatkan Pelayanan Publik Dan Tata Kelola Pemerintahan Yang Efektif", image: "3. Image.jpeg" },
       { kode_misi: "4", misi: "Mewujudkan Kesinambungan Pembangunan Dan Pemerataan Infrastruktur Yang Maju Dan Berkualitas", image: "4. Image.jpeg" },
@@ -1077,7 +1077,7 @@
       rows.forEach(r => {
         const kode = String(r.kode_misi ?? r.Kode_Misi ?? r.Kode ?? r.kode ?? "").trim();
         if (!kode) return;
-        const prev = map.get(kode) || { kode_misi: kode, misi: `Misi ke-${kode}`, image: `${kode}. Image.jpeg` };
+        const prev = map.get(kode) || { kode_misi: kode, misi: `Misi ke-${kode}`, image: `Misi_Images/${kode}.Image.jpeg` };
         map.set(kode, { kode_misi: kode, misi: String(r.misi ?? r.Misi ?? r.Narasi_Misi ?? "").trim() || prev.misi, image: String(r.image ?? r.Image ?? "").trim() || prev.image });
       });
       misiCatalog = Array.from(map.values()).sort((a, b) => Number(a.kode_misi) - Number(b.kode_misi) || String(a.kode_misi).localeCompare(String(b.kode_misi)));
@@ -1183,7 +1183,7 @@
     }
     function getSasaranIndikatorCodes(item) { const codes = extractIndikatorCodes(item?.kode_indikator_sasaran ?? item?.Kode_Indikator_Sasaran); return codes.length ? codes : extractIndikatorCodes(getSasaranRawNarrative(item)); }
     function getSasaranLinkedTujuanIndikatorCodes(item, parentTujuan) {
-      const direct = extractIndikatorCodes(item?.kode_indikator_tujuan_ref ?? item?.kode_indikator_tujuan ?? item?.kode_indikator);
+      const direct = extractIndikatorCodes(item?.Kode_Indikator_Tujuan ?? item?.["Kode Indikator Tujuan"] ?? item?.kode_indikator_tujuan_ref ?? item?.kode_indikator_tujuan ?? item?.kode_indikator);
       const parentCodes = new Set(getTujuanIndikatorCodes(parentTujuan).map(normCode));
       if (direct.length) { const matched = direct.filter(c => parentCodes.has(normCode(c))); return matched.length ? matched : direct; }
       return [];
@@ -1243,7 +1243,6 @@
 
     function renderMsChips() {
       editIndCsvInput.value = selectedIndikatorCodes.join(","); msCount.textContent = `${selectedIndikatorCodes.length} dipilih`;
-      const lookup = buildIndikatorLookup();
       const chipsHtml = !selectedIndikatorCodes.length ? `<span style="color:var(--text-muted);">Pilih indikator...</span>` : selectedIndikatorCodes.map(code => `<span class="ms-chip">${escapeHtml(code)}<button type="button" class="ms-chip-remove" data-code="${escapeHtml(code)}">×</button></span>`).join("");
       msChips.innerHTML = chipsHtml; sasaranMsChips.innerHTML = chipsHtml; syncEditIndikatorDraftWithCodes();
     }
@@ -1309,7 +1308,7 @@
 
     function getTujuanImageCandidates(item, kode) {
       const mRef = getMisiRef(item?.Kode_Misi), rawItemImg = String(item?.Image || "").trim().replace(/^\.\//, ""), rawMisiImg = String(mRef?.image || "").trim().replace(/^\.\//, "");
-      return [...new Set([`${kode}. Image.jpeg`, `${kode}.Image.jpeg`, rawItemImg, rawMisiImg, `${item?.Kode_Misi || kode}. Image.jpeg`].filter(Boolean))].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
+      return [...new Set([rawItemImg, `${kode}. Image.jpeg`, `${kode}.Image.jpeg`, rawMisiImg, `${item?.Kode_Misi || kode}. Image.jpeg`].filter(Boolean))].map(f => /^https?:\/\//i.test(f) ? f : encodeURI(f));
     }
     function handleCoverError(img) { const c = safeJsonParse(img.dataset.candidates || "[]", []), next = Number(img.dataset.idx || "0") + 1; if (next < c.length) { img.dataset.idx = String(next); img.src = c[next]; } else { img.onerror = null; img.style.opacity = "0"; } }
 
@@ -1422,7 +1421,8 @@
         const bridges = Array.from(bridgeMap.values());
         const bridgeHtml = isCollapsed ? `<div class="cascade-ind-node" style="color:var(--text-muted);font-size:12px;">${bridges.length} Indikator Tujuan diringkas.</div>` : (bridges.length ? bridges.map(b => `<div class="cascade-ind-node ${selectedCascadeBridgeKey === b.key ? "is-selected" : ""}" data-bridge-key="${escapeHtml(b.key)}"><div class="card-head"><span class="bridge-chip">IND #${escapeHtml(b.kode)}</span><span class="bridge-chip ${b.sasaran.length ? "" : "warn"}">${b.sasaran.length} Sasaran</span></div><div style="font-size:12px;font-weight:600;">${escapeHtml(b.nama)}</div><div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);"><span>${escapeHtml(b.polaritas)} • ${escapeHtml(b.satuan || "-")}</span><strong class="${toneByPct(b.capaian)}">${b.capaian !== null ? b.capaian + "%" : "N/A"}</strong></div></div>`).join("") : `<div class="cascade-ind-node is-orphan" style="font-size:12px;color:var(--text-muted);">Belum ada Indikator Tujuan terdaftar.</div>`);
         const sasaranGroupsHtml = isCollapsed ? `<div class="cascade-sasaran-card" style="color:var(--text-muted);font-size:12px;">${linkedSasaranAll.length} Sasaran terkait diringkas.</div>` : [...bridges.map(b => { const hasFocus = Boolean(selectedCascadeBridgeKey), isMatch = selectedCascadeBridgeKey === b.key; const itemsHtml = b.sasaran.length ? b.sasaran.map(s => `<article class="cascade-sasaran-card"><div class="card-head"><strong style="font-size:12px;">Sasaran ${escapeHtml(getItemKode(s))}</strong><span class="status-badge ${statusClass(normalizeStatus(s.Status_AI))}">${normalizeStatus(s.Status_AI)}</span></div><div style="font-size:12px;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div></article>`).join("") : `<div style="font-size:11.5px;color:var(--text-muted);padding:4px;">Belum ada Sasaran menopang Indikator #${escapeHtml(b.kode)}.</div>`; return `<div class="cascade-sasaran-group ${hasFocus ? (isMatch ? "is-highlighted" : "is-dimmed") : ""}"><div style="font-size:10.5px;font-weight:700;color:var(--accent-primary);">Menopang IND #${escapeHtml(b.kode)} • ${escapeHtml(b.nama)}</div>${itemsHtml}</div>`; }), ...(unmappedSasaran.length ? [`<div class="cascade-sasaran-group" style="border-style:dashed;border-color:#d97706;"><div style="font-size:10.5px;font-weight:700;color:#b45309;">Perlu Pemetaan Indikator</div>${unmappedSasaran.map(s => `<article class="cascade-sasaran-card"><strong>Sasaran ${escapeHtml(getItemKode(s))}</strong><div style="font-size:12px;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div></article>`).join("")}</div>`] : [])].join("");
-        return `<div class="cascade-row"><div><div class="cascade-col-head"><span>1. Tujuan</span><button type="button" class="btn-secondary-glass cascade-toggle-btn" data-kode="${escapeHtml(kodeT)}" style="padding:2px 8px;min-height:24px;font-size:10.5px;">${isCollapsed ? "▸ Buka" : "▾ Ringkas"}</button></div><article class="cascade-tujuan-card"><div style="display:flex;flex-direction:column;gap:7px;"><div class="card-head"><strong class="font-display" style="font-size:15px;"># Tujuan ${escapeHtml(kodeT)}</strong><span class="status-badge ${statusClass(stT)}">${stT}</span></div><div class="misi-ref-inline"><img src="${encodeURI(`${kodeT}. Image.jpeg`)}" alt="Tujuan ${escapeHtml(kodeT)}" decoding="async" onerror="this.style.display='none';" /><div><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div></div><div style="font-size:13px;font-weight:600;">${escapeHtml(t.Tujuan || "-")}</div></div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggT)}">${aggT !== null ? aggT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggT ?? 0)}%;background:${barGradientByPct(aggT)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div></div></article></div><div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div><div><div class="cascade-col-head"><span>2. Indikator Tujuan</span><span>${bridges.length} Ind</span></div><div class="cascade-bridge-stack">${bridgeHtml}</div></div><div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div><div><div class="cascade-col-head"><span>3. Sasaran Pengampu</span><span>${linkedSasaranAll.length} Item</span></div><div class="cascade-sasaran-stack">${sasaranGroupsHtml}</div></div></div>`;
+        const coverSrc = encodeURI(String(t.Image || "").trim() || `${kodeT}. Image.jpeg`);
+        return `<div class="cascade-row"><div><div class="cascade-col-head"><span>1. Tujuan</span><button type="button" class="btn-secondary-glass cascade-toggle-btn" data-kode="${escapeHtml(kodeT)}" style="padding:2px 8px;min-height:24px;font-size:10.5px;">${isCollapsed ? "▸ Buka" : "▾ Ringkas"}</button></div><article class="cascade-tujuan-card"><div style="display:flex;flex-direction:column;gap:7px;"><div class="card-head"><strong class="font-display" style="font-size:15px;"># Tujuan ${escapeHtml(kodeT)}</strong><span class="status-badge ${statusClass(stT)}">${stT}</span></div><div class="misi-ref-inline"><img src="${coverSrc}" alt="Tujuan ${escapeHtml(kodeT)}" decoding="async" onerror="this.style.display='none';" /><div><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div></div><div style="font-size:13px;font-weight:600;">${escapeHtml(t.Tujuan || "-")}</div></div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggT)}">${aggT !== null ? aggT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggT ?? 0)}%;background:${barGradientByPct(aggT)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div></div></article></div><div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div><div><div class="cascade-col-head"><span>2. Indikator Tujuan</span><span>${bridges.length} Ind</span></div><div class="cascade-bridge-stack">${bridgeHtml}</div></div><div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div><div><div class="cascade-col-head"><span>3. Sasaran Pengampu</span><span>${linkedSasaranAll.length} Item</span></div><div class="cascade-sasaran-stack">${sasaranGroupsHtml}</div></div></div>`;
       }).join("");
       const frag = document.createDocumentFragment(), wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px"; wrap.innerHTML = legendHtml + rowsHtml; frag.appendChild(wrap); cascadeBoardEl.replaceChildren(frag);
       document.getElementById("clearBridgeFocusBtn")?.addEventListener("click", () => { selectedCascadeBridgeKey = ""; renderCascadingBoard(); });
@@ -1513,6 +1513,7 @@
         const readOnly = isReadOnlyLevel(activeHierarchyLevel), data = await fetchLevelPayload(activeHierarchyLevel, activeTahun, controller.signal); if (reqSeq !== activeSyncSeq) return;
         if (Array.isArray(data.misi_list) && data.misi_list.length) normalizeMisiCatalog(data.misi_list);
         if (Array.isArray(data.tujuan_list) && data.tujuan_list.length) tujuanCatalog = data.tujuan_list;
+        if (Array.isArray(data.sasaran_list) && data.sasaran_list.length) { cascadeSasaranCache = data.sasaran_list; saveCache("Sasaran", activeTahun, { items: data.sasaran_list, quota: data.quota || quota }); }
         if (Array.isArray(data.indikator_list) && data.indikator_list.length) mergeIndikatorCatalog(data.indikator_list);
         tujuanData = data.items;
         if (String(activeHierarchyLevel).toLowerCase() === "tujuan") cascadeTujuanCache = data.items;
@@ -1544,6 +1545,7 @@
         const data = await parseApiJson(res);
         if (res.ok && data.ok) {
           item.skor_kesesuaian = parseNum(data.skor_kesesuaian); item.alasan_AI = data.alasan_AI ?? item.alasan_AI; item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI"); item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
+          if (data.quota) quota = data.quota;
           if (sasaranMode) { item.saran_narasi_sasaran = data.saran_narasi_sasaran || data.saran_narasi || ""; item.saran_indikator_sasaran = Array.isArray(data.saran_indikator_sasaran) ? data.saran_indikator_sasaran : (data.saran_indikator || []); }
           saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota }); showToast(`Evaluasi #${kode} selesai.`);
         } else { item.Status_AI = "GAGAL"; showToast(data.message || "Evaluasi gagal."); }
