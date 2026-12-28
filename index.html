@@ -514,7 +514,6 @@
       .card-actions > .btn-primary-glass { flex: 1 1 100%; }
       .ai-tooltip.show { left: 12px !important; right: 12px !important; bottom: calc(82px + env(safe-area-inset-bottom)) !important; top: auto !important; width: auto; pointer-events: auto; }
 
-      /* Mobile Card-Row for Capaian Matrix */
       .capaian-table thead { display: none; }
       .capaian-table, .capaian-table tbody, .capaian-table tr, .capaian-table td { display: block; width: 100%; }
       .capaian-table tr { padding: 10px 12px; border-bottom: 1px solid var(--input-border); }
@@ -1036,6 +1035,7 @@
     function isCapaianMode() { return activeViewMode === "capaian"; }
     function getItemKode(item) { return String(item?.Kode_Sasaran ?? item?.["Kode Sasaran"] ?? item?.Kode ?? "").trim(); }
     function safeKode(k) { return String(k ?? "").replace(/[^a-zA-Z0-9._-]/g, ""); }
+    function withAuthBody(payload) { return API_TOKEN ? { ...payload, token: API_TOKEN } : payload; }
 
     function setCardBottomSheet(open) {
       if (!stageFooterEl) return;
@@ -1460,7 +1460,7 @@
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST", redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "save_capaian_batch", tahun: activeTahun, items: payloadItems })
+          body: JSON.stringify(withAuthBody({ action: "save_capaian_batch", tahun: activeTahun, items: payloadItems }))
         });
         const data = await parseApiJson(res);
         if (!res.ok || !data.ok) throw new Error(data.message || "Gagal menyimpan capaian.");
@@ -1505,7 +1505,7 @@
       }).join("");
     }
     async function postIndikatorAction(payload) {
-      const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(withAuthBody(payload)) });
       const data = await parseApiJson(res); if (!res.ok || !data.ok) throw new Error(data.message || "Operasi indikator gagal."); return data;
     }
     function setActiveModule(modName, sync = false) {
@@ -1853,7 +1853,7 @@
         const payload = sasaranMode
           ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item) }
           : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, kode_indikator: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item) };
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(withAuthBody(payload)) });
         const data = await parseApiJson(res);
         if (res.ok && data.ok) {
           item.skor_kesesuaian = parseNum(data.skor_kesesuaian); item.alasan_AI = data.alasan_AI ?? item.alasan_AI; item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI"); item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
@@ -1946,13 +1946,13 @@
         const kodeTujuan = document.getElementById("editKodeTujuanSelect").value.trim(), narasi = document.getElementById("editSasaranText").value.trim(), sumber = editSumberSasaranInput.value.trim();
         item.Kode_Tujuan = kodeTujuan; item.Sasaran = narasi; item.Tujuan = narasi; item.Sumber_Data = sumber; item.kode_indikator_sasaran = selectedIndikatorCodes.slice(); item.Kode_Indikator_Sasaran = selectedIndikatorCodes.join(", "); item.indikator_detail = capaianItems; item.agregat_capaian = agg; item.Status_AI = "SIAP";
         saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota }); closeEditModal(); render(true); showToast(`Sasaran #${kode} disimpan ke cache & sinkron...`);
-        try { const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_sasaran", tahun: activeTahun, originalKode: kode, item: { Kode_Sasaran: kode, Kode_Tujuan: kodeTujuan, Sasaran: narasi, kode_indikator_sasaran: selectedIndikatorCodes, Kode_Indikator_Sasaran: selectedIndikatorCodes.join(", "), Sumber_Data: sumber }, capaian_items: capaianItems }) }); const data = await parseApiJson(res); if (res.ok && data.ok) { showToast(`Sasaran #${kode} tersimpan ke Sheet.`); syncFromBackend(true); } else showToast("Cache OK, gagal sync: " + (data.message || "")); } catch (err) { showToast("Cache OK, gagal sync: " + err.message); }
+        try { const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(withAuthBody({ action: "update_sasaran", tahun: activeTahun, originalKode: kode, item: { Kode_Sasaran: kode, Kode_Tujuan: kodeTujuan, Sasaran: narasi, kode_indikator_sasaran: selectedIndikatorCodes, Kode_Indikator_Sasaran: selectedIndikatorCodes.join(", "), Sumber_Data: sumber }, capaian_items: capaianItems })) }); const data = await parseApiJson(res); if (res.ok && data.ok) { showToast(`Sasaran #${kode} tersimpan ke Sheet.`); syncFromBackend(true); } else showToast("Cache OK, gagal sync: " + (data.message || "")); } catch (err) { showToast("Cache OK, gagal sync: " + err.message); }
         return;
       }
       const kodeMisi = document.getElementById("editKodeMisiSelect").value, tujuan = document.getElementById("editTujuanText").value.trim(), sumber = editSumberDataInput.value.trim();
       item.Kode_Misi = kodeMisi; item.Tujuan = tujuan; item.Sumber_Data = sumber; item.kode_indikator = selectedIndikatorCodes.slice(); item.Indikator = selectedIndikatorCodes.join(", "); item.indikator_detail = capaianItems; item.agregat_capaian = agg; item.Status_AI = "SIAP";
       saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota }); closeEditModal(); render(true); showToast(`Tujuan #${kode} disimpan ke cache & sinkron...`);
-      try { const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_tujuan", tahun: activeTahun, originalKode: kode, item: { Kode: kode, Kode_Misi: kodeMisi, Tujuan: tujuan, kode_indikator: selectedIndikatorCodes, Sumber_Data: sumber }, capaian_items: capaianItems }) }); const data = await parseApiJson(res); if (res.ok && data.ok) { showToast(`Tujuan #${kode} tersimpan ke Sheet.`); syncFromBackend(true); } else showToast("Cache OK, gagal sync: " + (data.message || "")); } catch (err) { showToast("Cache OK, gagal sync: " + err.message); }
+      try { const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(withAuthBody({ action: "update_tujuan", tahun: activeTahun, originalKode: kode, item: { Kode: kode, Kode_Misi: kodeMisi, Tujuan: tujuan, kode_indikator: selectedIndikatorCodes, Sumber_Data: sumber }, capaian_items: capaianItems })) }); const data = await parseApiJson(res); if (res.ok && data.ok) { showToast(`Tujuan #${kode} tersimpan ke Sheet.`); syncFromBackend(true); } else showToast("Cache OK, gagal sync: " + (data.message || "")); } catch (err) { showToast("Cache OK, gagal sync: " + err.message); }
     });
 
     function syncTabSwitcherUI() {
