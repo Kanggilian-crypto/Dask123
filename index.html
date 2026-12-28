@@ -667,12 +667,16 @@
       .glass-panel.is-capaian-mode .stage-footer,
       .glass-panel.is-cascade-mode .stage-footer { display: none !important; }
 
-      /* Native horizontal scroll-snap per card on Tujuan & Sasaran */
+      /* Native horizontal scroll-snap per card on Tujuan & Sasaran (reset perspective/contain so Safari/Chrome snap works) */
       .glass-panel:not(.is-capaian-mode):not(.is-cascade-mode) .stage-wrap {
         display: block !important;
         width: 100% !important;
         height: auto !important; min-height: 0 !important; padding: 2px 0 8px !important;
-        overflow: visible !important; touch-action: pan-x pan-y !important;
+        overflow: visible !important;
+        perspective: none !important;
+        contain: none !important;
+        cursor: default !important;
+        touch-action: auto !important;
       }
       .stage-cards-inner,
       .glass-panel.is-sasaran-mode .stage-cards-inner {
@@ -705,6 +709,11 @@
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
+        will-change: auto !important;
+        contain: none !important;
+        touch-action: pan-x pan-y !important;
+        overscroll-behavior: auto !important;
+        overscroll-behavior-y: auto !important;
         flex: 0 0 calc(100vw - 38px) !important;
         width: calc(100vw - 38px) !important;
         max-width: calc(100vw - 38px) !important;
@@ -763,7 +772,7 @@
       /* Thumb-friendly fixed Bottom Navigation Bar */
       .mobile-bottom-nav {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         align-items: center;
         position: fixed;
         left: 0; right: 0; bottom: 0;
@@ -1195,7 +1204,6 @@
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigasi Bawah HP">
     <button type="button" class="mbn-item is-active" data-mbn-level="Tujuan"><span class="mbn-icon">🎯</span><span>Tujuan</span></button>
     <button type="button" class="mbn-item" data-mbn-level="Sasaran"><span class="mbn-icon">📌</span><span>Sasaran</span></button>
-    <button type="button" class="mbn-item" data-mbn-mode="capaian"><span class="mbn-icon">📊</span><span>Capaian</span></button>
     <button type="button" class="mbn-item" data-mbn-mode="cascading"><span class="mbn-icon">🌿</span><span>Cascading</span></button>
     <button type="button" class="mbn-item" id="mbnMenuTrigger" aria-expanded="false"><span class="mbn-icon">☰</span><span>Menu</span></button>
   </nav>
@@ -1213,9 +1221,10 @@
     <div class="mms-body">
       <div class="mms-section">
         <span class="mms-label">Modul Utama</span>
-        <div class="mms-chip-grid">
+        <div class="mms-chip-grid-3">
           <button type="button" class="mms-chip-btn is-active" data-mms-module="evaluasi">Evaluasi</button>
-          <button type="button" class="mms-chip-btn" data-mms-module="matriks_indikator">Master Indikator</button>
+          <button type="button" class="mms-chip-btn" data-mms-mode="capaian">📊 Capaian</button>
+          <button type="button" class="mms-chip-btn" data-mms-module="matriks_indikator">Indikator</button>
         </div>
       </div>
 
@@ -2562,7 +2571,8 @@
         const m = btn.dataset.mbnMode;
         btn.classList.toggle("is-active", activeModule === "evaluasi" && ((m === "capaian" && capaianMode) || (m === "cascading" && cascadeMode)));
       });
-      document.querySelectorAll("[data-mms-module]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.mmsModule === activeModule));
+      document.querySelectorAll("[data-mms-module]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.mmsModule === activeModule && !capaianMode));
+      document.querySelectorAll("[data-mms-mode]").forEach(btn => btn.classList.toggle("is-active", activeModule === "evaluasi" && btn.dataset.mmsMode === "capaian" && capaianMode));
       document.querySelectorAll("[data-mms-year]").forEach(btn => btn.classList.toggle("is-active", String(btn.dataset.mmsYear) === String(activeTahun)));
       document.querySelectorAll("[data-mms-level]").forEach(btn => btn.classList.toggle("is-active", activeModule === "evaluasi" && !cascadeMode && !capaianMode && btn.dataset.mmsLevel === lvl));
       const mmsSearch = document.getElementById("mmsSearchInput");
@@ -2628,7 +2638,13 @@
 
     // Inside Mobile Menu Sheet actions
     document.querySelectorAll("[data-mms-module]").forEach(btn => btn.addEventListener("click", () => {
+      if (btn.dataset.mmsModule === "evaluasi" && isCapaianMode()) setViewMode("carousel", false);
       setActiveModule(btn.dataset.mmsModule, true);
+      setMobileMenuOpen(false);
+    }));
+    document.querySelectorAll("[data-mms-mode]").forEach(btn => btn.addEventListener("click", () => {
+      if (activeModule !== "evaluasi") setActiveModule("evaluasi", false);
+      setViewMode(btn.dataset.mmsMode, true);
       setMobileMenuOpen(false);
     }));
     document.querySelectorAll("[data-mms-year]").forEach(btn => btn.addEventListener("click", () => {
