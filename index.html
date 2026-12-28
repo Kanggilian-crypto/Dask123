@@ -1032,25 +1032,71 @@
     msSearch.oninput = () => openMsMenu(msTargetMode === "Sasaran" ? $("indikatorSasaranMsTrigger") : $("indikatorMsTrigger"), msTargetMode);
     $("indikatorMsDoneBtn").onclick = $("indikatorMsClearBtn").onclick = e => { if (e.target.id === "indikatorMsClearBtn") { selectedIndikatorCodes = []; renderMsChips(); } msMenu.classList.remove("open"); };
 
-    function openEditModal(kode) {
-      const item = tujuanData.find(d => getItemKode(d) === kode); if (!item) return;
-      const sas = activeHierarchyLevel.toLowerCase() === "sasaran";
-      $("editTargetKode").value = kode; $("editStatusPill").textContent = `Status_AI: ${normalizeStatus(item.Status_AI)}`;
-      $("editTujuanTitle").textContent = `Edit Data ${activeHierarchyLevel} #${kode}`;
-      editCapaianDraft = new Map();
-      getNormalizedDetails(item, kode).forEach(d => { if (d.kode_indikator !== "-") editCapaianDraft.set(normCode(d.kode_indikator), { ...d, target: d.target ?? "", realisasi: d.realisasi ?? "", capaian_pct: d.capaian_pct ?? "", manualPct: false }); });
-      $("editTujuanFields").style.display = sas ? "none" : "block";
-      $("editSasaranFields").style.display = sas ? "flex" : "none";
-      if (sas) {
-        $("editKodeTujuanSelect").innerHTML = `<option value="">-- Pilih --</option>` + tujuanCatalog.map(t => `<option value="${escapeHtml(t.kode_tujuan)}">#${escapeHtml(t.kode_tujuan)} — ${escapeHtml(t.tujuan)}</option>`).join("");
-        $("editKodeTujuanSelect").value = item.Kode_Tujuan || ""; $("editSasaranText").value = item.Sasaran || item.Tujuan || ""; $("editSumberSasaranInput").value = getSumberData(item);
-        selectedIndikatorCodes = extractCodes(item.Kode_Indikator_Sasaran); $("editSasaranIndBody").classList.add("open");
-      } else {
-        $("editKodeMisiSelect").innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">#${escapeHtml(m.kode_misi)} — ${escapeHtml(m.misi)}</option>`).join("");
-        $("editKodeMisiSelect").value = item.Kode_Misi || "1"; $("editTujuanText").value = item.Tujuan || ""; $("editSumberDataInput").value = getSumberData(item);
-        selectedIndikatorCodes = extractCodes(item.Indikator); $("editIndBody").classList.add("open");
-      }
-      renderMsChips(); $("editTujuanBackdrop").classList.add("open"); syncBodyScrollLock();
+    function findItemByKode(kode) {
+  const target = safeKode(kode);
+  const pools = [tujuanData, cascadeTujuanCache, cascadeSasaranCache];
+  for (const pool of pools) {
+    const found = (pool || []).find((d) => safeKode(getItemKode(d)) === target);
+    if (found) return found;
+  }
+  return null;
+}
+
+function openEditModal(kode) {
+  if (isReadOnlyLevel(activeHierarchyLevel)) {
+    return showToast(`Level ${activeHierarchyLevel} bersifat read-only.`);
+  }
+  const item = findItemByKode(kode);
+  if (!item) return showToast(`Data #${kode} tidak ditemukan.`);
+
+  const levelNorm = String(item.Kode_Sasaran ? "Sasaran" : activeHierarchyLevel).toLowerCase();
+  const sas = levelNorm === "sasaran";
+  const cleanKode = safeKode(getItemKode(item) || kode);
+
+  $("editTargetKode").value = cleanKode;
+  $("editStatusPill").textContent = `Status_AI: ${normalizeStatus(item.Status_AI)}`;
+  $("editTujuanTitle").textContent = `Edit Data ${sas ? "Sasaran" : "Tujuan"} #${cleanKode}`;
+
+  editCapaianDraft = new Map();
+  getNormalizedDetails(item, cleanKode).forEach((d) => {
+    if (d.kode_indikator !== "-") {
+      editCapaianDraft.set(normCode(d.kode_indikator), {
+        ...d,
+        target: d.target ?? "",
+        realisasi: d.realisasi ?? "",
+        capaian_pct: d.capaian_pct ?? "",
+        manualPct: false,
+      });
+    }
+  });
+
+  $("editTujuanFields").style.display = sas ? "none" : "block";
+  $("editSasaranFields").style.display = sas ? "flex" : "none";
+
+  if (sas) {
+    $("editKodeTujuanSelect").innerHTML =
+      `<option value="">-- Pilih --</option>` +
+      tujuanCatalog.map((t) => `<option value="${escapeHtml(t.kode_tujuan)}">#${escapeHtml(t.kode_tujuan)} — ${escapeHtml(t.tujuan)}</option>`).join("");
+    $("editKodeTujuanSelect").value = item.Kode_Tujuan || "";
+    $("editSasaranText").value = item.Sasaran || item.Tujuan || "";
+    $("editSumberSasaranInput").value = getSumberData(item);
+    selectedIndikatorCodes = extractCodes(item.Kode_Indikator_Sasaran || item.Indikator);
+    $("editSasaranIndBody").classList.add("open");
+  } else {
+    $("editKodeMisiSelect").innerHTML = misiCatalog
+      .map((m) => `<option value="${escapeHtml(m.kode_misi)}">#${escapeHtml(m.kode_misi)} — ${escapeHtml(m.misi)}</option>`)
+      .join("");
+    $("editKodeMisiSelect").value = item.Kode_Misi || "1";
+    $("editTujuanText").value = item.Tujuan || "";
+    $("editSumberDataInput").value = getSumberData(item);
+    selectedIndikatorCodes = extractCodes(item.Indikator);
+    $("editIndBody").classList.add("open");
+  }
+
+  renderMsChips();
+  $("editTujuanBackdrop").classList.add("open");
+  syncBodyScrollLock();
+}
     }
     function closeEditModal() { msMenu.classList.remove("open"); floatingComboMenu.classList.remove("open"); $("editTujuanBackdrop").classList.remove("open"); syncBodyScrollLock(); }
     $("closeEditTujuanBtn").onclick = $("cancelEditTujuanBtn").onclick = closeEditModal;
