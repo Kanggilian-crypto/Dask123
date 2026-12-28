@@ -631,6 +631,178 @@
       .sheet-handle-zone, .sheet-summary-row { display: contents; }
     }
 
+    /* === Professional Menu Cleanup (Desktop & Mobile) === */
+    #activeStageLevelText, #panelHeadingTitle { display: none; }
+    #openCascadeTabLink { display: none; }
+    .mobile-active-pill { display: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--input-border); white-space: nowrap; }
+    .mobile-menu-btn { display: none; }
+    .mobile-bottom-nav { display: none; }
+    .mms-backdrop { display: none; }
+    .mms-sheet { display: none; }
+
+    @media (max-width: 640px) {
+      /* Single slim mobile topbar (~52px) saving ~160px vertical height */
+      .local-header-bar { display: none !important; }
+      #moduleDropdownWrap, #hierarchyDropdownWrap, #tahunSelect { display: none !important; }
+      .top-nav { padding: 7px 10px; border-radius: 14px; gap: 6px; min-height: 48px; }
+      .nav-left { gap: 8px; flex: 1; min-width: 0; }
+      .brand-title { font-size: 13px; white-space: nowrap; }
+      .mobile-active-pill { display: inline-flex; align-items: center; }
+      .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
+      #syncBtn { min-height: 36px; padding: 5px 9px; font-size: 12px; }
+      #btnThemeToggle { display: none; }
+      #evalStagePanel, #indikatorMatrixPanel { padding: 10px 8px 16px; border-radius: 18px; }
+      .stage-top { margin-bottom: 6px; }
+      #stageHintText { font-size: 11px; }
+
+      /* Safe bottom padding so content clears bottom nav + footer pill */
+      body { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+      .glass-panel.is-cascade-mode, .glass-panel.is-capaian-mode, #indikatorMatrixPanel { margin-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      .toast-glass { bottom: calc(132px + env(safe-area-inset-bottom)); }
+      .ai-tooltip.show { bottom: calc(134px + env(safe-area-inset-bottom)) !important; }
+
+      /* Native horizontal scroll-snap per card on Tujuan & Sasaran */
+      .stage-wrap {
+        height: auto !important; min-height: 0 !important; padding: 2px 0 8px !important;
+        overflow: visible !important; touch-action: pan-x pan-y !important;
+      }
+      .stage-cards-inner,
+      .glass-panel.is-sasaran-mode .stage-cards-inner {
+        display: flex !important;
+        flex-direction: row !important;
+        grid-template-columns: none !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-padding: 0 12px !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+        padding: 4px 12px 10px !important;
+        min-height: 0 !important;
+        scrollbar-width: none !important;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
+      }
+      .stage-cards-inner::-webkit-scrollbar { display: none; }
+      .stage-card,
+      .stage-card:not(.is-center),
+      .glass-panel.is-sasaran-mode .stage-card {
+        position: relative !important;
+        left: auto !important; top: auto !important; margin-left: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        flex: 0 0 calc(100vw - 38px) !important;
+        width: calc(100vw - 38px) !important;
+        max-width: calc(100vw - 38px) !important;
+        max-height: none !important;
+        overflow: visible !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: always !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .stage-card.is-center { border-color: var(--accent-primary); box-shadow: 0 14px 32px rgba(76, 29, 149, 0.16); }
+      .stage-nav-btn { display: none !important; }
+
+      /* Position existing card-picker sheet right above the bottom nav */
+      .stage-footer {
+        bottom: calc(62px + env(safe-area-inset-bottom)) !important;
+        border-radius: 18px 18px 0 0;
+        padding: 6px 14px 8px;
+        transform: translateY(calc(100% - 54px));
+        z-index: 62;
+      }
+      .stage-footer.is-sheet-open { transform: translateY(0); z-index: 66; }
+
+      /* Better Cascading / Capaian / Matrix mobile comfort */
+      .cascade-row { grid-template-columns: 1fr !important; padding: 10px; gap: 8px; scroll-margin-top: 66px; }
+      .cascade-connector { display: none; }
+      .cascade-sasaran-group { scroll-margin-top: 66px; }
+      .capaian-sticky-bar { top: 56px; border-radius: 12px; }
+
+      /* Thumb-friendly fixed Bottom Navigation Bar */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 64;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        background: var(--glass-bg-strong);
+        backdrop-filter: blur(20px) saturate(170%);
+        -webkit-backdrop-filter: blur(20px) saturate(170%);
+        border-top: 1px solid var(--glass-border);
+        box-shadow: 0 -8px 28px rgba(76, 29, 149, 0.12);
+      }
+      .mbn-item {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        border: 0; background: transparent; color: var(--text-muted);
+        padding: 5px 2px; min-height: 48px; border-radius: 12px;
+        font-size: 10px; font-weight: 600; cursor: pointer;
+        transition: color 0.16s ease, transform 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mbn-item:active { transform: scale(0.94); }
+      .mbn-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 24px; border-radius: 999px; font-size: 15px;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .mbn-item.is-active { color: var(--accent-primary); font-weight: 700; }
+      .mbn-item.is-active .mbn-icon { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--input-border); }
+
+      /* Draggable Mobile Menu Bottom Sheet */
+      .mms-backdrop {
+        display: block; position: fixed; inset: 0; z-index: 80;
+        background: rgba(10, 12, 24, 0.48);
+        backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+        opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+      }
+      .mms-backdrop.open { opacity: 1; pointer-events: auto; }
+      .mms-sheet {
+        display: flex; flex-direction: column;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 81;
+        max-height: 86dvh;
+        background: var(--glass-bg-strong);
+        backdrop-filter: blur(22px) saturate(175%);
+        -webkit-backdrop-filter: blur(22px) saturate(175%);
+        border-top: 1px solid var(--glass-border);
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 -18px 48px rgba(76, 29, 149, 0.26);
+        transform: translateY(105%);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+      .mms-sheet.open { transform: translateY(0); }
+      .mms-sheet.is-dragging { transition: none; }
+      .mms-handle-zone {
+        width: 100%; padding: 10px 16px 8px;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+        cursor: grab; user-select: none; touch-action: none;
+        border-bottom: 1px solid var(--glass-border);
+      }
+      .mms-handle-bar { width: 42px; height: 4.5px; border-radius: 999px; background: var(--input-border); }
+      .mms-head-row { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+      .mms-body { overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 8px; display: flex; flex-direction: column; gap: 14px; }
+      .mms-section { display: flex; flex-direction: column; gap: 7px; }
+      .mms-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+      .mms-chip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .mms-chip-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .mms-chip-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        min-height: 42px; padding: 6px 10px; border-radius: 12px;
+        border: 1px solid var(--input-border); background: var(--glass-bg-subtle);
+        color: var(--text-primary); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      }
+      .mms-chip-btn.is-active { background: var(--accent-soft); border-color: var(--accent-primary); color: var(--accent-primary); font-weight: 700; }
+      .mms-chip-btn.is-readonly { opacity: 0.78; font-size: 11.5px; }
+      .mms-stats-row { display: flex; gap: 8px; font-size: 12px; }
+      .mms-stats-row .badge-glass { flex: 1; justify-content: center; min-height: 36px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
@@ -705,7 +877,9 @@
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
         <span id="quotaBadge" class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
         <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh" aria-label="Layar Penuh">⛶</button>
+        <span id="mobileActivePill" class="mobile-active-pill">Tujuan • 2026</span>
         <button id="btnThemeToggle" type="button" class="btn-secondary-glass" title="Ganti Tema" aria-label="Ganti Tema Terang atau Gelap">☾</button>
+        <button id="mobileMenuBtn" type="button" class="btn-secondary-glass mobile-menu-btn" aria-label="Buka Menu dan Filter" aria-expanded="false">☰ Menu</button>
       </div>
     </nav>
 
@@ -977,6 +1151,86 @@
   </div>
   <div id="floatingComboMenu" class="combo-menu" role="listbox"></div>
   <div id="toast" class="toast-glass"></div>
+
+  <!-- Mobile Thumb-Friendly Bottom Navigation -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigasi Bawah HP">
+    <button type="button" class="mbn-item is-active" data-mbn-level="Tujuan"><span class="mbn-icon">🎯</span><span>Tujuan</span></button>
+    <button type="button" class="mbn-item" data-mbn-level="Sasaran"><span class="mbn-icon">📌</span><span>Sasaran</span></button>
+    <button type="button" class="mbn-item" data-mbn-mode="capaian"><span class="mbn-icon">📊</span><span>Capaian</span></button>
+    <button type="button" class="mbn-item" data-mbn-mode="cascading"><span class="mbn-icon">🌿</span><span>Cascading</span></button>
+    <button type="button" class="mbn-item" id="mbnMenuTrigger" aria-expanded="false"><span class="mbn-icon">☰</span><span>Menu</span></button>
+  </nav>
+
+  <!-- Draggable Mobile Menu Bottom Sheet -->
+  <div id="mobileMenuBackdrop" class="mms-backdrop" aria-hidden="true"></div>
+  <aside id="mobileMenuSheet" class="mms-sheet" role="dialog" aria-modal="true" aria-label="Menu Aplikasi dan Filter">
+    <div id="mobileMenuHandle" class="mms-handle-zone">
+      <div class="mms-handle-bar" aria-hidden="true"></div>
+      <div class="mms-head-row">
+        <strong class="font-display" style="font-size:15px;">Menu &amp; Filter</strong>
+        <button type="button" id="closeMobileMenuBtn" class="btn-secondary-glass" style="min-height:34px;padding:4px 10px;font-size:12px;">Tutup</button>
+      </div>
+    </div>
+    <div class="mms-body">
+      <div class="mms-section">
+        <span class="mms-label">Modul Utama</span>
+        <div class="mms-chip-grid">
+          <button type="button" class="mms-chip-btn is-active" data-mms-module="evaluasi">Evaluasi</button>
+          <button type="button" class="mms-chip-btn" data-mms-module="matriks_indikator">Master Indikator</button>
+        </div>
+      </div>
+
+      <div class="mms-section">
+        <span class="mms-label">Tahun Anggaran</span>
+        <div class="mms-chip-grid-3">
+          <button type="button" class="mms-chip-btn" data-mms-year="2025">2025</button>
+          <button type="button" class="mms-chip-btn is-active" data-mms-year="2026">2026</button>
+          <button type="button" class="mms-chip-btn" data-mms-year="2027">2027</button>
+        </div>
+      </div>
+
+      <div class="mms-section">
+        <span class="mms-label">Filter Data</span>
+        <input id="mmsSearchInput" type="search" placeholder="Cari misi, tujuan, indikator, sasaran..." class="glass-input" style="width:100%;" />
+        <div class="mms-chip-grid">
+          <select id="mmsMisiFilter" class="glass-input" style="width:100%;"><option value="ALL">Semua Misi</option></select>
+          <select id="mmsStatusFilter" class="glass-input" style="width:100%;">
+            <option value="ALL">Semua Status</option><option value="SELESAI">SELESAI</option><option value="SIAP">SIAP</option><option value="ANTRI">ANTRI</option><option value="GAGAL">GAGAL</option>
+          </select>
+        </div>
+        <button type="button" id="mmsResetFilterBtn" class="btn-secondary-glass" style="width:100%;justify-content:center;min-height:40px;">Reset Filter</button>
+        <div class="mms-stats-row">
+          <span class="badge-glass"><strong id="mmsTotalCount">0</strong>&nbsp;<span id="mmsTotalLabel">Tujuan</span></span>
+          <span class="badge-glass">Rata-rata:&nbsp;<strong id="mmsAvgScore">-</strong></span>
+        </div>
+      </div>
+
+      <div class="mms-section">
+        <span class="mms-label">Level Hierarki (L1 – L7)</span>
+        <div class="mms-chip-grid">
+          <button type="button" class="mms-chip-btn" data-mms-level="Tujuan">Tujuan (L1)</button>
+          <button type="button" class="mms-chip-btn" data-mms-level="Sasaran">Sasaran (L2)</button>
+          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Urusan">Urusan (L3)</button>
+          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Bidang Urusan">Bid. Urusan (L4)</button>
+          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Program">Program (L5)</button>
+          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Kegiatan">Kegiatan (L6)</button>
+          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Sub Kegiatan" style="grid-column:1 / -1;">Sub Kegiatan (L7 • Read-Only)</button>
+        </div>
+      </div>
+
+      <div class="mms-section">
+        <span class="mms-label">Aksi &amp; Tampilan</span>
+        <div class="mms-chip-grid">
+          <button type="button" id="mmsSyncBtn" class="mms-chip-btn">↻ Sync Data</button>
+          <button type="button" id="mmsThemeBtn" class="mms-chip-btn">☾ Ganti Tema</button>
+          <a href="?view=cascading" target="_blank" rel="noopener noreferrer" class="mms-chip-btn" style="text-decoration:none;grid-column:1 / -1;">Cascading 3-Node (Tab Baru) ↗</a>
+        </div>
+        <div class="badge-glass" style="justify-content:center;min-height:36px;">
+          <span class="dot-quota"></span>&nbsp;Kuota AI:&nbsp;<strong id="mmsQuotaText">500</strong>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
@@ -1686,9 +1940,21 @@
       filteredCache = res; return res;
     }
 
-    function goToIndex(idx, total) { if (isSasaranLevel() || isCascadeMode() || isCapaianMode() || !total) return; targetPos = Math.max(0, Math.min(total - 1, idx)); dragBasePos = targetPos; tooltip.classList.remove("show"); syncIndicators(getFilteredList(true)); wakeAnimation(); }
+    function goToIndex(idx, total) {
+      if (isCascadeMode() || isCapaianMode() || !total) return;
+      const next = Math.max(0, Math.min(total - 1, idx));
+      targetPos = next; dragBasePos = next; tooltip.classList.remove("show");
+      if (isMobileView()) {
+        const cards = stageCardsEl.querySelectorAll(".stage-card");
+        if (cards[next]) cards[next].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        syncIndicators(getFilteredList(true));
+        return;
+      }
+      if (isSasaranLevel()) return;
+      syncIndicators(getFilteredList(true)); wakeAnimation();
+    }
     function syncIndicators(list) {
-      if (isSasaranLevel() || isCascadeMode() || isCapaianMode()) { setCardBottomSheet(false); cardIndicatorsEl.innerHTML = ""; return; }
+      if (isCascadeMode() || isCapaianMode() || (isSasaranLevel() && !isMobileView())) { setCardBottomSheet(false); cardIndicatorsEl.innerHTML = ""; return; }
       if (!list.length) { setCardBottomSheet(false); cardCounterTextEl.textContent = "Card 0 dari 0"; cardIndicatorsEl.innerHTML = ""; return; }
       const active = Math.max(0, Math.min(list.length - 1, Math.round(targetPos))), item = list[active];
       cardCounterTextEl.textContent = `Card ${active + 1} dari ${list.length} • #${activeHierarchyLevel} ${getItemKode(item)}`;
@@ -1861,7 +2127,7 @@
     }
 
     function applyCardTransforms() {
-      if (activeModule === "matriks_indikator" || isSasaranLevel() || isCascadeMode() || isCapaianMode()) return false;
+      if (isMobileView() || activeModule === "matriks_indikator" || isSasaranLevel() || isCascadeMode() || isCapaianMode()) return false;
       const list = getFilteredList(true); if (!list.length) return false;
       const goal = (gestureActive && gestureLocked === "x") ? dragBasePos : targetPos;
       currentPos += (goal - currentPos) * ((gestureActive && gestureLocked === "x") ? 0.34 : 0.16);
@@ -1885,8 +2151,8 @@
     function wakeAnimation() { if (!document.hidden && activeModule !== "matriks_indikator" && !isSasaranLevel() && !isCascadeMode() && !isCapaianMode()) { applyCardTransforms(); if (!rafId) rafId = requestAnimationFrame(tickAnimation); } }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) wakeAnimation(); else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } });
 
-    stageWrapEl.addEventListener("pointerdown", e => { if (isSasaranLevel() || isCascadeMode() || isCapaianMode() || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest("button, input, select, textarea, .score-bar-trigger, .ind-accordion")) return; gestureActive = true; gestureLocked = null; dragPointerId = e.pointerId; dragStartX = e.clientX; dragStartY = e.clientY; dragBasePos = currentPos; });
-    stageWrapEl.addEventListener("pointermove", e => { if (isSasaranLevel() || isCascadeMode() || isCapaianMode() || !gestureActive || e.pointerId !== dragPointerId) return; const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY; if (!gestureLocked) { if (Math.hypot(dx, dy) < 10) return; gestureLocked = Math.abs(dx) > Math.abs(dy) * 1.25 ? "x" : "y"; if (gestureLocked === "x") { stageWrapEl.classList.add("is-dragging"); try { stageWrapEl.setPointerCapture(e.pointerId); } catch (_) {} } } if (gestureLocked === "x") { dragBasePos = Math.max(-0.25, Math.min(Math.max(0, getFilteredList(true).length - 1) + 0.25, Math.round(currentPos) - dx / 250)); wakeAnimation(); } });
+    stageWrapEl.addEventListener("pointerdown", e => { if (isMobileView() || isSasaranLevel() || isCascadeMode() || isCapaianMode() || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest("button, input, select, textarea, .score-bar-trigger, .ind-accordion")) return; gestureActive = true; gestureLocked = null; dragPointerId = e.pointerId; dragStartX = e.clientX; dragStartY = e.clientY; dragBasePos = currentPos; });
+    stageWrapEl.addEventListener("pointermove", e => { if (isMobileView() || isSasaranLevel() || isCascadeMode() || isCapaianMode() || !gestureActive || e.pointerId !== dragPointerId) return; const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY; if (!gestureLocked) { if (Math.hypot(dx, dy) < 10) return; gestureLocked = Math.abs(dx) > Math.abs(dy) * 1.25 ? "x" : "y"; if (gestureLocked === "x") { stageWrapEl.classList.add("is-dragging"); try { stageWrapEl.setPointerCapture(e.pointerId); } catch (_) {} } } if (gestureLocked === "x") { dragBasePos = Math.max(-0.25, Math.min(Math.max(0, getFilteredList(true).length - 1) + 0.25, Math.round(currentPos) - dx / 250)); wakeAnimation(); } });
     function finishDrag(e) { if (!gestureActive || (e && e.pointerId !== dragPointerId)) return; const wasHorizontal = gestureLocked === "x"; gestureActive = false; gestureLocked = null; dragPointerId = null; stageWrapEl.classList.remove("is-dragging"); if (!wasHorizontal) return; const maxIdx = Math.max(0, getFilteredList(true).length - 1), anchor = Math.round(currentPos), diff = dragBasePos - anchor; targetPos = Math.max(0, Math.min(maxIdx, anchor + (diff > 0.2 ? 1 : diff < -0.2 ? -1 : 0))); syncIndicators(getFilteredList(true)); wakeAnimation(); }
     stageWrapEl.addEventListener("pointerup", finishDrag); stageWrapEl.addEventListener("pointercancel", finishDrag);
 
@@ -2222,6 +2488,176 @@
       syncFromBackend(true);
     }
     init();
+
+    /* === Mobile Bottom Navigation, Draggable Bottom Sheet & Scroll-Snap Sync === */
+    const mobileMenuSheetEl = document.getElementById("mobileMenuSheet");
+    const mobileMenuBackdropEl = document.getElementById("mobileMenuBackdrop");
+    const mobileMenuHandleEl = document.getElementById("mobileMenuHandle");
+    const mobileMenuBtnEl = document.getElementById("mobileMenuBtn");
+    const mbnMenuTriggerEl = document.getElementById("mbnMenuTrigger");
+    const mobileActivePillEl = document.getElementById("mobileActivePill");
+
+    function setMobileMenuOpen(open) {
+      if (!mobileMenuSheetEl || !mobileMenuBackdropEl) return;
+      mobileMenuSheetEl.classList.remove("is-dragging");
+      mobileMenuSheetEl.style.transform = "";
+      mobileMenuSheetEl.classList.toggle("open", open);
+      mobileMenuBackdropEl.classList.toggle("open", open);
+      mobileMenuBtnEl?.setAttribute("aria-expanded", String(open));
+      mbnMenuTriggerEl?.setAttribute("aria-expanded", String(open));
+      if (open) syncMobileMenuState();
+    }
+
+    function syncMobileMenuState() {
+      const cascadeMode = isCascadeMode(), capaianMode = isCapaianMode(), lvl = String(activeHierarchyLevel || "Tujuan"), lvlLower = lvl.toLowerCase();
+      if (mobileActivePillEl) {
+        const lbl = activeModule === "matriks_indikator" ? "Master Indikator" : (capaianMode ? "Capaian" : (cascadeMode ? "Cascading" : lvl));
+        mobileActivePillEl.textContent = `${lbl} • ${activeTahun}`;
+      }
+      document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-level]").forEach(btn => {
+        btn.classList.toggle("is-active", activeModule === "evaluasi" && !cascadeMode && !capaianMode && btn.dataset.mbnLevel.toLowerCase() === lvlLower);
+      });
+      document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-mode]").forEach(btn => {
+        const m = btn.dataset.mbnMode;
+        btn.classList.toggle("is-active", activeModule === "evaluasi" && ((m === "capaian" && capaianMode) || (m === "cascading" && cascadeMode)));
+      });
+      document.querySelectorAll("[data-mms-module]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.mmsModule === activeModule));
+      document.querySelectorAll("[data-mms-year]").forEach(btn => btn.classList.toggle("is-active", String(btn.dataset.mmsYear) === String(activeTahun)));
+      document.querySelectorAll("[data-mms-level]").forEach(btn => btn.classList.toggle("is-active", activeModule === "evaluasi" && !cascadeMode && !capaianMode && btn.dataset.mmsLevel === lvl));
+      const mmsSearch = document.getElementById("mmsSearchInput");
+      const mmsMisi = document.getElementById("mmsMisiFilter");
+      const mmsStatus = document.getElementById("mmsStatusFilter");
+      if (mmsSearch && document.activeElement !== mmsSearch) mmsSearch.value = document.getElementById("searchInput").value;
+      if (mmsMisi) { mmsMisi.innerHTML = document.getElementById("misiFilter").innerHTML; mmsMisi.value = document.getElementById("misiFilter").value; }
+      if (mmsStatus) mmsStatus.value = document.getElementById("statusFilter").value;
+      const mTc = document.getElementById("mmsTotalCount"), tc = document.getElementById("totalCountText"); if (mTc && tc) mTc.textContent = tc.textContent;
+      const mTl = document.getElementById("mmsTotalLabel"), tl = document.getElementById("totalUnitLabel"); if (mTl && tl) mTl.textContent = tl.textContent;
+      const mAs = document.getElementById("mmsAvgScore"), as = document.getElementById("avgScoreText"); if (mAs && as) mAs.textContent = as.textContent;
+      const mQt = document.getElementById("mmsQuotaText"), qt = document.getElementById("quotaText"); if (mQt && qt) mQt.textContent = qt.textContent;
+    }
+
+    // Wrap syncTabSwitcherUI & setActiveModule so mobile bottom nav & pill always stay synced
+    const _origSyncTabSwitcherUI = syncTabSwitcherUI;
+    syncTabSwitcherUI = function() { _origSyncTabSwitcherUI(); syncMobileMenuState(); };
+    const _origSetActiveModule = setActiveModule;
+    setActiveModule = function(modName, sync = false) { _origSetActiveModule(modName, sync); syncMobileMenuState(); };
+
+    // Bottom Navigation click handlers
+    document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-level]").forEach(btn => btn.addEventListener("click", () => {
+      if (activeModule !== "evaluasi") setActiveModule("evaluasi", false);
+      setHierarchyLevel(btn.dataset.mbnLevel, true);
+      setMobileMenuOpen(false);
+    }));
+    document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-mode]").forEach(btn => btn.addEventListener("click", () => {
+      if (activeModule !== "evaluasi") setActiveModule("evaluasi", false);
+      setViewMode(btn.dataset.mbnMode, true);
+      setMobileMenuOpen(false);
+    }));
+    mbnMenuTriggerEl?.addEventListener("click", () => setMobileMenuOpen(!mobileMenuSheetEl.classList.contains("open")));
+    mobileMenuBtnEl?.addEventListener("click", () => setMobileMenuOpen(true));
+    document.getElementById("closeMobileMenuBtn")?.addEventListener("click", () => setMobileMenuOpen(false));
+    mobileMenuBackdropEl?.addEventListener("click", () => setMobileMenuOpen(false));
+
+    // Draggable pull-down-to-close gesture for Mobile Menu Bottom Sheet
+    (() => {
+      if (!mobileMenuHandleEl || !mobileMenuSheetEl) return;
+      let dragging = false, startY = 0, lastDelta = 0, pid = null;
+      mobileMenuHandleEl.addEventListener("pointerdown", e => {
+        if (e.target.closest("button")) return;
+        dragging = true; startY = e.clientY; lastDelta = 0; pid = e.pointerId;
+        mobileMenuSheetEl.classList.add("is-dragging");
+        try { mobileMenuHandleEl.setPointerCapture(pid); } catch (_) {}
+      });
+      mobileMenuHandleEl.addEventListener("pointermove", e => {
+        if (!dragging || e.pointerId !== pid) return;
+        const delta = Math.max(0, e.clientY - startY);
+        lastDelta = delta;
+        mobileMenuSheetEl.style.transform = `translateY(${delta}px)`;
+      });
+      const finish = e => {
+        if (!dragging || (e && e.pointerId !== pid)) return;
+        dragging = false; pid = null;
+        mobileMenuSheetEl.classList.remove("is-dragging");
+        if (lastDelta > 90) setMobileMenuOpen(false);
+        else mobileMenuSheetEl.style.transform = "";
+      };
+      mobileMenuHandleEl.addEventListener("pointerup", finish);
+      mobileMenuHandleEl.addEventListener("pointercancel", finish);
+    })();
+
+    // Inside Mobile Menu Sheet actions
+    document.querySelectorAll("[data-mms-module]").forEach(btn => btn.addEventListener("click", () => {
+      setActiveModule(btn.dataset.mmsModule, true);
+      setMobileMenuOpen(false);
+    }));
+    document.querySelectorAll("[data-mms-year]").forEach(btn => btn.addEventListener("click", () => {
+      const sel = document.getElementById("tahunSelect");
+      if (sel && sel.value !== btn.dataset.mmsYear) { sel.value = btn.dataset.mmsYear; sel.dispatchEvent(new Event("change")); }
+      setMobileMenuOpen(false);
+    }));
+    document.querySelectorAll("[data-mms-level]").forEach(btn => btn.addEventListener("click", () => {
+      if (activeModule !== "evaluasi") setActiveModule("evaluasi", false);
+      setHierarchyLevel(btn.dataset.mmsLevel, true);
+      setMobileMenuOpen(false);
+    }));
+    document.getElementById("mmsSearchInput")?.addEventListener("input", e => {
+      const mainSearch = document.getElementById("searchInput");
+      if (mainSearch) { mainSearch.value = e.target.value; mainSearch.dispatchEvent(new Event("input")); }
+    });
+    document.getElementById("mmsMisiFilter")?.addEventListener("change", e => {
+      const mainMisi = document.getElementById("misiFilter");
+      if (mainMisi) { mainMisi.value = e.target.value; mainMisi.dispatchEvent(new Event("change")); }
+    });
+    document.getElementById("mmsStatusFilter")?.addEventListener("change", e => {
+      const mainStatus = document.getElementById("statusFilter");
+      if (mainStatus) { mainStatus.value = e.target.value; mainStatus.dispatchEvent(new Event("change")); }
+    });
+    document.getElementById("mmsResetFilterBtn")?.addEventListener("click", () => {
+      document.getElementById("clearFiltersBtn")?.click();
+      syncMobileMenuState();
+    });
+    document.getElementById("mmsSyncBtn")?.addEventListener("click", () => {
+      setMobileMenuOpen(false);
+      document.getElementById("syncBtn")?.click();
+    });
+    document.getElementById("mmsThemeBtn")?.addEventListener("click", () => {
+      document.getElementById("btnThemeToggle")?.click();
+    });
+
+    // Close bottom sheet on Escape key
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && mobileMenuSheetEl?.classList.contains("open")) setMobileMenuOpen(false);
+    });
+
+    // Mobile horizontal scroll-snap listener syncing active card & indicator pills
+    let snapScrollRaf = 0;
+    stageCardsEl.addEventListener("scroll", () => {
+      if (!isMobileView() || isCascadeMode() || isCapaianMode()) return;
+      if (snapScrollRaf) return;
+      snapScrollRaf = requestAnimationFrame(() => {
+        snapScrollRaf = 0;
+        const cards = stageCardsEl.querySelectorAll(".stage-card");
+        if (!cards.length) return;
+        const midX = stageCardsEl.scrollLeft + stageCardsEl.clientWidth / 2;
+        let bestIdx = 0, bestDist = Infinity;
+        cards.forEach((c, i) => {
+          const cMid = c.offsetLeft + c.offsetWidth / 2;
+          const d = Math.abs(cMid - midX);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        });
+        if (Math.round(targetPos) !== bestIdx) {
+          targetPos = bestIdx; currentPos = bestIdx; dragBasePos = bestIdx;
+          cards.forEach((c, i) => c.classList.toggle("is-center", i === bestIdx));
+          syncIndicators(getFilteredList(true));
+        }
+      });
+    }, { passive: true });
+
+    // Initial sync
+    syncMobileMenuState();
+
   </script>
+
+
 </body>
 </html>
