@@ -851,6 +851,45 @@
       .mms-stats-row .badge-glass { flex: 1; justify-content: center; min-height: 36px; }
     }
 
+    /* === Modal Analitik Capaian (Combo Chart, Donut, Benchmark Sulteng) === */
+    .cap-ind-trigger { cursor: pointer; transition: color 0.14s ease; }
+    .cap-ind-trigger:hover { color: var(--accent-primary); }
+    .cap-analytics-btn { margin-top: 4px; padding: 2px 8px; min-height: 24px; font-size: 10px; font-weight: 700; border-radius: 999px; border: 1px solid var(--input-border); background: var(--accent-soft); color: var(--accent-primary); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .cap-analytics-btn:hover { border-color: var(--accent-primary); }
+
+    .ca-modal-card { width: min(1080px, 96vw); max-height: 92dvh; display: flex; flex-direction: column; gap: 12px; }
+    .ca-target-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 12px; background: var(--glass-bg-subtle); border: 1px solid var(--input-border); flex-wrap: wrap; }
+    .ca-target-tab { border: 0; background: transparent; color: var(--text-secondary); padding: 6px 12px; min-height: 32px; border-radius: 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.16s ease; }
+    .ca-target-tab.is-active { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; box-shadow: 0 4px 12px rgba(126,34,206,0.28); }
+    .ca-body { overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding-right: 2px; }
+    .ca-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr); gap: 12px; align-items: start; }
+    .ca-card { background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ca-card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ca-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .ca-kpi-mini { background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .ca-kpi-mini span { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+    .ca-kpi-mini strong { font-size: 15px; line-height: 1.2; }
+    .ca-donut-wrap { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 4px 0; }
+    .ca-summary-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .ca-summary-table td { padding: 5px 4px; border-bottom: 1px dashed rgba(126,34,206,0.16); }
+    .ca-summary-table tr:last-child td { border-bottom: 0; }
+    .ca-summary-table td:last-child { text-align: right; font-weight: 700; }
+    .ca-bench-list { display: flex; flex-direction: column; gap: 5px; }
+    .ca-bench-row { display: grid; grid-template-columns: 24px minmax(112px, 140px) minmax(0, 1fr) 58px; align-items: center; gap: 7px; font-size: 11.5px; padding: 3px 6px; border-radius: 8px; }
+    .ca-bench-row.is-focus { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.42); font-weight: 700; }
+    .ca-bench-rank { font-size: 10px; font-weight: 700; color: var(--text-muted); text-align: center; }
+    .ca-bench-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ca-bench-track { height: 12px; border-radius: 999px; background: rgba(126,34,206,0.08); overflow: hidden; }
+    .ca-bench-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4c1d95, #7e22ce); }
+    .ca-bench-row.is-focus .ca-bench-fill { background: linear-gradient(90deg, #059669, #10b981); }
+    .ca-bench-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .ca-rank-box { background: rgba(16,185,129,0.10); border: 1px solid rgba(16,185,129,0.3); border-radius: 11px; padding: 8px 10px; font-size: 11.5px; line-height: 1.45; }
+    @media (max-width: 780px) {
+      .ca-grid { grid-template-columns: 1fr; }
+      .ca-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ca-bench-row { grid-template-columns: 20px 102px minmax(0, 1fr) 50px; gap: 5px; font-size: 11px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
@@ -1279,6 +1318,68 @@
       </div>
     </div>
   </aside>
+
+  <!-- Modal Analitik Capaian -->
+  <div id="capaianAnalyticsBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="caModalTitle">
+    <div class="modal-card ca-modal-card">
+      <div class="modal-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+            <span id="caKodeBadge" class="badge-glass">IND #-</span>
+            <span id="caPolaritasBadge" class="bridge-chip">Maximize</span>
+            <span id="caSatuanBadge" class="source-pill">-</span>
+          </div>
+          <h2 id="caModalTitle" class="font-display" style="margin:0;font-size:17px;line-height:1.25;">Analitik Indikator</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="ca-target-tabs" role="tablist" aria-label="Pilih Acuan Target">
+            <button type="button" class="ca-target-tab is-active" data-ca-target="rpjmd">Target RPJMD</button>
+            <button type="button" class="ca-target-tab" data-ca-target="provinsi">Provinsi</button>
+            <button type="button" class="ca-target-tab" data-ca-target="nasional">Nasional</button>
+          </div>
+          <button type="button" id="closeCaModalBtn" class="btn-secondary-glass" style="min-height:36px;padding:4px 10px;">✕</button>
+        </div>
+      </div>
+
+      <div id="caModalBody" class="ca-body">
+        <div id="caStatusBanner" style="font-size:11.5px;color:var(--text-muted);display:none;"></div>
+        <div id="caKpiStrip" class="ca-kpi-strip"></div>
+        <div class="ca-grid">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="ca-card">
+              <div class="ca-card-title">
+                <span>Grafik Realisasi &amp; Target Per Tahun</span>
+                <span id="caChartLegend" style="font-size:10px;font-weight:600;">Batang: Realisasi • Garis: Target</span>
+              </div>
+              <div id="caComboChart" style="width:100%;overflow-x:auto;"></div>
+            </div>
+            <div class="ca-card">
+              <div class="ca-card-title">
+                <span>Posisi Relatif se-Sulawesi Tengah (13 Kab/Kota)</span>
+                <span id="caBenchYearBadge" class="badge-glass">-</span>
+              </div>
+              <div id="caRankSummary"></div>
+              <div id="caBenchChart" class="ca-bench-list"></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="ca-card">
+              <div class="ca-card-title"><span>Capaian Target Aktif</span><span id="caActiveTargetLbl" class="bridge-chip">RPJMD</span></div>
+              <div id="caDonutWrap" class="ca-donut-wrap"></div>
+            </div>
+            <div class="ca-card">
+              <div class="ca-card-title"><span>Perbandingan 3 Acuan Target</span></div>
+              <table class="ca-summary-table" id="caTargetCompareTable"></table>
+            </div>
+            <div class="ca-card">
+              <div class="ca-card-title"><span>Tren &amp; Proyeksi</span></div>
+              <table class="ca-summary-table" id="caTrendTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
@@ -1731,13 +1832,20 @@
           const realRaw = draft ? draft.realisasi : (r.realisasi ?? "");
           const sumberRaw = draft && draft.sumber_data !== undefined ? draft.sumber_data : getSumberData(r);
           const pct = computeCapaianByPolaritas(targetRaw, realRaw, r.polaritas, r.capaian_pct);
-          return `<tr data-key="${escapeHtml(key)}" class="${isDirty ? "is-dirty" : ""}"><td data-label="Owner"><span class="badge-glass">#${escapeHtml(r.kode_owner)}</span><div style="font-size:11px;color:var(--text-muted);margin-top:2px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.owner_narasi || "-")}</div></td><td data-label="Indikator"><strong>[${escapeHtml(r.kode_indikator)}]</strong> ${escapeHtml(r.indikator)}<div style="font-size:10.5px;color:var(--text-muted);">${escapeHtml(r.polaritas)} • ${escapeHtml(r.satuan || "-")}</div></td><td data-label="Target"><input type="text" inputmode="decimal" class="matrix-inline-input cap-inp-target" value="${escapeHtml(targetRaw)}" placeholder="-" style="max-width:100px;" /></td><td data-label="Realisasi"><input type="text" inputmode="decimal" class="matrix-inline-input cap-inp-real" value="${escapeHtml(realRaw)}" placeholder="-" style="max-width:100px;" /></td><td data-label="Capaian (%)"><strong class="cap-pct-cell ${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></td><td data-label="Sumber_Data"><div class="cap-sumber-combo"><input type="text" class="matrix-inline-input cap-inp-sumber" value="${escapeHtml(sumberRaw)}" placeholder="Pilih / ketik baru..." autocomplete="off" /><button type="button" class="cap-sumber-btn" title="Pilih Sumber Data unik">▾</button></div></td><td data-label="Update" style="font-size:11px;color:var(--text-muted);white-space:nowrap;">${escapeHtml(r.updated_at || "-")}</td><td data-label="Aksi"><div class="matrix-actions"><button type="button" class="btn-primary-glass cap-save-row" data-key="${escapeHtml(key)}" ${isDirty ? "" : "disabled"}>Simpan</button></div></td></tr>`;
+          return `<tr data-key="${escapeHtml(key)}" class="${isDirty ? "is-dirty" : ""}"><td data-label="Owner"><span class="badge-glass">#${escapeHtml(r.kode_owner)}</span><div style="font-size:11px;color:var(--text-muted);margin-top:2px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.owner_narasi || "-")}</div></td><td data-label="Indikator"><div class="cap-ind-trigger" data-ca-open="${escapeHtml(key)}"><strong>[${escapeHtml(r.kode_indikator)}]</strong> ${escapeHtml(r.indikator)}<div style="font-size:10.5px;color:var(--text-muted);">${escapeHtml(r.polaritas)} • ${escapeHtml(r.satuan || "-")}</div></div><button type="button" class="cap-analytics-btn" data-ca-open="${escapeHtml(key)}">📊 Analitik &amp; Sulteng</button></td><td data-label="Target"><input type="text" inputmode="decimal" class="matrix-inline-input cap-inp-target" value="${escapeHtml(targetRaw)}" placeholder="-" style="max-width:100px;" /></td><td data-label="Realisasi"><input type="text" inputmode="decimal" class="matrix-inline-input cap-inp-real" value="${escapeHtml(realRaw)}" placeholder="-" style="max-width:100px;" /></td><td data-label="Capaian (%)"><strong class="cap-pct-cell ${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></td><td data-label="Sumber_Data"><div class="cap-sumber-combo"><input type="text" class="matrix-inline-input cap-inp-sumber" value="${escapeHtml(sumberRaw)}" placeholder="Pilih / ketik baru..." autocomplete="off" /><button type="button" class="cap-sumber-btn" title="Pilih Sumber Data unik">▾</button></div></td><td data-label="Update" style="font-size:11px;color:var(--text-muted);white-space:nowrap;">${escapeHtml(r.updated_at || "-")}</td><td data-label="Aksi"><div class="matrix-actions"><button type="button" class="btn-primary-glass cap-save-row" data-key="${escapeHtml(key)}" ${isDirty ? "" : "disabled"}>Simpan</button></div></td></tr>`;
         }).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:14px;">Belum ada data capaian ${escapeHtml(lvl)} untuk tahun ${activeTahun}.</td></tr>`;
         return `<div class="capaian-level-group" data-level="${escapeHtml(lvlKey)}"><button type="button" class="matrix-group-header ${isCollapsed ? "is-collapsed" : ""}" aria-expanded="${String(!isCollapsed)}"><span class="matrix-group-left"><span class="matrix-group-chevron">▾</span><span>Level: ${escapeHtml(lvl)}</span></span><span class="badge-glass">${rows.length} Baris</span></button><div class="matrix-group-body ${isCollapsed ? "is-collapsed" : ""}"><div class="matrix-table-wrap"><table class="matrix-table capaian-table"><thead><tr><th style="width:170px;">Owner</th><th>Indikator</th><th style="width:108px;">Target</th><th style="width:108px;">Realisasi</th><th style="width:92px;">Capaian</th><th style="width:190px;">Sumber_Data</th><th style="width:128px;">updated_at</th><th style="width:88px;">Aksi</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div></div>`;
       }).join("");
 
       const rowMap = new Map(sourceRows.map(r => [capaianRowKey(r), r]));
       capaianBoardEl.innerHTML = stickyBarHtml + groupsHtml;
+      capaianBoardEl.querySelectorAll("[data-ca-open]").forEach(el => {
+        el.addEventListener("click", e => {
+          e.stopPropagation();
+          const rObj = rowMap.get(el.dataset.caOpen);
+          if (rObj) openCapaianAnalyticsModal(rObj);
+        });
+      });
 
       capaianBoardEl.querySelectorAll(".matrix-group-header").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2712,6 +2820,270 @@
 
     // Initial sync
     syncMobileMenuState();
+
+
+    /* === Modal Analitik Capaian (RPJMD / Provinsi / Nasional + Benchmark Sulteng) === */
+    const caBackdropEl = document.getElementById("capaianAnalyticsBackdrop");
+    let caCurrentRow = null;
+    let caTargetMode = "rpjmd"; // "rpjmd" | "provinsi" | "nasional"
+    let caPayload = null;
+    const CA_FOCUS_KAB = "Banggai Kepulauan";
+
+    function normKab_(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    function fmtIdNum_(v, dec = 2) {
+      if (v === null || v === undefined || !Number.isFinite(Number(v))) return "-";
+      const n = Number(v);
+      return n.toLocaleString("id-ID", { minimumFractionDigits: Math.abs(n % 1) > 0.0001 ? dec : 0, maximumFractionDigits: dec });
+    }
+    function pctDiffByMode_(target, real, pol) {
+      return computeCapaianByPolaritas(target, real, pol, null);
+    }
+    function closeCaModal() { caBackdropEl?.classList.remove("open"); }
+    document.getElementById("closeCaModalBtn")?.addEventListener("click", closeCaModal);
+    caBackdropEl?.addEventListener("click", e => { if (e.target === caBackdropEl) closeCaModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && caBackdropEl?.classList.contains("open")) closeCaModal(); });
+    document.querySelectorAll("[data-ca-target]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        caTargetMode = btn.dataset.caTarget || "rpjmd";
+        document.querySelectorAll("[data-ca-target]").forEach(b => b.classList.toggle("is-active", b === btn));
+        renderCapaianAnalyticsView();
+      });
+    });
+
+    async function openCapaianAnalyticsModal(row) {
+      caCurrentRow = row;
+      caTargetMode = "rpjmd";
+      document.querySelectorAll("[data-ca-target]").forEach(b => b.classList.toggle("is-active", b.dataset.caTarget === "rpjmd"));
+      document.getElementById("caKodeBadge").textContent = `IND #${row.kode_indikator || "-"}`;
+      document.getElementById("caPolaritasBadge").textContent = row.polaritas || "Maximize";
+      document.getElementById("caSatuanBadge").textContent = row.satuan || "-";
+      document.getElementById("caModalTitle").textContent = row.indikator || `Indikator #${row.kode_indikator}`;
+
+      // Immediate local fallback series while fetching full multi-year + benchmark
+      const draft = capaianDirtyMap.get(capaianRowKey(row));
+      caPayload = {
+        ok: true,
+        tahun: Number(row.tahun || activeTahun),
+        focus_kab: CA_FOCUS_KAB,
+        meta: { kode_indikator: String(row.kode_indikator || ""), indikator: row.indikator || "", polaritas: row.polaritas || "Maximize", satuan: row.satuan || "" },
+        series: [{
+          tahun: Number(row.tahun || activeTahun),
+          target_rpjmd: parseNum(draft ? draft.target : row.target),
+          target_provinsi: parseNum(row.target_provinsi),
+          target_nasional: parseNum(row.target_nasional),
+          realisasi: parseNum(draft ? draft.realisasi : row.realisasi),
+          is_proyeksi: Boolean(row.is_proyeksi),
+        }],
+        benchmark_by_year: {},
+        benchmark_years: [],
+      };
+      caBackdropEl?.classList.add("open");
+      const banner = document.getElementById("caStatusBanner");
+      if (banner) { banner.style.display = "block"; banner.textContent = "Memuat histori multi-tahun & posisi relatif se-Sulawesi Tengah..."; }
+      renderCapaianAnalyticsView();
+
+      try {
+        const url = new URL(APPS_SCRIPT_WEB_APP_URL);
+        url.searchParams.set("action", "get_indikator_analytics");
+        url.searchParams.set("kode_indikator", String(row.kode_indikator || ""));
+        url.searchParams.set("tahun", String(activeTahun));
+        url.searchParams.set("focus_kab", CA_FOCUS_KAB);
+        if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
+        const res = await fetch(url.toString());
+        const data = await parseApiJson(res);
+        if (data && data.ok) {
+          caPayload = data;
+          if (banner) banner.style.display = "none";
+          renderCapaianAnalyticsView();
+        } else if (banner) {
+          banner.textContent = "Menampilkan data lokal tahun aktif (backend belum mendukung get_indikator_analytics).";
+        }
+      } catch (err) {
+        if (banner) banner.textContent = "Menampilkan data lokal tahun aktif (gagal memuat data multi-tahun / benchmark).";
+      }
+    }
+
+    function renderCapaianAnalyticsView() {
+      if (!caPayload) return;
+      const meta = caPayload.meta || {};
+      const pol = normalizePolaritas(meta.polaritas || caCurrentRow?.polaritas || "Maximize");
+      const isMin = pol === "Minimize";
+      const targetKey = caTargetMode === "provinsi" ? "target_provinsi" : (caTargetMode === "nasional" ? "target_nasional" : "target_rpjmd");
+      const targetLbl = caTargetMode === "provinsi" ? "Provinsi" : (caTargetMode === "nasional" ? "Nasional" : "RPJMD");
+      document.getElementById("caActiveTargetLbl").textContent = targetLbl;
+
+      // Clone series & auto-compute projection for next year if >= 2 realisasi points & next year not manually projected
+      const rawSeries = Array.isArray(caPayload.series) ? caPayload.series.map(s => ({ ...s })) : [];
+      rawSeries.sort((a, b) => a.tahun - b.tahun);
+      const validReal = rawSeries.filter(s => s.realisasi !== null && s.realisasi !== undefined && !s.is_proyeksi);
+      let projPoint = null;
+      if (validReal.length >= 2) {
+        const last = validReal[validReal.length - 1];
+        const prev = validReal[validReal.length - 2];
+        const nextYr = last.tahun + 1;
+        const slope = (last.realisasi - prev.realisasi) / Math.max(1, last.tahun - prev.tahun);
+        const existingNext = rawSeries.find(s => s.tahun === nextYr);
+        if (existingNext && existingNext.realisasi !== null && existingNext.is_proyeksi) {
+          projPoint = { tahun: nextYr, val: existingNext.realisasi, manual: true };
+        } else if (!existingNext) {
+          const estVal = Number((last.realisasi + slope).toFixed(2));
+          projPoint = { tahun: nextYr, val: estVal, manual: false };
+          rawSeries.push({ tahun: nextYr, target_rpjmd: null, target_provinsi: null, target_nasional: null, realisasi: estVal, is_proyeksi: true });
+        }
+      }
+
+      const activeYr = Number(activeTahun);
+      const curRow = rawSeries.find(s => s.tahun === activeYr) || validReal[validReal.length - 1] || rawSeries[0] || {};
+      const curReal = curRow.realisasi !== undefined ? curRow.realisasi : null;
+      const curTarget = curRow[targetKey] !== undefined ? curRow[targetKey] : null;
+      const pctActive = pctDiffByMode_(curTarget, curReal, pol);
+      const pctRpjmd = pctDiffByMode_(curRow.target_rpjmd, curReal, pol);
+      const pctProv = pctDiffByMode_(curRow.target_provinsi, curReal, pol);
+      const pctNas = pctDiffByMode_(curRow.target_nasional, curReal, pol);
+
+      // YoY Growth
+      const prevRow = rawSeries.filter(s => s.tahun < (curRow.tahun || activeYr) && s.realisasi !== null && !s.is_proyeksi).slice(-1)[0];
+      const yoyPct = (curReal !== null && prevRow && prevRow.realisasi) ? Number((((curReal - prevRow.realisasi) / Math.abs(prevRow.realisasi)) * 100).toFixed(2)) : null;
+      const projGrowth = (projPoint && curReal) ? Number((((projPoint.val - curReal) / Math.abs(curReal)) * 100).toFixed(2)) : null;
+
+      // 1. KPI Strip
+      document.getElementById("caKpiStrip").innerHTML = `
+        <div class="ca-kpi-mini"><span>Realisasi (${curRow.tahun || activeYr})</span><strong>${fmtIdNum_(curReal)}</strong></div>
+        <div class="ca-kpi-mini"><span>Target ${targetLbl}</span><strong>${fmtIdNum_(curTarget)}</strong></div>
+        <div class="ca-kpi-mini"><span>Capaian ${targetLbl}</span><strong class="${toneByPct(pctActive)}">${pctActive !== null ? fmtIdNum_(pctActive) + "%" : "N/A"}</strong></div>
+        <div class="ca-kpi-mini"><span>Pertumbuhan YoY</span><strong>${yoyPct !== null ? (yoyPct > 0 ? "+" : "") + fmtIdNum_(yoyPct) + "%" : "-"}</strong></div>
+      `;
+
+      // 2. Donut SVG
+      const pctClamped = pctActive !== null ? Math.max(0, Math.min(100, pctActive)) : 0;
+      const r = 46, circ = 2 * Math.PI * r, dash = (pctClamped / 100) * circ;
+      const strokeColor = pctActive === null ? "#94a3b8" : (pctActive >= 80 ? "#059669" : (pctActive >= 60 ? "#d97706" : "#e11d48"));
+      document.getElementById("caDonutWrap").innerHTML = `
+        <svg viewBox="0 0 120 120" width="136" height="136" aria-label="Donut Capaian">
+          <circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(126,34,206,0.12)" stroke-width="14"></circle>
+          <circle cx="60" cy="60" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="14" stroke-linecap="round"
+            stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 60 60)"></circle>
+          <text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="currentColor">${pctActive !== null ? fmtIdNum_(pctActive, 1) + "%" : "N/A"}</text>
+        </svg>
+        <div style="font-size:11px;color:var(--text-muted);">Realisasi <strong>${fmtIdNum_(curReal)}</strong> vs Target ${targetLbl} <strong>${fmtIdNum_(curTarget)}</strong></div>
+      `;
+
+      // 3. Compare 3 targets table
+      document.getElementById("caTargetCompareTable").innerHTML = `
+        <tr><td>Target RPJMD (${fmtIdNum_(curRow.target_rpjmd)})</td><td class="${toneByPct(pctRpjmd)}">${pctRpjmd !== null ? fmtIdNum_(pctRpjmd) + "%" : "N/A"}</td></tr>
+        <tr><td>Target Provinsi (${fmtIdNum_(curRow.target_provinsi)})</td><td class="${toneByPct(pctProv)}">${pctProv !== null ? fmtIdNum_(pctProv) + "%" : "N/A"}</td></tr>
+        <tr><td>Target Nasional (${fmtIdNum_(curRow.target_nasional)})</td><td class="${toneByPct(pctNas)}">${pctNas !== null ? fmtIdNum_(pctNas) + "%" : "N/A"}</td></tr>
+      `;
+
+      // 4. Trend & Projection table
+      document.getElementById("caTrendTable").innerHTML = `
+        <tr><td>Pertumbuhan YoY</td><td>${yoyPct !== null ? (yoyPct > 0 ? "+" : "") + fmtIdNum_(yoyPct) + "%" : "-"}</td></tr>
+        <tr><td>Proyeksi ${projPoint ? projPoint.tahun : "-"}</td><td>${projPoint ? fmtIdNum_(projPoint.val) : "-"}</td></tr>
+        <tr><td>Proyeksi Pertumbuhan</td><td>${projGrowth !== null ? (projGrowth > 0 ? "+" : "") + fmtIdNum_(projGrowth) + "%" : "-"}</td></tr>
+      `;
+
+      // 5. Combo Chart SVG (Bars = Realisasi + Projection, Dashed Line = Target)
+      const chartBox = document.getElementById("caComboChart");
+      if (!rawSeries.length) {
+        chartBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:20px;text-align:center;">Belum ada data histori tahunan.</div>`;
+      } else {
+        const W = 580, H = 235, padL = 36, padR = 20, padT = 28, padB = 34;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const allVals = [];
+        rawSeries.forEach(s => { if (s.realisasi !== null) allVals.push(Number(s.realisasi)); if (s[targetKey] !== null) allVals.push(Number(s[targetKey])); });
+        const maxVal = allVals.length ? Math.max(...allVals) * 1.18 : 100;
+        const safeMax = maxVal > 0 ? maxVal : 100;
+        const step = innerW / rawSeries.length;
+        const barW = Math.min(54, step * 0.56);
+        const yOf = v => padT + innerH - (Math.max(0, Number(v || 0)) / safeMax) * innerH;
+
+        let barsSvg = "", xLabels = "", linePts = [], dotsSvg = "";
+        rawSeries.forEach((s, idx) => {
+          const cx = padL + idx * step + step / 2;
+          const isCur = s.tahun === (curRow.tahun || activeYr);
+          const isProj = Boolean(s.is_proyeksi);
+          if (s.realisasi !== null) {
+            const y = yOf(s.realisasi), h = Math.max(2, padT + innerH - y);
+            const fill = isProj ? "#f59e0b" : (isCur ? "#7e22ce" : "#4c1d95");
+            const op = isProj ? "0.78" : (isCur ? "1" : "0.72");
+            barsSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="${fill}" opacity="${op}" ${isProj ? 'stroke="#b45309" stroke-dasharray="4 2"' : ''}></rect>`;
+            barsSvg += `<text x="${cx.toFixed(1)}" y="${Math.max(padT + 12, Math.min(padT + innerH - 6, y + 14)).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${h > 22 ? '#fff' : 'currentColor'}">${fmtIdNum_(s.realisasi)}</text>`;
+          }
+          if (s[targetKey] !== null && s[targetKey] !== undefined) {
+            const ty = yOf(s[targetKey]);
+            linePts.push(`${cx.toFixed(1)},${ty.toFixed(1)}`);
+            dotsSvg += `<circle cx="${cx.toFixed(1)}" cy="${ty.toFixed(1)}" r="4" fill="#fff" stroke="#d97706" stroke-width="2.5"></circle>`;
+            dotsSvg += `<rect x="${(cx - 21).toFixed(1)}" y="${(ty - 22).toFixed(1)}" width="42" height="15" rx="4" fill="#d97706"></rect>`;
+            dotsSvg += `<text x="${cx.toFixed(1)}" y="${(ty - 11.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${fmtIdNum_(s[targetKey])}</text>`;
+          }
+          xLabels += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="${isCur ? '800' : '600'}" fill="currentColor">${s.tahun}${isProj ? '*' : ''}</text>`;
+        });
+
+        const lineSvg = linePts.length > 1 ? `<polyline fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3" points="${linePts.join(' ')}"></polyline>` : "";
+        chartBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:300px;height:auto;display:block;">
+          <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="currentColor" stroke-opacity="0.2"></line>
+          <line x1="${padL}" y1="${padT + innerH / 2}" x2="${W - padR}" y2="${padT + innerH / 2}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"></line>
+          ${barsSvg}${lineSvg}${dotsSvg}${xLabels}
+        </svg>`;
+      }
+
+      // 6. Benchmark 13 Kab/Kota Sulawesi Tengah
+      const bMap = caPayload.benchmark_by_year || {};
+      const bYears = (caPayload.benchmark_years || []).slice().sort((a, b) => a - b);
+      const useYr = bMap[activeYr]?.length ? activeYr : (bYears.length ? bYears[bYears.length - 1] : null);
+      const yrBadge = document.getElementById("caBenchYearBadge");
+      const rankBox = document.getElementById("caRankSummary");
+      const listBox = document.getElementById("caBenchChart");
+      if (!useYr || !bMap[useYr]?.length) {
+        if (yrBadge) yrBadge.textContent = "Belum ada data";
+        if (rankBox) rankBox.innerHTML = "";
+        listBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:10px 4px;">Belum ada baris di sheet <strong>Benchmark_Sulteng</strong> untuk indikator ini.</div>`;
+        return;
+      }
+      if (yrBadge) yrBadge.textContent = `Tahun ${useYr}${useYr !== activeYr ? " (Terbaru)" : ""}`;
+      const sortFn = (a, b) => isMin ? (a.nilai - b.nilai) : (b.nilai - a.nilai);
+      const ranked = bMap[useYr].slice().sort(sortFn);
+      const maxBench = Math.max(...ranked.map(x => Math.abs(x.nilai)), 0.0001);
+      const focusNorm = normKab_(caPayload.focus_kab || CA_FOCUS_KAB);
+      const fIdx = ranked.findIndex(x => (x.kab_norm || normKab_(x.kab_kota)) === focusNorm);
+
+      // Previous year rank comparison if exists
+      let prevRankInfo = "";
+      const prevYr = useYr - 1;
+      if (fIdx >= 0 && bMap[prevYr]?.length) {
+        const prevRanked = bMap[prevYr].slice().sort(sortFn);
+        const pfIdx = prevRanked.findIndex(x => (x.kab_norm || normKab_(x.kab_kota)) === focusNorm);
+        if (pfIdx >= 0) {
+          const delta = pfIdx - fIdx;
+          prevRankInfo = delta > 0 ? ` • Naik ${delta} tingkat dari tahun ${prevYr} (#${pfIdx + 1})` : (delta < 0 ? ` • Turun ${Math.abs(delta)} tingkat dari tahun ${prevYr} (#${pfIdx + 1})` : ` • Tetap dari tahun ${prevYr} (#${pfIdx + 1})`);
+        }
+      }
+      if (fIdx >= 0) {
+        const me = ranked[fIdx];
+        const above = fIdx > 0 ? ranked[fIdx - 1] : null;
+        const below = fIdx < ranked.length - 1 ? ranked[fIdx + 1] : null;
+        const dAbove = above ? (me.nilai - above.nilai) : null;
+        const dBelow = below ? (me.nilai - below.nilai) : null;
+        rankBox.innerHTML = `<div class="ca-rank-box">
+          <strong>${escapeHtml(me.kab_kota)}: Peringkat #${fIdx + 1} dari ${ranked.length}</strong>${prevRankInfo}<br/>
+          ${above ? `Jarak dari atas (${escapeHtml(above.kab_kota)}): <strong>${fmtIdNum_(Math.abs(dAbove))} poin</strong>` : `Posisi teratas se-Sulawesi Tengah`}
+          ${below ? ` • Jarak dari bawah (${escapeHtml(below.kab_kota)}): <strong>${fmtIdNum_(Math.abs(dBelow))} poin</strong>` : ""}
+        </div>`;
+      } else {
+        rankBox.innerHTML = "";
+      }
+
+      listBox.innerHTML = ranked.map((x, idx) => {
+        const isF = (x.kab_norm || normKab_(x.kab_kota)) === focusNorm;
+        const w = Math.max(4, (Math.abs(x.nilai) / maxBench) * 100);
+        return `<div class="ca-bench-row ${isF ? "is-focus" : ""}">
+          <span class="ca-bench-rank">${idx + 1}</span>
+          <span class="ca-bench-name" title="${escapeHtml(x.kab_kota)}">${escapeHtml(x.kab_kota)}</span>
+          <div class="ca-bench-track"><div class="ca-bench-fill" style="width:${w.toFixed(1)}%;"></div></div>
+          <span class="ca-bench-val">${fmtIdNum_(x.nilai)}</span>
+        </div>`;
+      }).join("");
+    }
 
   </script>
 
