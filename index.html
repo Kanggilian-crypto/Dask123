@@ -2827,6 +2827,7 @@
     let caCurrentRow = null;
     let caTargetMode = "rpjmd"; // "rpjmd" | "provinsi" | "nasional"
     let caPayload = null;
+    let caBenchYearOverride = null;
     const CA_FOCUS_KAB = "Banggai Kepulauan";
 
     function normKab_(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
@@ -2853,6 +2854,7 @@
     async function openCapaianAnalyticsModal(row) {
       caCurrentRow = row;
       caTargetMode = "rpjmd";
+      caBenchYearOverride = null;
       document.querySelectorAll("[data-ca-target]").forEach(b => b.classList.toggle("is-active", b.dataset.caTarget === "rpjmd"));
       document.getElementById("caKodeBadge").textContent = `IND #${row.kode_indikator || "-"}`;
       document.getElementById("caPolaritasBadge").textContent = row.polaritas || "Maximize";
@@ -3027,20 +3029,24 @@
         </svg>`;
       }
 
-      // 6. Benchmark 13 Kab/Kota Sulawesi Tengah
+      // 6. Benchmark 13 Kab/Kota Sulawesi Tengah (strictly filtered by selected year!)
       const bMap = caPayload.benchmark_by_year || {};
       const bYears = (caPayload.benchmark_years || []).slice().sort((a, b) => a - b);
-      const useYr = bMap[activeYr]?.length ? activeYr : (bYears.length ? bYears[bYears.length - 1] : null);
+      const useYr = caBenchYearOverride !== null ? Number(caBenchYearOverride) : activeYr;
       const yrBadge = document.getElementById("caBenchYearBadge");
       const rankBox = document.getElementById("caRankSummary");
       const listBox = document.getElementById("caBenchChart");
-      if (!useYr || !bMap[useYr]?.length) {
-        if (yrBadge) yrBadge.textContent = "Belum ada data";
+      const yearSwitchHtml = bYears.length
+        ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">${bYears.map(y => `<button type="button" class="ca-target-tab ${y === useYr ? "is-active" : ""}" style="min-height:26px;padding:3px 9px;font-size:10.5px;" data-ca-bench-yr="${y}">${y}</button>`).join("")}</div>`
+        : "";
+      if (!bMap[useYr]?.length) {
+        if (yrBadge) yrBadge.textContent = `Tahun ${useYr}`;
         if (rankBox) rankBox.innerHTML = "";
-        listBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:10px 4px;">Belum ada baris di sheet <strong>Benchmark_Sulteng</strong> untuk indikator ini.</div>`;
+        listBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:10px 4px;">Belum ada data <strong>Benchmark_Sulteng</strong> untuk <strong>Tahun ${useYr}</strong>.${bYears.length ? `<div style="margin-top:4px;">Tahun tersedia:</div>${yearSwitchHtml}` : ""}</div>`;
+        listBox.querySelectorAll("[data-ca-bench-yr]").forEach(btn => btn.addEventListener("click", () => { caBenchYearOverride = Number(btn.dataset.caBenchYr); renderCapaianAnalyticsView(); }));
         return;
       }
-      if (yrBadge) yrBadge.textContent = `Tahun ${useYr}${useYr !== activeYr ? " (Terbaru)" : ""}`;
+      if (yrBadge) yrBadge.textContent = `Tahun ${useYr}`;
       const sortFn = (a, b) => isMin ? (a.nilai - b.nilai) : (b.nilai - a.nilai);
       const ranked = bMap[useYr].slice().sort(sortFn);
       const maxBench = Math.max(...ranked.map(x => Math.abs(x.nilai)), 0.0001);
@@ -3082,7 +3088,8 @@
           <div class="ca-bench-track"><div class="ca-bench-fill" style="width:${w.toFixed(1)}%;"></div></div>
           <span class="ca-bench-val">${fmtIdNum_(x.nilai)}</span>
         </div>`;
-      }).join("");
+      }).join("") + (bYears.length > 1 ? `<div style="margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Pilih Tahun:</span>${bYears.map(y => `<button type="button" class="ca-target-tab ${y === useYr ? "is-active" : ""}" style="min-height:24px;padding:2px 8px;font-size:10px;" data-ca-bench-yr="${y}">${y}</button>`).join("")}</div>` : "");
+      listBox.querySelectorAll("[data-ca-bench-yr]").forEach(btn => btn.addEventListener("click", () => { caBenchYearOverride = Number(btn.dataset.caBenchYr); renderCapaianAnalyticsView(); }));
     }
 
   </script>
