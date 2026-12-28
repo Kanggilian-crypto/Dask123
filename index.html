@@ -350,6 +350,11 @@
     .cascade-sasaran-ind-list { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(37,99,235,0.22); }
     .cascade-sasaran-ind-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 9px; background: var(--accent-soft); font-size: 11px; line-height: 1.3; }
     .cascade-sasaran-ind-meta { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 10px; color: var(--text-muted); }
+    .cascade-sasaran-kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
+    .cascade-sasaran-kpi .kpi-box { padding: 5px 8px; border-radius: 10px; }
+    .cascade-sasaran-kpi .kpi-top { font-size: 10px; margin-bottom: 3px; }
+    .cascade-sasaran-kpi .score-bar-trigger { transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+    .cascade-sasaran-kpi .score-bar-trigger:hover { border-color: var(--accent-primary); box-shadow: 0 0 0 1.5px rgba(126,34,206,0.22); }
     .cascade-connector { display: flex; align-items: center; justify-content: center; position: relative; }
     .cascade-connector-line { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, var(--connector-color) 0 5px, transparent 5px 10px); }
     .cascade-connector-arrow { position: absolute; font-size: 11px; font-weight: 700; color: var(--accent-primary); background: var(--glass-bg-strong); border-radius: 999px; padding: 0 3px; }
@@ -1692,10 +1697,33 @@
     cardIndicatorsEl.addEventListener("click", e => { const btn = e.target.closest("[data-go-idx]"); if (btn) { goToIndex(Number(btn.dataset.goIdx), getFilteredList(true).length); if (isMobileView()) setCardBottomSheet(false); } });
 
     function bindScoreTooltips(rootEl, pool) {
-      const map = new Map((pool || []).map(d => [getItemKode(d), d]));
+      const map = new Map((pool || []).map(d => [`${String(d.Kode_Sasaran !== undefined && d.Kode_Sasaran !== "" ? "Sasaran" : "Tujuan").toLowerCase()}::${getItemKode(d)}`, d]));
+      const fallbackMap = new Map((pool || []).map(d => [getItemKode(d), d]));
+      const positionTip = (e) => {
+        if (isMobileView()) return;
+        const tipW = Math.min(340, window.innerWidth - 24);
+        const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, e.clientX - tipW / 2));
+        const above = e.clientY - 128;
+        const top = above >= 12 ? above : Math.min(window.innerHeight - 130, e.clientY + 18);
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      };
       rootEl.querySelectorAll(".score-bar-trigger").forEach(el => {
-        const it = map.get(String(el.dataset.kode)); if (!it) return;
-        el.addEventListener("click", e => { e.stopPropagation(); tooltipBody.textContent = it.alasan_AI ?? "Belum ada alasan AI."; if (!isMobileView()) { tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - 352, e.clientX - 150))}px`; tooltip.style.top = `${Math.max(12, e.clientY - 96)}px`; } tooltip.classList.toggle("show"); });
+        const lvl = String(el.dataset.level || activeHierarchyLevel || "Tujuan").trim();
+        const k = String(el.dataset.kode || "").trim();
+        const it = map.get(`${lvl.toLowerCase()}::${k}`) || fallbackMap.get(k);
+        if (!it) return;
+        const reviewText = String(it.alasan_AI || "").trim() || "Belum ada ulasan AI.";
+        if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+          el.addEventListener("mouseenter", e => { tooltipBody.textContent = reviewText; tooltipBody.style.whiteSpace = "pre-line"; positionTip(e); tooltip.classList.add("show"); }, { passive: true });
+          el.addEventListener("mousemove", e => { if (tooltip.classList.contains("show")) positionTip(e); }, { passive: true });
+          el.addEventListener("mouseleave", () => tooltip.classList.remove("show"), { passive: true });
+        }
+        el.addEventListener("click", e => {
+          e.stopPropagation();
+          tooltip.classList.remove("show");
+          openDetailAiModal(k, el.dataset.level || "");
+        });
       });
     }
     function bindSasaranCursorMarkers() {
@@ -1771,14 +1799,17 @@
           const sKode = getItemKode(s);
           const sSt = normalizeStatus(s.Status_AI);
           const sDetails = getNormalizedDetails(s, sKode);
+          const sAgg = s.agregat_capaian !== undefined && s.agregat_capaian !== null ? parseNum(s.agregat_capaian) : computeAgregatFromDetails(sDetails);
+          const sAi = parseNum(s.skor_kesesuaian);
+          const sPct = sAi !== null ? Math.max(0, Math.min(100, Math.round(sAi * 100))) : null;
           const sIndHtml = sDetails.length
             ? sDetails.map(sd => `<div class="cascade-sasaran-ind-item"><span><strong style="color:var(--accent-secondary);">[${escapeHtml(sd.kode_indikator)}]</strong> ${escapeHtml(sd.indikator)}</span><span class="cascade-sasaran-ind-meta"><span>${escapeHtml(sd.polaritas || "Maximize")}</span><strong class="${toneByPct(sd.capaian_pct)}">${sd.capaian_pct !== null ? sd.capaian_pct + "%" : "N/A"}</strong></span></div>`).join("")
             : `<div style="font-size:10.5px;color:var(--text-muted);font-style:italic;">Belum ada indikator sasaran terdaftar.</div>`;
-          return `<article class="cascade-sasaran-card"><div class="card-head"><strong style="font-size:12px;">Sasaran ${escapeHtml(sKode)}</strong><span class="status-badge ${statusClass(sSt)}">${sSt}</span></div><div style="font-size:12px;line-height:1.4;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div><div class="cascade-sasaran-ind-list"><span style="font-size:9.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Sasaran (${sDetails.length})</span>${sIndHtml}</div></article>`;
+          return `<article class="cascade-sasaran-card"><div class="card-head"><strong style="font-size:12px;">Sasaran ${escapeHtml(sKode)}</strong><span class="status-badge ${statusClass(sSt)}">${sSt}</span></div><div style="font-size:12px;line-height:1.4;">${escapeHtml(s.Sasaran || s.Tujuan || "-")}</div><div class="cascade-sasaran-kpi"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(sAgg)}">${sAgg !== null ? sAgg + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sAgg ?? 0)}%;background:${barGradientByPct(sAgg)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(sKode)}" data-level="Sasaran" style="cursor:pointer;" title="Arahkan kursor untuk ringkasan • Klik untuk modal detail AI"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(sPct)}">${sPct !== null ? sPct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${sPct ?? 0}%;background:${barGradientByPct(sPct)};"></div></div></div></div><div class="cascade-sasaran-ind-list"><span style="font-size:9.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Sasaran (${sDetails.length})</span>${sIndHtml}</div></article>`;
         };
         const sasaranGroupsHtml = isCollapsed ? `<div class="cascade-sasaran-card" style="color:var(--text-muted);font-size:12px;">${linkedSasaranAll.length} Sasaran terkait diringkas.</div>` : [...bridges.map(b => { const hasFocus = Boolean(selectedCascadeBridgeKey), isMatch = selectedCascadeBridgeKey === b.key; const itemsHtml = b.sasaran.length ? b.sasaran.map(renderSasaranCardHtml).join("") : `<div style="font-size:11.5px;color:var(--text-muted);padding:4px;">Belum ada Sasaran menopang Indikator #${escapeHtml(b.kode)}.</div>`; return `<div class="cascade-sasaran-group ${hasFocus ? (isMatch ? "is-highlighted" : "is-dimmed") : ""}"><div style="font-size:10.5px;font-weight:700;color:var(--accent-primary);">Menopang IND #${escapeHtml(b.kode)} • ${escapeHtml(b.nama)}</div>${itemsHtml}</div>`; }), ...(unmappedSasaran.length ? [`<div class="cascade-sasaran-group" style="border-style:dashed;border-color:#d97706;"><div style="font-size:10.5px;font-weight:700;color:#b45309;">Perlu Pemetaan Indikator</div>${unmappedSasaran.map(renderSasaranCardHtml).join("")}</div>`] : [])].join("");
         const coverSrc = safeImageUrl(String(t.Image || "").trim() || `${kodeT}. Image.jpeg`);
-        return `<div class="cascade-row"><div><div class="cascade-col-head"><span>1. Tujuan &amp; Indikator Tujuan</span><button type="button" class="btn-secondary-glass cascade-toggle-btn" data-kode="${escapeHtml(kodeT)}" style="padding:2px 8px;min-height:24px;font-size:10.5px;">${isCollapsed ? "▸ Buka" : "▾ Ringkas"}</button></div><article class="cascade-tujuan-card"><div style="display:flex;flex-direction:column;gap:7px;"><div class="card-head"><strong class="font-display" style="font-size:15px;"># Tujuan ${escapeHtml(kodeT)}</strong><span class="status-badge ${statusClass(stT)}">${stT}</span></div><div class="misi-ref-inline"><img src="${escapeHtml(coverSrc)}" alt="Tujuan ${escapeHtml(kodeT)}" loading="lazy" decoding="async" onerror="this.style.display='none';" /><div><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div></div><div style="font-size:13px;font-weight:600;">${escapeHtml(t.Tujuan || "-")}</div></div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggT)}">${aggT !== null ? aggT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggT ?? 0)}%;background:${barGradientByPct(aggT)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div></div><div class="cascade-embedded-inds"><div class="cascade-embedded-label"><span>Indikator Tujuan</span><span>${bridges.length} Ind</span></div><div class="cascade-bridge-stack">${bridgeHtml}</div></div></article></div><div class="cascade-connector" aria-hidden="true" style="align-self:stretch;"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div><div><div class="cascade-col-head"><span>2. Sasaran &amp; Indikator Sasaran</span><span>${linkedSasaranAll.length} Item</span></div><div class="cascade-sasaran-stack">${sasaranGroupsHtml}</div></div></div>`;
+        return `<div class="cascade-row"><div><div class="cascade-col-head"><span>1. Tujuan &amp; Indikator Tujuan</span><button type="button" class="btn-secondary-glass cascade-toggle-btn" data-kode="${escapeHtml(kodeT)}" style="padding:2px 8px;min-height:24px;font-size:10.5px;">${isCollapsed ? "▸ Buka" : "▾ Ringkas"}</button></div><article class="cascade-tujuan-card"><div style="display:flex;flex-direction:column;gap:7px;"><div class="card-head"><strong class="font-display" style="font-size:15px;"># Tujuan ${escapeHtml(kodeT)}</strong><span class="status-badge ${statusClass(stT)}">${stT}</span></div><div class="misi-ref-inline"><img src="${escapeHtml(coverSrc)}" alt="Tujuan ${escapeHtml(kodeT)}" loading="lazy" decoding="async" onerror="this.style.display='none';" /><div><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div></div><div style="font-size:13px;font-weight:600;">${escapeHtml(t.Tujuan || "-")}</div></div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggT)}">${aggT !== null ? aggT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggT ?? 0)}%;background:${barGradientByPct(aggT)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kodeT)}" data-level="Tujuan" style="cursor:pointer;" title="Arahkan kursor untuk ringkasan • Klik untuk modal detail AI"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pctT)}">${pctT !== null ? pctT + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctT ?? 0}%;background:${barGradientByPct(pctT)};"></div></div></div></div><div class="cascade-embedded-inds"><div class="cascade-embedded-label"><span>Indikator Tujuan</span><span>${bridges.length} Ind</span></div><div class="cascade-bridge-stack">${bridgeHtml}</div></div></article></div><div class="cascade-connector" aria-hidden="true" style="align-self:stretch;"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div><div><div class="cascade-col-head"><span>2. Sasaran &amp; Indikator Sasaran</span><span>${linkedSasaranAll.length} Item</span></div><div class="cascade-sasaran-stack">${sasaranGroupsHtml}</div></div></div>`;
       }).join("");
       const frag = document.createDocumentFragment(), wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px"; wrap.innerHTML = legendHtml + rowsHtml; frag.appendChild(wrap); cascadeBoardEl.replaceChildren(frag);
       document.getElementById("clearBridgeFocusBtn")?.addEventListener("click", () => { selectedCascadeBridgeKey = ""; renderCascadingBoard(); });
@@ -1952,16 +1983,20 @@
     }
 
     const detailAiBackdrop = document.getElementById("detailAiBackdrop"), sasaranAiSection = document.getElementById("detailSasaranAiSection"), applySuggestionBtn = document.getElementById("applySuggestionToEditBtn"), detailUnlockEvalBtn = document.getElementById("detailUnlockEvalBtn");
-    function openDetailAiModal(kode) {
+    function openDetailAiModal(kode, forceLevel = "") {
       setCardBottomSheet(false);
-      const item = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(kode)); if (!item) return;
+      const effectiveLevel = String(forceLevel || activeHierarchyLevel || "Tujuan").trim();
+      const sasaranMode = effectiveLevel.toLowerCase() === "sasaran";
+      const pool = sasaranMode ? [...cascadeSasaranCache, ...(tujuanData || [])] : [...cascadeTujuanCache, ...(tujuanData || [])];
+      const item = pool.find(d => getItemKode(d) === String(kode)) || [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(kode));
+      if (!item) return;
       detailModalKode = String(kode);
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", st = isReadOnlyLevel(activeHierarchyLevel) ? "READ-ONLY" : normalizeStatus(item.Status_AI), s = parseNum(item.skor_kesesuaian), pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
+      const st = isReadOnlyLevel(effectiveLevel) ? "READ-ONLY" : normalizeStatus(item.Status_AI), s = parseNum(item.skor_kesesuaian), pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null;
       const sumber = getSumberData(item) || "-", details = getNormalizedDetails(item, kode), agg = item.agregat_capaian !== undefined ? parseNum(item.agregat_capaian) : computeAgregatFromDetails(details);
-      document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${activeHierarchyLevel} #${kode}`;
+      document.getElementById("detailAiTitle").textContent = `Detail Hasil AI — ${effectiveLevel} #${kode}`;
       document.getElementById("detailAiStatus").innerHTML = `<span class="status-badge ${statusClass(st)}">${st}</span>`;
       document.getElementById("detailAiScoreDate").innerHTML = `<strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong> • ${escapeHtml(item.Tgl_Analisis ?? "-")}`;
-      document.getElementById("detailAiKodeLevel").textContent = `${activeHierarchyLevel} • Kode ${kode} • Sumber Data : ${sumber}`;
+      document.getElementById("detailAiKodeLevel").textContent = `${effectiveLevel} • Kode ${kode} • Sumber Data : ${sumber}`;
       document.getElementById("detailAiAlasanText").textContent = item.alasan_AI ?? "Belum ada alasan evaluasi AI.";
       document.getElementById("detailAiAgregat").innerHTML = `<strong class="${toneByPct(agg)}">${agg !== null ? agg + "%" : "N/A"}</strong>`;
       sasaranAiSection.style.display = "none"; applySuggestionBtn.style.display = "none";
