@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#7e22ce" />
   <link rel="manifest" href="./code.json" />
-  <title>Dask — Evaluasi Tujuan, Indikator &amp; Sasaran (Cascading 3-Node)</title>
+  <title>Dask — Evaluasi Tujuan, Sasaran &amp; Capaian</title>
   <link rel="icon" type="image/png" href="LOGO.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -176,7 +176,7 @@
     }
     .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .tab-pill { padding: 4px 10px; border-radius: 9999px; font-size: 10.5px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7e22ce, #2563eb); }
-    .tab-switcher { display: inline-flex; align-items: center; gap: 3px; padding: 2px; border-radius: 9999px; background: var(--accent-soft); border: 1px solid var(--input-border); }
+    .tab-switcher { display: inline-flex; align-items: center; gap: 3px; padding: 2px; border-radius: 9999px; background: var(--accent-soft); border: 1px solid var(--input-border); flex-wrap: wrap; }
     .tab-switch-btn { border: 0; background: transparent; color: var(--text-secondary); padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .tab-switch-btn.is-active { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; }
     .filter-toggle-btn { display: none; }
@@ -218,8 +218,9 @@
     .matrix-table td { padding: 9px 12px; border-bottom: 1px solid rgba(126,34,206,0.10); vertical-align: middle; }
     .matrix-table tr:last-child td { border-bottom: 0; }
     .matrix-table tbody tr:hover { background: rgba(126,34,206,0.04); }
+    .matrix-table tbody tr.is-dirty { background: rgba(245, 158, 11, 0.11); box-shadow: inset 3px 0 0 #d97706; }
     .matrix-inline-input {
-      width: 100%; border-radius: 10px; padding: 6px 9px; min-height: 34px;
+      width: 100%; border-radius: 10px; padding: 6px 9px; min-height: 36px;
       font-size: 12px; background: var(--input-bg); color: var(--text-primary);
       border: 1px solid var(--input-border); outline: none;
     }
@@ -227,6 +228,22 @@
     .matrix-actions .btn-secondary-glass,
     .matrix-actions .btn-danger-glass,
     .matrix-actions .btn-primary-glass { min-height: 30px; padding: 4px 10px; font-size: 11px; }
+
+    /* Capaian Board */
+    .capaian-board { display: none; flex-direction: column; gap: 10px; }
+    .glass-panel.is-capaian-mode .capaian-board { display: flex; }
+    .glass-panel.is-capaian-mode .stage-wrap,
+    .glass-panel.is-capaian-mode .stage-footer,
+    .glass-panel.is-capaian-mode .sheet-nav-backdrop,
+    .glass-panel.is-capaian-mode .cascade-board { display: none; }
+
+    .capaian-sticky-bar {
+      position: sticky; top: 58px; z-index: 30;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 13px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(126,34,206,0.14), rgba(37,99,235,0.12)), var(--glass-bg-strong);
+      border: 1px solid var(--accent-primary); box-shadow: var(--glass-shadow-active);
+    }
 
     .stage-wrap {
       position: relative; width: 100%; min-height: 520px; height: clamp(500px, 68dvh, 660px);
@@ -291,7 +308,8 @@
     .glass-panel.is-cascade-mode .cascade-board { display: flex; }
     .glass-panel.is-cascade-mode .stage-wrap,
     .glass-panel.is-cascade-mode .stage-footer,
-    .glass-panel.is-cascade-mode .sheet-nav-backdrop { display: none; }
+    .glass-panel.is-cascade-mode .sheet-nav-backdrop,
+    .glass-panel.is-cascade-mode .capaian-board { display: none; }
 
     .cascade-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 14px; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); font-size: 11.5px; color: var(--text-secondary); }
     .cascade-row { display: grid; grid-template-columns: minmax(270px, 0.95fr) 24px minmax(290px, 1.05fr) 24px minmax(320px, 1.25fr); align-items: stretch; background: var(--glass-bg-subtle); border: 1px solid var(--glass-border); border-radius: 18px; padding: 12px; box-shadow: var(--glass-shadow); content-visibility: auto; contain-intrinsic-size: 340px; contain: layout style; }
@@ -481,6 +499,15 @@
       .card-actions > .btn-primary-glass { flex: 1 1 100%; }
       .ai-tooltip.show { left: 12px !important; right: 12px !important; bottom: calc(82px + env(safe-area-inset-bottom)) !important; top: auto !important; width: auto; pointer-events: auto; }
 
+      /* Mobile Card-Row for Capaian Matrix */
+      .capaian-table thead { display: none; }
+      .capaian-table, .capaian-table tbody, .capaian-table tr, .capaian-table td { display: block; width: 100%; }
+      .capaian-table tr { padding: 10px 12px; border-bottom: 1px solid var(--input-border); }
+      .capaian-table td { padding: 4px 0; border-bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: right; }
+      .capaian-table td::before { content: attr(data-label); font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-align: left; flex-shrink: 0; }
+      .capaian-table td .matrix-inline-input { max-width: 145px; }
+      .capaian-sticky-bar { top: 52px; }
+
       body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
       .toast-glass { bottom: calc(78px + env(safe-area-inset-bottom)); }
       .sheet-nav-backdrop {
@@ -609,6 +636,7 @@
         <div class="tab-switcher" role="tablist" aria-label="Pilih Tab Evaluasi">
           <button type="button" id="tabBtnTujuan" class="tab-switch-btn is-active" data-tab-level="Tujuan" role="tab" aria-selected="true">Tujuan</button>
           <button type="button" id="tabBtnSasaran" class="tab-switch-btn" data-tab-level="Sasaran" role="tab" aria-selected="false">Sasaran</button>
+          <button type="button" id="tabBtnCapaian" class="tab-switch-btn" data-view-mode="capaian" role="tab" aria-selected="false">Capaian</button>
           <button type="button" id="tabBtnCascading" class="tab-switch-btn" data-view-mode="cascading" role="tab" aria-selected="false">Cascading 3-Node</button>
         </div>
         <h1 id="panelHeadingTitle" class="font-display" style="margin:0;font-size:16px;">Evaluasi <span class="text-gradient">Tujuan</span></h1>
@@ -637,6 +665,7 @@
         <div id="stageCards" class="stage-cards-inner"></div>
         <button id="nextCardBtn" type="button" class="stage-nav-btn next btn-secondary-glass" aria-label="Kartu berikutnya">›</button>
       </div>
+      <div id="capaianBoard" class="capaian-board" aria-label="Matriks Capaian per Level"></div>
       <div id="cascadeBoard" class="cascade-board" aria-label="Pohon Cascading Tujuan ke Indikator Tujuan ke Sasaran"></div>
       <div id="sheetNavBackdrop" class="sheet-nav-backdrop" aria-hidden="true"></div>
       <div id="stageFooter" class="stage-footer">
@@ -905,12 +934,15 @@
     let tujuanData = [];
     let cascadeTujuanCache = [];
     let cascadeSasaranCache = [];
+    let capaianRowsCache = [];
+    let capaianDirtyMap = new Map();
+    let isSavingCapaian = false;
     let filteredCache = null;
     let quota = { limit: 500, used: 0, remaining: 500 };
     let activeModule = "evaluasi";
     let editingMatrixCode = null;
     let activeHierarchyLevel = "Tujuan";
-    let activeViewMode = new URLSearchParams(location.search).get("view") === "cascading" ? "cascading" : "carousel";
+    let activeViewMode = new URLSearchParams(location.search).get("view") === "cascading" ? "cascading" : (new URLSearchParams(location.search).get("view") === "capaian" ? "capaian" : "carousel");
     let activeTahun = 2026;
     let currentPos = 0, targetPos = 0;
     let gestureActive = false, gestureLocked = null, dragStartX = 0, dragStartY = 0, dragBasePos = 0, dragPointerId = null;
@@ -932,6 +964,7 @@
     const htmlEl = document.documentElement;
     const stageWrapEl = document.getElementById("stageWrap");
     const stageCardsEl = document.getElementById("stageCards");
+    const capaianBoardEl = document.getElementById("capaianBoard");
     const cascadeBoardEl = document.getElementById("cascadeBoard");
     const cascadeExpandAllBtn = document.getElementById("cascadeExpandAllBtn");
     const stageFooterEl = document.getElementById("stageFooter");
@@ -983,12 +1016,13 @@
     function isReadOnlyLevel(level = activeHierarchyLevel) { return READONLY_LEVELS.has(String(level || "").trim().toLowerCase()); }
     function isSasaranLevel() { return activeViewMode === "carousel" && String(activeHierarchyLevel || "").trim().toLowerCase() === "sasaran"; }
     function isCascadeMode() { return activeViewMode === "cascading"; }
+    function isCapaianMode() { return activeViewMode === "capaian"; }
     function getItemKode(item) { return String(item?.Kode_Sasaran ?? item?.["Kode Sasaran"] ?? item?.Kode ?? "").trim(); }
     function safeKode(k) { return String(k ?? "").replace(/[^a-zA-Z0-9._-]/g, ""); }
 
     function setCardBottomSheet(open) {
       if (!stageFooterEl) return;
-      isBottomSheetOpen = Boolean(open) && isMobileView() && !isSasaranLevel() && !isCascadeMode();
+      isBottomSheetOpen = Boolean(open) && isMobileView() && !isSasaranLevel() && !isCascadeMode() && !isCapaianMode();
       stageFooterEl.classList.toggle("is-sheet-open", isBottomSheetOpen);
       sheetNavBackdropEl?.classList.toggle("open", isBottomSheetOpen);
       sheetToggleBtnEl?.setAttribute("aria-expanded", String(isBottomSheetOpen));
@@ -1001,7 +1035,7 @@
       if (!sheetHandleZoneEl || !stageFooterEl) return;
       let startY = 0, currentDy = 0, dragging = false, moved = false;
       sheetHandleZoneEl.addEventListener("pointerdown", e => {
-        if (!isMobileView()) return;
+        if (!isMobileView() || isCapaianMode()) return;
         startY = e.clientY; currentDy = 0; dragging = true; moved = false;
         stageFooterEl.classList.add("is-sheet-dragging");
         try { sheetHandleZoneEl.setPointerCapture(e.pointerId); } catch (_) {}
@@ -1134,11 +1168,7 @@
     }
 
     function openFloatingCombo(inputEl, anchorEl, optionsProvider, onSelect) {
-      const rect = (anchorEl || inputEl).getBoundingClientRect();
-      const width = Math.max(200, Math.min(window.innerWidth - 28, rect.width));
-      const left = Math.max(14, Math.min(window.innerWidth - width - 14, rect.left));
-      const spaceBelow = window.innerHeight - rect.bottom - 14;
-      const top = spaceBelow >= 170 ? rect.bottom + 5 : Math.max(14, rect.top - 215);
+      const rect = (anchorEl || inputEl).getBoundingClientRect(), width = Math.max(200, Math.min(window.innerWidth - 28, rect.width)), left = Math.max(14, Math.min(window.innerWidth - width - 14, rect.left)), spaceBelow = window.innerHeight - rect.bottom - 14, top = spaceBelow >= 170 ? rect.bottom + 5 : Math.max(14, rect.top - 215);
       const q = String(inputEl.value || "").trim().toLowerCase(), allOpts = optionsProvider(inputEl.value), filtered = q ? allOpts.filter(o => o.toLowerCase().includes(q)) : allOpts, rows = [];
       if (q && !allOpts.some(o => o.toLowerCase() === q)) rows.push(`<button type="button" class="combo-item active" data-val="${escapeHtml(inputEl.value.trim())}"><span>Gunakan baru: "<strong>${escapeHtml(inputEl.value.trim())}</strong>"</span><span class="combo-tag">Baru</span></button>`);
       if (!filtered.length && !rows.length) rows.push(`<div style="padding:8px 10px;font-size:12px;color:var(--text-muted);">Ketik untuk menambah baru.</div>`);
@@ -1207,6 +1237,191 @@
         const master = lookup.get(normCode(code)) || {};
         return { kode_owner: String(ownerKode || item.Kode || ""), kode_indikator: code, indikator: master.indikator || `Indikator #${code}`, target: null, realisasi: null, polaritas: master.polaritas || "Maximize", satuan: master.satuan || "", capaian_pct: null };
       });
+    }
+
+    function capaianRowKey(row) {
+      return `${Number(row.tahun || activeTahun)}::${String(row.level || "Tujuan").trim().toLowerCase()}::${String(row.kode_owner || "").trim()}::${String(row.kode_indikator || "").trim()}`;
+    }
+
+    async function fetchCapaianPayload(tahun, signal) {
+      const url = new URL(APPS_SCRIPT_WEB_APP_URL);
+      url.searchParams.set("action", "get_capaian");
+      url.searchParams.set("tahun", String(tahun));
+      url.searchParams.set("_t", String(Date.now()));
+      if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
+      const res = await fetch(url.toString(), { signal });
+      const data = await parseApiJson(res);
+      if (!res.ok || !data.ok || !Array.isArray(data.rows)) throw new Error(data.message || "Gagal memuat Capaian.");
+      return data;
+    }
+
+    function buildCapaianRowsFromCaches() {
+      const lookup = buildIndikatorLookup();
+      const tMap = new Map((cascadeTujuanCache || []).map(t => [String(t.Kode ?? "").trim(), String(t.Tujuan ?? "").trim()]));
+      const sMap = new Map((cascadeSasaranCache || []).map(s => [getItemKode(s), String(s.Sasaran ?? s.Tujuan ?? "").trim()]));
+      const rows = [];
+      const pushFrom = (pool, level) => {
+        (pool || []).forEach(item => {
+          const owner = getItemKode(item);
+          getNormalizedDetails(item, owner).forEach(d => {
+            if (!d.kode_indikator || d.kode_indikator === "-") return;
+            const master = lookup.get(normCode(d.kode_indikator)) || {};
+            rows.push({
+              tahun: activeTahun, level, kode_owner: owner,
+              owner_narasi: level === "Sasaran" ? (sMap.get(owner) || "") : (tMap.get(owner) || ""),
+              kode_indikator: d.kode_indikator, indikator: d.indikator || master.indikator || `Indikator #${d.kode_indikator}`,
+              polaritas: normalizePolaritas(master.polaritas || d.polaritas), satuan: String(master.satuan || d.satuan || "").trim(),
+              target: d.target, realisasi: d.realisasi, capaian_pct: d.capaian_pct, updated_at: ""
+            });
+          });
+        });
+      };
+      pushFrom(cascadeTujuanCache, "Tujuan");
+      pushFrom(cascadeSasaranCache, "Sasaran");
+      return rows;
+    }
+
+    function updateCapaianStickyBar() {
+      const bar = document.getElementById("capaianStickyBar");
+      const cntEl = document.getElementById("capaianDirtyCount");
+      const saveAllBtn = document.getElementById("capaianSaveAllBtn");
+      const discardBtn = document.getElementById("capaianDiscardBtn");
+      if (!bar) return;
+      const dirtyCount = capaianDirtyMap.size;
+      if (cntEl) cntEl.textContent = String(dirtyCount);
+      if (saveAllBtn) { saveAllBtn.disabled = dirtyCount === 0 || isSavingCapaian; saveAllBtn.textContent = isSavingCapaian ? "Menyimpan..." : `Simpan Semua (${dirtyCount})`; }
+      if (discardBtn) discardBtn.disabled = dirtyCount === 0 || isSavingCapaian;
+    }
+
+    function renderCapaianBoard() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("statusFilter").value;
+      const sourceRows = capaianRowsCache.length ? capaianRowsCache : buildCapaianRowsFromCaches();
+
+      const filtered = sourceRows.filter(r => {
+        const key = capaianRowKey(r);
+        const draft = capaianDirtyMap.get(key);
+        const targetVal = draft ? draft.target : r.target;
+        const realVal = draft ? draft.realisasi : r.realisasi;
+        const pct = computeCapaianByPolaritas(targetVal, realVal, r.polaritas, r.capaian_pct);
+        if (statusFilter === "SELESAI" && !(pct !== null && pct >= 80)) return false;
+        if (statusFilter === "ANTRI" && !(pct !== null && pct < 80)) return false;
+        if (statusFilter === "SIAP" && pct !== null) return false;
+        return !q || `${r.level} ${r.kode_owner} ${r.owner_narasi || ""} ${r.kode_indikator} ${r.indikator} ${r.satuan || ""}`.toLowerCase().includes(q);
+      });
+
+      const levels = ["Tujuan", "Sasaran"];
+      const allPcts = filtered.map(r => {
+        const draft = capaianDirtyMap.get(capaianRowKey(r));
+        return computeCapaianByPolaritas(draft ? draft.target : r.target, draft ? draft.realisasi : r.realisasi, r.polaritas, r.capaian_pct);
+      });
+      const avgPct = calcAvg(allPcts);
+      document.getElementById("totalCountText").textContent = String(filtered.length);
+      document.getElementById("totalUnitLabel").textContent = "Baris Capaian";
+      document.getElementById("avgScoreText").textContent = avgPct !== null ? `${avgPct}%` : "-";
+
+      const stickyBarHtml = `<div id="capaianStickyBar" class="capaian-sticky-bar"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><strong>Matriks Capaian ${activeTahun}</strong><span class="badge-glass"><strong id="capaianDirtyCount">${capaianDirtyMap.size}</strong> belum disimpan</span><span style="color:var(--text-muted);font-size:11px;">Edit Target &amp; Realisasi langsung per baris</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" id="capaianDiscardBtn" class="btn-secondary-glass" ${capaianDirtyMap.size === 0 ? "disabled" : ""}>Batal Draft</button><button type="button" id="capaianSaveAllBtn" class="btn-primary-glass" ${capaianDirtyMap.size === 0 ? "disabled" : ""}>Simpan Semua (${capaianDirtyMap.size})</button></div></div>`;
+
+      const groupsHtml = levels.map(lvl => {
+        const rows = filtered.filter(r => String(r.level || "").trim().toLowerCase() === lvl.toLowerCase());
+        const bodyHtml = rows.length ? rows.map(r => {
+          const key = capaianRowKey(r);
+          const draft = capaianDirtyMap.get(key);
+          const isDirty = Boolean(draft);
+          const targetRaw = draft ? draft.target : (r.target ?? "");
+          const realRaw = draft ? draft.realisasi : (r.realisasi ?? "");
+          const pct = computeCapaianByPolaritas(targetRaw, realRaw, r.polaritas, r.capaian_pct);
+          return `<tr data-key="${escapeHtml(key)}" class="${isDirty ? "is-dirty" : ""}"><td data-label="Owner"><span class="badge-glass">#${escapeHtml(r.kode_owner)}</span><div style="font-size:11px;color:var(--text-muted);margin-top:2px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.owner_narasi || "-")}</div></td><td data-label="Indikator"><strong>[${escapeHtml(r.kode_indikator)}]</strong> ${escapeHtml(r.indikator)}<div style="font-size:10.5px;color:var(--text-muted);">${escapeHtml(r.polaritas)} • ${escapeHtml(r.satuan || "-")}</div></td><td data-label="Target"><input type="text" inputmode="decimal" class="matrix-inline-input cap-inp-target" value="${escapeHtml(targetRaw)}" placeholder="-" style="max-width:105px;" /></td><td data-label="Realisasi"><input type="text" inputmode="decimal" class="matrix-inline-input cap-inp-real" value="${escapeHtml(realRaw)}" placeholder="-" style="max-width:105px;" /></td><td data-label="Capaian (%)"><strong class="cap-pct-cell ${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></td><td data-label="Update" style="font-size:11px;color:var(--text-muted);white-space:nowrap;">${escapeHtml(r.updated_at || "-")}</td><td data-label="Aksi"><div class="matrix-actions"><button type="button" class="btn-primary-glass cap-save-row" data-key="${escapeHtml(key)}" ${isDirty ? "" : "disabled"}>Simpan</button></div></td></tr>`;
+        }).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:14px;">Belum ada data capaian ${escapeHtml(lvl)} untuk tahun ${activeTahun}.</td></tr>`;
+        return `<div class="matrix-group-header"><span>Level: ${escapeHtml(lvl)}</span><span class="badge-glass">${rows.length} Baris</span></div><div class="matrix-table-wrap"><table class="matrix-table capaian-table"><thead><tr><th style="width:180px;">Owner</th><th>Indikator</th><th style="width:118px;">Target</th><th style="width:118px;">Realisasi</th><th style="width:96px;">Capaian</th><th style="width:138px;">updated_at</th><th style="width:92px;">Aksi</th></tr></thead><tbody>${bodyHtml}</tbody></table></div>`;
+      }).join("");
+
+      const rowMap = new Map(sourceRows.map(r => [capaianRowKey(r), r]));
+      capaianBoardEl.innerHTML = stickyBarHtml + groupsHtml;
+
+      capaianBoardEl.querySelectorAll("tbody tr[data-key]").forEach(tr => {
+        const key = tr.dataset.key;
+        const baseRow = rowMap.get(key);
+        if (!baseRow) return;
+        const inpT = tr.querySelector(".cap-inp-target");
+        const inpR = tr.querySelector(".cap-inp-real");
+        const pctCell = tr.querySelector(".cap-pct-cell");
+        const saveRowBtn = tr.querySelector(".cap-save-row");
+
+        const onEdit = () => {
+          const tVal = inpT.value.trim();
+          const rVal = inpR.value.trim();
+          const origT = baseRow.target === null || baseRow.target === undefined ? "" : String(baseRow.target);
+          const origR = baseRow.realisasi === null || baseRow.realisasi === undefined ? "" : String(baseRow.realisasi);
+          const changed = tVal !== origT || rVal !== origR;
+          if (changed) {
+            capaianDirtyMap.set(key, {
+              tahun: Number(baseRow.tahun || activeTahun),
+              level: baseRow.level,
+              kode_owner: baseRow.kode_owner,
+              kode_indikator: baseRow.kode_indikator,
+              polaritas: baseRow.polaritas,
+              target: tVal,
+              realisasi: rVal
+            });
+          } else {
+            capaianDirtyMap.delete(key);
+          }
+          const pct = computeCapaianByPolaritas(tVal, rVal, baseRow.polaritas, null);
+          pctCell.textContent = pct !== null ? `${pct}%` : "N/A";
+          pctCell.className = `cap-pct-cell ${toneByPct(pct)}`;
+          tr.classList.toggle("is-dirty", changed);
+          if (saveRowBtn) saveRowBtn.disabled = !changed || isSavingCapaian;
+          updateCapaianStickyBar();
+        };
+
+        inpT.addEventListener("input", onEdit);
+        inpR.addEventListener("input", onEdit);
+        saveRowBtn?.addEventListener("click", () => saveCapaianKeys([key]));
+      });
+
+      document.getElementById("capaianDiscardBtn")?.addEventListener("click", () => {
+        capaianDirtyMap.clear();
+        renderCapaianBoard();
+        showToast("Draft perubahan capaian dibatalkan.");
+      });
+      document.getElementById("capaianSaveAllBtn")?.addEventListener("click", () => {
+        saveCapaianKeys(Array.from(capaianDirtyMap.keys()));
+      });
+    }
+
+    async function saveCapaianKeys(keys) {
+      const payloadItems = (keys || []).map(k => capaianDirtyMap.get(k)).filter(Boolean);
+      if (!payloadItems.length || isSavingCapaian) return;
+      isSavingCapaian = true;
+      updateCapaianStickyBar();
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST", redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_capaian_batch", tahun: activeTahun, items: payloadItems })
+        });
+        const data = await parseApiJson(res);
+        if (!res.ok || !data.ok) throw new Error(data.message || "Gagal menyimpan capaian.");
+        payloadItems.forEach(p => {
+          const k = capaianRowKey(p);
+          capaianDirtyMap.delete(k);
+          const idx = capaianRowsCache.findIndex(r => capaianRowKey(r) === k);
+          const tNum = parseNum(p.target), rNum = parseNum(p.realisasi);
+          const pct = computeCapaianByPolaritas(tNum, rNum, p.polaritas, null);
+          if (idx !== -1) {
+            capaianRowsCache[idx] = { ...capaianRowsCache[idx], target: tNum, realisasi: rNum, capaian_pct: pct, updated_at: "Baru saja" };
+          }
+        });
+        showToast(`${payloadItems.length} baris capaian tersimpan ke Sheet.`);
+        renderCapaianBoard();
+        syncFromBackend(true);
+      } catch (err) {
+        showToast("Gagal simpan capaian: " + err.message);
+      } finally {
+        isSavingCapaian = false;
+        updateCapaianStickyBar();
+      }
     }
 
     function renderIndikatorMatrix() {
@@ -1314,6 +1529,12 @@
 
     function syncParentFilterOptions() {
       const sel = document.getElementById("misiFilter"), prev = sel.value;
+      if (isCapaianMode()) {
+        sel.innerHTML = `<option value="ALL">Semua Level</option>`;
+        sel.disabled = true;
+        return;
+      }
+      sel.disabled = false;
       if (isSasaranLevel()) {
         const codes = [...new Set((tujuanData || []).map(d => String(d.Kode_Tujuan ?? "").trim()).filter(Boolean))];
         sel.innerHTML = `<option value="ALL">Semua Tujuan</option>` + codes.map(c => `<option value="${escapeHtml(c)}">Tujuan #${escapeHtml(c)}</option>`).join("");
@@ -1336,9 +1557,9 @@
       filteredCache = res; return res;
     }
 
-    function goToIndex(idx, total) { if (isSasaranLevel() || isCascadeMode() || !total) return; targetPos = Math.max(0, Math.min(total - 1, idx)); dragBasePos = targetPos; tooltip.classList.remove("show"); syncIndicators(getFilteredList(true)); wakeAnimation(); }
+    function goToIndex(idx, total) { if (isSasaranLevel() || isCascadeMode() || isCapaianMode() || !total) return; targetPos = Math.max(0, Math.min(total - 1, idx)); dragBasePos = targetPos; tooltip.classList.remove("show"); syncIndicators(getFilteredList(true)); wakeAnimation(); }
     function syncIndicators(list) {
-      if (isSasaranLevel() || isCascadeMode()) { setCardBottomSheet(false); cardIndicatorsEl.innerHTML = ""; return; }
+      if (isSasaranLevel() || isCascadeMode() || isCapaianMode()) { setCardBottomSheet(false); cardIndicatorsEl.innerHTML = ""; return; }
       if (!list.length) { setCardBottomSheet(false); cardCounterTextEl.textContent = "Card 0 dari 0"; cardIndicatorsEl.innerHTML = ""; return; }
       const active = Math.max(0, Math.min(list.length - 1, Math.round(targetPos))), item = list[active];
       cardCounterTextEl.textContent = `Card ${active + 1} dari ${list.length} • #${activeHierarchyLevel} ${getItemKode(item)}`;
@@ -1434,10 +1655,28 @@
     function render(force = false) {
       if (force) filteredCache = null;
       if (activeModule === "matriks_indikator") { renderIndikatorMatrix(); return; }
-      const cascadeMode = isCascadeMode(), sasaranMode = isSasaranLevel();
-      mainPanelEl?.classList.toggle("is-cascade-mode", cascadeMode); mainPanelEl?.classList.toggle("is-sasaran-mode", sasaranMode);
-      cascadeExpandAllBtn.style.display = cascadeMode ? "" : "none"; syncParentFilterOptions();
-      if (cascadeMode) { setCardBottomSheet(false); document.getElementById("stageHintText").textContent = "Cascading 3-Node: Tujuan → Indikator Tujuan → Sasaran"; document.getElementById("activeLevelHint").textContent = `Mode: Cascading 3-Node • ${activeTahun}`; renderCascadingBoard(); return; }
+      const cascadeMode = isCascadeMode(), capaianMode = isCapaianMode(), sasaranMode = isSasaranLevel();
+      mainPanelEl?.classList.toggle("is-cascade-mode", cascadeMode);
+      mainPanelEl?.classList.toggle("is-capaian-mode", capaianMode);
+      mainPanelEl?.classList.toggle("is-sasaran-mode", sasaranMode);
+      cascadeExpandAllBtn.style.display = cascadeMode ? "" : "none";
+      syncParentFilterOptions();
+      document.getElementById("quotaText").textContent = quota.remaining ?? 500;
+
+      if (capaianMode) {
+        setCardBottomSheet(false);
+        document.getElementById("stageHintText").textContent = "Matriks Capaian dikelompokkan menurut Level • Edit Target & Realisasi langsung";
+        document.getElementById("activeLevelHint").textContent = `Mode: Capaian • ${activeTahun}`;
+        renderCapaianBoard();
+        return;
+      }
+      if (cascadeMode) {
+        setCardBottomSheet(false);
+        document.getElementById("stageHintText").textContent = "Cascading 3-Node: Tujuan → Indikator Tujuan → Sasaran";
+        document.getElementById("activeLevelHint").textContent = `Mode: Cascading 3-Node • ${activeTahun}`;
+        renderCascadingBoard();
+        return;
+      }
       const readOnly = isReadOnlyLevel(activeHierarchyLevel);
       document.getElementById("stageHintText").textContent = readOnly ? `Level ${activeHierarchyLevel} berstatus Read-Only` : (sasaranMode ? "Grid berderet proporsional" : "Geser kiri/kanan • Tarik bottom sheet bawah di HP");
       if (sasaranMode && rafId) { cancelAnimationFrame(rafId); rafId = 0; gestureActive = false; gestureLocked = null; setCardBottomSheet(false); }
@@ -1445,14 +1684,13 @@
       document.getElementById("totalCountText").textContent = list.length; document.getElementById("totalUnitLabel").textContent = activeHierarchyLevel;
       const scored = list.map(d => parseNum(d.skor_kesesuaian)).filter(n => n !== null);
       document.getElementById("avgScoreText").textContent = scored.length ? `${Math.round((scored.reduce((a, b) => a + b, 0) / scored.length) * 100)}%` : "-";
-      document.getElementById("quotaText").textContent = quota.remaining ?? 500;
       document.getElementById("activeLevelHint").textContent = `Mode: ${activeHierarchyLevel}${readOnly ? " (Read-Only)" : ""} • ${activeTahun}`;
       if (force) renderedSig = "";
       rebuildCards(list); syncIndicators(list); wakeAnimation();
     }
 
     function applyCardTransforms() {
-      if (activeModule === "matriks_indikator" || isSasaranLevel() || isCascadeMode()) return false;
+      if (activeModule === "matriks_indikator" || isSasaranLevel() || isCascadeMode() || isCapaianMode()) return false;
       const list = getFilteredList(true); if (!list.length) return false;
       const goal = (gestureActive && gestureLocked === "x") ? dragBasePos : targetPos;
       currentPos += (goal - currentPos) * ((gestureActive && gestureLocked === "x") ? 0.34 : 0.16);
@@ -1472,12 +1710,12 @@
       }
       return (gestureActive && gestureLocked === "x") || Math.abs(goal - currentPos) > 0.004;
     }
-    function tickAnimation() { rafId = 0; if (!document.hidden && activeModule !== "matriks_indikator" && !isSasaranLevel() && !isCascadeMode() && applyCardTransforms()) rafId = requestAnimationFrame(tickAnimation); }
-    function wakeAnimation() { if (!document.hidden && activeModule !== "matriks_indikator" && !isSasaranLevel() && !isCascadeMode()) { applyCardTransforms(); if (!rafId) rafId = requestAnimationFrame(tickAnimation); } }
+    function tickAnimation() { rafId = 0; if (!document.hidden && activeModule !== "matriks_indikator" && !isSasaranLevel() && !isCascadeMode() && !isCapaianMode() && applyCardTransforms()) rafId = requestAnimationFrame(tickAnimation); }
+    function wakeAnimation() { if (!document.hidden && activeModule !== "matriks_indikator" && !isSasaranLevel() && !isCascadeMode() && !isCapaianMode()) { applyCardTransforms(); if (!rafId) rafId = requestAnimationFrame(tickAnimation); } }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) wakeAnimation(); else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } });
 
-    stageWrapEl.addEventListener("pointerdown", e => { if (isSasaranLevel() || isCascadeMode() || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest("button, input, select, textarea, .score-bar-trigger, .ind-accordion")) return; gestureActive = true; gestureLocked = null; dragPointerId = e.pointerId; dragStartX = e.clientX; dragStartY = e.clientY; dragBasePos = currentPos; });
-    stageWrapEl.addEventListener("pointermove", e => { if (isSasaranLevel() || isCascadeMode() || !gestureActive || e.pointerId !== dragPointerId) return; const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY; if (!gestureLocked) { if (Math.hypot(dx, dy) < 10) return; gestureLocked = Math.abs(dx) > Math.abs(dy) * 1.25 ? "x" : "y"; if (gestureLocked === "x") { stageWrapEl.classList.add("is-dragging"); try { stageWrapEl.setPointerCapture(e.pointerId); } catch (_) {} } } if (gestureLocked === "x") { dragBasePos = Math.max(-0.25, Math.min(Math.max(0, getFilteredList(true).length - 1) + 0.25, Math.round(currentPos) - dx / 250)); wakeAnimation(); } });
+    stageWrapEl.addEventListener("pointerdown", e => { if (isSasaranLevel() || isCascadeMode() || isCapaianMode() || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest("button, input, select, textarea, .score-bar-trigger, .ind-accordion")) return; gestureActive = true; gestureLocked = null; dragPointerId = e.pointerId; dragStartX = e.clientX; dragStartY = e.clientY; dragBasePos = currentPos; });
+    stageWrapEl.addEventListener("pointermove", e => { if (isSasaranLevel() || isCascadeMode() || isCapaianMode() || !gestureActive || e.pointerId !== dragPointerId) return; const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY; if (!gestureLocked) { if (Math.hypot(dx, dy) < 10) return; gestureLocked = Math.abs(dx) > Math.abs(dy) * 1.25 ? "x" : "y"; if (gestureLocked === "x") { stageWrapEl.classList.add("is-dragging"); try { stageWrapEl.setPointerCapture(e.pointerId); } catch (_) {} } } if (gestureLocked === "x") { dragBasePos = Math.max(-0.25, Math.min(Math.max(0, getFilteredList(true).length - 1) + 0.25, Math.round(currentPos) - dx / 250)); wakeAnimation(); } });
     function finishDrag(e) { if (!gestureActive || (e && e.pointerId !== dragPointerId)) return; const wasHorizontal = gestureLocked === "x"; gestureActive = false; gestureLocked = null; dragPointerId = null; stageWrapEl.classList.remove("is-dragging"); if (!wasHorizontal) return; const maxIdx = Math.max(0, getFilteredList(true).length - 1), anchor = Math.round(currentPos), diff = dragBasePos - anchor; targetPos = Math.max(0, Math.min(maxIdx, anchor + (diff > 0.2 ? 1 : diff < -0.2 ? -1 : 0))); syncIndicators(getFilteredList(true)); wakeAnimation(); }
     stageWrapEl.addEventListener("pointerup", finishDrag); stageWrapEl.addEventListener("pointercancel", finishDrag);
 
@@ -1509,6 +1747,18 @@
       statusEl.textContent = isYearSwitch ? `Memuat data ${toYear}...` : "Menyinkronkan...";
       if (isYearSwitch) setYearTransitionState(true, fromYear, toYear, `Mengambil Capaian ${toYear} & Master Indikator...`); else { topSyncBar.classList.add("active"); syncDot.classList.add("is-syncing"); }
       try {
+        if (isCapaianMode()) {
+          await ensureCascadeData(controller.signal);
+          const capData = await fetchCapaianPayload(activeTahun, controller.signal);
+          if (reqSeq !== activeSyncSeq) return;
+          if (Array.isArray(capData.indikator_list) && capData.indikator_list.length) mergeIndikatorCatalog(capData.indikator_list);
+          capaianRowsCache = capData.rows;
+          if (capData.quota) quota = capData.quota;
+          statusEl.textContent = `Terhubung • Capaian ${activeTahun}`;
+          render(true);
+          if (!silent) showToast(`Capaian tahun ${activeTahun} tersinkron.`);
+          return;
+        }
         if (isCascadeMode()) { await ensureCascadeData(controller.signal); if (reqSeq !== activeSyncSeq) return; tujuanData = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData; statusEl.textContent = `Terhubung • Cascading 3-Node ${activeTahun}`; render(true); if (!silent) showToast(`Cascading 3-node tahun ${activeTahun} tersinkron.`); return; }
         const readOnly = isReadOnlyLevel(activeHierarchyLevel), data = await fetchLevelPayload(activeHierarchyLevel, activeTahun, controller.signal); if (reqSeq !== activeSyncSeq) return;
         if (Array.isArray(data.misi_list) && data.misi_list.length) normalizeMisiCatalog(data.misi_list);
@@ -1573,181 +1823,161 @@
         document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK"; document.getElementById("detailAiMisi").textContent = `Tujuan #${String(item.Kode_Tujuan ?? "-")}: ${item.Tujuan_Narasi || "-"}`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN"; document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
         sasaranAiSection.style.display = "flex";
-        document.getElementById("detailAiDistribusi").innerHTML = siblings.length ? siblings.map(s => `<div class="suggestion-item"><span><strong>Sasaran #${escapeHtml(getItemKode(s))}</strong>: ${escapeHtml(s.Sasaran || s.Tujuan || "-")}</span><span class="status-badge ${statusClass(normalizeStatus(s.Status_AI))}">${normalizeStatus(s.Status_AI)}</span></div>`).join("") : `<div class="suggestion-item">Tidak ada sasaran saudara.</div>`;
-        document.getElementById("detailAiSaranNarasi").textContent = saranNarasi || "Belum ada saran perubahan narasi dari AI.";
-        document.getElementById("detailAiSaranIndikator").innerHTML = saranInd.length ? saranInd.map(x => `<div class="suggestion-item">${escapeHtml(typeof x === "string" ? x : (x.indikator || JSON.stringify(x)))}</div>`).join("") : `<div class="suggestion-item">Belum ada saran indikator tambahan.</div>`;
-        if (saranNarasi) { applySuggestionBtn.style.display = "inline-flex"; applySuggestionBtn.onclick = () => { detailAiBackdrop.classList.remove("open"); openEditModal(kode); document.getElementById("editSasaranText").value = saranNarasi; showToast("Saran narasi AI diterapkan ke form Edit Sasaran."); }; }
+        document.getElementById("detailAiDistribusi").innerHTML = siblings.length ? siblings.map(s => `<div class="suggestion-item"><span><strong>Sasaran #${escapeHtml(getItemKode(s))}</strong>: ${escapeHtml(s.Sasaran || s.Tujuan || "-")}</span><span class="status-badge ${statusClass(normalizeStatus(s.Status_AI))}">${Math.round((parseNum(s.skor_kesesuaian) || 0) * 100)}%</span></div>`).join("") : `<div style="color:var(--text-muted);">Tidak ada sasaran saudara pada tujuan ini.</div>`;
+        document.getElementById("detailAiSaranNarasi").textContent = saranNarasi || "Belum ada saran perubahan narasi sasaran.";
+        document.getElementById("detailAiSaranIndikator").innerHTML = saranInd.length ? saranInd.map(sg => `<div class="suggestion-item"><div><strong>${escapeHtml(sg.indikator || sg.nama || "-")}</strong><div style="font-size:11px;color:var(--text-muted);">${escapeHtml(sg.alasan || "")}</div></div><span class="badge-glass">${escapeHtml(sg.satuan || "-")}</span></div>`).join("") : `<div style="color:var(--text-muted);">Belum ada saran indikator tambahan.</div>`;
+        if (saranNarasi || saranInd.length) applySuggestionBtn.style.display = "inline-flex";
       } else {
         const mRef = getMisiRef(item.Kode_Misi);
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator)}`;
-        document.getElementById("detailAiParentLabel").textContent = "REFERENSI TABEL MISI"; document.getElementById("detailAiMisi").textContent = `Ref Misi #${mRef.kode_misi}: ${mRef.misi}`;
-        document.getElementById("detailAiMainLabel").textContent = "NARASI TUJUAN"; document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
+        document.getElementById("detailAiParentLabel").textContent = "REFERENSI TABEL MISI"; document.getElementById("detailAiMisi").textContent = `Misi #${mRef.kode_misi}: ${mRef.misi}`;
+        document.getElementById("detailAiMainLabel").textContent = `NARASI ${activeHierarchyLevel.toUpperCase()}`; document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
       }
-      document.getElementById("detailAiIndikator").innerHTML = details.length ? details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas)} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: <strong>${fmtNum(d.target)}</strong></div><div>Realisasi: <strong>${fmtNum(d.realisasi)}</strong></div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "N/A"}</strong></div></div>`).join("") : `<div class="detail-box">-</div>`;
+      document.getElementById("detailAiIndikator").innerHTML = details.length ? details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("") : "Belum ada rincian indikator.";
       detailAiBackdrop.classList.add("open");
     }
-    document.getElementById("closeDetailAiBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
-    document.getElementById("closeDetailAiFooterBtn").addEventListener("click", () => detailAiBackdrop.classList.remove("open"));
-    detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) detailAiBackdrop.classList.remove("open"); });
+    function closeDetailAiModal() { detailAiBackdrop.classList.remove("open"); }
+    document.getElementById("closeDetailAiBtn").addEventListener("click", closeDetailAiModal); document.getElementById("closeDetailAiFooterBtn").addEventListener("click", closeDetailAiModal); detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) closeDetailAiModal(); });
+    applySuggestionBtn.addEventListener("click", () => { const kode = detailModalKode; closeDetailAiModal(); if (kode) openEditModal(kode, { applyAiSuggestion: true }); });
 
-    const editBackdrop = document.getElementById("editTujuanBackdrop");
-    function openEditModal(kode) {
-      setCardBottomSheet(false);
+    const editBackdrop = document.getElementById("editTujuanBackdrop"), editTujuanFields = document.getElementById("editTujuanFields"), editSasaranFields = document.getElementById("editSasaranFields");
+    function populateMisiSelect(selVal) { const sel = document.getElementById("editKodeMisiSelect"); sel.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi #${escapeHtml(m.kode_misi)} — ${escapeHtml(m.misi)}</option>`).join(""); sel.value = String(selVal ?? misiCatalog[0]?.kode_misi ?? "1"); }
+    function populateTujuanSelect(selVal) { const sel = document.getElementById("editKodeTujuanSelect"), pool = tujuanCatalog.length ? tujuanCatalog : (cascadeTujuanCache || []).map(t => ({ kode_tujuan: String(t.Kode || ""), tujuan: String(t.Tujuan || "") })); sel.innerHTML = `<option value="">-- Pilih Kode Tujuan --</option>` + pool.map(t => `<option value="${escapeHtml(t.kode_tujuan)}">Tujuan #${escapeHtml(t.kode_tujuan)} — ${escapeHtml(t.tujuan)}</option>`).join(""); sel.value = String(selVal ?? ""); }
+    function openEditModal(kode, opts = {}) {
       if (isReadOnlyLevel(activeHierarchyLevel)) { showToast(`Level ${activeHierarchyLevel} berstatus Read-Only.`); return; }
+      setCardBottomSheet(false);
       const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
-      document.getElementById("editTargetKode").value = String(kode); document.getElementById("editTujuanTitle").textContent = `Edit ${activeHierarchyLevel} #${kode}`;
-      document.getElementById("editStatusPill").textContent = `Status_AI: ${String(item.Status_AI ?? "").trim() || "(Kosong → SIAP)"}`;
-      document.getElementById("editTujuanFields").style.display = sasaranMode ? "none" : "block"; document.getElementById("editSasaranFields").style.display = sasaranMode ? "flex" : "none";
-      closeFloatingCombo();
-      if (sasaranMode) {
-        const tSel = document.getElementById("editKodeTujuanSelect");
-        tSel.innerHTML = (tujuanCatalog.length ? tujuanCatalog.map(t => `<option value="${escapeHtml(t.kode_tujuan)}">#${escapeHtml(t.kode_tujuan)} — ${escapeHtml(t.tujuan || "")}</option>`) : [...new Set((tujuanData || []).map(d => String(d.Kode_Tujuan ?? "").trim()).filter(Boolean))].map(c => `<option value="${escapeHtml(c)}">Tujuan #${escapeHtml(c)}</option>`)).join("");
-        tSel.value = String(item.Kode_Tujuan ?? ""); document.getElementById("editSasaranText").value = item.Sasaran || item.Tujuan || ""; editSumberSasaranInput.value = getSumberData(item); selectedIndikatorCodes = getSasaranIndikatorCodes(item);
-      } else {
-        const selectEl = document.getElementById("editKodeMisiSelect");
-        selectEl.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi #${escapeHtml(m.kode_misi)} — ${escapeHtml(m.misi)}</option>`).join("");
-        selectEl.value = String(item.Kode_Misi || "1"); document.getElementById("editTujuanText").value = item.Tujuan || ""; editSumberDataInput.value = getSumberData(item); selectedIndikatorCodes = getTujuanIndikatorCodes(item);
-      }
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", st = normalizeStatus(item.Status_AI);
+      document.getElementById("editTargetKode").value = String(kode); document.getElementById("editStatusPill").textContent = `Status_AI: ${st}`;
+      document.getElementById("editTujuanTitle").textContent = sasaranMode ? `Edit Data Sasaran #${kode}` : `Edit Data ${activeHierarchyLevel} #${kode}`;
       editCapaianDraft = new Map();
-      getNormalizedDetails(item, kode).forEach(d => editCapaianDraft.set(normCode(d.kode_indikator), { kode_indikator: d.kode_indikator, indikator: d.indikator, target: d.target ?? "", realisasi: d.realisasi ?? "", polaritas: d.polaritas, satuan: d.satuan || "", capaian_pct: d.capaian_pct ?? "", manualPct: false }));
-      msSearch.value = ""; renderMsChips(); closeMsMenu(); editBackdrop.classList.add("open");
+      getNormalizedDetails(item, kode).forEach(d => { if (d.kode_indikator && d.kode_indikator !== "-") editCapaianDraft.set(normCode(d.kode_indikator), { kode_indikator: d.kode_indikator, indikator: d.indikator, polaritas: d.polaritas || "Maximize", satuan: d.satuan || "", target: d.target !== null ? String(d.target) : "", realisasi: d.realisasi !== null ? String(d.realisasi) : "", capaian_pct: d.capaian_pct !== null ? String(d.capaian_pct) : "", manualPct: false }); });
+      if (sasaranMode) {
+        editTujuanFields.style.display = "none"; editSasaranFields.style.display = "flex"; populateTujuanSelect(item.Kode_Tujuan ?? "");
+        const saranNarasi = String(item.saran_narasi_sasaran || item.saran_narasi || "").trim();
+        document.getElementById("editSasaranText").value = opts.applyAiSuggestion && saranNarasi ? saranNarasi : (item.Sasaran || item.Tujuan || "");
+        editSumberSasaranInput.value = getSumberData(item); selectedIndikatorCodes = getSasaranIndikatorCodes(item);
+        if (opts.applyAiSuggestion && Array.isArray(item.saran_indikator_sasaran)) item.saran_indikator_sasaran.forEach(sg => { const nm = String(sg.indikator || sg.nama || "").trim(); if (!nm) return; const found = indikatorCatalog.find(x => String(x.indikator).toLowerCase() === nm.toLowerCase()); if (found && !selectedIndikatorCodes.some(c => normCode(c) === normCode(found.kode_indikator))) selectedIndikatorCodes.push(String(found.kode_indikator)); });
+        renderMsChips(); editSasaranIndBody.classList.add("open"); editSasaranIndToggleBtn.setAttribute("aria-expanded", "true");
+      } else {
+        editSasaranFields.style.display = "none"; editTujuanFields.style.display = "flex"; populateMisiSelect(item.Kode_Misi);
+        document.getElementById("editTujuanText").value = item.Tujuan || ""; editSumberDataInput.value = getSumberData(item); selectedIndikatorCodes = getTujuanIndikatorCodes(item);
+        renderMsChips(); editIndBody.classList.add("open"); editIndToggleBtn.setAttribute("aria-expanded", "true");
+      }
+      editBackdrop.classList.add("open");
     }
     function closeEditModal() { closeMsMenu(); closeFloatingCombo(); editBackdrop.classList.remove("open"); }
-    document.getElementById("closeEditTujuanBtn").addEventListener("click", closeEditModal); document.getElementById("cancelEditTujuanBtn").addEventListener("click", closeEditModal);
-    editBackdrop.addEventListener("click", e => { if (e.target === editBackdrop) closeEditModal(); });
+    document.getElementById("closeEditTujuanBtn").addEventListener("click", closeEditModal); document.getElementById("cancelEditTujuanBtn").addEventListener("click", closeEditModal); editBackdrop.addEventListener("click", e => { if (e.target === editBackdrop) closeEditModal(); });
 
     document.getElementById("editTujuanForm").addEventListener("submit", async e => {
       e.preventDefault();
+      if (isReadOnlyLevel(activeHierarchyLevel)) { showToast(`Level ${activeHierarchyLevel} berstatus Read-Only.`); return; }
       const kode = document.getElementById("editTargetKode").value, item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
-      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", kodeInd = extractIndikatorCodes(selectedIndikatorCodes), kodeIndCsv = kodeInd.join(","), sumberData = (sasaranMode ? editSumberSasaranInput : editSumberDataInput).value.trim();
-      const capaianItems = kodeInd.map(code => { const d = editCapaianDraft.get(normCode(code)) || {}; const pol = normalizePolaritas(d.polaritas); return { tahun: activeTahun, level: sasaranMode ? "Sasaran" : "Tujuan", kode_owner: String(kode), kode_indikator: code, target: parseNum(d.target), realisasi: parseNum(d.realisasi), capaian_pct: computeCapaianByPolaritas(d.target, d.realisasi, pol, d.capaian_pct) }; });
-      if (sasaranMode) { item.Kode_Tujuan = document.getElementById("editKodeTujuanSelect").value.trim(); item.Sasaran = document.getElementById("editSasaranText").value.trim(); item.Tujuan = item.Sasaran; item.kode_indikator_sasaran = kodeInd; item.Indikator_Sasaran = resolveIndNames(kodeInd, kodeIndCsv); }
-      else { item.Kode_Misi = document.getElementById("editKodeMisiSelect").value; item.Misi = getMisiRef(item.Kode_Misi).misi; item.Tujuan = document.getElementById("editTujuanText").value.trim(); item.kode_indikator = kodeInd; item.Indikator = resolveIndNames(kodeInd, kodeIndCsv); }
-      item.Sumber_Data = sumberData;
-      item.indikator_detail = capaianItems.map(c => { const draft = editCapaianDraft.get(normCode(c.kode_indikator)) || {}; return { ...c, indikator: draft.indikator || `Indikator #${c.kode_indikator}`, polaritas: draft.polaritas || "Maximize", satuan: draft.satuan || "" }; });
-      item.agregat_capaian = computeAgregatFromDetails(item.indikator_detail);
-      if (!String(item.Status_AI ?? "").trim()) item.Status_AI = "SIAP";
-      saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota }); closeEditModal(); render(true);
-      try {
-        const payload = sasaranMode
-          ? { action: "update_sasaran", level: "Sasaran", tahun: activeTahun, originalKode: kode, item: { Kode_Sasaran: kode, Kode_Tujuan: item.Kode_Tujuan, Sasaran: item.Sasaran, kode_indikator_sasaran: kodeInd, Sumber_Data: sumberData }, capaian_items: capaianItems }
-          : { action: "update_tujuan", level: activeHierarchyLevel, tahun: activeTahun, originalKode: item.Kode, item: { Kode: item.Kode, Kode_Misi: item.Kode_Misi, Tujuan: item.Tujuan, kode_indikator: kodeInd, Sumber_Data: sumberData }, capaian_items: capaianItems };
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-        const data = await parseApiJson(res); if (!res.ok || !data.ok) throw new Error(data.message || "Gagal menyimpan ke Sheet.");
-        showToast("Data & Capaian tersimpan ke Sheet."); syncFromBackend(true);
-      } catch (err) { showToast("Tersimpan lokal (" + err.message + ")."); }
-    });
-
-    const btnThemeToggle = document.getElementById("btnThemeToggle");
-    btnThemeToggle.addEventListener("click", () => { const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light"; htmlEl.setAttribute("data-theme", next); btnThemeToggle.textContent = next === "dark" ? "☀" : "☾"; });
-    filterToggleBtnEl.addEventListener("click", () => { const open = localHeaderBarEl.classList.toggle("filters-open"); filterToggleBtnEl.setAttribute("aria-expanded", String(open)); });
-    document.getElementById("fullscreenBtn").addEventListener("click", async () => { try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.(); else await document.exitFullscreen?.(); } catch (_) { showToast("Gunakan Add to Home Screen untuk layar penuh."); } });
-
-    function syncUrlViewParam() { try { const url = new URL(location.href); if (activeViewMode === "cascading") url.searchParams.set("view", "cascading"); else url.searchParams.delete("view"); history.replaceState(null, "", url.toString()); } catch (_) {} }
-    function setViewMode(mode, sync = true) {
-      activeViewMode = mode === "cascading" ? "cascading" : "carousel"; syncUrlViewParam(); setCardBottomSheet(false);
-      document.getElementById("tabBtnCascading")?.classList.toggle("is-active", activeViewMode === "cascading");
-      if (activeViewMode === "cascading") {
-        document.getElementById("tabBtnTujuan")?.classList.remove("is-active"); document.getElementById("tabBtnSasaran")?.classList.remove("is-active");
-        document.getElementById("activeStageLevelText").textContent = "Cascading 3-Node"; document.getElementById("panelHeadingTitle").innerHTML = `Cascading <span class="text-gradient">Tujuan → Indikator → Sasaran</span>`;
-        document.getElementById("misiFilter").value = "ALL"; render(true); if (sync) syncFromBackend(true);
-      } else switchHierarchyLevel(activeHierarchyLevel, sync);
-    }
-    function switchHierarchyLevel(nextLevel, sync = true) {
-      activeViewMode = "carousel"; selectedCascadeBridgeKey = ""; syncUrlViewParam(); activeHierarchyLevel = nextLevel; setCardBottomSheet(false);
-      const readOnly = isReadOnlyLevel(activeHierarchyLevel);
-      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel; document.getElementById("activeStageLevelText").textContent = readOnly ? `${activeHierarchyLevel} • Read-Only` : `Tab ${activeHierarchyLevel}`;
-      document.getElementById("panelHeadingTitle").innerHTML = `Evaluasi <span class="text-gradient">${activeHierarchyLevel}</span>`;
-      document.querySelectorAll("#hierarchyMenu .dd-item").forEach(x => x.classList.toggle("is-selected", x.dataset.value === activeHierarchyLevel));
-      document.getElementById("tabBtnTujuan")?.classList.toggle("is-active", activeHierarchyLevel === "Tujuan"); document.getElementById("tabBtnSasaran")?.classList.toggle("is-active", activeHierarchyLevel === "Sasaran"); document.getElementById("tabBtnCascading")?.classList.remove("is-active");
-      document.getElementById("misiFilter").value = "ALL"; targetPos = 0; currentPos = 0;
-      const cached = loadCache(activeHierarchyLevel, activeTahun); tujuanData = cached ? cached.items : [];
-      if (activeModule === "evaluasi") render(true); if (readOnly) showToast(`${activeHierarchyLevel} berstatus Read-Only.`); if (sync) syncFromBackend(readOnly);
-    }
-
-    const modBtn = document.getElementById("moduleDdBtn"), modMenu = document.getElementById("moduleMenu");
-    modBtn.addEventListener("click", e => { e.stopPropagation(); modMenu.classList.toggle("open"); document.getElementById("hierarchyMenu").classList.remove("open"); });
-    modMenu.querySelectorAll(".dd-item").forEach(btn => btn.addEventListener("click", () => { modMenu.classList.remove("open"); setActiveModule(btn.dataset.module, true); }));
-
-    const ddBtn = document.getElementById("hierarchyDdBtn"), ddMenu = document.getElementById("hierarchyMenu");
-    ddBtn.addEventListener("click", e => { e.stopPropagation(); ddMenu.classList.toggle("open"); modMenu.classList.remove("open"); });
-    ddMenu.querySelectorAll(".dd-item").forEach(btn => btn.addEventListener("click", () => { ddMenu.classList.remove("open"); setActiveModule("evaluasi", false); switchHierarchyLevel(btn.dataset.value); }));
-    document.getElementById("tabBtnTujuan").addEventListener("click", () => switchHierarchyLevel("Tujuan"));
-    document.getElementById("tabBtnSasaran").addEventListener("click", () => switchHierarchyLevel("Sasaran"));
-    document.getElementById("tabBtnCascading").addEventListener("click", () => setViewMode("cascading", true));
-
-    document.getElementById("matrixSearchInput").addEventListener("input", renderIndikatorMatrix);
-    document.getElementById("matrixLevelFilter").addEventListener("change", renderIndikatorMatrix);
-    document.getElementById("matrixAddToggleBtn").addEventListener("click", () => { document.getElementById("matrixAddDrawer").classList.toggle("open"); document.getElementById("newIndNama").focus(); });
-    document.getElementById("cancelNewIndBtn").addEventListener("click", () => document.getElementById("matrixAddDrawer").classList.remove("open"));
-    document.getElementById("saveNewIndBtn").addEventListener("click", async () => {
-      const nama = document.getElementById("newIndNama").value.trim(); if (!nama) { showToast("Nama indikator wajib diisi."); return; }
-      const item = { kode_indikator: document.getElementById("newIndKode").value.trim(), indikator: nama, level: normalizeIndLevel(document.getElementById("newIndLevel").value), polaritas: normalizePolaritas(document.getElementById("newIndPolaritas").value), satuan: document.getElementById("newIndSatuan").value.trim() };
-      try { const res = await postIndikatorAction({ action: "create_indikator", item }); const created = res.data || item; mergeIndikatorCatalog([created]); document.getElementById("newIndKode").value = ""; document.getElementById("newIndNama").value = ""; document.getElementById("newIndSatuan").value = ""; document.getElementById("matrixAddDrawer").classList.remove("open"); renderIndikatorMatrix(); showToast(`Indikator #${created.kode_indikator} ditambahkan.`); syncFromBackend(true); }
-      catch (err) { showToast("Gagal tambah indikator: " + err.message); }
-    });
-
-    matrixPanelEl.addEventListener("click", async e => {
-      const editBtn = e.target.closest(".m-edit-btn"); if (editBtn) { editingMatrixCode = editBtn.dataset.code; renderIndikatorMatrix(); return; }
-      if (e.target.closest(".m-cancel-edit")) { editingMatrixCode = null; renderIndikatorMatrix(); return; }
-      const saveBtn = e.target.closest(".m-save-edit");
-      if (saveBtn) {
-        const tr = saveBtn.closest("tr"), origCode = saveBtn.dataset.orig;
-        const item = { kode_indikator: tr.querySelector(".m-edit-kode").value.trim() || origCode, indikator: tr.querySelector(".m-edit-nama").value.trim(), level: normalizeIndLevel(tr.querySelector(".m-edit-level").value), polaritas: normalizePolaritas(tr.querySelector(".m-edit-pol").value), satuan: tr.querySelector(".m-edit-sat").value.trim() };
-        if (!item.indikator) { showToast("Nama indikator wajib diisi."); return; }
-        try { await postIndikatorAction({ action: "update_indikator", originalKode: origCode, item }); indikatorCatalog = indikatorCatalog.filter(d => normCode(d.kode_indikator) !== normCode(origCode)); mergeIndikatorCatalog([item]); editingMatrixCode = null; renderIndikatorMatrix(); showToast(`Indikator #${item.kode_indikator} diperbarui.`); syncFromBackend(true); }
-        catch (err) { showToast("Gagal update indikator: " + err.message); }
+      const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran", lookup = buildIndikatorLookup();
+      const capaianItems = selectedIndikatorCodes.map(code => {
+        const key = normCode(code), master = lookup.get(key) || {}, draft = editCapaianDraft.get(key) || {}, pol = master.polaritas || draft.polaritas || "Maximize", sat = master.satuan || draft.satuan || "";
+        const tNum = parseNum(draft.target), rNum = parseNum(draft.realisasi), pct = draft.manualPct ? parseNum(draft.capaian_pct) : computeCapaianByPolaritas(tNum, rNum, pol, draft.capaian_pct);
+        return { tahun: activeTahun, level: sasaranMode ? "Sasaran" : "Tujuan", kode_owner: kode, kode_indikator: code, indikator: master.indikator || draft.indikator || `Indikator #${code}`, polaritas: pol, satuan: sat, target: tNum, realisasi: rNum, capaian_pct: pct };
+      });
+      const agg = computeAgregatFromDetails(capaianItems);
+      if (sasaranMode) {
+        const kodeTujuan = document.getElementById("editKodeTujuanSelect").value.trim(), narasi = document.getElementById("editSasaranText").value.trim(), sumber = editSumberSasaranInput.value.trim();
+        item.Kode_Tujuan = kodeTujuan; item.Sasaran = narasi; item.Tujuan = narasi; item.Sumber_Data = sumber; item.kode_indikator_sasaran = selectedIndikatorCodes.slice(); item.Kode_Indikator_Sasaran = selectedIndikatorCodes.join(", "); item.indikator_detail = capaianItems; item.agregat_capaian = agg; item.Status_AI = "SIAP";
+        saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota }); closeEditModal(); render(true); showToast(`Sasaran #${kode} disimpan ke cache & sinkron...`);
+        try { const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_sasaran", tahun: activeTahun, originalKode: kode, item: { Kode_Sasaran: kode, Kode_Tujuan: kodeTujuan, Sasaran: narasi, kode_indikator_sasaran: selectedIndikatorCodes, Kode_Indikator_Sasaran: selectedIndikatorCodes.join(", "), Sumber_Data: sumber }, capaian_items: capaianItems }) }); const data = await parseApiJson(res); if (res.ok && data.ok) { showToast(`Sasaran #${kode} tersimpan ke Sheet.`); syncFromBackend(true); } else showToast("Cache OK, gagal sync: " + (data.message || "")); } catch (err) { showToast("Cache OK, gagal sync: " + err.message); }
         return;
       }
-      const delBtn = e.target.closest(".m-del-btn");
-      if (delBtn) {
-        const code = delBtn.dataset.code, ok = await openConfirmModal({ title: "Hapus Indikator Master", subtitle: `Kode #${code}`, message: `Hapus indikator #${code} dari master?`, okText: "Hapus", danger: true });
-        if (!ok) return;
-        try { await postIndikatorAction({ action: "delete_indikator", kode_indikator: code }); indikatorCatalog = indikatorCatalog.filter(d => normCode(d.kode_indikator) !== normCode(code)); renderIndikatorMatrix(); showToast(`Indikator #${code} dihapus.`); syncFromBackend(true); }
-        catch (err) { showToast("Gagal hapus indikator: " + err.message); }
-      }
+      const kodeMisi = document.getElementById("editKodeMisiSelect").value, tujuan = document.getElementById("editTujuanText").value.trim(), sumber = editSumberDataInput.value.trim();
+      item.Kode_Misi = kodeMisi; item.Tujuan = tujuan; item.Sumber_Data = sumber; item.kode_indikator = selectedIndikatorCodes.slice(); item.Indikator = selectedIndikatorCodes.join(", "); item.indikator_detail = capaianItems; item.agregat_capaian = agg; item.Status_AI = "SIAP";
+      saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota }); closeEditModal(); render(true); showToast(`Tujuan #${kode} disimpan ke cache & sinkron...`);
+      try { const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_tujuan", tahun: activeTahun, originalKode: kode, item: { Kode: kode, Kode_Misi: kodeMisi, Tujuan: tujuan, kode_indikator: selectedIndikatorCodes, Sumber_Data: sumber }, capaian_items: capaianItems }) }); const data = await parseApiJson(res); if (res.ok && data.ok) { showToast(`Tujuan #${kode} tersimpan ke Sheet.`); syncFromBackend(true); } else showToast("Cache OK, gagal sync: " + (data.message || "")); } catch (err) { showToast("Cache OK, gagal sync: " + err.message); }
     });
 
-    cascadeExpandAllBtn.addEventListener("click", () => {
-      const pool = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData, allCollapsed = pool.length > 0 && pool.every(t => cascadeCollapsedMap.get(String(t.Kode || "").trim()) === true);
-      pool.forEach(t => cascadeCollapsedMap.set(String(t.Kode || "").trim(), !allCollapsed));
-      cascadeExpandAllBtn.textContent = !allCollapsed ? "Buka Semua" : "Ringkas Semua"; renderCascadingBoard();
-    });
-
-    document.addEventListener("click", e => {
-      if (!e.target.closest("#moduleDropdownWrap")) modMenu.classList.remove("open");
-      if (!e.target.closest("#hierarchyDropdownWrap")) ddMenu.classList.remove("open");
-      if (!e.target.closest(".score-bar-trigger") && !e.target.closest("#aiTooltip")) tooltip.classList.remove("show");
-      if (!e.target.closest("#indikatorMsWrap, #indikatorSasaranMsWrap, #indikatorMsMenu")) closeMsMenu();
-      if (!e.target.closest("#sumberComboWrap, #sumberSasaranComboWrap, .edit-ind-field, #floatingComboMenu")) closeFloatingCombo();
-    });
-
-    document.getElementById("prevCardBtn").addEventListener("click", () => { const t = getFilteredList(true).length; if (t) goToIndex(Math.round(targetPos) - 1 < 0 ? t - 1 : Math.round(targetPos) - 1, t); });
-    document.getElementById("nextCardBtn").addEventListener("click", () => { const t = getFilteredList(true).length; if (t) goToIndex(Math.round(targetPos) + 1 >= t ? 0 : Math.round(targetPos) + 1, t); });
-    syncBtnEl.addEventListener("click", () => syncFromBackend(false));
-    tahunSelectEl.addEventListener("change", e => {
-      const prevYear = activeTahun, nextYear = Number(e.target.value); if (nextYear === prevYear) return;
-      activeTahun = nextYear; targetPos = 0; currentPos = 0; selectedCascadeBridgeKey = ""; filteredCache = null; setCardBottomSheet(false);
-      const cached = loadCache(activeHierarchyLevel, activeTahun); if (cached) { tujuanData = cached.items; render(true); }
-      syncFromBackend(false, { fromYear: prevYear, toYear: nextYear, isYearSwitch: true });
-    });
-    ["searchInput", "misiFilter", "statusFilter"].forEach(id => document.getElementById(id).addEventListener("input", () => { targetPos = 0; currentPos = 0; filteredCache = null; setCardBottomSheet(false); render(true); }));
-    document.getElementById("clearFiltersBtn").addEventListener("click", () => { document.getElementById("searchInput").value = ""; document.getElementById("misiFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL"; selectedCascadeBridgeKey = ""; targetPos = 0; currentPos = 0; filteredCache = null; setCardBottomSheet(false); render(true); });
-
-    const initialCache = loadCache(activeHierarchyLevel, activeTahun), initialMisiCache = loadCache("Misi", activeTahun);
-    if (initialMisiCache?.items?.length) normalizeMisiCatalog(initialMisiCache.items);
-    if (initialCache) {
-      if (Array.isArray(initialCache.misi_list) && initialCache.misi_list.length) normalizeMisiCatalog(initialCache.misi_list);
-      if (Array.isArray(initialCache.tujuan_list) && initialCache.tujuan_list.length) tujuanCatalog = initialCache.tujuan_list;
-      if (Array.isArray(initialCache.indikator_list) && initialCache.indikator_list.length) mergeIndikatorCatalog(initialCache.indikator_list);
-      tujuanData = initialCache.items; cascadeTujuanCache = initialCache.items; if (initialCache.quota) quota = initialCache.quota;
+    function syncTabSwitcherUI() {
+      const cascadeMode = isCascadeMode(), capaianMode = isCapaianMode(), lvlLower = String(activeHierarchyLevel || "").toLowerCase();
+      document.getElementById("tabBtnTujuan")?.classList.toggle("is-active", !cascadeMode && !capaianMode && lvlLower === "tujuan");
+      document.getElementById("tabBtnSasaran")?.classList.toggle("is-active", !cascadeMode && !capaianMode && lvlLower === "sasaran");
+      document.getElementById("tabBtnCapaian")?.classList.toggle("is-active", capaianMode);
+      document.getElementById("tabBtnCascading")?.classList.toggle("is-active", cascadeMode);
+      document.getElementById("activeStageLevelText").textContent = capaianMode ? "Tab Capaian" : (cascadeMode ? "Tab Cascading 3-Node" : `Tab ${activeHierarchyLevel}`);
+      document.getElementById("panelHeadingTitle").innerHTML = capaianMode ? `Matriks <span class="text-gradient">Capaian</span>` : (cascadeMode ? `Cascading <span class="text-gradient">3-Node</span>` : `Evaluasi <span class="text-gradient">${escapeHtml(activeHierarchyLevel)}</span>`);
     }
-    const initialSasaranCache = loadCache("Sasaran", activeTahun);
-    if (initialSasaranCache?.items?.length) cascadeSasaranCache = initialSasaranCache.items;
+    function setViewMode(mode, sync = false) {
+      activeViewMode = mode === "cascading" ? "cascading" : (mode === "capaian" ? "capaian" : "carousel");
+      setCardBottomSheet(false);
+      syncTabSwitcherUI();
+      if (activeViewMode === "cascading") {
+        render(true);
+        if (sync) syncFromBackend(true);
+        return;
+      }
+      if (activeViewMode === "capaian") {
+        const cachedCap = loadCache("Tujuan", activeTahun);
+        if (cachedCap?.items?.length && !cascadeTujuanCache.length) cascadeTujuanCache = cachedCap.items;
+        render(true);
+        if (sync) syncFromBackend(true);
+        return;
+      }
+      setHierarchyLevel(activeHierarchyLevel, sync);
+    }
+    function setHierarchyLevel(level, sync = true) {
+      activeHierarchyLevel = String(level || "Tujuan"); activeViewMode = "carousel"; setCardBottomSheet(false);
+      document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
+      document.querySelectorAll("#hierarchyMenu .dd-item").forEach(btn => btn.classList.toggle("is-selected", btn.dataset.value === activeHierarchyLevel));
+      syncTabSwitcherUI();
+      const cached = loadCache(activeHierarchyLevel, activeTahun);
+      if (cached?.items?.length) { tujuanData = cached.items; if (Array.isArray(cached.misi_list) && cached.misi_list.length) normalizeMisiCatalog(cached.misi_list); if (Array.isArray(cached.tujuan_list) && cached.tujuan_list.length) tujuanCatalog = cached.tujuan_list; if (Array.isArray(cached.indikator_list) && cached.indikator_list.length) mergeIndikatorCatalog(cached.indikator_list); if (cached.quota) quota = cached.quota; }
+      else tujuanData = isReadOnlyLevel(activeHierarchyLevel) ? [] : tujuanData;
+      currentPos = 0; targetPos = 0; dragBasePos = 0; renderedSig = ""; render(true);
+      if (sync) syncFromBackend(true);
+    }
 
-    setViewMode(activeViewMode, false);
-    syncFromBackend(true);
+    document.querySelectorAll("[data-tab-level]").forEach(btn => btn.addEventListener("click", () => { if (activeModule !== "evaluasi") setActiveModule("evaluasi", false); setHierarchyLevel(btn.dataset.tabLevel, true); }));
+    document.querySelectorAll("[data-view-mode]").forEach(btn => btn.addEventListener("click", () => { if (activeModule !== "evaluasi") setActiveModule("evaluasi", false); setViewMode(btn.dataset.viewMode, true); }));
+
+    const moduleDdBtn = document.getElementById("moduleDdBtn"), moduleMenu = document.getElementById("moduleMenu"), hierarchyDdBtn = document.getElementById("hierarchyDdBtn"), hierarchyMenu = document.getElementById("hierarchyMenu");
+    moduleDdBtn.addEventListener("click", e => { e.stopPropagation(); hierarchyMenu.classList.remove("open"); moduleMenu.classList.toggle("open"); });
+    hierarchyDdBtn.addEventListener("click", e => { e.stopPropagation(); moduleMenu.classList.remove("open"); hierarchyMenu.classList.toggle("open"); });
+    moduleMenu.querySelectorAll(".dd-item").forEach(btn => btn.addEventListener("click", () => { moduleMenu.classList.remove("open"); setActiveModule(btn.dataset.module, true); }));
+    hierarchyMenu.querySelectorAll(".dd-item").forEach(btn => btn.addEventListener("click", () => { hierarchyMenu.classList.remove("open"); if (activeModule !== "evaluasi") setActiveModule("evaluasi", false); setHierarchyLevel(btn.dataset.value, true); }));
+
+    filterToggleBtnEl?.addEventListener("click", () => { const open = localHeaderBarEl.classList.toggle("filters-open"); filterToggleBtnEl.setAttribute("aria-expanded", String(open)); });
+    document.addEventListener("click", e => { if (!e.target.closest("#moduleDropdownWrap")) moduleMenu.classList.remove("open"); if (!e.target.closest("#hierarchyDropdownWrap")) hierarchyMenu.classList.remove("open"); if (!e.target.closest("#indikatorMsWrap") && !e.target.closest("#indikatorSasaranMsWrap") && !e.target.closest("#indikatorMsMenu")) closeMsMenu(); if (!e.target.closest("#sumberComboWrap") && !e.target.closest("#sumberSasaranComboWrap") && !e.target.closest("#floatingComboMenu")) closeFloatingCombo(); if (!e.target.closest(".score-bar-trigger") && !e.target.closest("#aiTooltip")) tooltip.classList.remove("show"); });
+
+    cascadeExpandAllBtn.addEventListener("click", () => { const tPool = cascadeTujuanCache.length ? cascadeTujuanCache : tujuanData, anyOpen = tPool.some(t => cascadeCollapsedMap.get(String(t.Kode || "").trim()) !== true); tPool.forEach(t => cascadeCollapsedMap.set(String(t.Kode || "").trim(), anyOpen)); cascadeExpandAllBtn.textContent = anyOpen ? "Buka Semua" : "Ringkas Semua"; renderCascadingBoard(); });
+    document.getElementById("prevCardBtn").addEventListener("click", () => goToIndex(Math.round(targetPos) - 1, getFilteredList(true).length));
+    document.getElementById("nextCardBtn").addEventListener("click", () => goToIndex(Math.round(targetPos) + 1, getFilteredList(true).length));
+    document.getElementById("searchInput").addEventListener("input", () => { currentPos = 0; targetPos = 0; dragBasePos = 0; render(true); });
+    document.getElementById("misiFilter").addEventListener("change", () => { currentPos = 0; targetPos = 0; dragBasePos = 0; render(true); });
+    document.getElementById("statusFilter").addEventListener("change", () => { currentPos = 0; targetPos = 0; dragBasePos = 0; render(true); });
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => { document.getElementById("searchInput").value = ""; document.getElementById("misiFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL"; selectedCascadeBridgeKey = ""; currentPos = 0; targetPos = 0; dragBasePos = 0; render(true); });
+    tahunSelectEl.addEventListener("change", () => { const prevYear = activeTahun, nextYear = Number(tahunSelectEl.value) || 2026; if (nextYear === prevYear) return; activeTahun = nextYear; capaianDirtyMap.clear(); currentPos = 0; targetPos = 0; dragBasePos = 0; const cached = loadCache(activeHierarchyLevel, activeTahun); if (cached?.items?.length) { tujuanData = cached.items; if (Array.isArray(cached.indikator_list) && cached.indikator_list.length) mergeIndikatorCatalog(cached.indikator_list); if (cached.quota) quota = cached.quota; } render(true); syncFromBackend(true, { fromYear: prevYear, toYear: nextYear, isYearSwitch: true }); });
+    syncBtnEl.addEventListener("click", () => syncFromBackend(false));
+    document.getElementById("fullscreenBtn").addEventListener("click", () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); });
+    document.getElementById("btnThemeToggle").addEventListener("click", () => { const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark"; htmlEl.setAttribute("data-theme", next); document.getElementById("btnThemeToggle").textContent = next === "dark" ? "☀" : "☾"; });
+
+    const matrixAddDrawer = document.getElementById("matrixAddDrawer");
+    document.getElementById("matrixAddToggleBtn").addEventListener("click", () => { matrixAddDrawer.classList.toggle("open"); document.getElementById("newIndNama")?.focus(); });
+    document.getElementById("cancelNewIndBtn").addEventListener("click", () => matrixAddDrawer.classList.remove("open"));
+    document.getElementById("matrixSearchInput").addEventListener("input", renderIndikatorMatrix);
+    document.getElementById("matrixLevelFilter").addEventListener("change", renderIndikatorMatrix);
+    document.getElementById("saveNewIndBtn").addEventListener("click", async () => { const kode = document.getElementById("newIndKode").value.trim(), nama = document.getElementById("newIndNama").value.trim(), level = document.getElementById("newIndLevel").value, polaritas = document.getElementById("newIndPolaritas").value, satuan = document.getElementById("newIndSatuan").value.trim(); if (!nama) { showToast("Nama indikator wajib diisi."); return; } try { const res = await postIndikatorAction({ action: "create_indikator", item: { kode_indikator: kode, indikator: nama, level, polaritas, satuan } }); const created = res.data || { kode_indikator: kode || String(indikatorCatalog.length + 1), indikator: nama, level, polaritas, satuan }; mergeIndikatorCatalog([created]); document.getElementById("newIndKode").value = ""; document.getElementById("newIndNama").value = ""; document.getElementById("newIndSatuan").value = ""; matrixAddDrawer.classList.remove("open"); renderIndikatorMatrix(); showToast(`Indikator "${nama}" ditambahkan.`); } catch (err) { showToast("Gagal tambah indikator: " + err.message); } });
+    document.getElementById("indikatorMatrixGroups").addEventListener("click", async e => {
+      const editBtn = e.target.closest(".m-edit-btn"); if (editBtn) { editingMatrixCode = editBtn.dataset.code; renderIndikatorMatrix(); return; }
+      const cancelBtn = e.target.closest(".m-cancel-edit"); if (cancelBtn) { editingMatrixCode = null; renderIndikatorMatrix(); return; }
+      const saveBtn = e.target.closest(".m-save-edit"); if (saveBtn) { const orig = saveBtn.dataset.orig, tr = saveBtn.closest("tr"), kode = tr.querySelector(".m-edit-kode").value.trim(), nama = tr.querySelector(".m-edit-nama").value.trim(), level = tr.querySelector(".m-edit-level").value, polaritas = tr.querySelector(".m-edit-pol").value, satuan = tr.querySelector(".m-edit-sat").value.trim(); if (!nama) { showToast("Nama indikator wajib diisi."); return; } try { await postIndikatorAction({ action: "update_indikator", originalKode: orig, item: { kode_indikator: kode || orig, indikator: nama, level, polaritas, satuan } }); indikatorCatalog = indikatorCatalog.filter(x => normCode(x.kode_indikator) !== normCode(orig)); mergeIndikatorCatalog([{ kode_indikator: kode || orig, indikator: nama, level, polaritas, satuan }]); editingMatrixCode = null; renderIndikatorMatrix(); showToast("Indikator diperbarui."); } catch (err) { showToast("Gagal update indikator: " + err.message); } return; }
+      const delBtn = e.target.closest(".m-del-btn"); if (delBtn) { const code = delBtn.dataset.code, ok = await openConfirmModal({ title: "Hapus Indikator Master", subtitle: "Tindakan permanen pada sheet Indikator", message: `Hapus indikator #${code}?`, okText: "Hapus", danger: true }); if (!ok) return; try { await postIndikatorAction({ action: "delete_indikator", kode_indikator: code }); indikatorCatalog = indikatorCatalog.filter(x => normCode(x.kode_indikator) !== normCode(code)); renderIndikatorMatrix(); showToast(`Indikator #${code} dihapus.`); } catch (err) { showToast("Gagal hapus indikator: " + err.message); } }
+    });
+
+    function init() {
+      normalizeMisiCatalog(FALLBACK_MISI_ROWS);
+      const cached = loadCache(activeHierarchyLevel, activeTahun);
+      if (cached?.items?.length) { tujuanData = cached.items; if (Array.isArray(cached.misi_list) && cached.misi_list.length) normalizeMisiCatalog(cached.misi_list); if (Array.isArray(cached.tujuan_list) && cached.tujuan_list.length) tujuanCatalog = cached.tujuan_list; if (Array.isArray(cached.indikator_list) && cached.indikator_list.length) mergeIndikatorCatalog(cached.indikator_list); if (cached.quota) quota = cached.quota; }
+      syncTabSwitcherUI();
+      render(true);
+      syncFromBackend(true);
+    }
+    init();
   </script>
 </body>
 </html>
