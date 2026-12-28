@@ -890,6 +890,19 @@
       .ca-bench-row { grid-template-columns: 20px 102px minmax(0, 1fr) 50px; gap: 5px; font-size: 11px; }
     }
 
+    /* === Modul CRUD Benchmark_Sulteng & Paste Excel === */
+    .bm-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .bm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+    .bm-kab-card { background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 13px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; }
+    .bm-kab-card.is-focus { border-color: rgba(16,185,129,0.55); background: linear-gradient(135deg, rgba(16,185,129,0.09), transparent), var(--glass-bg-strong); }
+    .bm-kab-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; }
+    .bm-kab-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .bm-paste-area { width: 100%; min-height: 120px; border-radius: 12px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; background: var(--glass-bg-strong); border: 1px solid var(--input-border); color: var(--text-primary); resize: vertical; }
+    .bm-prev-tag { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .bm-prev-tag.new { background: rgba(16,185,129,0.16); color: #059669; }
+    .bm-prev-tag.upd { background: rgba(245,158,11,0.18); color: #b45309; }
+    .bm-prev-tag.err { background: rgba(244,63,94,0.16); color: #e11d48; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
@@ -937,6 +950,7 @@
             <div id="moduleMenu" class="dd-menu">
               <button type="button" class="dd-item is-selected" data-module="evaluasi"><span>Evaluasi &amp; Cascading</span><span class="dd-tag">Utama</span></button>
               <button type="button" class="dd-item" data-module="matriks_indikator"><span>Matriks Indikator</span><span class="dd-tag">CRUD Master</span></button>
+              <button type="button" class="dd-item" data-module="benchmark_sulteng"><span>Benchmark Sulteng</span><span class="dd-tag">13 Kab/Kota</span></button>
             </div>
           </div>
 
@@ -1020,6 +1034,56 @@
           </div>
         </div>
         <div id="cardIndicators" class="indicator-strip"></div>
+      </div>
+    </section>
+
+    <section id="benchmarkPanel" class="glass-panel" style="display:none;">
+      <div class="bm-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tab-pill">Benchmark Sulteng</span>
+          <span id="bmFocusBadge" class="badge-glass" title="Kab/Kota pemilik data sinkronisasi otomatis ke sheet Capaian">Pemilik: <strong>Banggai Kepulauan</strong></span>
+          <button type="button" id="bmChangeFocusBtn" class="btn-secondary-glass" style="min-height:34px;padding:4px 10px;font-size:11.5px;">Ubah Kab/Kota</button>
+          <span id="bmCompleteBadge" class="badge-glass">0/13 Kab/Kota</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <select id="bmYearSelect" class="glass-input" style="min-height:36px;">
+            <option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
+          </select>
+          <select id="bmIndSelect" class="glass-input" style="min-height:36px;max-width:260px;"></select>
+          <button type="button" id="bmPasteToggleBtn" class="btn-secondary-glass" style="min-height:36px;">📋 Paste Excel</button>
+          <button type="button" id="bmReloadBtn" class="btn-secondary-glass" style="min-height:36px;">↻ Muat</button>
+        </div>
+      </div>
+
+      <div id="bmPasteBox" class="ca-card" style="display:none;margin-bottom:12px;">
+        <div class="ca-card-title">
+          <span>Paste Langsung dari Excel / CSV (Tanpa Library Eksternal)</span>
+          <button type="button" id="bmPasteCloseBtn" class="btn-secondary-glass" style="min-height:28px;padding:2px 9px;font-size:11px;">Tutup</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);">
+          Blok &amp; salin dari Excel (<strong>Ctrl+C</strong> → <strong>Ctrl+V</strong> di bawah). Format kolom: <code>Tahun | Kode_Indikator | Kab_Kota | Nilai | Sumber_Data</code> (header opsional; koma/titik otomatis dinormalisasi).
+        </div>
+        <textarea id="bmPasteInput" class="bm-paste-area" placeholder="Contoh:&#10;2025&#9;8&#9;Banggai Kepulauan&#9;4,23&#9;BPS&#10;2025&#9;8&#9;Banggai&#9;4,62&#9;BPS&#10;..."></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="bmImportSyncChk" checked /> Sinkronkan <strong id="bmSyncKabLbl1">Banggai Kepulauan</strong> ke Capaian</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="bmSkipErrChk" checked /> Lewati baris error</label>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="bmPreviewBtn" class="btn-secondary-glass" style="min-height:36px;">Pratinjau &amp; Validasi</button>
+            <button type="button" id="bmImportBtn" class="btn-primary-glass" style="min-height:36px;" disabled>Import Sekarang</button>
+          </div>
+        </div>
+        <div id="bmPreviewWrap" style="max-height:240px;overflow:auto;"></div>
+      </div>
+
+      <div id="bmGridWrap" class="bm-grid"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(126,34,206,0.22);">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input type="checkbox" id="bmGridSyncChk" checked /> Sinkronkan otomatis <strong id="bmSyncKabLbl2">Banggai Kepulauan</strong> ke sheet <strong>Capaian</strong> saat menyimpan</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="bmDeletePkgBtn" class="btn-danger-glass" style="min-height:38px;">Hapus Paket Tahun+Indikator</button>
+          <button type="button" id="bmSaveGridBtn" class="btn-primary-glass" style="min-height:38px;">Simpan 13 Kab/Kota</button>
+        </div>
       </div>
     </section>
 
@@ -1264,6 +1328,7 @@
           <button type="button" class="mms-chip-btn is-active" data-mms-module="evaluasi">Evaluasi</button>
           <button type="button" class="mms-chip-btn" data-mms-mode="capaian">📊 Capaian</button>
           <button type="button" class="mms-chip-btn" data-mms-module="matriks_indikator">Indikator</button>
+          <button type="button" class="mms-chip-btn" data-mms-module="benchmark_sulteng" style="grid-column:1 / -1;">🗺 Benchmark Sulteng (13 Kab/Kota)</button>
         </div>
       </div>
 
@@ -1355,8 +1420,11 @@
             </div>
             <div class="ca-card">
               <div class="ca-card-title">
-                <span>Posisi Relatif se-Sulawesi Tengah (13 Kab/Kota)</span>
-                <span id="caBenchYearBadge" class="badge-glass">-</span>
+                <span>Posisi Relatif se-Sulawesi Tengah</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <select id="caFocusKabSelect" class="glass-input" style="min-height:26px;padding:2px 8px;font-size:11px;text-transform:none;" title="Sorot Kab/Kota (Read-Only)"></select>
+                  <span id="caBenchYearBadge" class="badge-glass">-</span>
+                </span>
               </div>
               <div id="caRankSummary"></div>
               <div id="caBenchChart" class="ca-bench-list"></div>
@@ -1988,13 +2056,21 @@
       const data = await parseApiJson(res); if (!res.ok || !data.ok) throw new Error(data.message || "Operasi indikator gagal."); return data;
     }
     function setActiveModule(modName, sync = false) {
-      activeModule = modName === "matriks_indikator" ? "matriks_indikator" : "evaluasi";
+      activeModule = (modName === "matriks_indikator" || modName === "benchmark_sulteng") ? modName : "evaluasi";
       const isMatrix = activeModule === "matriks_indikator";
-      if (isMatrix) setCardBottomSheet(false);
-      document.getElementById("moduleLabel").textContent = isMatrix ? "Matriks Indikator" : "Evaluasi";
+      const isBench = activeModule === "benchmark_sulteng";
+      const isEval = activeModule === "evaluasi";
+      if (!isEval) setCardBottomSheet(false);
+      document.getElementById("moduleLabel").textContent = isBench ? "Benchmark Sulteng" : (isMatrix ? "Matriks Indikator" : "Evaluasi");
       document.querySelectorAll("#moduleMenu .dd-item").forEach(btn => btn.classList.toggle("is-selected", btn.dataset.module === activeModule));
-      localHeaderBarEl.style.display = isMatrix ? "none" : ""; mainPanelEl.style.display = isMatrix ? "none" : ""; matrixPanelEl.style.display = isMatrix ? "" : "none";
-      if (isMatrix) { renderIndikatorMatrix(); if (sync) syncFromBackend(true); } else render(true);
+      localHeaderBarEl.style.display = isEval ? "" : "none";
+      mainPanelEl.style.display = isEval ? "" : "none";
+      matrixPanelEl.style.display = isMatrix ? "" : "none";
+      const bmPanel = document.getElementById("benchmarkPanel");
+      if (bmPanel) bmPanel.style.display = isBench ? "" : "none";
+      if (isBench) { initBenchmarkPanel(sync); }
+      else if (isMatrix) { renderIndikatorMatrix(); if (sync) syncFromBackend(true); }
+      else render(true);
     }
 
     function renderMsChips() {
@@ -2828,7 +2904,13 @@
     let caTargetMode = "rpjmd"; // "rpjmd" | "provinsi" | "nasional"
     let caPayload = null;
     let caBenchYearOverride = null;
-    const CA_FOCUS_KAB = "Banggai Kepulauan";
+    const SULTENG_KABS_DEFAULT = [
+      "Banggai Kepulauan", "Banggai", "Morowali", "Poso", "Donggala",
+      "Tolitoli", "Buol", "Parigi Moutong", "Tojo Una-Una", "Sigi",
+      "Banggai Laut", "Morowali Utara", "Kota Palu"
+    ];
+    let CA_FOCUS_KAB = "Banggai Kepulauan";
+    let caHighlightKab = null; // read-only highlight override inside modal
 
     function normKab_(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
     function fmtIdNum_(v, dec = 2) {
@@ -2855,6 +2937,7 @@
       caCurrentRow = row;
       caTargetMode = "rpjmd";
       caBenchYearOverride = null;
+      caHighlightKab = null;
       document.querySelectorAll("[data-ca-target]").forEach(b => b.classList.toggle("is-active", b.dataset.caTarget === "rpjmd"));
       document.getElementById("caKodeBadge").textContent = `IND #${row.kode_indikator || "-"}`;
       document.getElementById("caPolaritasBadge").textContent = row.polaritas || "Maximize";
@@ -3050,7 +3133,14 @@
       const sortFn = (a, b) => isMin ? (a.nilai - b.nilai) : (b.nilai - a.nilai);
       const ranked = bMap[useYr].slice().sort(sortFn);
       const maxBench = Math.max(...ranked.map(x => Math.abs(x.nilai)), 0.0001);
-      const focusNorm = normKab_(caPayload.focus_kab || CA_FOCUS_KAB);
+      if (caPayload.focus_kab) CA_FOCUS_KAB = caPayload.focus_kab;
+      const activeHighlight = caHighlightKab || caPayload.focus_kab || CA_FOCUS_KAB;
+      const focusSel = document.getElementById("caFocusKabSelect");
+      if (focusSel) {
+        const availKabs = [...new Set([...SULTENG_KABS_DEFAULT, ...(bMap[useYr] || []).map(x => x.kab_kota)])];
+        focusSel.innerHTML = availKabs.map(k => `<option value="${escapeHtml(k)}" ${normKab_(k) === normKab_(activeHighlight) ? "selected" : ""}>${escapeHtml(k)}</option>`).join("");
+      }
+      const focusNorm = normKab_(activeHighlight);
       const fIdx = ranked.findIndex(x => (x.kab_norm || normKab_(x.kab_kota)) === focusNorm);
 
       // Previous year rank comparison if exists
@@ -3091,6 +3181,274 @@
       }).join("") + (bYears.length > 1 ? `<div style="margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Pilih Tahun:</span>${bYears.map(y => `<button type="button" class="ca-target-tab ${y === useYr ? "is-active" : ""}" style="min-height:24px;padding:2px 8px;font-size:10px;" data-ca-bench-yr="${y}">${y}</button>`).join("")}</div>` : "");
       listBox.querySelectorAll("[data-ca-bench-yr]").forEach(btn => btn.addEventListener("click", () => { caBenchYearOverride = Number(btn.dataset.caBenchYr); renderCapaianAnalyticsView(); }));
     }
+
+
+    /* === Sorot Kab/Kota Read-Only Dropdown in Analytics Modal === */
+    document.getElementById("caFocusKabSelect")?.addEventListener("change", e => {
+      caHighlightKab = e.target.value || null;
+      renderCapaianAnalyticsView();
+    });
+
+    /* === Modul CRUD Benchmark_Sulteng + Paste Excel / CSV (0 Library) === */
+    let bmAllRows = [];
+    let bmParsedPreview = [];
+    let bmLoaded = false;
+
+    function normKabClient_(s) {
+      const n = normKab_(s);
+      const exact = SULTENG_KABS_DEFAULT.find(k => normKab_(k) === n);
+      return exact || String(s || "").trim();
+    }
+    function parseIdNumber_(raw) {
+      const s = String(raw ?? "").trim();
+      if (!s || s === "-") return null;
+      const cleaned = s.includes(",") && s.includes(".") ? s.replace(/\./g, "").replace(",", ".") : s.replace(",", ".");
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : null;
+    }
+    function updateBmFocusLabels_() {
+      const b = document.getElementById("bmFocusBadge");
+      if (b) b.innerHTML = `Pemilik: <strong>${escapeHtml(CA_FOCUS_KAB)}</strong>`;
+      const l1 = document.getElementById("bmSyncKabLbl1");
+      const l2 = document.getElementById("bmSyncKabLbl2");
+      if (l1) l1.textContent = CA_FOCUS_KAB;
+      if (l2) l2.textContent = CA_FOCUS_KAB;
+    }
+
+    async function initBenchmarkPanel(forceFetch = false) {
+      const indSel = document.getElementById("bmIndSelect");
+      const yrSel = document.getElementById("bmYearSelect");
+      if (yrSel) yrSel.value = String(activeTahun);
+      updateBmFocusLabels_();
+      populateBmIndSelect_();
+      if (forceFetch || !bmLoaded) await fetchBenchmarkRows_();
+      else renderBmGrid_();
+    }
+
+    function populateBmIndSelect_() {
+      const indSel = document.getElementById("bmIndSelect");
+      if (!indSel) return;
+      const prev = indSel.value;
+      const lookup = buildIndikatorLookup();
+      const opts = Array.from(lookup.values()).sort((a, b) => String(a.kode_indikator).localeCompare(String(b.kode_indikator), "id", { numeric: true }));
+      indSel.innerHTML = opts.length
+        ? opts.map(m => `<option value="${escapeHtml(m.kode_indikator)}">[${escapeHtml(m.kode_indikator)}] ${escapeHtml(m.indikator)}</option>`).join("")
+        : `<option value="1">[1] Indikator #1</option>`;
+      if (prev && Array.from(indSel.options).some(o => o.value === prev)) indSel.value = prev;
+    }
+
+    async function fetchBenchmarkRows_() {
+      try {
+        const url = new URL(APPS_SCRIPT_WEB_APP_URL);
+        url.searchParams.set("action", "get_benchmark");
+        if (API_TOKEN) url.searchParams.set("token", API_TOKEN);
+        const res = await fetch(url.toString());
+        const data = await parseApiJson(res);
+        if (data && data.ok) {
+          bmAllRows = Array.isArray(data.rows) ? data.rows : [];
+          if (data.focus_kab) CA_FOCUS_KAB = data.focus_kab;
+          if (Array.isArray(data.indikator_list) && data.indikator_list.length) mergeIndikatorCatalog(data.indikator_list);
+          bmLoaded = true;
+          updateBmFocusLabels_();
+          populateBmIndSelect_();
+          renderBmGrid_();
+        }
+      } catch (err) {
+        showToast("Gagal memuat Benchmark_Sulteng: " + (err.message || err), "error");
+        renderBmGrid_();
+      }
+    }
+
+    function renderBmGrid_() {
+      const yr = Number(document.getElementById("bmYearSelect")?.value || activeTahun);
+      const kInd = String(document.getElementById("bmIndSelect")?.value || "");
+      const grid = document.getElementById("bmGridWrap");
+      if (!grid) return;
+
+      const byKab = new Map();
+      bmAllRows.forEach(r => {
+        if (Number(r.tahun) === yr && normCode(r.kode_indikator) === normCode(kInd)) {
+          byKab.set(normKab_(r.kab_kota), r);
+        }
+      });
+
+      const filled = SULTENG_KABS_DEFAULT.filter(k => {
+        const r = byKab.get(normKab_(k));
+        return r && r.nilai !== null && r.nilai !== undefined;
+      }).length;
+      const badge = document.getElementById("bmCompleteBadge");
+      if (badge) badge.textContent = `${filled}/${SULTENG_KABS_DEFAULT.length} Kab/Kota`;
+
+      const focusNorm = normKab_(CA_FOCUS_KAB);
+      grid.innerHTML = SULTENG_KABS_DEFAULT.map(kab => {
+        const r = byKab.get(normKab_(kab));
+        const isF = normKab_(kab) === focusNorm;
+        return `<div class="bm-kab-card ${isF ? "is-focus" : ""}" data-bm-kab="${escapeHtml(kab)}">
+          <div class="bm-kab-head">
+            <span>${escapeHtml(kab)}</span>
+            ${isF ? `<span class="bridge-chip" style="background:rgba(16,185,129,0.16);color:#059669;border-color:rgba(16,185,129,0.38);">Pemilik</span>` : ""}
+          </div>
+          <div class="bm-kab-inputs">
+            <input type="text" inputmode="decimal" class="glass-input bm-val-inp" placeholder="Nilai" value="${r && r.nilai !== null ? escapeHtml(String(r.nilai)) : ""}" />
+            <input type="text" class="glass-input bm-src-inp" placeholder="Sumber (BPS)" value="${escapeHtml(r?.sumber_data || "BPS")}" />
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("bmYearSelect")?.addEventListener("change", renderBmGrid_);
+    document.getElementById("bmIndSelect")?.addEventListener("change", renderBmGrid_);
+    document.getElementById("bmReloadBtn")?.addEventListener("click", () => fetchBenchmarkRows_());
+    document.getElementById("bmPasteToggleBtn")?.addEventListener("click", () => {
+      const box = document.getElementById("bmPasteBox");
+      if (box) box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("bmPasteCloseBtn")?.addEventListener("click", () => {
+      const box = document.getElementById("bmPasteBox");
+      if (box) box.style.display = "none";
+    });
+
+    document.getElementById("bmSaveGridBtn")?.addEventListener("click", async () => {
+      const yr = Number(document.getElementById("bmYearSelect")?.value || activeTahun);
+      const kInd = String(document.getElementById("bmIndSelect")?.value || "");
+      const syncCap = Boolean(document.getElementById("bmGridSyncChk")?.checked);
+      const items = [];
+      document.querySelectorAll("#bmGridWrap .bm-kab-card").forEach(card => {
+        const kab = card.dataset.bmKab;
+        const valRaw = card.querySelector(".bm-val-inp")?.value || "";
+        const src = card.querySelector(".bm-src-inp")?.value || "BPS";
+        const nilai = parseIdNumber_(valRaw);
+        if (nilai !== null) items.push({ tahun: yr, kode_indikator: kInd, kab_kota: kab, nilai, sumber_data: src });
+      });
+      if (!items.length) { showToast("Isi minimal 1 nilai Kab/Kota sebelum menyimpan.", "warn"); return; }
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_benchmark_batch", token: API_TOKEN, tahun: yr, items, sync_capaian: syncCap }),
+        });
+        const data = await parseApiJson(res);
+        if (!data.ok) throw new Error(data.message || "Gagal menyimpan.");
+        const d = data.data || {};
+        showToast(`Tersimpan! Baru: ${d.inserted || 0}, Update: ${d.updated || 0}${d.capaian_synced ? `, Sync Capaian: ${d.capaian_synced}` : ""}`, "success");
+        await fetchBenchmarkRows_();
+      } catch (err) {
+        showToast("Gagal simpan benchmark: " + (err.message || err), "error");
+      }
+    });
+
+    document.getElementById("bmDeletePkgBtn")?.addEventListener("click", async () => {
+      const yr = Number(document.getElementById("bmYearSelect")?.value || activeTahun);
+      const kInd = String(document.getElementById("bmIndSelect")?.value || "");
+      if (!confirm(`Hapus semua baris Benchmark_Sulteng untuk Tahun ${yr}, Indikator #${kInd}?\n(Data di sheet Capaian & Indikator TIDAK akan terhapus.)`)) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "delete_benchmark", token: API_TOKEN, tahun: yr, kode_indikator: kInd }),
+        });
+        const data = await parseApiJson(res);
+        if (!data.ok) throw new Error(data.message || "Gagal menghapus.");
+        showToast(`Terhapus ${data.data?.deleted || 0} baris Benchmark_Sulteng (Capaian tetap aman).`, "success");
+        await fetchBenchmarkRows_();
+      } catch (err) {
+        showToast("Gagal hapus: " + (err.message || err), "error");
+      }
+    });
+
+    document.getElementById("bmChangeFocusBtn")?.addEventListener("click", async () => {
+      const next = prompt(`Masukkan nama Kab/Kota Pemilik Data (untuk sinkronisasi otomatis Capaian ↔ Benchmark_Sulteng):\n\nPERINGATAN: Pastikan data di sheet Capaian memang milik daerah baru tersebut.\n\nDaftar: ${SULTENG_KABS_DEFAULT.join(", ")}`, CA_FOCUS_KAB);
+      if (!next || normKab_(next) === normKab_(CA_FOCUS_KAB)) return;
+      const canonical = normKabClient_(next);
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_focus_kab", token: API_TOKEN, focus_kab: canonical }),
+        });
+        const data = await parseApiJson(res);
+        if (!data.ok) throw new Error(data.message || "Gagal menyimpan.");
+        CA_FOCUS_KAB = canonical;
+        updateBmFocusLabels_();
+        renderBmGrid_();
+        showToast(`Kab/Kota Pemilik Data diubah ke ${canonical} (disimpan di Config_AI).`, "success");
+      } catch (err) {
+        showToast("Gagal ubah Kab/Kota: " + (err.message || err), "error");
+      }
+    });
+
+    document.getElementById("bmPreviewBtn")?.addEventListener("click", () => {
+      const raw = document.getElementById("bmPasteInput")?.value || "";
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const wrap = document.getElementById("bmPreviewWrap");
+      const impBtn = document.getElementById("bmImportBtn");
+      bmParsedPreview = [];
+      if (!lines.length) {
+        if (wrap) wrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:6px;">Paste data dari Excel terlebih dahulu.</div>`;
+        if (impBtn) impBtn.disabled = true;
+        return;
+      }
+
+      const existingKeys = new Set(bmAllRows.map(r => `${r.tahun}::${normCode(r.kode_indikator)}::${normKab_(r.kab_kota)}`));
+      const indLookup = buildIndikatorLookup();
+
+      lines.forEach((line, idx) => {
+        const delim = line.includes("\t") ? "\t" : (line.includes(";") ? ";" : ",");
+        const cols = line.split(delim).map(c => c.replace(/^"|"$/g, "").trim());
+        // Skip header row automatically
+        if (idx === 0 && /tahun|year|kab/i.test(cols.join(" "))) return;
+        const yr = parseInt(cols[0], 10);
+        const kInd = String(cols[1] || "").trim();
+        const kabRaw = String(cols[2] || "").trim();
+        const kabNorm = normKabClient_(kabRaw);
+        const nilai = parseIdNumber_(cols[3]);
+        const sumber = String(cols[4] || "BPS").trim();
+
+        let status = "new", errMsg = "";
+        if (!yr || yr < 2000 || yr > 2100) { status = "err"; errMsg = "Tahun tidak valid"; }
+        else if (!kInd) { status = "err"; errMsg = "Kode_Indikator kosong"; }
+        else if (!kabRaw) { status = "err"; errMsg = "Kab_Kota kosong"; }
+        else if (nilai === null) { status = "err"; errMsg = "Nilai bukan angka"; }
+        else {
+          if (!indLookup.has(normCode(kInd))) errMsg = "Kode belum di Master Indikator";
+          const k = `${yr}::${normCode(kInd)}::${normKab_(kabNorm)}`;
+          status = existingKeys.has(k) ? "upd" : "new";
+        }
+        bmParsedPreview.push({ tahun: yr, kode_indikator: kInd, kab_kota: kabNorm, nilai, sumber_data: sumber, status, errMsg });
+      });
+
+      const validCnt = bmParsedPreview.filter(x => x.status !== "err").length;
+      if (impBtn) { impBtn.disabled = validCnt === 0; impBtn.textContent = `Import Sekarang (${validCnt})`; }
+      if (wrap) {
+        wrap.innerHTML = `<table class="ca-summary-table" style="margin-top:8px;"><thead><tr><th>Status</th><th>Tahun</th><th>IND</th><th>Kab/Kota</th><th>Nilai</th><th>Catatan</th></tr></thead><tbody>${bmParsedPreview.map(p => `<tr><td><span class="bm-prev-tag ${p.status}">${p.status === "new" ? "BARU" : (p.status === "upd" ? "UPDATE" : "ERROR")}</span></td><td>${p.tahun || "-"}</td><td>${escapeHtml(p.kode_indikator || "-")}</td><td>${escapeHtml(p.kab_kota || "-")}</td><td>${p.nilai !== null ? escapeHtml(String(p.nilai)) : "-"}</td><td style="text-align:left;font-weight:400;color:var(--text-muted);">${escapeHtml(p.errMsg || p.sumber_data || "-")}</td></tr>`).join("")}</tbody></table>`;
+      }
+    });
+
+    document.getElementById("bmImportBtn")?.addEventListener("click", async () => {
+      const skipErr = Boolean(document.getElementById("bmSkipErrChk")?.checked);
+      const syncCap = Boolean(document.getElementById("bmImportSyncChk")?.checked);
+      const hasErr = bmParsedPreview.some(x => x.status === "err");
+      if (hasErr && !skipErr) { showToast("Perbaiki baris ERROR dulu atau centang 'Lewati baris error'.", "warn"); return; }
+      const items = bmParsedPreview.filter(x => x.status !== "err").map(({ tahun, kode_indikator, kab_kota, nilai, sumber_data }) => ({ tahun, kode_indikator, kab_kota, nilai, sumber_data }));
+      if (!items.length) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "import_benchmark_batch", token: API_TOKEN, items, sync_capaian: syncCap }),
+        });
+        const data = await parseApiJson(res);
+        if (!data.ok) throw new Error(data.message || "Gagal import.");
+        const d = data.data || {};
+        showToast(`Import selesai! Baru: ${d.inserted || 0}, Update: ${d.updated || 0}${d.capaian_synced ? `, Sync Capaian: ${d.capaian_synced}` : ""}`, "success");
+        document.getElementById("bmPasteInput").value = "";
+        document.getElementById("bmPreviewWrap").innerHTML = "";
+        document.getElementById("bmImportBtn").disabled = true;
+        await fetchBenchmarkRows_();
+      } catch (err) {
+        showToast("Gagal import: " + (err.message || err), "error");
+      }
+    });
 
   </script>
 
