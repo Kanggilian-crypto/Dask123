@@ -656,10 +656,10 @@
       #stageHintText { font-size: 11px; }
 
       /* Safe bottom padding so content clears bottom nav + footer pill */
-      body { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+      body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
       .glass-panel.is-cascade-mode, .glass-panel.is-capaian-mode, #indikatorMatrixPanel { margin-bottom: calc(74px + env(safe-area-inset-bottom)); }
-      .toast-glass { bottom: calc(132px + env(safe-area-inset-bottom)); }
-      .ai-tooltip.show { bottom: calc(134px + env(safe-area-inset-bottom)) !important; }
+      .toast-glass { bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .ai-tooltip.show { bottom: calc(78px + env(safe-area-inset-bottom)) !important; }
 
       /* Native horizontal scroll-snap per card on Tujuan & Sasaran */
       .stage-wrap {
@@ -705,15 +705,52 @@
       .stage-card.is-center { border-color: var(--accent-primary); box-shadow: 0 14px 32px rgba(76, 29, 149, 0.16); }
       .stage-nav-btn { display: none !important; }
 
-      /* Position existing card-picker sheet right above the bottom nav */
-      .stage-footer {
-        bottom: calc(62px + env(safe-area-inset-bottom)) !important;
-        border-radius: 18px 18px 0 0;
-        padding: 6px 14px 8px;
-        transform: translateY(calc(100% - 54px));
-        z-index: 62;
+      /* Remove card-picker bottom sheet on mobile Tujuan; replace with inline horizontal scroll-snap pills */
+      .sheet-nav-backdrop,
+      .sheet-handle-bar,
+      .sheet-toggle-chip,
+      .pill-title-sub { display: none !important; }
+      .stage-footer,
+      .stage-footer.is-sheet-open {
+        position: static !important;
+        left: auto !important; right: auto !important; bottom: auto !important;
+        transform: none !important;
+        background: transparent !important;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        border-top: 0 !important; border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 4px 2px 2px !important;
+        gap: 6px !important;
+        touch-action: pan-x pan-y !important;
+        z-index: auto !important;
       }
-      .stage-footer.is-sheet-open { transform: translateY(0); z-index: 66; }
+      .sheet-handle-zone { cursor: default !important; align-items: stretch !important; gap: 2px !important; }
+      .sheet-summary-row { justify-content: center !important; font-size: 11px; }
+      .indicator-strip {
+        display: flex !important;
+        flex-direction: row !important;
+        grid-template-columns: none !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scroll-snap-type: x proximity !important;
+        -webkit-overflow-scrolling: touch !important;
+        max-height: none !important;
+        gap: 6px !important;
+        padding: 4px 2px 6px !important;
+        scrollbar-width: none !important;
+        touch-action: pan-x !important;
+      }
+      .indicator-strip::-webkit-scrollbar { display: none; }
+      .indicator-pill {
+        width: auto !important;
+        flex: 0 0 auto !important;
+        min-height: 36px !important;
+        padding: 6px 11px !important;
+        border-radius: 999px !important;
+        font-size: 11.5px !important;
+        scroll-snap-align: center !important;
+        gap: 6px !important;
+      }
 
       /* Better Cascading / Capaian / Matrix mobile comfort */
       .cascade-row { grid-template-columns: 1fr !important; padding: 10px; gap: 8px; scroll-margin-top: 66px; }
@@ -1357,6 +1394,7 @@
     function withAuthBody(payload) { return API_TOKEN ? { ...payload, token: API_TOKEN } : payload; }
 
     function setCardBottomSheet(open) {
+      if (isMobileView()) open = false;
       if (!stageFooterEl) return;
       isBottomSheetOpen = Boolean(open) && isMobileView() && !isSasaranLevel() && !isCascadeMode() && !isCapaianMode();
       stageFooterEl.classList.toggle("is-sheet-open", isBottomSheetOpen);
@@ -1371,6 +1409,7 @@
       if (!sheetHandleZoneEl || !stageFooterEl) return;
       let startY = 0, currentDy = 0, dragging = false, moved = false;
       sheetHandleZoneEl.addEventListener("pointerdown", e => {
+        if (isMobileView()) return;
         if (!isMobileView() || isCapaianMode()) return;
         startY = e.clientY; currentDy = 0; dragging = true; moved = false;
         stageFooterEl.classList.add("is-sheet-dragging");
