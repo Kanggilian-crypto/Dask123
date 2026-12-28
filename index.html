@@ -1916,8 +1916,12 @@
       if (modalOpenSame) openDetailAiModal(kode);
       try {
         const indCodes = extractIndikatorCodes(sasaranMode ? getSasaranIndikatorCodes(item) : getTujuanIndikatorCodes(item));
+        const parentTujuanObj = sasaranMode ? ((cascadeTujuanCache || []).find(t => normCode(t.Kode || t.Kode_Tujuan) === normCode(item.Kode_Tujuan ?? "")) || null) : null;
+        const parentIndCodes = sasaranMode ? getSasaranLinkedTujuanIndikatorCodes(item, parentTujuanObj) : [];
+        const indLookupEval = sasaranMode ? buildIndikatorLookup() : null;
+        const parentIndDetail = parentIndCodes.map(c => { const m = indLookupEval.get(normCode(c)) || {}; return { kode_indikator: c, indikator: m.indikator || `Indikator #${c}`, polaritas: m.polaritas || "Maximize", satuan: m.satuan || "" }; });
         const payload = sasaranMode
-          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) }
+          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", kode_indikator_tujuan: parentIndCodes, indikator_tujuan_detail: parentIndDetail, sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) }
           : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, kode_indikator: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) };
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(withAuthBody(payload)) });
         const data = await parseApiJson(res);
@@ -1950,7 +1954,14 @@
       if (sasaranMode) {
         const siblings = getSiblingSasaran(item), saranNarasi = String(item.saran_narasi_sasaran || item.saran_narasi || "").trim(), saranInd = Array.isArray(item.saran_indikator_sasaran) ? item.saran_indikator_sasaran : (item.saran_indikator || []);
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getSasaranIndikatorCodes(item), getSasaranRawNarrative(item))}`;
-        document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK"; document.getElementById("detailAiMisi").textContent = `Tujuan #${String(item.Kode_Tujuan ?? "-")}: ${item.Tujuan_Narasi || "-"}`;
+        const parentTujuanModal = (cascadeTujuanCache || []).find(t => normCode(t.Kode || t.Kode_Tujuan) === normCode(item.Kode_Tujuan ?? "")) || null;
+        const parentIndCodesModal = getSasaranLinkedTujuanIndikatorCodes(item, parentTujuanModal);
+        const parentIndLookupModal = buildIndikatorLookup();
+        const parentIndModalHtml = parentIndCodesModal.length
+          ? parentIndCodesModal.map(c => { const nm = (parentIndLookupModal.get(normCode(c)) || {}).indikator || `Indikator #${c}`; return `<span class="sasaran-parent-ind-chip" title="${escapeHtml(nm)}">↳ IND #${escapeHtml(c)}</span><span style="color:var(--text-secondary);">${escapeHtml(nm)}</span>`; }).join("")
+          : `<span class="sasaran-parent-ind-chip is-unmapped">↳ Belum dipetakan ke Indikator Tujuan</span>`;
+        document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK & INDIKATOR TUJUAN";
+        document.getElementById("detailAiMisi").innerHTML = `<div><strong>Tujuan #${escapeHtml(String(item.Kode_Tujuan ?? "-"))}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div><div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Tujuan:</span>${parentIndModalHtml}</div>`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN"; document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
         sasaranAiSection.style.display = "flex";
         document.getElementById("detailAiDistribusi").parentElement.style.display = "";
