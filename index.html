@@ -833,7 +833,8 @@
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
         <button id="applySuggestionToEditBtn" type="button" class="btn-secondary-glass" style="display:none;">✎ Terapkan Saran ke Edit</button>
-        <button id="closeDetailAiFooterBtn" type="button" class="btn-primary-glass">Tutup</button>
+        <button id="detailUnlockEvalBtn" type="button" class="btn-secondary-glass" style="display:none;">↻ Aktifkan Ulang Evaluasi AI</button>
+        <button id="closeDetailAiFooterBtn" type="button" class="btn-secondary-glass">Tutup</button>
       </div>
     </div>
   </div>
@@ -1884,29 +1885,34 @@
       }
     }
 
-    async function evaluateAI(kode) {
+    async function evaluateAI(kode, forceRefresh = false) {
       if (isReadOnlyLevel(activeHierarchyLevel)) { showToast(`Level ${activeHierarchyLevel} berstatus Read-Only.`); return; }
-      const item = tujuanData.find(d => getItemKode(d) === String(kode)); if (!item) return;
+      const item = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(kode)); if (!item) return;
       const sasaranMode = String(activeHierarchyLevel).toLowerCase() === "sasaran";
-      item.Status_AI = "ANTRI"; render(true);
+      const modalOpenSame = detailAiBackdrop.classList.contains("open") && String(detailModalKode) === String(kode);
+      item.Status_AI = "ANTRI";
+      render(true);
+      if (modalOpenSame) openDetailAiModal(kode);
       try {
         const indCodes = extractIndikatorCodes(sasaranMode ? getSasaranIndikatorCodes(item) : getTujuanIndikatorCodes(item));
         const payload = sasaranMode
-          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item) }
-          : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, kode_indikator: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item) };
+          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) }
+          : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, kode_indikator: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) };
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(withAuthBody(payload)) });
         const data = await parseApiJson(res);
         if (res.ok && data.ok) {
           item.skor_kesesuaian = parseNum(data.skor_kesesuaian); item.alasan_AI = data.alasan_AI ?? item.alasan_AI; item.Status_AI = normalizeStatus(data.Status_AI || "SELESAI"); item.Tgl_Analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
           if (data.quota) quota = data.quota;
-          if (sasaranMode) { item.saran_narasi_sasaran = data.saran_narasi_sasaran || data.saran_narasi || ""; item.saran_indikator_sasaran = Array.isArray(data.saran_indikator_sasaran) ? data.saran_indikator_sasaran : (data.saran_indikator || []); }
+          item.saran_narasi_sasaran = data.saran_narasi_sasaran || data.saran_narasi || "";
+          item._forceRefreshNext = false; item.saran_indikator_sasaran = Array.isArray(data.saran_indikator_sasaran) ? data.saran_indikator_sasaran : (data.saran_indikator || []);
           saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota }); showToast(`Evaluasi #${kode} selesai.`);
         } else { item.Status_AI = "GAGAL"; showToast(data.message || "Evaluasi gagal."); }
       } catch (err) { item.Status_AI = "GAGAL"; showToast("Evaluasi gagal: " + err.message); }
       render(true);
+      if (detailAiBackdrop.classList.contains("open") && String(detailModalKode) === String(kode)) openDetailAiModal(kode);
     }
 
-    const detailAiBackdrop = document.getElementById("detailAiBackdrop"), sasaranAiSection = document.getElementById("detailSasaranAiSection"), applySuggestionBtn = document.getElementById("applySuggestionToEditBtn");
+    const detailAiBackdrop = document.getElementById("detailAiBackdrop"), sasaranAiSection = document.getElementById("detailSasaranAiSection"), applySuggestionBtn = document.getElementById("applySuggestionToEditBtn"), detailUnlockEvalBtn = document.getElementById("detailUnlockEvalBtn");
     function openDetailAiModal(kode) {
       setCardBottomSheet(false);
       const item = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(kode)); if (!item) return;
@@ -1951,11 +1957,27 @@
         }
       }
       document.getElementById("detailAiIndikator").innerHTML = details.length ? details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("") : "Belum ada rincian indikator.";
+      if (detailUnlockEvalBtn) {
+        const readOnly = isReadOnlyLevel(activeHierarchyLevel);
+        const canUnlock = !readOnly && st === "SELESAI";
+        detailUnlockEvalBtn.style.display = canUnlock ? "inline-flex" : "none";
+      }
       detailAiBackdrop.classList.add("open");
     }
     function closeDetailAiModal() { detailAiBackdrop.classList.remove("open"); }
     document.getElementById("closeDetailAiBtn").addEventListener("click", closeDetailAiModal); document.getElementById("closeDetailAiFooterBtn").addEventListener("click", closeDetailAiModal); detailAiBackdrop.addEventListener("click", e => { if (e.target === detailAiBackdrop) closeDetailAiModal(); });
     applySuggestionBtn.addEventListener("click", () => { const kode = detailModalKode; closeDetailAiModal(); if (kode) openEditModal(kode, { applyAiSuggestion: true }); });
+    detailUnlockEvalBtn?.addEventListener("click", () => {
+      if (!detailModalKode || isReadOnlyLevel(activeHierarchyLevel)) return;
+      const item = [...(tujuanData || []), ...cascadeTujuanCache, ...cascadeSasaranCache].find(d => getItemKode(d) === String(detailModalKode));
+      if (!item) return;
+      item.Status_AI = "SIAP";
+      item._forceRefreshNext = true;
+      saveCache(activeHierarchyLevel, activeTahun, { items: tujuanData, quota });
+      render(true);
+      closeDetailAiModal();
+      showToast(`Tombol Evaluasi AI pada kartu #${detailModalKode} diaktifkan kembali.`);
+    });
 
     const editBackdrop = document.getElementById("editTujuanBackdrop"), editTujuanFields = document.getElementById("editTujuanFields"), editSasaranFields = document.getElementById("editSasaranFields");
     function populateMisiSelect(selVal) { const sel = document.getElementById("editKodeMisiSelect"); sel.innerHTML = misiCatalog.map(m => `<option value="${escapeHtml(m.kode_misi)}">Misi #${escapeHtml(m.kode_misi)} — ${escapeHtml(m.misi)}</option>`).join(""); sel.value = String(selVal ?? misiCatalog[0]?.kode_misi ?? "1"); }
