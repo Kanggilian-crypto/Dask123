@@ -663,6 +663,8 @@
 
       /* Native horizontal scroll-snap per card on Tujuan & Sasaran */
       .stage-wrap {
+        display: block !important;
+        width: 100% !important;
         height: auto !important; min-height: 0 !important; padding: 2px 0 8px !important;
         overflow: visible !important; touch-action: pan-x pan-y !important;
       }
@@ -670,6 +672,10 @@
       .glass-panel.is-sasaran-mode .stage-cards-inner {
         display: flex !important;
         flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
         grid-template-columns: none !important;
         overflow-x: auto !important;
         overflow-y: visible !important;
@@ -729,6 +735,8 @@
       .indicator-strip {
         display: flex !important;
         flex-direction: row !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
         grid-template-columns: none !important;
         overflow-x: auto !important;
         overflow-y: hidden !important;
@@ -2459,7 +2467,7 @@
       const cached = loadCache(activeHierarchyLevel, activeTahun);
       if (cached?.items?.length) { tujuanData = cached.items; if (Array.isArray(cached.misi_list) && cached.misi_list.length) normalizeMisiCatalog(cached.misi_list); if (Array.isArray(cached.tujuan_list) && cached.tujuan_list.length) tujuanCatalog = cached.tujuan_list; if (Array.isArray(cached.indikator_list) && cached.indikator_list.length) mergeIndikatorCatalog(cached.indikator_list); if (cached.quota) quota = cached.quota; }
       else tujuanData = isReadOnlyLevel(activeHierarchyLevel) ? [] : tujuanData;
-      currentPos = 0; targetPos = 0; dragBasePos = 0; renderedSig = ""; render(true);
+      currentPos = 0; targetPos = 0; dragBasePos = 0; renderedSig = ""; if (stageCardsEl) stageCardsEl.scrollLeft = 0; render(true);
       if (sync) syncFromBackend(true);
     }
 
