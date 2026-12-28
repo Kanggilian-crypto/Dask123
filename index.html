@@ -389,12 +389,28 @@
     @media (min-width: 768px) { .indicator-strip { flex-wrap: wrap; justify-content: center; overflow-x: visible; } }
 
     .indicator-pill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; min-height: 30px;
-      border-radius: 999px; font-size: 11px; font-weight: 700; flex-shrink: 0;
-      border: 1px solid var(--glass-border); background: var(--glass-bg-strong); color: var(--text-primary); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; min-height: 32px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 700; flex-shrink: 0;
+      border: 1.5px solid var(--glass-border); background: var(--glass-bg-strong); color: var(--text-primary); cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce, #2563eb) !important; color: #fff !important; }
-    .pill-dot { width: 7px; height: 7px; border-radius: 999px; }
+    .indicator-pill:hover { transform: translateY(-1px); }
+    .indicator-pill.is-high { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.10); }
+    .indicator-pill.is-high .pill-score { color: #059669; }
+    .indicator-pill.is-mid { border-color: rgba(245,158,11,0.60); background: rgba(245,158,11,0.12); }
+    .indicator-pill.is-mid .pill-score { color: #b45309; }
+    .indicator-pill.is-low { border-color: rgba(239,68,68,0.58); background: rgba(239,68,68,0.11); }
+    .indicator-pill.is-low .pill-score { color: #dc2626; }
+    .indicator-pill.is-na { border-color: var(--input-border); background: var(--glass-bg-strong); }
+    .indicator-pill.is-na .pill-score { color: var(--text-muted); }
+    [data-theme="dark"] .indicator-pill.is-high .pill-score { color: #34d399; }
+    [data-theme="dark"] .indicator-pill.is-mid .pill-score { color: #fbbf24; }
+    [data-theme="dark"] .indicator-pill.is-low .pill-score { color: #f87171; }
+    .indicator-pill.active { background: linear-gradient(135deg, #7e22ce, #2563eb) !important; color: #fff !important; border-color: transparent !important; box-shadow: 0 6px 18px rgba(126,34,206,0.28); }
+    .indicator-pill.active .pill-score { color: #fff !important; }
+    .pill-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .indicator-pill.active .pill-dot { box-shadow: 0 0 0 1.8px rgba(255,255,255,0.92); }
+    .pill-label-wrap { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 
     .status-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .st-selesai { background: rgba(16,185,129,0.15); color: #059669; }
@@ -408,7 +424,9 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 12px; background: rgba(10,12,24,0.58); backdrop-filter: blur(8px); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(880px, 100%); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 11px; box-shadow: var(--glass-shadow-active); }
+    .modal-card { width: min(880px, 100%); max-height: 90dvh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--glass-shadow-active); }
+    #editTujuanFields, #editSasaranFields { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+    #editTujuanFields > *, #editSasaranFields > *, .modal-grid-2 > *, .combo-wrap, .ms-wrap { min-width: 0; }
     .modal-header-pro { position: sticky; top: 0; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 11px 13px; border-radius: 16px; background: linear-gradient(135deg, rgba(126,34,206,0.12), rgba(37,99,235,0.1)), var(--glass-bg-strong); border: 1px solid var(--input-border); }
     .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .detail-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -509,7 +527,13 @@
       .kpi-grid, .modal-grid-2, .detail-meta-grid, .matrix-add-grid { grid-template-columns: 1fr; }
       .ind-detail-row { grid-template-columns: 1fr 1fr; }
       .modal-backdrop { align-items: flex-end; padding: 0; }
-      .modal-card { width: 100%; max-height: 90dvh; border-radius: 22px 22px 0 0; padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); }
+      .modal-card { width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; padding: 14px 12px calc(18px + env(safe-area-inset-bottom)); }
+      .modal-footer-pro { flex-direction: column; align-items: stretch; }
+      .modal-footer-pro > div { width: 100%; display: grid !important; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+      .modal-footer-pro > div button { width: 100%; min-height: 44px; justify-content: center; }
+      .edit-ind-body { max-height: none; padding: 0 8px 10px; }
+      .edit-ind-row { grid-template-columns: 1fr 1fr; padding: 10px; }
+      .edit-ind-name { grid-column: 1 / -1; padding-bottom: 4px; border-bottom: 1px dashed rgba(126,34,206,0.18); }
       .card-actions > button { flex: 1 1 calc(50% - 4px); }
       .card-actions > .btn-primary-glass { flex: 1 1 100%; }
       .ai-tooltip.show { left: 12px !important; right: 12px !important; bottom: calc(82px + env(safe-area-inset-bottom)) !important; top: auto !important; width: auto; pointer-events: auto; }
@@ -829,7 +853,7 @@
 
       <form id="editTujuanForm" style="display:flex;flex-direction:column;gap:12px;">
         <input id="editTargetKode" type="hidden" />
-        <div id="editTujuanFields">
+        <div id="editTujuanFields" style="display:flex;flex-direction:column;gap:12px;">
           <div class="modal-grid-2">
             <div>
               <label class="field-label" for="editKodeMisiSelect">Misi (Refer Tabel Misi)</label>
@@ -839,23 +863,23 @@
               <label class="field-label" for="editSumberDataInput">Sumber Data (pilih / ketik baru)</label>
               <div class="combo-row">
                 <input id="editSumberDataInput" type="text" class="field-control" placeholder="Pilih atau ketik sumber data..." autocomplete="off" />
-                <button id="editSumberDataToggle" type="button" class="combo-toggle" title="Tampilkan pilihan">▾</button>
+                <button id="editSumberDataToggle" type="button" class="combo-toggle" title="Tampilkan pilihan" aria-label="Tampilkan pilihan sumber data">▾</button>
               </div>
             </div>
           </div>
-          <div style="margin-top:12px;">
+          <div>
             <label class="field-label" for="editTujuanText">Rumusan Tujuan</label>
-            <textarea id="editTujuanText" rows="3" class="field-control"></textarea>
+            <textarea id="editTujuanText" rows="3" class="field-control" style="resize:vertical;line-height:1.45;"></textarea>
           </div>
-          <div class="ms-wrap" id="indikatorMsWrap" style="margin-top:12px;">
-            <label class="field-label">Indikator (Pilih 1 atau lebih — tersimpan kode terstruktur)</label>
+          <div class="ms-wrap" id="indikatorMsWrap">
+            <label class="field-label">Indikator Tujuan (Pilih 1 atau lebih — tersimpan kode terstruktur)</label>
             <button id="indikatorMsTrigger" type="button" class="ms-trigger" aria-expanded="false">
               <span id="indikatorMsChips" class="ms-chips"><span style="color:var(--text-muted);">Pilih indikator...</span></span>
               <span>▾</span>
             </button>
             <input id="editIndikatorCsv" type="hidden" />
           </div>
-          <div class="edit-ind-panel" style="margin-top:12px;">
+          <div class="edit-ind-panel">
             <button id="editIndToggleBtn" type="button" class="edit-ind-toggle" aria-expanded="false">
               <span>▸ Edit Target, Realisasi &amp; Capaian di Sheet Capaian (<span id="editIndCount">0</span>)</span>
               <span id="editIndYearBadge" class="badge-glass">Tahun 2026</span>
@@ -1639,7 +1663,8 @@
       cardCounterTextEl.textContent = `Card ${active + 1} dari ${list.length} • #${activeHierarchyLevel} ${getItemKode(item)}`;
       cardIndicatorsEl.innerHTML = list.map((d, i) => {
         const s = parseNum(d.skor_kesesuaian), pct = s !== null ? Math.max(0, Math.min(100, Math.round(s * 100))) : null, kode = getItemKode(d), narasiSingkat = String(d.Tujuan || d.Sasaran || "-").trim();
-        return `<button type="button" class="indicator-pill ${i === active ? "active" : ""}" data-go-idx="${i}"><span class="pill-label-wrap"><span class="pill-dot" style="background:${dotColorByPct(pct)};flex-shrink:0;"></span><span style="flex-shrink:0;">#${escapeHtml(kode)}</span><span class="pill-title-sub">• ${escapeHtml(narasiSingkat)}</span></span><span style="flex-shrink:0;">${pct !== null ? pct + "%" : "N/A"}</span></button>`;
+        const toneCls = pct === null ? "is-na" : (pct >= 80 ? "is-high" : (pct >= 60 ? "is-mid" : "is-low"));
+        return `<button type="button" class="indicator-pill ${toneCls} ${i === active ? "active" : ""}" data-go-idx="${i}" title="Skor AI: ${pct !== null ? pct + "%" : "N/A"}"><span class="pill-label-wrap"><span class="pill-dot" style="background:${dotColorByPct(pct)};"></span><span style="flex-shrink:0;">#${escapeHtml(kode)}</span><span class="pill-title-sub">• ${escapeHtml(narasiSingkat)}</span></span><span class="pill-score" style="flex-shrink:0;">${pct !== null ? pct + "%" : "N/A"}</span></button>`;
       }).join("");
       cardIndicatorsEl.querySelector(".indicator-pill.active")?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }
@@ -1901,15 +1926,29 @@
         document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK"; document.getElementById("detailAiMisi").textContent = `Tujuan #${String(item.Kode_Tujuan ?? "-")}: ${item.Tujuan_Narasi || "-"}`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN"; document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
         sasaranAiSection.style.display = "flex";
+        document.getElementById("detailAiDistribusi").parentElement.style.display = "";
+        document.getElementById("detailAiSaranNarasi").previousElementSibling.textContent = "SARAN PERUBAHAN NARASI SASARAN";
+        document.getElementById("detailAiSaranIndikator").previousElementSibling.textContent = "SARAN PERUBAHAN INDIKATOR SASARAN";
         document.getElementById("detailAiDistribusi").innerHTML = siblings.length ? siblings.map(s => `<div class="suggestion-item"><span><strong>Sasaran #${escapeHtml(getItemKode(s))}</strong>: ${escapeHtml(s.Sasaran || s.Tujuan || "-")}</span><span class="status-badge ${statusClass(normalizeStatus(s.Status_AI))}">${Math.round((parseNum(s.skor_kesesuaian) || 0) * 100)}%</span></div>`).join("") : `<div style="color:var(--text-muted);">Tidak ada sasaran saudara pada tujuan ini.</div>`;
         document.getElementById("detailAiSaranNarasi").textContent = saranNarasi || "Belum ada saran perubahan narasi sasaran.";
         document.getElementById("detailAiSaranIndikator").innerHTML = saranInd.length ? saranInd.map(sg => `<div class="suggestion-item"><div><strong>${escapeHtml(sg.indikator || sg.nama || "-")}</strong><div style="font-size:11px;color:var(--text-muted);">${escapeHtml(sg.alasan || "")}</div></div><span class="badge-glass">${escapeHtml(sg.satuan || "-")}</span></div>`).join("") : `<div style="color:var(--text-muted);">Belum ada saran indikator tambahan.</div>`;
         if (saranNarasi || saranInd.length) applySuggestionBtn.style.display = "inline-flex";
       } else {
         const mRef = getMisiRef(item.Kode_Misi);
+        const saranNarasiT = String(item.saran_narasi_sasaran || item.Saran_Narasi || "").trim();
+        const saranIndT = Array.isArray(item.saran_indikator_sasaran) ? item.saran_indikator_sasaran : (Array.isArray(item.Saran_Indikator) ? item.Saran_Indikator : safeJsonParse(item.Saran_Indikator || "[]", []));
         document.getElementById("detailAiSubtitle").textContent = `Tahun ${activeTahun} • ${resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator)}`;
         document.getElementById("detailAiParentLabel").textContent = "REFERENSI TABEL MISI"; document.getElementById("detailAiMisi").textContent = `Misi #${mRef.kode_misi}: ${mRef.misi}`;
         document.getElementById("detailAiMainLabel").textContent = `NARASI ${activeHierarchyLevel.toUpperCase()}`; document.getElementById("detailAiTujuan").textContent = item.Tujuan || "-";
+        if (saranNarasiT || (Array.isArray(saranIndT) && saranIndT.length) || (pct !== null && pct < 80)) {
+          sasaranAiSection.style.display = "flex";
+          document.getElementById("detailAiDistribusi").parentElement.style.display = "none";
+          document.getElementById("detailAiSaranNarasi").previousElementSibling.textContent = "SARAN PERUBAHAN RUMUSAN TUJUAN";
+          document.getElementById("detailAiSaranIndikator").previousElementSibling.textContent = "SARAN PERUBAHAN INDIKATOR TUJUAN";
+          document.getElementById("detailAiSaranNarasi").textContent = saranNarasiT || "Skor belum hijau (< 80%). Jalankan Evaluasi AI ulang untuk mendapatkan saran revisi rumusan Tujuan.";
+          document.getElementById("detailAiSaranIndikator").innerHTML = (Array.isArray(saranIndT) && saranIndT.length) ? saranIndT.map(sg => `<div class="suggestion-item"><div><strong>${escapeHtml(sg.indikator || sg.nama || "-")}</strong><div style="font-size:11px;color:var(--text-muted);">${escapeHtml(sg.alasan || "")}</div></div><span class="badge-glass">${escapeHtml(sg.satuan || "-")}</span></div>`).join("") : `<div style="color:var(--text-muted);">Belum ada saran indikator tambahan.</div>`;
+          if (saranNarasiT || (Array.isArray(saranIndT) && saranIndT.length)) applySuggestionBtn.style.display = "inline-flex";
+        }
       }
       document.getElementById("detailAiIndikator").innerHTML = details.length ? details.map(d => `<div class="ind-detail-row"><div><strong>${escapeHtml(d.indikator)}</strong><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.polaritas || "Maximize")} • ${escapeHtml(d.satuan || "-")}</div></div><div>Target: ${fmtNum(d.target)}</div><div>Realisasi: ${fmtNum(d.realisasi)}</div><div class="${toneByPct(d.capaian_pct)}">Capaian: <strong>${d.capaian_pct !== null ? d.capaian_pct + "%" : "-"}</strong></div></div>`).join("") : "Belum ada rincian indikator.";
       detailAiBackdrop.classList.add("open");
@@ -1938,8 +1977,9 @@
         if (opts.applyAiSuggestion && Array.isArray(item.saran_indikator_sasaran)) item.saran_indikator_sasaran.forEach(sg => { const nm = String(sg.indikator || sg.nama || "").trim(); if (!nm) return; const found = indikatorCatalog.find(x => String(x.indikator).toLowerCase() === nm.toLowerCase()); if (found && !selectedIndikatorCodes.some(c => normCode(c) === normCode(found.kode_indikator))) selectedIndikatorCodes.push(String(found.kode_indikator)); });
         renderMsChips(); editSasaranIndBody.classList.add("open"); editSasaranIndToggleBtn.setAttribute("aria-expanded", "true");
       } else {
-        editSasaranFields.style.display = "none"; editTujuanFields.style.display = "flex"; populateMisiSelect(item.Kode_Misi);
-        document.getElementById("editTujuanText").value = item.Tujuan || ""; editSumberDataInput.value = getSumberData(item); selectedIndikatorCodes = getTujuanIndikatorCodes(item);
+        editSasaranFields.style.display = "none"; editTujuanFields.style.display = "flex"; editTujuanFields.style.flexDirection = "column"; populateMisiSelect(item.Kode_Misi);
+        const saranNarasiT = String(item.saran_narasi_sasaran || item.Saran_Narasi || "").trim();
+        document.getElementById("editTujuanText").value = opts.applyAiSuggestion && saranNarasiT ? saranNarasiT : (item.Tujuan || ""); editSumberDataInput.value = getSumberData(item); selectedIndikatorCodes = getTujuanIndikatorCodes(item);
         renderMsChips(); editIndBody.classList.add("open"); editIndToggleBtn.setAttribute("aria-expanded", "true");
       }
       editBackdrop.classList.add("open");
