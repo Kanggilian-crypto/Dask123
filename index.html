@@ -1439,6 +1439,31 @@
       #opdPanel { padding: 12px; margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
     }
 
+  
+    /* === ACTIVE HIERARCHY L3-L7 GLASS GRID PANEL === */
+    #hierarchyStagePanel { display: flex; flex-direction: column; gap: 12px; padding: 16px; margin-bottom: 18px; }
+    .hs-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .hs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .hs-card {
+      border-radius: 16px; padding: 13px 14px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(241,245,249,0.62));
+      border: 1px solid rgba(255,255,255,0.82);
+      border-left: 3.5px solid var(--row-accent, #0f766e);
+      box-shadow: 0 8px 20px rgba(15,23,42,0.06);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    [data-theme="dark"] .hs-card {
+      background: linear-gradient(160deg, rgba(30,41,59,0.78), rgba(15,23,42,0.64));
+      border-color: rgba(148,163,184,0.2);
+    }
+    .hs-pager { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+    @media (max-width: 1100px) { .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      #hierarchyStagePanel { padding: 12px; margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+      .hs-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hs-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1495,11 +1520,11 @@
             <div id="hierarchyMenu" class="dd-menu">
               <button type="button" class="dd-item is-selected" data-value="Tujuan"><span>Tujuan</span><span class="dd-tag">L1</span></button>
               <button type="button" class="dd-item" data-value="Sasaran"><span>Sasaran</span><span class="dd-tag">L2</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Urusan" data-readonly="1"><span>Urusan</span><span class="dd-tag">L3 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Bidang Urusan" data-readonly="1"><span>Bidang Urusan</span><span class="dd-tag">L4 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Program" data-readonly="1"><span>Program</span><span class="dd-tag">L5 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Kegiatan" data-readonly="1"><span>Kegiatan</span><span class="dd-tag">L6 • Read-Only</span></button>
-              <button type="button" class="dd-item is-readonly" data-value="Sub Kegiatan" data-readonly="1"><span>Sub Kegiatan</span><span class="dd-tag">L7 • Read-Only</span></button>
+              <button type="button" class="dd-item" data-value="Urusan"><span>Urusan</span><span class="dd-tag">L3 • Aktif</span></button>
+              <button type="button" class="dd-item" data-value="Bidang Urusan"><span>Bidang Urusan</span><span class="dd-tag">L4 • Aktif</span></button>
+              <button type="button" class="dd-item" data-value="Program"><span>Program</span><span class="dd-tag">L5 • Aktif</span></button>
+              <button type="button" class="dd-item" data-value="Kegiatan"><span>Kegiatan</span><span class="dd-tag">L6 • Aktif</span></button>
+              <button type="button" class="dd-item" data-value="Sub Kegiatan"><span>Sub Kegiatan</span><span class="dd-tag">L7 • Aktif</span></button>
             </div>
           </div>
           <select id="tahunSelect" class="glass-input" title="Filter Tahun Global">
@@ -1769,6 +1794,29 @@
     </section>
 
         <!-- === TAB MASTER OPD / SKPD (PIC OPERATOR & TRACKING SSH) === -->
+        <!-- === PANEL AKTIF HIERARKI L3 - L7 (URUSAN, BIDANG URUSAN, PROGRAM, KEGIATAN, SUB KEGIATAN) === -->
+    <section id="hierarchyStagePanel" class="glass-panel" style="display:none;" aria-label="Hierarki Anggaran L3 sampai L7">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display"><span id="hsTitle">Program</span><span id="hsCodeBadge" class="dash-pill">L5</span><span id="hsYearBadge" class="dash-pill muted">2025</span></div>
+          <div class="dash-sub" id="hsSub">Daftar aktif terhubung dengan Pagu, Realisasi, Serapan &amp; Tracking SSH</div>
+        </div>
+        <div class="dash-controls">
+          <input id="hsSearchInput" type="search" class="glass-input" placeholder="Cari kode atau uraian..." style="min-height:34px;font-size:11.5px;width:190px;" />
+          <select id="hsOpdFilter" class="glass-input" style="min-height:34px;font-size:11.5px;max-width:210px;"><option value="ALL">Semua OPD</option></select>
+          <button type="button" id="hsRefreshBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="hs-kpi-strip">
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0f766e,#14b8a6);"><div class="dash-kpi-top"><span>Total Item</span><span>📋</span></div><div class="dash-kpi-val" id="hsKpiCount">0</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0369a1,#38bdf8);"><div class="dash-kpi-top"><span>Total Pagu</span><span>💰</span></div><div class="dash-kpi-val" id="hsKpiPagu">—</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#059669,#34d399);"><div class="dash-kpi-top"><span>Total Realisasi</span><span>✅</span></div><div class="dash-kpi-val" id="hsKpiReal">—</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#6d28d9,#a78bfa);"><div class="dash-kpi-top"><span>Avg Serapan</span><span>📊</span></div><div class="dash-kpi-val" id="hsKpiPct">—</div></div>
+      </div>
+      <div id="hsGrid" class="hs-grid"><div class="dash-empty" style="grid-column:1 / -1;">Memuat data...</div></div>
+      <div id="hsPager" class="hs-pager"></div>
+    </section>
+
     <section id="opdPanel" class="glass-panel" style="display:none;" aria-label="Master OPD dan SKPD">
       <div class="dash-topbar">
         <div class="dash-title-wrap">
@@ -2269,11 +2317,11 @@
         <div class="mms-chip-grid">
           <button type="button" class="mms-chip-btn" data-mms-level="Tujuan">Tujuan (L1)</button>
           <button type="button" class="mms-chip-btn" data-mms-level="Sasaran">Sasaran (L2)</button>
-          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Urusan">Urusan (L3)</button>
-          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Bidang Urusan">Bid. Urusan (L4)</button>
-          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Program">Program (L5)</button>
-          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Kegiatan">Kegiatan (L6)</button>
-          <button type="button" class="mms-chip-btn is-readonly" data-mms-level="Sub Kegiatan" style="grid-column:1 / -1;">Sub Kegiatan (L7 • Read-Only)</button>
+          <button type="button" class="mms-chip-btn" data-mms-level="Urusan">Urusan (L3)</button>
+          <button type="button" class="mms-chip-btn" data-mms-level="Bidang Urusan">Bid. Urusan (L4)</button>
+          <button type="button" class="mms-chip-btn" data-mms-level="Program">Program (L5)</button>
+          <button type="button" class="mms-chip-btn" data-mms-level="Kegiatan">Kegiatan (L6)</button>
+          <button type="button" class="mms-chip-btn" data-mms-level="Sub Kegiatan" style="grid-column:1 / -1;">Sub Kegiatan (L7 • Aktif)</button>
         </div>
       </div>
 
@@ -2585,7 +2633,7 @@
     let activeComboOwner = null;
 
     function isMobileView() { return window.innerWidth <= 640; }
-    function isReadOnlyLevel(level = activeHierarchyLevel) { return READONLY_LEVELS.has(String(level || "").trim().toLowerCase()); }
+    function isReadOnlyLevel() { return false; }
     function isSasaranLevel() { return activeViewMode === "carousel" && String(activeHierarchyLevel || "").trim().toLowerCase() === "sasaran"; }
     function isCascadeMode() { return activeViewMode === "cascading"; }
     function isCapaianMode() { return activeViewMode === "capaian"; }
@@ -5566,7 +5614,7 @@
           const linePts = stages.map((s, i) => `${xAt(i).toFixed(1)},${yAt(s.total_belanja).toFixed(1)}`).join(" ");
           const areaPts = `${xAt(0).toFixed(1)},${PT + ph} ${linePts} ${xAt(stages.length - 1).toFixed(1)},${PT + ph}`;
           thWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.03"/></linearGradient></defs><polygon points="${areaPts}" fill="url(#gArea)" /><polyline points="${linePts}" fill="none" stroke="#6d28d9" stroke-width="2.2" />` +
-            stages.map((s, i) => `<g><circle cx="${xAt(i).toFixed(1)}" cy="${yAt(s.total_belanja).toFixed(1)}" r="4" fill="${s.delta_pct && s.delta_pct < 0 ? "#dc2626" : "#10b981"}" stroke="#fff" stroke-width="1.2" />${s.delta_pct !== null && Math.abs(s.delta_pct) >= 0.01 ? `<text x="${xAt(i).toFixed(1)}" y="${yAt(s.total_belanja) - 7}" font-size="8" text-anchor="middle" fill="${s.delta_pct < 0 ? "#dc2626" : "#059669"}" font-weight="700">${s.delta_pct > 0 ? "+" : ""}${s.delta_pct}%</text>` : ""}<text x="${xAt(i).toFixed(1)}" y="${H - 8}" font-size="8" text-anchor="middle" fill="currentColor" opacity="0.7">${s.urut_tahap || i + 1}</text></g>`).join("") + `</svg>`;
+            stages.map((s, i) => `<g><circle cx="${xAt(i).toFixed(1)}" cy="${yAt(s.total_belanja).toFixed(1)}" r="4" fill="${s.delta_pct && s.delta_pct < 0 ? "#dc2626" : "#10b981"}" stroke="#fff" stroke-width="1.2" />${s.delta_pct !== null && Math.abs(s.delta_pct) >= 0.5 ? `<text x="${xAt(i).toFixed(1)}" y="${Math.max(11, yAt(s.total_belanja) + (i % 2 === 0 ? -9 : 13))}" font-size="7.5" text-anchor="middle" fill="${s.delta_pct < 0 ? "#dc2626" : "#059669"}" font-weight="700">${s.delta_pct > 0 ? "+" : ""}${s.delta_pct}%</text>` : ""}<text x="${xAt(i).toFixed(1)}" y="${H - 8}" font-size="8" text-anchor="middle" fill="currentColor" opacity="0.7">${s.urut_tahap || i + 1}</text></g>`).join("") + `</svg>`;
         }
       }
 
@@ -5777,6 +5825,144 @@
         btn.disabled = false; btn.textContent = "Simpan ke Spreadsheet";
       }
     });
+
+  
+    // ========================================================================
+    // ACTIVE HIERARCHY L3 - L7 PANEL (URUSAN .. SUB KEGIATAN)
+    // ========================================================================
+    const EXT_HIER_LEVELS = new Set(["urusan", "bidang urusan", "program", "kegiatan", "sub kegiatan"]);
+    let hsDataCache = null;
+    let hsPage = 1;
+    const HS_PAGE_SIZE = 24;
+
+    function isExtHierLevel_(lvl = activeHierarchyLevel) {
+      return EXT_HIER_LEVELS.has(String(lvl || "").trim().toLowerCase());
+    }
+
+    function hideAllExtHierIfNeeded_() {
+      const hsP = document.getElementById("hierarchyStagePanel");
+      if (hsP) hsP.style.display = "none";
+    }
+
+    const _origSetHierLevel_v31 = setHierarchyLevel;
+    setHierarchyLevel = function(level, sync = true) {
+      const hsP = document.getElementById("hierarchyStagePanel");
+      if (isExtHierLevel_(level)) {
+        activeModule = "evaluasi";
+        activeHierarchyLevel = String(level);
+        activeViewMode = "carousel";
+        setCardBottomSheet(false);
+        document.getElementById("hierarchyLabel").textContent = activeHierarchyLevel;
+        document.querySelectorAll("#hierarchyMenu .dd-item").forEach(btn => btn.classList.toggle("is-selected", btn.dataset.value === activeHierarchyLevel));
+        document.getElementById("dashboardPanel").style.display = "none";
+        document.getElementById("opdPanel").style.display = "none";
+        document.getElementById("benchmarkPanel").style.display = "none";
+        document.getElementById("adminPanel").style.display = "none";
+        matrixPanelEl.style.display = "none";
+        mainPanelEl.style.display = "none";
+        localHeaderBarEl.style.display = "none";
+        if (hsP) hsP.style.display = "flex";
+        hsPage = 1;
+        loadExtHierPanel_(level);
+        if (typeof syncMobileMenuState === "function") syncMobileMenuState();
+        return;
+      }
+      if (hsP) hsP.style.display = "none";
+      _origSetHierLevel_v31(level, sync);
+    };
+
+    const _origSetActiveMod_v31 = setActiveModule;
+    setActiveModule = function(modName, sync = false) {
+      hideAllExtHierIfNeeded_();
+      _origSetActiveMod_v31(modName, sync);
+    };
+
+    async function loadExtHierPanel_(level) {
+      const grid = document.getElementById("hsGrid");
+      document.getElementById("hsTitle").textContent = level;
+      document.getElementById("hsYearBadge").textContent = String(activeTahun);
+      if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Memuat ${escapeHtml(level)}...</div>`;
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL);
+        u.searchParams.set("action", "get_hierarchy_level");
+        u.searchParams.set("level", level);
+        u.searchParams.set("tahun", String(activeTahun));
+        const data = await parseApiJson(await fetch(u.toString()));
+        if (!data || !data.ok) throw new Error(data?.message || "Gagal memuat " + level);
+        hsDataCache = data;
+        document.getElementById("hsCodeBadge").textContent = data.code || "L";
+        const opdSel = document.getElementById("hsOpdFilter");
+        if (opdSel) {
+          const opts = data.opd_options || [];
+          opdSel.style.display = opts.length ? "" : "none";
+          opdSel.innerHTML = `<option value="ALL">Semua OPD (${opts.length})</option>` + opts.map(o => `<option value="${escapeHtml(o.nama)}">${escapeHtml(o.nama)}</option>`).join("");
+        }
+        renderExtHierGrid_();
+      } catch (err) {
+        if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Gagal memuat: ${escapeHtml(err.message || err)}</div>`;
+      }
+    }
+
+    function renderExtHierGrid_() {
+      const d = hsDataCache; if (!d) return;
+      const q = (document.getElementById("hsSearchInput")?.value || "").trim().toLowerCase();
+      const opdF = document.getElementById("hsOpdFilter")?.value || "ALL";
+      const filtered = (d.items || []).filter(it => {
+        if (opdF !== "ALL" && it.nama_opd !== opdF) return false;
+        if (q && !`${it.kode} ${it.nama} ${it.nama_opd}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const sumPagu = filtered.reduce((s, x) => s + (x.pagu || 0), 0);
+      const sumReal = filtered.reduce((s, x) => s + (x.realisasi || 0), 0);
+      const avgPct = sumPagu > 0 ? Math.round((sumReal / sumPagu) * 10000) / 100 : null;
+
+      document.getElementById("hsKpiCount").textContent = filtered.length.toLocaleString("id-ID");
+      document.getElementById("hsKpiPagu").textContent = fmtRupiahShort_(sumPagu);
+      document.getElementById("hsKpiReal").textContent = fmtRupiahShort_(sumReal);
+      document.getElementById("hsKpiPct").textContent = avgPct !== null ? `${avgPct}%` : "—";
+
+      const grid = document.getElementById("hsGrid");
+      const pager = document.getElementById("hsPager");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Tidak ada data cocok untuk ${escapeHtml(d.level)}.</div>`;
+        pager.innerHTML = "";
+        return;
+      }
+      const totalPages = Math.max(1, Math.ceil(filtered.length / HS_PAGE_SIZE));
+      if (hsPage > totalPages) hsPage = totalPages;
+      const slice = filtered.slice((hsPage - 1) * HS_PAGE_SIZE, hsPage * HS_PAGE_SIZE);
+      const canTrace = ["Program", "Kegiatan", "Sub Kegiatan"].includes(d.level);
+
+      grid.innerHTML = slice.map(it => {
+        const ser = it.serapan_pct;
+        return `<div class="hs-card" style="--row-accent:${accentIndikator_(ser)};">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="dt-code-chip">${escapeHtml(it.kode)}</span>
+            <span class="dash-pill ${ser !== null && ser < 50 ? "bad" : ""}">${ser !== null ? ser + "%" : "—"}</span>
+          </div>
+          <strong style="font-size:13px;line-height:1.35;">${escapeHtml(it.nama)}</strong>
+          ${it.nama_opd ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(it.nama_opd)}</div>` : ""}
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);">
+            <span>Pagu: <strong>${fmtRupiahShort_(it.pagu)}</strong></span>
+            <span>Real: <strong>${fmtRupiahShort_(it.realisasi)}</strong></span>
+          </div>
+          <div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:${gradIndikator_(ser)};"></span></div>
+          ${canTrace ? `<div style="margin-top:2px;"><button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:11px;" onclick="openLineageSshModal_('${escapeHtml(it.kode)}', '', '${escapeHtml(it.nama)}')">🔍 Lacak &amp; SSH</button></div>` : ""}
+        </div>`;
+      }).join("");
+
+      pager.innerHTML = totalPages > 1
+        ? `<button type="button" class="btn-secondary-glass" style="min-height:32px;padding:4px 10px;font-size:11.5px;" ${hsPage <= 1 ? "disabled" : ""} id="hsPrevBtn">« Sebelumnya</button>
+           <span class="dash-pill muted">Hal ${hsPage} / ${totalPages}</span>
+           <button type="button" class="btn-secondary-glass" style="min-height:32px;padding:4px 10px;font-size:11.5px;" ${hsPage >= totalPages ? "disabled" : ""} id="hsNextBtn">Berikutnya »</button>`
+        : "";
+      document.getElementById("hsPrevBtn")?.addEventListener("click", () => { if (hsPage > 1) { hsPage--; renderExtHierGrid_(); } });
+      document.getElementById("hsNextBtn")?.addEventListener("click", () => { if (hsPage < totalPages) { hsPage++; renderExtHierGrid_(); } });
+    }
+
+    document.getElementById("hsSearchInput")?.addEventListener("input", () => { hsPage = 1; renderExtHierGrid_(); });
+    document.getElementById("hsOpdFilter")?.addEventListener("change", () => { hsPage = 1; renderExtHierGrid_(); });
+    document.getElementById("hsRefreshBtn")?.addEventListener("click", () => loadExtHierPanel_(activeHierarchyLevel));
 
   </script>
 
