@@ -1368,6 +1368,77 @@
       .dash-table tbody td { padding: 8px 10px; }
     }
 
+  
+    /* === DASHBOARD APBD SUB-TAB, OPD/SKPD & LINEAGE SSH === */
+    .apbd-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .apbd-prio-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) repeat(3, minmax(0, 0.85fr)); gap: 8px; }
+    .apbd-prio-card {
+      border-radius: 15px; padding: 10px 9px; text-align: center;
+      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(241,245,249,0.58));
+      border: 1px solid rgba(255,255,255,0.82);
+      box-shadow: 0 6px 16px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.9);
+      display: flex; flex-direction: column; gap: 3px; justify-content: center;
+    }
+    [data-theme="dark"] .apbd-prio-card {
+      background: linear-gradient(160deg, rgba(30,41,59,0.74), rgba(15,23,42,0.62));
+      border-color: rgba(148,163,184,0.2);
+    }
+    .apbd-prio-label { font-size: 9.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.25; }
+    .apbd-prio-count { font-size: 19px; font-weight: 800; color: #6d28d9; line-height: 1.1; }
+    [data-theme="dark"] .apbd-prio-count { color: #c4b5fd; }
+    .apbd-prio-pct { font-size: 11px; font-weight: 700; color: var(--accent-primary); }
+    .apbd-prio-rp { font-size: 9.5px; font-weight: 600; color: var(--text-secondary); }
+    .apbd-struct-card {
+      border-radius: 15px; padding: 10px 8px; text-align: center;
+      background: linear-gradient(155deg, rgba(15,118,110,0.08), rgba(14,165,233,0.07));
+      border: 1px solid rgba(15,118,110,0.20);
+      display: flex; flex-direction: column; gap: 2px; justify-content: center;
+    }
+    .apbd-struct-val { font-size: 20px; font-weight: 800; color: var(--text-primary); }
+    .apbd-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .apbd-insight-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; font-size: 11.5px;
+      background: rgba(217,119,6,0.10); border: 1px solid rgba(217,119,6,0.28); color: var(--text-primary);
+    }
+    #opdPanel { display: flex; flex-direction: column; gap: 14px; padding: 16px; margin-bottom: 18px; }
+    .opd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .opd-card {
+      border-radius: 16px; padding: 13px 14px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(241,245,249,0.62));
+      border: 1px solid rgba(255,255,255,0.82);
+      border-left: 3.5px solid #0284c7;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.06);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .opd-card.is-mine { border-left-color: #10b981; }
+    [data-theme="dark"] .opd-card {
+      background: linear-gradient(160deg, rgba(30,41,59,0.78), rgba(15,23,42,0.64));
+      border-color: rgba(148,163,184,0.2); border-left-color: #38bdf8;
+    }
+    .lin-timeline { display: flex; flex-direction: column; gap: 10px; padding-left: 16px; border-left: 2.5px solid rgba(15,118,110,0.35); margin: 6px 0; }
+    .lin-item {
+      position: relative; padding: 9px 12px; border-radius: 12px;
+      background: rgba(148,163,184,0.08); border: 1px solid var(--glass-border);
+      display: flex; flex-direction: column; gap: 3px; font-size: 11.5px;
+    }
+    .lin-item::before {
+      content: ""; position: absolute; left: -22px; top: 13px;
+      width: 10px; height: 10px; border-radius: 999px;
+      background: #0d9488; border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(13,148,136,0.28);
+    }
+    @media (max-width: 1200px) {
+      .apbd-prio-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .opd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .apbd-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .apbd-kpi-card:last-child { grid-column: 1 / -1; }
+      .apbd-prio-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .apbd-chart-grid, .opd-grid { grid-template-columns: 1fr; }
+      #opdPanel { padding: 12px; margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+    }
+
   </style>
 </head>
 <body>
@@ -1413,6 +1484,7 @@
               <button type="button" class="dd-item is-selected" data-module="dashboard"><span>Dashboard</span><span class="dd-tag">Ringkasan</span></button>
               <button type="button" class="dd-item" data-module="evaluasi"><span>Evaluasi &amp; Cascading</span><span class="dd-tag">Utama</span></button>
               <button type="button" class="dd-item" data-module="matriks_indikator"><span>Matriks Indikator</span><span class="dd-tag">CRUD Master</span></button>
+              <button type="button" class="dd-item" data-module="opd_skpd"><span>OPD / SKPD</span><span class="dd-tag">PIC &amp; SSH</span></button>
               <button type="button" class="dd-item" data-module="benchmark_sulteng"><span>Benchmark Sulteng</span><span class="dd-tag">13 Kab/Kota</span></button>
               <button type="button" class="dd-item" id="ddAdminPanelItem" data-module="admin_panel" style="display:none;"><span>Control Panel</span><span class="dd-tag">Admin</span></button>
             </div>
@@ -1516,6 +1588,10 @@
           <div class="dash-sub" id="dashSubText">Ringkasan kinerja indikator, anggaran, skor AI &amp; kesiapan hierarki L1–L7</div>
         </div>
         <div class="dash-controls">
+          <div class="dash-seg" id="dashMainSubTabSeg" role="tablist" aria-label="Sub Tab Dashboard">
+            <button type="button" data-dash-sub="kinerja" class="is-active">Kinerja &amp; AI</button>
+            <button type="button" data-dash-sub="apbd">Struktur APBD</button>
+          </div>
           <select id="dashMisiSelect" class="glass-input" style="min-height:34px;font-size:11.5px;padding:4px 8px;" aria-label="Filter Misi Dashboard">
             <option value="ALL">Semua Misi</option>
           </select>
@@ -1529,6 +1605,7 @@
         </div>
       </div>
 
+      <div id="dashKinerjaPane" style="display:flex;flex-direction:column;gap:14px;">
       <div class="dash-kpi-grid" id="dashKpiGrid">
         <div class="dash-kpi-card is-clickable" id="kpiCardCapaian" title="Klik untuk buka tab Capaian">
           <div class="dash-kpi-top"><span>Capaian Indikator</span><span>📈</span></div>
@@ -1610,6 +1687,101 @@
           <div class="dash-empty">Memuat tabel...</div>
         </div>
       </div>
+    </div>
+
+    <div id="dashApbdPane" style="display:none;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="dash-pill" id="apbdStageBadge">Tahap Aktif: —</span>
+          <select id="apbdStageSelect" class="glass-input" style="min-height:32px;font-size:11.5px;padding:3px 8px;" aria-label="Pilih Tahap APBD"><option value="">Tahap Berjalan</option></select>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="apbdOpenImportBtn" class="btn-secondary-glass" style="min-height:32px;padding:4px 10px;font-size:11.5px;">📥 Import APBD / SSH</button>
+          <button type="button" id="apbdOpenOpdBtn" class="btn-secondary-glass" style="min-height:32px;padding:4px 10px;font-size:11.5px;">🏛 Buka Tab OPD/SKPD</button>
+        </div>
+      </div>
+
+      <div id="apbdInsightBar" class="apbd-insight-bar" style="display:none;"></div>
+
+      <div class="apbd-kpi-grid" id="apbdKpiGrid">
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0f766e,#14b8a6);--kpi-glow:rgba(20,184,166,0.18);">
+          <div class="dash-kpi-top"><span>Total APBD</span><span>🏛</span></div>
+          <div class="dash-kpi-val" id="apbdKpiTotal">—</div>
+          <div class="dash-kpi-meta" id="apbdKpiTotalYoy">Grand Total</div>
+        </div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0369a1,#38bdf8);--kpi-glow:rgba(14,165,233,0.18);">
+          <div class="dash-kpi-top"><span>Pendapatan</span><span>📥</span></div>
+          <div class="dash-kpi-val" id="apbdKpiPend">—</div>
+          <div class="dash-kpi-meta" id="apbdKpiPendYoy">Akun 4.x</div>
+        </div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#6d28d9,#a78bfa);--kpi-glow:rgba(139,92,246,0.18);">
+          <div class="dash-kpi-top"><span>Belanja</span><span>🛒</span></div>
+          <div class="dash-kpi-val" id="apbdKpiBel">—</div>
+          <div class="dash-kpi-meta" id="apbdKpiBelYoy">Akun 5.x</div>
+        </div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0d9488,#2dd4bf);--kpi-glow:rgba(45,212,191,0.18);">
+          <div class="dash-kpi-top"><span>Pembiayaan Netto</span><span>🔄</span></div>
+          <div class="dash-kpi-val" id="apbdKpiPemb">—</div>
+          <div class="dash-kpi-meta" id="apbdKpiPembYoy">Akun 6.1 − 6.2</div>
+        </div>
+        <div class="dash-kpi-card apbd-kpi-card" style="--kpi-accent:linear-gradient(90deg,#059669,#34d399);--kpi-glow:rgba(16,185,129,0.2);">
+          <div class="dash-kpi-top"><span>Realisasi</span><span>⚡</span></div>
+          <div class="dash-kpi-val" id="apbdKpiReal">—</div>
+          <div class="dash-kpi-meta" id="apbdKpiRealPct">—</div>
+          <div class="dash-kpi-bar"><span id="apbdKpiRealBar" style="width:0%;background:linear-gradient(90deg,#059669,#2dd4bf);"></span></div>
+        </div>
+      </div>
+
+      <div class="apbd-prio-row" id="apbdPrioRow">
+        <div class="dash-empty" style="grid-column:1 / -1;">Data tagging prioritas &amp; jumlah Program/Kegiatan/Sub Kegiatan siap diisi melalui <strong>📥 Import APBD / SSH</strong>.</div>
+      </div>
+
+      <div class="apbd-chart-grid">
+        <div class="dash-card">
+          <div class="dash-card-head"><div><div class="dash-card-title">Ringkasan APBD Pertahun</div><div class="dash-card-sub">Perbandingan Pendapatan, Belanja &amp; Pembiayaan</div></div></div>
+          <div id="apbdMultiYearSvg" class="dash-scatter-wrap"><div class="dash-empty">Belum ada data multi-tahun.</div></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-head"><div><div class="dash-card-title">Histori Perubahan Anggaran Belanja</div><div class="dash-card-sub">Tren pergeseran &amp; Δ% antar tahapan anggaran</div></div></div>
+          <div id="apbdTahapanSvg" class="dash-scatter-wrap"><div class="dash-empty">Belum ada data tahapan di <code>APBD_Tahapan</code>.</div></div>
+        </div>
+      </div>
+
+      <div class="apbd-chart-grid">
+        <div class="dash-card">
+          <div class="dash-card-head"><div><div class="dash-card-title">Anggaran Menurut Kelompok Belanja</div><div class="dash-card-sub">Akun 5.x.xx terbesar (gradasi adaptif)</div></div></div>
+          <div id="apbdKelompokWrap" class="dash-bar-list" style="max-height:310px;"><div class="dash-empty">Belum ada data rekening belanja.</div></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-head"><div><div class="dash-card-title">Anggaran Menurut Urusan</div><div class="dash-card-sub">Proporsi APBD per urusan pemerintahan</div></div></div>
+          <div id="apbdUrusanSvg" class="dash-scatter-wrap"><div class="dash-empty">Belum ada data di <code>APBD_Urusan</code>.</div></div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <div class="dash-card-title">Ringkasan APBD (Struktur Rekening 4 / 5 / 6)</div>
+          <span class="dash-pill muted" id="apbdRekCountBadge">0 baris</span>
+        </div>
+        <div class="dash-table-wrap" id="apbdRekTableWrap"><div class="dash-empty">Sheet <strong>APBD_Rekening</strong> masih kosong. Klik <strong>📥 Import APBD / SSH</strong> untuk paste dari Excel/CSV.</div></div>
+      </div>
+    </div>
+    </section>
+
+        <!-- === TAB MASTER OPD / SKPD (PIC OPERATOR & TRACKING SSH) === -->
+    <section id="opdPanel" class="glass-panel" style="display:none;" aria-label="Master OPD dan SKPD">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display"><span>OPD / SKPD</span><span id="opdCountBadge" class="dash-pill">0 OPD</span><span id="opdScopeBadge" class="dash-pill muted">Akses Penuh</span></div>
+          <div class="dash-sub">Daftar Perangkat Daerah, PIC akun Operator, jumlah jejak tahapan anggaran &amp; rincian SSH</div>
+        </div>
+        <div class="dash-controls">
+          <input id="opdSearchInput" type="search" class="glass-input" placeholder="Cari OPD atau PIC..." style="min-height:34px;font-size:11.5px;width:190px;" />
+          <button type="button" id="opdImportBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">📥 Import OPD / APBD / SSH</button>
+          <button type="button" id="opdRefreshBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↻ Refresh</button>
+        </div>
+      </div>
+      <div id="opdGrid" class="opd-grid"><div class="dash-empty" style="grid-column:1 / -1;">Memuat daftar OPD / SKPD...</div></div>
     </section>
 
     <section id="adminPanel" class="glass-panel" style="display:none;">
@@ -1976,6 +2148,64 @@
     </div>
   </div>
 
+  <!-- Universal Import Paste Excel/CSV (OPD, APBD, Lineage, SSH) -->
+  <div id="apbdImportBackdrop" class="ang-modal-backdrop" role="dialog" aria-modal="true" aria-label="Import APBD, OPD dan SSH">
+    <div class="ang-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong class="font-display" style="font-size:16px;">Import Paste Excel / CSV (APBD, OPD &amp; SSH)</strong>
+          <div style="font-size:11.5px;color:var(--text-muted);">Header fleksibel • Angka Indonesia otomatis • Scope OPD otomatis untuk akun Operator</div>
+        </div>
+        <button type="button" id="closeApbdImportBtn" class="btn-secondary-glass" style="min-height:34px;padding:4px 12px;font-size:12px;">Tutup</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label style="font-size:12px;font-weight:700;">Sheet Tujuan:</label>
+        <select id="apbdImportTarget" class="glass-input" style="min-height:36px;font-size:12px;">
+          <option value="OPD_SKPD">OPD_SKPD (Master OPD &amp; PIC Operator)</option>
+          <option value="APBD_TAHAPAN">APBD_Tahapan (Siklus Tahap 1..26)</option>
+          <option value="APBD_REKENING" selected>APBD_Rekening (Ringkasan Akun 4/5/6)</option>
+          <option value="APBD_PRIORITAS">APBD_Prioritas (Tagging Tematik &amp; Struktur)</option>
+          <option value="APBD_URUSAN">APBD_Urusan (Anggaran Menurut Urusan)</option>
+          <option value="APBD_LINEAGE">APBD_Lineage (Jejak Lahir &amp; Pergeseran Anggaran)</option>
+          <option value="APBD_SSH_MASTER">APBD_SSH_Master (Katalog Harga Max SSH/SBU)</option>
+          <option value="APBD_RINCIAN_SSH">APBD_Rincian_SSH (Downline Rincian Tahap Berjalan)</option>
+        </select>
+      </div>
+      <div id="apbdImportHint" style="font-size:11px;color:var(--text-secondary);background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.2);padding:8px 10px;border-radius:10px;"></div>
+      <textarea id="apbdPasteInput" class="ang-textarea" placeholder="Paste (Ctrl+V) baris dari Excel / Google Sheets beserta baris header..."></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div id="apbdImportStatus" style="font-size:11.5px;color:var(--text-muted);">Belum ada data dipratinjau.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="apbdPreviewBtn" class="btn-secondary-glass" style="min-height:36px;padding:5px 12px;font-size:12px;">Pratinjau &amp; Validasi</button>
+          <button type="button" id="apbdSaveBtn" class="btn-primary-glass" style="min-height:36px;padding:5px 14px;font-size:12px;" disabled>Simpan ke Spreadsheet</button>
+        </div>
+      </div>
+      <div id="apbdPreviewWrap" class="dash-table-wrap" style="max-height:220px;overflow-y:auto;display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Lazy Modal Tracking Asal-Usul Tahapan (Lineage) & Rincian SSH -->
+  <div id="lineageSshBackdrop" class="ang-modal-backdrop" role="dialog" aria-modal="true" aria-label="Lacak Asal-Usul Anggaran dan Rincian SSH">
+    <div class="ang-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong class="font-display" style="font-size:16px;" id="linModalTitle">Lacak Asal-Usul Anggaran &amp; Rincian SSH</strong>
+          <div style="font-size:11.5px;color:var(--text-muted);" id="linModalSub">Timeline kelahiran → pergeseran → rekonsiliasi SSH tahap berjalan</div>
+        </div>
+        <button type="button" id="closeLineageSshBtn" class="btn-secondary-glass" style="min-height:34px;padding:4px 12px;font-size:12px;">Tutup</button>
+      </div>
+      <div id="linReconcileBanner" style="display:none;padding:9px 12px;border-radius:12px;font-size:12px;border:1px solid var(--glass-border);"></div>
+      <div>
+        <strong style="font-size:12.5px;">1. Timeline Kelahiran &amp; Perubahan Anggaran</strong>
+        <div id="linTimelineWrap" class="lin-timeline"><div class="dash-empty">Memuat jejak tahapan...</div></div>
+      </div>
+      <div>
+        <strong style="font-size:12.5px;">2. Rincian SSH (Downline Tahap Berjalan)</strong>
+        <div id="linSshTableWrap" class="dash-table-wrap" style="margin-top:6px;"><div class="dash-empty">Memuat rincian SSH...</div></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Thumb-Friendly Bottom Navigation -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigasi Bawah HP">
     <button type="button" class="mbn-item is-active" data-mbn-module="dashboard"><span class="mbn-icon">📊</span><span>Dashboard</span></button>
@@ -2003,6 +2233,7 @@
           <button type="button" class="mms-chip-btn" data-mms-module="evaluasi">Evaluasi</button>
           <button type="button" class="mms-chip-btn" data-mms-mode="capaian">📊 Capaian</button>
           <button type="button" class="mms-chip-btn" data-mms-module="matriks_indikator">Indikator</button>
+          <button type="button" class="mms-chip-btn" data-mms-module="opd_skpd" style="grid-column:1 / -1;">🏛 OPD / SKPD (PIC &amp; Rincian SSH)</button>
           <button type="button" class="mms-chip-btn" data-mms-module="benchmark_sulteng" style="grid-column:1 / -1;">🗺 Benchmark Sulteng (13 Kab/Kota)</button>
           <button type="button" class="mms-chip-btn" id="mmsAdminPanelBtn" data-mms-module="admin_panel" style="grid-column:1 / -1;display:none;">🛡 Control Panel (Admin)</button>
         </div>
@@ -2845,14 +3076,15 @@
       const data = await parseApiJson(res); if (!res.ok || !data.ok) throw new Error(data.message || "Operasi indikator gagal."); return data;
     }
     function setActiveModule(modName, sync = false) {
-      activeModule = (modName === "dashboard" || modName === "matriks_indikator" || modName === "benchmark_sulteng" || modName === "admin_panel") ? modName : "evaluasi";
+      activeModule = (modName === "dashboard" || modName === "opd_skpd" || modName === "matriks_indikator" || modName === "benchmark_sulteng" || modName === "admin_panel") ? modName : "evaluasi";
       const isDash = activeModule === "dashboard";
       const isMatrix = activeModule === "matriks_indikator";
       const isBench = activeModule === "benchmark_sulteng";
       const isAdmin = activeModule === "admin_panel";
       const isEval = activeModule === "evaluasi";
       if (!isEval) setCardBottomSheet(false);
-      document.getElementById("moduleLabel").textContent = isDash ? "Dashboard" : (isAdmin ? "Control Panel" : (isBench ? "Benchmark Sulteng" : (isMatrix ? "Matriks Indikator" : "Evaluasi")));
+      const isOpd = activeModule === "opd_skpd";
+      document.getElementById("moduleLabel").textContent = isDash ? "Dashboard" : (isOpd ? "OPD / SKPD" : (isAdmin ? "Control Panel" : (isBench ? "Benchmark Sulteng" : (isMatrix ? "Matriks Indikator" : "Evaluasi"))));
       document.querySelectorAll("#moduleMenu .dd-item").forEach(btn => btn.classList.toggle("is-selected", btn.dataset.module === activeModule));
       const dashPanelEl = document.getElementById("dashboardPanel");
       if (dashPanelEl) dashPanelEl.style.display = isDash ? "flex" : "none";
@@ -2863,7 +3095,10 @@
       if (bmPanel) bmPanel.style.display = isBench ? "" : "none";
       const admPanel = document.getElementById("adminPanel");
       if (admPanel) admPanel.style.display = isAdmin ? "" : "none";
-      if (isDash) { if (typeof initExecDashboard === "function") initExecDashboard(sync); }
+      const opdP = document.getElementById("opdPanel");
+      if (opdP) opdP.style.display = isOpd ? "flex" : "none";
+      if (isDash) { if (typeof initExecDashboard === "function") initExecDashboard(sync); if (dashMainSubTab === "apbd" && typeof initApbdDashboard_ === "function") initApbdDashboard_(sync); }
+      else if (isOpd) { if (typeof initOpdPanel_ === "function") initOpdPanel_(); }
       else if (isAdmin) { initAdminPanel(); }
       else if (isBench) { initBenchmarkPanel(sync); }
       else if (isMatrix) { renderIndikatorMatrix(); if (sync) syncFromBackend(true); }
@@ -3542,7 +3777,7 @@
     function syncMobileMenuState() {
       const cascadeMode = isCascadeMode(), capaianMode = isCapaianMode(), lvl = String(activeHierarchyLevel || "Tujuan"), lvlLower = lvl.toLowerCase();
       if (mobileActivePillEl) {
-        const lbl = activeModule === "dashboard" ? "Dashboard" : (activeModule === "benchmark_sulteng" ? "Sulteng" : (activeModule === "admin_panel" ? "Admin" : (activeModule === "matriks_indikator" ? "Master Indikator" : (capaianMode ? "Capaian" : (cascadeMode ? "Cascading" : lvl)))));
+        const lbl = activeModule === "dashboard" ? "Dashboard" : (activeModule === "opd_skpd" ? "OPD/SKPD" : (activeModule === "benchmark_sulteng" ? "Sulteng" : (activeModule === "admin_panel" ? "Admin" : (activeModule === "matriks_indikator" ? "Master Indikator" : (capaianMode ? "Capaian" : (cascadeMode ? "Cascading" : lvl))))));
         mobileActivePillEl.textContent = `${lbl} • ${activeTahun}`;
       }
       document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-module]").forEach(btn => {
@@ -5178,6 +5413,357 @@
         }
       } catch (_) {}
     }, 120);
+
+  
+    // ========================================================================
+    // DASHBOARD SUB-TAB: STRUKTUR APBD & PRIORITAS + OPD/SKPD + LINEAGE & SSH
+    // ========================================================================
+    let dashMainSubTab = "kinerja";
+    let apbdDashData = null;
+    let apbdSelectedStage = "";
+    let opdRowsCache = [];
+    let parsedApbdItems = [];
+
+    const APBD_TARGET_HEADERS = {
+      OPD_SKPD: ["Kode_OPD", "Nama_OPD", "Singkatan", "Jenis", "PIC_Username", "Is_Active"],
+      APBD_TAHAPAN: ["Tahun", "Kode_Tahap", "Urut_Tahap", "Nama_Tahap", "Kategori_Tahap", "Parent_Tahap", "Tanggal_Penetapan", "No_Dokumen", "Is_Active_Stage", "Total_Belanja"],
+      APBD_REKENING: ["Tahun", "Kode_Tahap", "Kode_Rekening", "Uraian", "Kelompok", "Pagu_Sebelum", "Pagu_Sesudah", "Realisasi", "Sumber_Data"],
+      APBD_PRIORITAS: ["Tahun", "Kode_Tahap", "Kategori", "Label_Pendek", "Jumlah_Sub_Kegiatan", "Persen_APBD", "Nominal_Rp", "Total_Program", "Total_Kegiatan", "Total_Sub_Kegiatan"],
+      APBD_URUSAN: ["Tahun", "Kode_Tahap", "Kode_Urusan", "Nama_Urusan", "Pagu", "Realisasi", "Persen_APBD"],
+      APBD_LINEAGE: ["Tahun", "Kode_Tahap", "Budget_Line_ID", "Level", "Kode_Owner", "Nama_Owner", "Kode_Rekening", "Kode_OPD", "Sumber_Usulan", "Jenis_Perubahan", "Pagu_Sebelum", "Pagu_Sesudah", "Alasan_Perubahan", "No_Dokumen"],
+      APBD_SSH_MASTER: ["Tahun", "Jenis_Standar", "Kode_SSH", "Nama_Komponen", "Spesifikasi", "Satuan", "Harga_Satuan_Max", "Kode_Rekening_Ref"],
+      APBD_RINCIAN_SSH: ["Tahun", "Kode_Tahap", "Budget_Line_ID", "Kode_Owner", "Kode_Rekening", "Kode_OPD", "Kode_SSH", "Nama_Komponen", "Spesifikasi", "Koefisien", "Volume", "Satuan", "Harga_Satuan", "Pajak_Pct", "Jumlah_Rp", "Sumber_Data"],
+    };
+
+    document.querySelectorAll("#dashMainSubTabSeg button").forEach(btn => btn.addEventListener("click", () => {
+      dashMainSubTab = btn.dataset.dashSub;
+      document.querySelectorAll("#dashMainSubTabSeg button").forEach(b => b.classList.toggle("is-active", b === btn));
+      const kp = document.getElementById("dashKinerjaPane");
+      const ap = document.getElementById("dashApbdPane");
+      const mSel = document.getElementById("dashMisiSelect");
+      const vSeg = document.getElementById("dashViewModeSeg");
+      if (kp) kp.style.display = dashMainSubTab === "kinerja" ? "flex" : "none";
+      if (ap) ap.style.display = dashMainSubTab === "apbd" ? "flex" : "none";
+      if (mSel) mSel.style.display = dashMainSubTab === "kinerja" ? "" : "none";
+      if (vSeg) vSeg.style.display = dashMainSubTab === "kinerja" ? "" : "none";
+      notifyDashFilterChange_(dashMainSubTab === "apbd" ? "Sub-Tab: Struktur APBD & Prioritas" : "Sub-Tab: Kinerja & AI", dashMainSubTab === "apbd" ? "dashApbdPane" : "dashKinerjaPane");
+      if (dashMainSubTab === "apbd") initApbdDashboard_(false);
+    }));
+
+    function fmtRpFull_(v) {
+      const n = Number(v) || 0;
+      return n < 0 ? `(Rp ${Math.abs(n).toLocaleString("id-ID", { maximumFractionDigits: 0 })})` : `Rp ${n.toLocaleString("id-ID", { maximumFractionDigits: 0 })}`;
+    }
+
+    async function initApbdDashboard_(forceFresh = false) {
+      const panelEl = document.getElementById("dashboardPanel");
+      if (panelEl) panelEl.classList.add("is-fetching");
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL);
+        u.searchParams.set("action", "get_apbd_dashboard");
+        u.searchParams.set("tahun", String(activeTahun));
+        if (apbdSelectedStage) u.searchParams.set("kode_tahap", apbdSelectedStage);
+        if (forceFresh) u.searchParams.set("fresh", "1");
+        const data = await parseApiJson(await fetch(u.toString()));
+        if (!data || !data.ok) throw new Error(data?.message || "Gagal memuat APBD.");
+        apbdDashData = data;
+      } catch (err) {
+        apbdDashData = { ok: true, tahun: activeTahun, has_data: false, stages: [], active_stage: null, kpi: {}, prioritas: [], structure: { program: 0, kegiatan: 0, sub_kegiatan: 0 }, multi_year: [], kelompok_belanja: [], urusan: [], ringkasan_rekening: [] };
+      } finally {
+        if (panelEl) panelEl.classList.remove("is-fetching");
+      }
+      renderApbdDashboard_();
+    }
+
+    function renderApbdDashboard_() {
+      const d = apbdDashData; if (!d) return;
+      const k = d.kpi || {};
+      const stSel = document.getElementById("apbdStageSelect");
+      const stBadge = document.getElementById("apbdStageBadge");
+      if (stBadge) stBadge.textContent = d.active_stage ? `Tahap: ${d.active_stage.nama_tahap || d.active_stage.kode_tahap}` : "Tahap Aktif: Belum diisi";
+      if (stSel) {
+        const opts = `<option value="">Tahap Berjalan (Otomatis)</option>` + (d.stages || []).map(s => `<option value="${escapeHtml(s.kode_tahap)}">${s.urut_tahap ? s.urut_tahap + ". " : ""}${escapeHtml(s.nama_tahap || s.kode_tahap)}</option>`).join("");
+        if (stSel.innerHTML !== opts) { stSel.innerHTML = opts; stSel.value = apbdSelectedStage || ""; }
+      }
+
+      const yoyPill = v => (v === null || v === undefined) ? `<span>—</span>` : `<span class="dash-pill ${v >= 0 ? "" : "bad"}">${v >= 0 ? "▲ +" : "▼ "}${v}% YoY</span>`;
+      document.getElementById("apbdKpiTotal").textContent = k.total_apbd ? fmtRupiahShort_(k.total_apbd) : "—";
+      document.getElementById("apbdKpiTotalYoy").innerHTML = k.total_apbd ? `${fmtRpFull_(k.total_apbd)} ${yoyPill(k.total_apbd_yoy)}` : "Siap diisi";
+      document.getElementById("apbdKpiPend").textContent = k.pendapatan ? fmtRupiahShort_(k.pendapatan) : "—";
+      document.getElementById("apbdKpiPendYoy").innerHTML = yoyPill(k.pendapatan_yoy);
+      document.getElementById("apbdKpiBel").textContent = k.belanja ? fmtRupiahShort_(k.belanja) : "—";
+      document.getElementById("apbdKpiBelYoy").innerHTML = yoyPill(k.belanja_yoy);
+      document.getElementById("apbdKpiPemb").textContent = k.pembiayaan ? fmtRupiahShort_(k.pembiayaan) : "—";
+      document.getElementById("apbdKpiPembYoy").innerHTML = yoyPill(k.pembiayaan_yoy);
+      document.getElementById("apbdKpiReal").textContent = k.realisasi ? fmtRupiahShort_(k.realisasi) : "—";
+      document.getElementById("apbdKpiRealPct").textContent = k.realisasi_pct !== null && k.realisasi_pct !== undefined ? `${k.realisasi_pct}% dari APBD` : "Belum ada realisasi";
+      document.getElementById("apbdKpiRealBar").style.width = `${Math.max(0, Math.min(100, Number(k.realisasi_pct) || 0))}%`;
+
+      // Insight alert bar (Belanja Pegawai > 30%, Belanja Modal, Surplus/Defisit)
+      const ins = document.getElementById("apbdInsightBar");
+      if (ins) {
+        const msgs = [];
+        if (k.rasio_pegawai_pct !== null && k.rasio_pegawai_pct !== undefined) {
+          msgs.push(`⚠️ Rasio <strong>Belanja Pegawai (5.1.01)</strong>: <strong>${k.rasio_pegawai_pct}%</strong>${k.rasio_pegawai_pct > 30 ? " (di atas rujukan ideal 30%)" : ""}`);
+        }
+        if (k.rasio_modal_pct !== null && k.rasio_modal_pct !== undefined) {
+          msgs.push(`🏗 <strong>Belanja Modal (5.2)</strong>: <strong>${k.rasio_modal_pct}%</strong>`);
+        }
+        if (k.total_apbd > 0) {
+          msgs.push(`⚖️ <strong>Surplus/Defisit Akhir</strong>: ${fmtRpFull_(k.surplus_defisit_akhir || 0)}`);
+        }
+        ins.style.display = msgs.length ? "flex" : "none";
+        ins.innerHTML = msgs.join(`<span style="opacity:0.35;">|</span>`);
+      }
+
+      // 6 Prioritas + 3 Struktur
+      const pr = document.getElementById("apbdPrioRow");
+      const prioList = d.prioritas || [];
+      const st = d.structure || {};
+      if (pr) {
+        if (!prioList.length && !st.program && !st.kegiatan && !st.sub_kegiatan) {
+          pr.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Belum ada data tagging prioritas di <strong>APBD_Prioritas</strong>. Klik <strong>📥 Import APBD / SSH</strong> untuk paste dari Excel/CSV.</div>`;
+        } else {
+          pr.innerHTML = prioList.slice(0, 6).map(p => `<div class="apbd-prio-card"><div class="apbd-prio-label">${escapeHtml(p.label_pendek || p.kategori)}</div><div class="apbd-prio-count">${Number(p.jumlah_sub).toLocaleString("id-ID")}</div><div class="apbd-prio-pct">${p.persen_apbd}%</div><div class="apbd-prio-rp">${fmtRupiahShort_(p.nominal_rp)}</div></div>`).join("") +
+            `<div class="apbd-struct-card"><div class="apbd-prio-label">Program</div><div class="apbd-struct-val">${st.program || 0}</div></div>` +
+            `<div class="apbd-struct-card"><div class="apbd-prio-label">Kegiatan</div><div class="apbd-struct-val">${st.kegiatan || 0}</div></div>` +
+            `<div class="apbd-struct-card"><div class="apbd-prio-label">Sub Kegiatan</div><div class="apbd-struct-val">${st.sub_kegiatan || 0}</div></div>`;
+        }
+      }
+
+      // SVG Multi-Year Grouped Bar
+      const myWrap = document.getElementById("apbdMultiYearSvg");
+      const my = d.multi_year || [];
+      if (myWrap) {
+        if (!my.length) myWrap.innerHTML = `<div class="dash-empty">Belum ada data multi-tahun di <strong>APBD_Rekening</strong>.</div>`;
+        else {
+          const W = 440, H = 200, PL = 18, PR = 18, PT = 22, PB = 28, ph = H - PT - PB, maxV = Math.max(1, ...my.map(x => x.total_apbd));
+          const gw = (W - PL - PR) / my.length;
+          myWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gPend" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient><linearGradient id="gBel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#2dd4bf"/></linearGradient></defs>` +
+            my.map((y, i) => {
+              const cx = PL + i * gw + gw / 2;
+              const hP = (y.pendapatan / maxV) * ph, hB = (y.belanja / maxV) * ph;
+              const isAct = Number(y.tahun) === Number(d.tahun);
+              return `<g>${isAct ? `<rect x="${cx - gw * 0.44}" y="${PT - 8}" width="${gw * 0.88}" height="${ph + 12}" rx="8" fill="rgba(20,184,166,0.08)" stroke="#0d9488" stroke-width="1.5" />` : ""}<rect x="${cx - 19}" y="${PT + ph - hP}" width="17" height="${hP}" rx="3" fill="url(#gPend)" /><rect x="${cx + 2}" y="${PT + ph - hB}" width="17" height="${hB}" rx="3" fill="url(#gBel)" /><text x="${cx}" y="${Math.min(PT + ph - hP, PT + ph - hB) - 4}" font-size="8.5" text-anchor="middle" fill="currentColor" font-weight="700">${fmtRupiahShort_(y.total_apbd).replace("Rp ", "")}</text><text x="${cx}" y="${H - 8}" font-size="10" text-anchor="middle" fill="currentColor" font-weight="${isAct ? "800" : "600"}">${y.tahun}</text></g>`;
+            }).join("") + `</svg>`;
+        }
+      }
+
+      // SVG Histori Perubahan Belanja (Area/Line + Delta %)
+      const thWrap = document.getElementById("apbdTahapanSvg");
+      const stages = (d.stages || []).filter(s => s.total_belanja > 0);
+      if (thWrap) {
+        if (!stages.length) thWrap.innerHTML = `<div class="dash-empty">Belum ada data tahapan di <strong>APBD_Tahapan</strong>.</div>`;
+        else {
+          const W = 440, H = 200, PL = 18, PR = 18, PT = 28, PB = 28, pw = W - PL - PR, ph = H - PT - PB;
+          const maxB = Math.max(1, ...stages.map(s => s.total_belanja));
+          const xAt = i => stages.length === 1 ? W / 2 : PL + (i / (stages.length - 1)) * pw;
+          const yAt = v => PT + ph - (v / maxB) * ph;
+          const linePts = stages.map((s, i) => `${xAt(i).toFixed(1)},${yAt(s.total_belanja).toFixed(1)}`).join(" ");
+          const areaPts = `${xAt(0).toFixed(1)},${PT + ph} ${linePts} ${xAt(stages.length - 1).toFixed(1)},${PT + ph}`;
+          thWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.03"/></linearGradient></defs><polygon points="${areaPts}" fill="url(#gArea)" /><polyline points="${linePts}" fill="none" stroke="#6d28d9" stroke-width="2.2" />` +
+            stages.map((s, i) => `<g><circle cx="${xAt(i).toFixed(1)}" cy="${yAt(s.total_belanja).toFixed(1)}" r="4" fill="${s.delta_pct && s.delta_pct < 0 ? "#dc2626" : "#10b981"}" stroke="#fff" stroke-width="1.2" />${s.delta_pct !== null && Math.abs(s.delta_pct) >= 0.01 ? `<text x="${xAt(i).toFixed(1)}" y="${yAt(s.total_belanja) - 7}" font-size="8" text-anchor="middle" fill="${s.delta_pct < 0 ? "#dc2626" : "#059669"}" font-weight="700">${s.delta_pct > 0 ? "+" : ""}${s.delta_pct}%</text>` : ""}<text x="${xAt(i).toFixed(1)}" y="${H - 8}" font-size="8" text-anchor="middle" fill="currentColor" opacity="0.7">${s.urut_tahap || i + 1}</text></g>`).join("") + `</svg>`;
+        }
+      }
+
+      // Kelompok Belanja horizontal bars
+      const kbWrap = document.getElementById("apbdKelompokWrap");
+      const kb = d.kelompok_belanja || [];
+      if (kbWrap) {
+        if (!kb.length) kbWrap.innerHTML = `<div class="dash-empty">Belum ada data kelompok belanja <code>5.x.xx</code>.</div>`;
+        else kbWrap.innerHTML = kb.map(r => `<div class="dash-bar-row" style="--row-accent:#0284c7;cursor:default;"><div class="dash-bar-label"><span class="dash-bar-name"><span class="dt-code-chip">${escapeHtml(r.kode)}</span> ${escapeHtml(r.uraian)}</span><strong>${r.persen}%</strong></div><div class="dash-track-line" style="grid-template-columns:1fr 84px;"><div class="dash-track"><span style="width:${Math.max(1, Math.min(100, r.persen))}%;background:linear-gradient(90deg,#0369a1,#0ea5e9,#38bdf8);"></span></div><span style="text-align:right;font-size:10.5px;">${fmtRupiahShort_(r.pagu)}</span></div></div>`).join("");
+      }
+
+      // Urusan vertical bars SVG
+      const urWrap = document.getElementById("apbdUrusanSvg");
+      const ur = d.urusan || [];
+      if (urWrap) {
+        if (!ur.length) urWrap.innerHTML = `<div class="dash-empty">Belum ada data di <strong>APBD_Urusan</strong>.</div>`;
+        else {
+          const W = 440, H = 210, PL = 12, PR = 12, PT = 20, PB = 42, ph = H - PT - PB, maxP = Math.max(1, ...ur.map(x => x.persen_apbd || x.pagu));
+          const bw = (W - PL - PR) / ur.length;
+          urWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gUr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>` +
+            ur.map((u, i) => {
+              const v = u.persen_apbd || u.pagu; const h = (v / maxP) * ph; const cx = PL + i * bw + bw / 2;
+              return `<g><rect x="${cx - Math.min(20, bw * 0.34)}" y="${PT + ph - h}" width="${Math.min(40, bw * 0.68)}" height="${Math.max(2, h)}" rx="4" fill="url(#gUr)" /><text x="${cx}" y="${PT + ph - h - 4}" font-size="8.5" text-anchor="middle" fill="currentColor" font-weight="700">${u.persen_apbd ? u.persen_apbd + "%" : fmtRupiahShort_(u.pagu).replace("Rp ", "")}</text><text x="${cx}" y="${H - 22}" font-size="8.5" text-anchor="middle" fill="currentColor" font-weight="700">${escapeHtml(u.kode_urusan)}</text><text x="${cx}" y="${H - 10}" font-size="7" text-anchor="middle" fill="currentColor" opacity="0.65">${escapeHtml((u.nama_urusan || "").slice(0, 10))}</text></g>`;
+            }).join("") + `</svg>`;
+        }
+      }
+
+      // Ringkasan APBD table (4/5/6)
+      const rtWrap = document.getElementById("apbdRekTableWrap");
+      const rtBadge = document.getElementById("apbdRekCountBadge");
+      const rek = d.ringkasan_rekening || [];
+      if (rtBadge) rtBadge.textContent = `${rek.length} baris`;
+      if (rtWrap) {
+        if (!rek.length) rtWrap.innerHTML = `<div class="dash-empty">Sheet <strong>APBD_Rekening</strong> masih kosong. Klik <strong>📥 Import APBD / SSH</strong> untuk paste dari Excel/CSV.</div>`;
+        else {
+          rtWrap.innerHTML = `<table class="dash-table"><thead><tr><th>Kode</th><th>Uraian</th><th style="text-align:right;">Pagu</th><th style="text-align:right;">Realisasi</th><th>Aksi</th></tr></thead><tbody>` +
+            rek.map(r => `<tr><td><span class="dt-code-chip">${escapeHtml(r.kode_rekening)}</span></td><td class="dt-title-cell">${escapeHtml(r.uraian)}</td><td style="text-align:right;"><strong>${fmtRpFull_(r.pagu_sesudah)}</strong></td><td style="text-align:right;">${r.realisasi > 0 ? fmtRpFull_(r.realisasi) : "—"}</td><td><button type="button" class="btn-secondary-glass" style="min-height:26px;padding:2px 8px;font-size:10.5px;" onclick="openLineageSshModal_('', '${escapeHtml(r.kode_rekening)}', '${escapeHtml(r.uraian)}')">🔍 Lacak &amp; SSH</button></td></tr>`).join("") + `</tbody></table>`;
+        }
+      }
+    }
+
+    document.getElementById("apbdStageSelect")?.addEventListener("change", e => { apbdSelectedStage = e.target.value || ""; notifyDashFilterChange_("Tahap APBD diperbarui", "dashApbdPane"); initApbdDashboard_(true); });
+    document.getElementById("apbdOpenOpdBtn")?.addEventListener("click", () => setActiveModule("opd_skpd", true));
+
+    // === OPD / SKPD PANEL ===
+    async function initOpdPanel_() {
+      const grid = document.getElementById("opdGrid");
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL); u.searchParams.set("action", "get_opd_list");
+        const data = await parseApiJson(await fetch(u.toString()));
+        if (!data || !data.ok) throw new Error(data?.message || "Gagal memuat OPD.");
+        opdRowsCache = data.items || [];
+        document.getElementById("opdCountBadge").textContent = `${opdRowsCache.length} OPD`;
+        const sb = document.getElementById("opdScopeBadge");
+        if (sb) sb.textContent = data.scope?.isScoped ? `PIC Terbatas (${(data.scope.allowedCodes || []).join(", ") || "Belum ditugaskan"})` : "Akses Penuh";
+      } catch (err) {
+        if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Gagal memuat OPD: ${escapeHtml(err.message || err)}</div>`;
+        return;
+      }
+      renderOpdGrid_();
+    }
+
+    function renderOpdGrid_() {
+      const grid = document.getElementById("opdGrid"); if (!grid) return;
+      const q = (document.getElementById("opdSearchInput")?.value || "").trim().toLowerCase();
+      const list = opdRowsCache.filter(o => !q || o.nama_opd.toLowerCase().includes(q) || o.kode_opd.toLowerCase().includes(q) || o.pic_username.toLowerCase().includes(q));
+      if (!list.length) {
+        grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Sheet <strong>OPD_SKPD</strong> masih kosong. Klik <strong>📥 Import OPD / APBD / SSH</strong> untuk menambahkan daftar OPD &amp; penugasan PIC Operator.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(o => `<div class="opd-card ${o.is_mine ? "is-mine" : ""}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span class="dt-code-chip">${escapeHtml(o.kode_opd)}</span>
+          <span class="dash-pill ${o.is_mine ? "" : "muted"}">${o.is_mine ? "PIC Anda" : escapeHtml(o.jenis)}</span>
+        </div>
+        <strong style="font-size:13.5px;">${escapeHtml(o.nama_opd)}</strong>
+        <div style="font-size:11.5px;color:var(--text-secondary);">PIC Operator: <strong>${escapeHtml(o.pic_username || "Belum ditunjuk")}</strong></div>
+        <div style="display:flex;gap:8px;font-size:11px;color:var(--text-muted);flex-wrap:wrap;">
+          <span>Lineage: <strong>${o.lineage_rows}</strong></span>
+          <span>Rincian SSH: <strong>${o.ssh_rows}</strong></span>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:4px;">
+          <button type="button" class="btn-secondary-glass" style="min-height:30px;padding:4px 10px;font-size:11px;" onclick="openLineageSshModal_('${escapeHtml(o.kode_opd)}', '', '${escapeHtml(o.nama_opd)}')">🔍 Lacak &amp; SSH</button>
+        </div>
+      </div>`).join("");
+    }
+    document.getElementById("opdSearchInput")?.addEventListener("input", renderOpdGrid_);
+    document.getElementById("opdRefreshBtn")?.addEventListener("click", initOpdPanel_);
+
+    // === LAZY MODAL: LINEAGE TIMELINE & RINCIAN SSH ===
+    async function openLineageSshModal_(kodeOwner, kodeRekening, titleText) {
+      document.getElementById("linModalTitle").textContent = titleText ? `${titleText}` : "Lacak Asal-Usul & Rincian SSH";
+      document.getElementById("linModalSub").textContent = `Tahun ${activeTahun}${kodeOwner ? " • " + kodeOwner : ""}${kodeRekening ? " • Rek " + kodeRekening : ""}`;
+      document.getElementById("linTimelineWrap").innerHTML = `<div class="dash-empty">Memuat jejak tahapan...</div>`;
+      document.getElementById("linSshTableWrap").innerHTML = `<div class="dash-empty">Memuat rincian SSH...</div>`;
+      document.getElementById("linReconcileBanner").style.display = "none";
+      document.getElementById("lineageSshBackdrop")?.classList.add("open");
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL);
+        u.searchParams.set("action", "get_budget_lineage_ssh");
+        u.searchParams.set("tahun", String(activeTahun));
+        if (kodeOwner) u.searchParams.set("kode_owner", kodeOwner);
+        if (kodeRekening) u.searchParams.set("kode_rekening", kodeRekening);
+        if (apbdSelectedStage) u.searchParams.set("kode_tahap", apbdSelectedStage);
+        const data = await parseApiJson(await fetch(u.toString()));
+        if (!data || !data.ok) throw new Error(data?.message || "Gagal memuat lineage.");
+        const rec = data.reconciliation || {};
+        const ban = document.getElementById("linReconcileBanner");
+        if (ban) {
+          ban.style.display = "block";
+          const stTxt = rec.status === "COCOK" ? "✅ COCOK (Selisih Rp 0)" : (rec.status === "SELISIH" ? `⚠️ SELISIH ${fmtRpFull_(rec.selisih)}` : "ℹ️ Belum ada rincian SSH untuk item ini");
+          ban.innerHTML = `<strong>Rekonsiliasi Bottom-Up:</strong> ${stTxt} • Pagu: <strong>${fmtRpFull_(rec.pagu_tahap_berjalan || 0)}</strong> vs SSH: <strong>${fmtRpFull_(rec.total_rincian_ssh || 0)}</strong>${rec.over_ssh_count ? ` • <span class="dash-pill bad">⛔ ${rec.over_ssh_count} item melebihi harga SSH</span>` : ""}`;
+        }
+        const tl = data.timeline || [];
+        document.getElementById("linTimelineWrap").innerHTML = tl.length
+          ? tl.map(t => `<div class="lin-item"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><strong>${escapeHtml(t.kode_tahap)} • ${escapeHtml(t.jenis_perubahan || "UPDATE")}</strong><span class="dash-pill ${t.delta_rp < 0 ? "bad" : ""}">${t.delta_rp >= 0 ? "+" : ""}${fmtRupiahShort_(t.delta_rp)} ${t.delta_pct !== null ? `(${t.delta_pct}%)` : ""}</span></div><div>Asal usulan: <strong>${escapeHtml(t.sumber_usulan || "-")}</strong> • Pagu: ${fmtRpFull_(t.pagu_sebelum)} → <strong>${fmtRpFull_(t.pagu_sesudah)}</strong></div>${t.alasan_perubahan ? `<div style="color:var(--text-muted);">${escapeHtml(t.alasan_perubahan)}</div>` : ""}</div>`).join("")
+          : `<div class="dash-empty">Belum ada jejak perubahan di <strong>APBD_Lineage</strong>.</div>`;
+        const ss = data.ssh_items || [];
+        document.getElementById("linSshTableWrap").innerHTML = ss.length
+          ? `<table class="dash-table"><thead><tr><th>Kode SSH</th><th>Komponen</th><th>Vol</th><th>Harga Satuan</th><th>Jumlah</th><th>Cek SSH</th></tr></thead><tbody>` +
+            ss.map(s => `<tr><td><span class="dt-code-chip">${escapeHtml(s.kode_ssh || "-")}</span></td><td>${escapeHtml(s.nama_komponen)}<div style="font-size:10px;color:var(--text-muted);">${escapeHtml(s.spesifikasi || "")}</div></td><td>${s.volume} ${escapeHtml(s.satuan || "")}</td><td>${fmtRpFull_(s.harga_satuan)}</td><td><strong>${fmtRpFull_(s.jumlah_rp)}</strong></td><td>${s.over_ssh ? `<span class="dash-pill bad">⛔ &gt; Max</span>` : `<span class="dash-pill">✓ Wajar</span>`}</td></tr>`).join("") + `</tbody></table>`
+          : `<div class="dash-empty">Belum ada rincian belanja di <strong>APBD_Rincian_SSH</strong>.</div>`;
+      } catch (err) {
+        document.getElementById("linTimelineWrap").innerHTML = `<div class="dash-empty">Gagal memuat: ${escapeHtml(err.message || err)}</div>`;
+      }
+    }
+    window.openLineageSshModal_ = openLineageSshModal_;
+    document.getElementById("closeLineageSshBtn")?.addEventListener("click", () => document.getElementById("lineageSshBackdrop")?.classList.remove("open"));
+    document.getElementById("lineageSshBackdrop")?.addEventListener("click", e => { if (e.target.id === "lineageSshBackdrop") e.currentTarget.classList.remove("open"); });
+
+    // === UNIVERSAL PASTE EXCEL/CSV IMPORTER (8 SHEETS) ===
+    function updateApbdImportHint_() {
+      const t = document.getElementById("apbdImportTarget")?.value || "APBD_REKENING";
+      const cols = APBD_TARGET_HEADERS[t] || [];
+      const h = document.getElementById("apbdImportHint");
+      if (h) h.innerHTML = `<strong>Header sheet ${escapeHtml(t)}:</strong> <code>${cols.join("</code>, <code>")}</code> (baris header wajib ikut di-copy agar urutan kolom bebas).`;
+    }
+    function openApbdImportModal_(defaultTarget) {
+      const sel = document.getElementById("apbdImportTarget");
+      if (sel && defaultTarget) sel.value = defaultTarget;
+      updateApbdImportHint_();
+      parsedApbdItems = [];
+      document.getElementById("apbdPreviewWrap").style.display = "none";
+      document.getElementById("apbdSaveBtn").disabled = true;
+      document.getElementById("apbdImportStatus").textContent = "Paste baris dari Excel/Sheets lalu klik Pratinjau & Validasi.";
+      document.getElementById("apbdImportBackdrop")?.classList.add("open");
+    }
+    document.getElementById("apbdOpenImportBtn")?.addEventListener("click", () => openApbdImportModal_("APBD_REKENING"));
+    document.getElementById("opdImportBtn")?.addEventListener("click", () => openApbdImportModal_("OPD_SKPD"));
+    document.getElementById("apbdImportTarget")?.addEventListener("change", updateApbdImportHint_);
+    document.getElementById("closeApbdImportBtn")?.addEventListener("click", () => document.getElementById("apbdImportBackdrop")?.classList.remove("open"));
+    document.getElementById("apbdImportBackdrop")?.addEventListener("click", e => { if (e.target.id === "apbdImportBackdrop") e.currentTarget.classList.remove("open"); });
+
+    document.getElementById("apbdPreviewBtn")?.addEventListener("click", () => {
+      const target = document.getElementById("apbdImportTarget").value;
+      const raw = (document.getElementById("apbdPasteInput").value || "").trim();
+      const statusEl = document.getElementById("apbdImportStatus");
+      const wrap = document.getElementById("apbdPreviewWrap");
+      const saveBtn = document.getElementById("apbdSaveBtn");
+      if (!raw) { statusEl.textContent = "Textarea masih kosong."; return; }
+      const lines = raw.split(/\r?\n/).filter(l => l.trim() !== "");
+      if (lines.length < 2) { statusEl.textContent = "Sertakan minimal 1 baris header + 1 baris data."; return; }
+      const delim = lines[0].includes("\t") ? "\t" : (lines[0].includes(";") ? ";" : ",");
+      const hdrs = splitPasteLine_(lines[0], delim);
+      parsedApbdItems = [];
+      for (let i = 1; i < lines.length; i++) {
+        const vals = splitPasteLine_(lines[i], delim);
+        const obj = {};
+        hdrs.forEach((h, idx) => { if (h) obj[h.trim()] = vals[idx] ?? ""; });
+        parsedApbdItems.push(obj);
+      }
+      statusEl.innerHTML = `Terdeteksi <strong>${parsedApbdItems.length}</strong> baris siap di-import ke <strong>${escapeHtml(target)}</strong> (${hdrs.length} kolom).`;
+      wrap.style.display = "block";
+      wrap.innerHTML = `<table class="dash-table"><thead><tr>${hdrs.slice(0, 6).map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>` +
+        parsedApbdItems.slice(0, 20).map(r => `<tr>${hdrs.slice(0, 6).map(h => `<td>${escapeHtml(String(r[h] ?? ""))}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+      saveBtn.disabled = parsedApbdItems.length === 0;
+    });
+
+    document.getElementById("apbdSaveBtn")?.addEventListener("click", async () => {
+      if (!parsedApbdItems.length) return;
+      const target = document.getElementById("apbdImportTarget").value;
+      const btn = document.getElementById("apbdSaveBtn");
+      btn.disabled = true; btn.textContent = "Menyimpan...";
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_apbd_batch", target, items: parsedApbdItems }),
+        });
+        const data = await parseApiJson(res);
+        if (!data || !data.ok) throw new Error(data?.message || "Gagal menyimpan batch.");
+        showToast(`${target}: ${data.data?.inserted || 0} baru, ${data.data?.updated || 0} update!`, "success");
+        document.getElementById("apbdImportBackdrop")?.classList.remove("open");
+        document.getElementById("apbdPasteInput").value = "";
+        if (target === "OPD_SKPD") initOpdPanel_();
+        else if (dashMainSubTab === "apbd") initApbdDashboard_(true);
+      } catch (err) {
+        showToast("Gagal import: " + (err.message || err), "error");
+      } finally {
+        btn.disabled = false; btn.textContent = "Simpan ke Spreadsheet";
+      }
+    });
 
   </script>
 
