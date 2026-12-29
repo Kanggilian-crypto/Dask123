@@ -903,6 +903,40 @@
     .bm-prev-tag.upd { background: rgba(245,158,11,0.18); color: #b45309; }
     .bm-prev-tag.err { background: rgba(244,63,94,0.16); color: #e11d48; }
 
+    /* === Login Overlay & Admin Control Panel (RBAC 4-Role) === */
+    .login-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+      background: radial-gradient(circle at 20% 20%, rgba(126,34,206,0.28), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(37,99,235,0.24), transparent 55%),
+                  rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .login-overlay.open { display: flex; }
+    .login-card {
+      width: min(400px, 95vw); padding: 26px 24px; border-radius: 24px;
+      background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.42);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .login-err { font-size: 12px; color: #e11d48; background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.3); border-radius: 10px; padding: 8px 10px; display: none; }
+    .login-err.show { display: block; }
+    .user-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 11px; font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
+    .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .admin-tab-btn { border: 1px solid var(--input-border); background: var(--glass-bg-subtle); color: var(--text-secondary); padding: 7px 14px; min-height: 36px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .admin-tab-btn.is-active { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff; border-color: transparent; }
+    .perm-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--glass-border); }
+    .perm-table { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--glass-bg-strong); }
+    .perm-table th, .perm-table td { padding: 8px 10px; border-bottom: 1px solid var(--input-border); text-align: center; }
+    .perm-table th:first-child, .perm-table td:first-child { text-align: left; }
+    .perm-group-row td { background: var(--accent-soft); color: var(--accent-primary); font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; text-align: left !important; }
+    .perm-chk { width: 18px; height: 18px; accent-color: #7e22ce; cursor: pointer; }
+    .perm-chk:disabled { cursor: not-allowed; opacity: 0.55; }
+    .user-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 640px) {
+      #userProfilePill, #logoutBtn { display: none !important; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
@@ -951,6 +985,7 @@
               <button type="button" class="dd-item is-selected" data-module="evaluasi"><span>Evaluasi &amp; Cascading</span><span class="dd-tag">Utama</span></button>
               <button type="button" class="dd-item" data-module="matriks_indikator"><span>Matriks Indikator</span><span class="dd-tag">CRUD Master</span></button>
               <button type="button" class="dd-item" data-module="benchmark_sulteng"><span>Benchmark Sulteng</span><span class="dd-tag">13 Kab/Kota</span></button>
+              <button type="button" class="dd-item" id="ddAdminPanelItem" data-module="admin_panel" style="display:none;"><span>Control Panel</span><span class="dd-tag">Admin</span></button>
             </div>
           </div>
 
@@ -975,7 +1010,9 @@
       </div>
       <div class="nav-right">
         <a id="openCascadeTabLink" href="?view=cascading" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass" title="Buka Cascading 3-Node di tab baru">Cascading 3-Node ↗</a>
+        <span id="userProfilePill" class="user-pill" style="display:none;">-</span>
         <button id="syncBtn" type="button" class="btn-secondary-glass">↻ Sync</button>
+        <button id="logoutBtn" type="button" class="btn-secondary-glass" style="display:none;" title="Keluar">Keluar</button>
         <span id="quotaBadge" class="badge-glass"><span class="dot-quota"></span> Kuota: <strong id="quotaText">500</strong></span>
         <button id="fullscreenBtn" type="button" class="btn-secondary-glass" title="Layar Penuh" aria-label="Layar Penuh">⛶</button>
         <span id="mobileActivePill" class="mobile-active-pill">Tujuan • 2026</span>
@@ -1034,6 +1071,74 @@
           </div>
         </div>
         <div id="cardIndicators" class="indicator-strip"></div>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="glass-panel" style="display:none;">
+      <div class="bm-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tab-pill">Control Panel Admin</span>
+          <span style="font-size:12px;color:var(--text-muted);">Kendali hak akses 4 role, pengguna &amp; log aktivitas</span>
+        </div>
+        <button type="button" id="adminReloadBtn" class="btn-secondary-glass" style="min-height:36px;">↻ Muat Ulang</button>
+      </div>
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn is-active" data-admin-tab="perms">🔐 Matriks Hak Akses</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="users">👥 Kelola Pengguna</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="audit">🧾 Log Aktivitas</button>
+      </div>
+
+      <div id="adminTabPerms">
+        <div class="perm-table-wrap">
+          <table class="perm-table">
+            <thead><tr><th>Fitur / Hak Akses</th><th>ADMIN</th><th>ANALIS</th><th>OPERATOR</th><th>VIEWER</th></tr></thead>
+            <tbody id="adminPermBody"><tr><td colspan="5" style="color:var(--text-muted);">Memuat matriks hak akses...</td></tr></tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <span style="font-size:11.5px;color:var(--text-muted);">🔒 Izin sistem terkunci default dan selalu divalidasi ulang di backend.</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="adminResetPermBtn" class="btn-secondary-glass" style="min-height:38px;">Reset Default</button>
+            <button type="button" id="adminSavePermBtn" class="btn-primary-glass" style="min-height:38px;">Simpan Matriks</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminTabUsers" style="display:none;">
+        <div class="ca-card" style="margin-bottom:12px;">
+          <div class="ca-card-title"><span>Tambah / Perbarui Pengguna</span></div>
+          <div class="user-form-grid">
+            <input id="usrUsernameInp" type="text" class="glass-input" placeholder="Username (unik)" autocomplete="off" />
+            <input id="usrNamaInp" type="text" class="glass-input" placeholder="Nama Lengkap" />
+            <input id="usrPassInp" type="password" class="glass-input" placeholder="Password (kosongkan jika tak ganti)" autocomplete="new-password" />
+            <select id="usrRoleSel" class="glass-input">
+              <option value="VIEWER">VIEWER</option>
+              <option value="OPERATOR">OPERATOR</option>
+              <option value="ANALIS">ANALIS</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:0 6px;"><input type="checkbox" id="usrActiveChk" checked /> Akun Aktif</label>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" id="usrClearBtn" class="btn-secondary-glass" style="min-height:36px;">Bersihkan</button>
+            <button type="button" id="usrSaveBtn" class="btn-primary-glass" style="min-height:36px;">Simpan Pengguna</button>
+          </div>
+        </div>
+        <div class="perm-table-wrap">
+          <table class="perm-table">
+            <thead><tr><th>Username</th><th>Nama</th><th>Role</th><th>Status</th><th>Login Terakhir</th><th>Aksi</th></tr></thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminTabAudit" style="display:none;">
+        <div class="perm-table-wrap">
+          <table class="perm-table">
+            <thead><tr><th>Waktu</th><th>Level</th><th>Kode</th><th>Aksi / Status</th><th>Detail</th></tr></thead>
+            <tbody id="adminAuditBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -1329,6 +1434,7 @@
           <button type="button" class="mms-chip-btn" data-mms-mode="capaian">📊 Capaian</button>
           <button type="button" class="mms-chip-btn" data-mms-module="matriks_indikator">Indikator</button>
           <button type="button" class="mms-chip-btn" data-mms-module="benchmark_sulteng" style="grid-column:1 / -1;">🗺 Benchmark Sulteng (13 Kab/Kota)</button>
+          <button type="button" class="mms-chip-btn" id="mmsAdminPanelBtn" data-mms-module="admin_panel" style="grid-column:1 / -1;display:none;">🛡 Control Panel (Admin)</button>
         </div>
       </div>
 
@@ -1375,6 +1481,7 @@
         <div class="mms-chip-grid">
           <button type="button" id="mmsSyncBtn" class="mms-chip-btn">↻ Sync Data</button>
           <button type="button" id="mmsThemeBtn" class="mms-chip-btn">☾ Ganti Tema</button>
+          <button type="button" id="mmsLogoutBtn" class="mms-chip-btn" style="color:#e11d48;grid-column:1 / -1;">Keluar (<span id="mmsUserLbl">-</span>)</button>
           <a href="?view=cascading" target="_blank" rel="noopener noreferrer" class="mms-chip-btn" style="text-decoration:none;grid-column:1 / -1;">Cascading 3-Node (Tab Baru) ↗</a>
         </div>
         <div class="badge-glass" style="justify-content:center;min-height:36px;">
@@ -1449,9 +1556,33 @@
     </div>
   </div>
 
+  <!-- Wajib Login Overlay (Session Token RBAC 4-Role) -->
+  <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <form id="loginForm" class="login-card">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="brand-logo" aria-hidden="true" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7e22ce,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">D</div>
+        <div>
+          <h2 id="loginTitle" class="font-display" style="margin:0;font-size:18px;">Masuk ke Dask</h2>
+          <div style="font-size:11.5px;color:var(--text-muted);">Evaluasi Tujuan, Sasaran &amp; Capaian</div>
+        </div>
+      </div>
+      <div id="loginErrBox" class="login-err"></div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <label for="loginUsername" style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">Username</label>
+        <input id="loginUsername" type="text" class="glass-input" placeholder="Masukkan username" autocomplete="username" required />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <label for="loginPassword" style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">Password</label>
+        <input id="loginPassword" type="password" class="glass-input" placeholder="Masukkan password" autocomplete="current-password" required />
+      </div>
+      <button id="loginSubmitBtn" type="submit" class="btn-primary-glass" style="width:100%;justify-content:center;min-height:44px;font-size:13.5px;margin-top:4px;">Masuk</button>
+      <div style="font-size:10.5px;color:var(--text-muted);text-align:center;">Sesi disimpan sementara di tab ini demi keamanan perangkat bersama.</div>
+    </form>
+  </div>
+
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KMInXraR5CwxEGjP-9w22Dij7D5QkENCAsS9RMYbMDxVgPTwTHf3Q7xHk7HiRA9Q/exec";
-    const API_TOKEN = "Dask2026_SecretToken!";
+    const API_TOKEN = "";
     const CACHE_PREFIX = "dask_cache_v4_";
     const CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24;
     const READONLY_LEVELS = new Set(["urusan", "bidang urusan", "program", "kegiatan", "sub kegiatan"]);
@@ -2056,19 +2187,23 @@
       const data = await parseApiJson(res); if (!res.ok || !data.ok) throw new Error(data.message || "Operasi indikator gagal."); return data;
     }
     function setActiveModule(modName, sync = false) {
-      activeModule = (modName === "matriks_indikator" || modName === "benchmark_sulteng") ? modName : "evaluasi";
+      activeModule = (modName === "matriks_indikator" || modName === "benchmark_sulteng" || modName === "admin_panel") ? modName : "evaluasi";
       const isMatrix = activeModule === "matriks_indikator";
       const isBench = activeModule === "benchmark_sulteng";
+      const isAdmin = activeModule === "admin_panel";
       const isEval = activeModule === "evaluasi";
       if (!isEval) setCardBottomSheet(false);
-      document.getElementById("moduleLabel").textContent = isBench ? "Benchmark Sulteng" : (isMatrix ? "Matriks Indikator" : "Evaluasi");
+      document.getElementById("moduleLabel").textContent = isAdmin ? "Control Panel" : (isBench ? "Benchmark Sulteng" : (isMatrix ? "Matriks Indikator" : "Evaluasi"));
       document.querySelectorAll("#moduleMenu .dd-item").forEach(btn => btn.classList.toggle("is-selected", btn.dataset.module === activeModule));
       localHeaderBarEl.style.display = isEval ? "" : "none";
       mainPanelEl.style.display = isEval ? "" : "none";
       matrixPanelEl.style.display = isMatrix ? "" : "none";
       const bmPanel = document.getElementById("benchmarkPanel");
       if (bmPanel) bmPanel.style.display = isBench ? "" : "none";
-      if (isBench) { initBenchmarkPanel(sync); }
+      const admPanel = document.getElementById("adminPanel");
+      if (admPanel) admPanel.style.display = isAdmin ? "" : "none";
+      if (isAdmin) { initAdminPanel(); }
+      else if (isBench) { initBenchmarkPanel(sync); }
       else if (isMatrix) { renderIndikatorMatrix(); if (sync) syncFromBackend(true); }
       else render(true);
     }
@@ -3449,6 +3584,298 @@
         showToast("Gagal import: " + (err.message || err), "error");
       }
     });
+
+
+    /* === RBAC 4-Role Session Auth + Global Fetch Interceptor + Admin Control Panel === */
+    const SESS_STORAGE_KEY = "dask_session_v1";
+    let daskSession = null;
+    let daskPerms = {};
+    let adminPermRows = [];
+    let adminUsersRows = [];
+
+    function can(permKey) {
+      if (!daskSession) return false;
+      return Boolean(daskPerms[permKey]);
+    }
+    function loadStoredSession_() {
+      try {
+        const raw = sessionStorage.getItem(SESS_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.session_token) return null;
+        return parsed;
+      } catch (_) { return null; }
+    }
+    function saveStoredSession_(sessObj) {
+      daskSession = sessObj;
+      daskPerms = (sessObj && sessObj.permissions) || {};
+      try {
+        if (sessObj) sessionStorage.setItem(SESS_STORAGE_KEY, JSON.stringify(sessObj));
+        else sessionStorage.removeItem(SESS_STORAGE_KEY);
+      } catch (_) {}
+      applyAuthUi_();
+    }
+    function showLoginOverlay_(errMsg = "") {
+      const ov = document.getElementById("loginOverlay");
+      const eb = document.getElementById("loginErrBox");
+      if (ov) ov.classList.add("open");
+      if (eb) {
+        if (errMsg) { eb.textContent = errMsg; eb.classList.add("show"); }
+        else { eb.textContent = ""; eb.classList.remove("show"); }
+      }
+    }
+    function hideLoginOverlay_() {
+      document.getElementById("loginOverlay")?.classList.remove("open");
+    }
+    function applyAuthUi_() {
+      const loggedIn = Boolean(daskSession && daskSession.session_token);
+      const pill = document.getElementById("userProfilePill");
+      const outBtn = document.getElementById("logoutBtn");
+      const mmsLbl = document.getElementById("mmsUserLbl");
+      if (loggedIn) {
+        const u = daskSession.user || {};
+        const txt = `${u.nama || u.username || "User"} • ${u.role || "VIEWER"}`;
+        if (pill) { pill.textContent = txt; pill.style.display = "inline-flex"; }
+        if (outBtn) outBtn.style.display = "inline-flex";
+        if (mmsLbl) mmsLbl.textContent = `${u.username || "User"} (${u.role || "VIEWER"})`;
+      } else {
+        if (pill) pill.style.display = "none";
+        if (outBtn) outBtn.style.display = "none";
+        if (mmsLbl) mmsLbl.textContent = "-";
+      }
+      const isAdminCap = can("kelola_permissions") || can("kelola_users") || can("view_audit_log");
+      const ddAdm = document.getElementById("ddAdminPanelItem");
+      const mmAdm = document.getElementById("mmsAdminPanelBtn");
+      if (ddAdm) ddAdm.style.display = isAdminCap ? "flex" : "none";
+      if (mmAdm) mmAdm.style.display = isAdminCap ? "inline-flex" : "none";
+      const focBtn = document.getElementById("bmChangeFocusBtn");
+      if (focBtn) focBtn.style.display = can("ubah_focus_kab") ? "inline-flex" : "none";
+      const delPkg = document.getElementById("bmDeletePkgBtn");
+      if (delPkg) delPkg.style.display = can("delete_data") ? "inline-flex" : "none";
+    }
+
+    // Intercept fetch() targeting Apps Script Web App to inject session_token automatically
+    const _origFetch = window.fetch.bind(window);
+    window.fetch = async function(input, init) {
+      let urlStr = typeof input === "string" ? input : (input && input.url ? input.url : "");
+      if (urlStr && typeof APPS_SCRIPT_WEB_APP_URL === "string" && urlStr.startsWith(APPS_SCRIPT_WEB_APP_URL)) {
+        const token = daskSession?.session_token || "";
+        const isLoginCall = urlStr.includes("action=login") || (init && typeof init.body === "string" && init.body.includes('"action":"login"'));
+        if (token && !isLoginCall) {
+          if (init && init.method && String(init.method).toUpperCase() === "POST" && typeof init.body === "string") {
+            try {
+              const obj = JSON.parse(init.body);
+              obj.session_token = token;
+              init = { ...init, body: JSON.stringify(obj) };
+            } catch (_) {}
+          } else {
+            try {
+              const u = new URL(urlStr);
+              u.searchParams.set("session_token", token);
+              input = u.toString();
+            } catch (_) {}
+          }
+        }
+        const res = await _origFetch(input, init);
+        if (!isLoginCall && res.status === 401) {
+          saveStoredSession_(null);
+          showLoginOverlay_("Sesi Anda berakhir. Silakan login kembali.");
+        }
+        return res;
+      }
+      return _origFetch(input, init);
+    };
+
+    document.getElementById("loginForm")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const u = document.getElementById("loginUsername").value.trim();
+      const p = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      const eb = document.getElementById("loginErrBox");
+      if (eb) eb.classList.remove("show");
+      if (btn) { btn.disabled = true; btn.textContent = "Memeriksa..."; }
+      try {
+        const res = await _origFetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "login", username: u, password: p }),
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          showLoginOverlay_(data?.message || "Username atau password salah.");
+        } else {
+          saveStoredSession_({ session_token: data.session_token, expires_at: data.expires_at, user: data.user, permissions: data.permissions || {} });
+          hideLoginOverlay_();
+          document.getElementById("loginPassword").value = "";
+          showToast(`Selamat datang, ${data.user?.nama || u} (${data.user?.role})`, "success");
+          if (typeof syncFromBackend === "function") syncFromBackend(true);
+        }
+      } catch (err) {
+        showLoginOverlay_("Gagal menghubungi server: " + (err.message || err));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Masuk"; }
+      }
+    });
+
+    async function performLogout_() {
+      try {
+        if (daskSession?.session_token) {
+          await fetch(APPS_SCRIPT_WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "logout" }),
+          });
+        }
+      } catch (_) {}
+      saveStoredSession_(null);
+      setActiveModule("evaluasi", false);
+      showLoginOverlay_("");
+    }
+    document.getElementById("logoutBtn")?.addEventListener("click", performLogout_);
+    document.getElementById("mmsLogoutBtn")?.addEventListener("click", () => { if (typeof setMobileMenuOpen === "function") setMobileMenuOpen(false); performLogout_(); });
+
+    // Admin Control Panel tabs & handlers
+    document.querySelectorAll("[data-admin-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.adminTab;
+        document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.toggle("is-active", b === btn));
+        document.getElementById("adminTabPerms").style.display = t === "perms" ? "block" : "none";
+        document.getElementById("adminTabUsers").style.display = t === "users" ? "block" : "none";
+        document.getElementById("adminTabAudit").style.display = t === "audit" ? "block" : "none";
+      });
+    });
+
+    async function initAdminPanel() {
+      await Promise.all([loadAdminPerms_(), loadAdminUsers_(), loadAdminAudit_()]);
+    }
+    document.getElementById("adminReloadBtn")?.addEventListener("click", initAdminPanel);
+
+    async function loadAdminPerms_() {
+      const tb = document.getElementById("adminPermBody");
+      if (!tb) return;
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL); u.searchParams.set("action", "get_permissions");
+        const data = await parseApiJson(await fetch(u.toString()));
+        if (!data.ok) { tb.innerHTML = `<tr><td colspan="5">${escapeHtml(data.message || "Akses ditolak.")}</td></tr>`; return; }
+        adminPermRows = Array.isArray(data.items) ? data.items : [];
+        let lastGrp = "", html = "";
+        adminPermRows.forEach(p => {
+          if (p.grup !== lastGrp) { lastGrp = p.grup; html += `<tr class="perm-group-row"><td colspan="5">${escapeHtml(lastGrp)}</td></tr>`; }
+          const locked = p.lock === "ADMIN_ONLY_LOCKED";
+          html += `<tr data-perm-key="${escapeHtml(p.key)}"><td>${locked ? "🔒 " : ""}${escapeHtml(p.label)}</td>${["ADMIN", "ANALIS", "OPERATOR", "VIEWER"].map(r => `<td><input type="checkbox" class="perm-chk" data-role="${r}" ${p[r] ? "checked" : ""} ${locked ? "disabled" : ""} /></td>`).join("")}</tr>`;
+        });
+        tb.innerHTML = html;
+      } catch (err) { tb.innerHTML = `<tr><td colspan="5">Gagal memuat matriks: ${escapeHtml(err.message || err)}</td></tr>`; }
+    }
+
+    document.getElementById("adminSavePermBtn")?.addEventListener("click", async () => {
+      const items = [];
+      document.querySelectorAll("#adminPermBody tr[data-perm-key]").forEach(tr => {
+        const key = tr.dataset.permKey;
+        const obj = { key };
+        ["ADMIN", "ANALIS", "OPERATOR", "VIEWER"].forEach(r => { obj[r] = Boolean(tr.querySelector(`[data-role="${r}"]`)?.checked); });
+        items.push(obj);
+      });
+      try {
+        const data = await parseApiJson(await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_permissions", items }),
+        }));
+        if (!data.ok) throw new Error(data.message || "Gagal menyimpan.");
+        showToast("Matriks hak akses berhasil disimpan!", "success");
+        await loadAdminPerms_();
+      } catch (err) { showToast("Gagal simpan matriks: " + (err.message || err), "error"); }
+    });
+
+    document.getElementById("adminResetPermBtn")?.addEventListener("click", async () => {
+      if (!confirm("Reset seluruh matriks hak akses ke pengaturan default?")) return;
+      try {
+        const data = await parseApiJson(await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "reset_permissions" }),
+        }));
+        if (!data.ok) throw new Error(data.message || "Gagal reset.");
+        showToast("Matriks dikembalikan ke default.", "success");
+        await loadAdminPerms_();
+      } catch (err) { showToast("Gagal reset: " + (err.message || err), "error"); }
+    });
+
+    async function loadAdminUsers_() {
+      const tb = document.getElementById("adminUsersBody");
+      if (!tb) return;
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL); u.searchParams.set("action", "get_users");
+        const data = await parseApiJson(await fetch(u.toString()));
+        if (!data.ok) { tb.innerHTML = `<tr><td colspan="6">${escapeHtml(data.message || "Akses ditolak.")}</td></tr>`; return; }
+        adminUsersRows = Array.isArray(data.items) ? data.items : [];
+        tb.innerHTML = adminUsersRows.map(x => `<tr><td><strong>${escapeHtml(x.username)}</strong></td><td style="text-align:left;">${escapeHtml(x.nama_lengkap)}</td><td><span class="bridge-chip">${escapeHtml(x.role)}</span></td><td>${x.is_active ? "Aktif" : "Nonaktif"}</td><td>${escapeHtml(x.last_login || "-")}</td><td><button type="button" class="btn-secondary-glass" style="min-height:28px;padding:2px 8px;font-size:10.5px;" data-edit-usr="${escapeHtml(x.username)}">Edit</button></td></tr>`).join("");
+        tb.querySelectorAll("[data-edit-usr]").forEach(b => b.addEventListener("click", () => {
+          const usr = adminUsersRows.find(r => r.username === b.dataset.editUsr);
+          if (!usr) return;
+          document.getElementById("usrUsernameInp").value = usr.username;
+          document.getElementById("usrNamaInp").value = usr.nama_lengkap;
+          document.getElementById("usrPassInp").value = "";
+          document.getElementById("usrRoleSel").value = usr.role;
+          document.getElementById("usrActiveChk").checked = Boolean(usr.is_active);
+        }));
+      } catch (err) { tb.innerHTML = `<tr><td colspan="6">Gagal memuat user: ${escapeHtml(err.message || err)}</td></tr>`; }
+    }
+
+    document.getElementById("usrClearBtn")?.addEventListener("click", () => {
+      document.getElementById("usrUsernameInp").value = "";
+      document.getElementById("usrNamaInp").value = "";
+      document.getElementById("usrPassInp").value = "";
+      document.getElementById("usrRoleSel").value = "VIEWER";
+      document.getElementById("usrActiveChk").checked = true;
+    });
+
+    document.getElementById("usrSaveBtn")?.addEventListener("click", async () => {
+      const payload = {
+        action: "save_user",
+        username: document.getElementById("usrUsernameInp").value.trim(),
+        nama_lengkap: document.getElementById("usrNamaInp").value.trim(),
+        password: document.getElementById("usrPassInp").value,
+        role: document.getElementById("usrRoleSel").value,
+        is_active: Boolean(document.getElementById("usrActiveChk").checked),
+      };
+      if (!payload.username) { showToast("Username wajib diisi.", "warn"); return; }
+      try {
+        const data = await parseApiJson(await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        }));
+        if (!data.ok) throw new Error(data.message || "Gagal menyimpan.");
+        showToast(`Pengguna '${payload.username}' (${payload.role}) tersimpan!`, "success");
+        document.getElementById("usrPassInp").value = "";
+        await loadAdminUsers_();
+      } catch (err) { showToast("Gagal simpan pengguna: " + (err.message || err), "error"); }
+    });
+
+    async function loadAdminAudit_() {
+      const tb = document.getElementById("adminAuditBody");
+      if (!tb) return;
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL); u.searchParams.set("action", "get_audit_log");
+        const data = await parseApiJson(await fetch(u.toString()));
+        if (!data.ok) { tb.innerHTML = `<tr><td colspan="5">${escapeHtml(data.message || "Akses ditolak.")}</td></tr>`; return; }
+        const items = Array.isArray(data.items) ? data.items : [];
+        tb.innerHTML = items.length ? items.map(r => `<tr><td>${escapeHtml(String(r.Waktu || r.Tanggal || r.Timestamp || "-"))}</td><td>${escapeHtml(String(r.Level || "-"))}</td><td>${escapeHtml(String(r.Kode || "-"))}</td><td>${escapeHtml(String(r.Status || r.Aksi || "-"))}</td><td style="text-align:left;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(String(r.Pesan || r.Alasan || r.Detail || "-"))}</td></tr>`).join("") : `<tr><td colspan="5" style="color:var(--text-muted);">Belum ada log aktivitas.</td></tr>`;
+      } catch (err) { tb.innerHTML = `<tr><td colspan="5">Gagal memuat log.</td></tr>`; }
+    }
+
+    // Boot Auth Check: enforce mandatory login!
+    (() => {
+      const stored = loadStoredSession_();
+      if (stored && stored.session_token) {
+        daskSession = stored;
+        daskPerms = stored.permissions || {};
+        applyAuthUi_();
+        hideLoginOverlay_();
+      } else {
+        applyAuthUi_();
+        showLoginOverlay_("");
+      }
+    })();
 
   </script>
 
