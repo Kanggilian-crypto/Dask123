@@ -501,7 +501,7 @@
     .edit-ind-readonly { background: rgba(148,163,184,0.16); color: var(--text-secondary); font-weight: 600; }
     .modal-footer-pro { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--input-border); }
 
-    .toast-glass { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 150; width: min(420px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); }
+    .toast-glass { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 14px); z-index: 1200; width: min(420px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 14px; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-active); }
     .toast-glass.show { opacity: 1; transform: translate(-50%, 0); }
     .dot-quota { width: 7px; height: 7px; border-radius: 999px; background: #10b981; display: inline-block; }
 
@@ -1247,7 +1247,7 @@
       position: fixed;
       top: 72px; left: 50%;
       transform: translateX(-50%) translateY(-10px) scale(0.96);
-      z-index: 940;
+      z-index: 1190;
       display: inline-flex; align-items: center; gap: 7px;
       padding: 7px 14px;
       border-radius: 999px;
@@ -5386,7 +5386,9 @@
     document.getElementById("anggaranSaveBatchBtn")?.addEventListener("click", async () => {
       if (!parsedAnggaranPreview.length) return;
       const btn = document.getElementById("anggaranSaveBatchBtn");
+      const statusEl = document.getElementById("anggaranImportStatus");
       btn.disabled = true; btn.textContent = "Menyimpan...";
+      if (statusEl) { statusEl.style.color = "var(--accent-primary)"; statusEl.innerHTML = `⏳ Menyimpan <strong>${parsedAnggaranPreview.length}</strong> baris ke Sheet Anggaran...`; }
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -5399,7 +5401,9 @@
         document.getElementById("anggaranPasteInput").value = "";
         await initExecDashboard(true);
       } catch (err) {
-        showToast("Gagal simpan anggaran: " + (err.message || err), "error");
+        const rawMsg = String(err?.message || err || "Error tidak diketahui.");
+        if (statusEl) { statusEl.style.color = "#dc2626"; statusEl.innerHTML = `<strong>✕ Gagal simpan:</strong> ${escapeHtml(rawMsg)}`; }
+        showToast("Gagal simpan anggaran: " + rawMsg, "error");
       } finally {
         btn.disabled = false; btn.textContent = "Simpan ke Sheet Anggaran";
       }
@@ -5745,7 +5749,9 @@
       if (!parsedApbdItems.length) return;
       const target = document.getElementById("apbdImportTarget").value;
       const btn = document.getElementById("apbdSaveBtn");
+      const statusEl = document.getElementById("apbdImportStatus");
       btn.disabled = true; btn.textContent = "Menyimpan...";
+      if (statusEl) { statusEl.style.color = "var(--accent-primary)"; statusEl.innerHTML = `⏳ Menyimpan <strong>${parsedApbdItems.length}</strong> baris ke <strong>${escapeHtml(target)}</strong>...`; }
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -5753,13 +5759,20 @@
         });
         const data = await parseApiJson(res);
         if (!data || !data.ok) throw new Error(data?.message || "Gagal menyimpan batch.");
-        showToast(`${target}: ${data.data?.inserted || 0} baru, ${data.data?.updated || 0} update!`, "success");
+        const okMsg = `✓ ${target}: ${data.data?.inserted || 0} baru, ${data.data?.updated || 0} update!`;
+        if (statusEl) { statusEl.style.color = "#059669"; statusEl.innerHTML = `<strong>${escapeHtml(okMsg)}</strong>`; }
+        showToast(okMsg, "success");
         document.getElementById("apbdImportBackdrop")?.classList.remove("open");
         document.getElementById("apbdPasteInput").value = "";
         if (target === "OPD_SKPD") initOpdPanel_();
         else if (dashMainSubTab === "apbd") initApbdDashboard_(true);
       } catch (err) {
-        showToast("Gagal import: " + (err.message || err), "error");
+        const rawMsg = String(err?.message || err || "Error tidak diketahui.");
+        const hint = /unsupported post action/i.test(rawMsg)
+          ? " — Pastikan gs.txt terbaru sudah di-deploy ulang sebagai New version di Apps Script."
+          : "";
+        if (statusEl) { statusEl.style.color = "#dc2626"; statusEl.innerHTML = `<strong>✕ Gagal simpan:</strong> ${escapeHtml(rawMsg + hint)}`; }
+        showToast("Gagal import: " + rawMsg + hint, "error");
       } finally {
         btn.disabled = false; btn.textContent = "Simpan ke Spreadsheet";
       }
