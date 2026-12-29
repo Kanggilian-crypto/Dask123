@@ -3323,10 +3323,59 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           ? tl.map(t => `<div class="lin-item"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><strong>${escapeHtml(t.kode_tahap)} • ${escapeHtml(t.jenis_perubahan || "UPDATE")}</strong><span class="dash-pill ${t.delta_rp < 0 ? "bad" : ""}">${t.delta_rp >= 0 ? "+" : ""}${fmtRupiahShort_(t.delta_rp)} ${t.delta_pct !== null ? `(${t.delta_pct}%)` : ""}</span></div><div>Asal usulan: <strong>${escapeHtml(t.sumber_usulan || "-")}</strong> • Pagu: ${fmtRpFull_(t.pagu_sebelum)} → <strong>${fmtRpFull_(t.pagu_sesudah)}</strong></div>${t.alasan_perubahan ? `<div style="color:var(--text-muted);">${escapeHtml(t.alasan_perubahan)}</div>` : ""}</div>`).join("")
           : `<div class="dash-empty">Belum ada jejak perubahan di <strong>APBD_Lineage</strong>.</div>`;
         const ss = data.ssh_items || [];
-        document.getElementById("linSshTableWrap").innerHTML = ss.length
-          ? `<table class="dash-table"><thead><tr><th>Kode SSH</th><th>Komponen</th><th>Vol</th><th>Harga Satuan</th><th>Jumlah</th><th>Cek SSH</th></tr></thead><tbody>` +
-            ss.map(s => `<tr><td><span class="dt-code-chip">${escapeHtml(s.kode_ssh || "-")}</span></td><td>${escapeHtml(s.nama_komponen)}<div style="font-size:10px;color:var(--text-muted);">${escapeHtml(s.spesifikasi || "")}</div></td><td>${s.volume} ${escapeHtml(s.satuan || "")}</td><td>${fmtRpFull_(s.harga_satuan)}</td><td><strong>${fmtRpFull_(s.jumlah_rp)}</strong></td><td>${s.over_ssh ? `<span class="dash-pill bad">⛔ &gt; Max</span>` : `<span class="dash-pill">✓ Wajar</span>`}</td></tr>`).join("") + `</tbody></table>`
-          : (data.ssh_status === "DIARSIPKAN" ? `<div class="dash-empty">🗄️ Rincian SSH tahun <strong>${activeTahun}</strong> telah dibersihkan dari database aktif (siklus 2 tahun). Histori tetap aman hingga level <strong>Rincian Anggaran</strong>.</div>` : `<div class="dash-empty">Belum ada rincian belanja di <strong>${escapeHtml(data.ssh_sheet_name || "APBD_Rincian_SSH")}</strong>.</div>`);
+        const sshWrap = document.getElementById("linSshTableWrap");
+        if (!ss.length) {
+          sshWrap.innerHTML = data.ssh_status === "DIARSIPKAN"
+            ? `<div class="dash-empty">🗄️ Rincian SSH tahun <strong>${activeTahun}</strong> telah dibersihkan dari database aktif (siklus 2 tahun). Histori tetap aman hingga level <strong>Rincian Anggaran</strong>.</div>`
+            : `<div class="dash-empty">Belum ada rincian belanja di <strong>${escapeHtml(data.ssh_sheet_name || "APBD_Rincian_SSH")}</strong>.</div>`;
+        } else {
+          const grpMap = new Map();
+          ss.forEach(s => {
+            const kr = String(s.kode_rekening || "").trim() || "Tanpa Kode Rekening";
+            if (!grpMap.has(kr)) grpMap.set(kr, []);
+            grpMap.get(kr).push(s);
+          });
+          const sortRek = (a, b) => {
+            const pa = String(a).split(".").map(x => parseInt(x, 10));
+            const pb = String(b).split(".").map(x => parseInt(x, 10));
+            for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+              const va = isNaN(pa[i]) ? -1 : pa[i], vb = isNaN(pb[i]) ? -1 : pb[i];
+              if (va !== vb) return va - vb;
+            }
+            return String(a).localeCompare(String(b));
+          };
+          const keys = Array.from(grpMap.keys()).sort(sortRek);
+          const autoOpen = keys.length <= 2;
+          const barHtml = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="dash-pill muted">${keys.length} Rekening • ${ss.length} Item SSH</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="linSshExpandAll" class="btn-secondary-glass" style="min-height:26px;padding:2px 9px;font-size:10.5px;">▾ Buka Semua</button>
+              <button type="button" id="linSshCollapseAll" class="btn-secondary-glass" style="min-height:26px;padding:2px 9px;font-size:10.5px;">▸ Tutup Semua</button>
+            </div>
+          </div>`;
+          const accHtml = keys.map(kr => {
+            const list = grpMap.get(kr);
+            const subTot = list.reduce((sum, x) => sum + (x.jumlah_rp || 0), 0);
+            const overCnt = list.filter(x => x.over_ssh).length;
+            const rowsHtml = list.map(s => `<tr><td><span class="dt-code-chip">${escapeHtml(s.kode_ssh || "-")}</span></td><td>${escapeHtml(s.nama_komponen)}<div style="font-size:10px;color:var(--text-muted);">${escapeHtml(s.spesifikasi || "")}</div></td><td>${s.volume} ${escapeHtml(s.satuan || "")}</td><td>${fmtRpFull_(s.harga_satuan)}</td><td><strong>${fmtRpFull_(s.jumlah_rp)}</strong></td><td>${s.over_ssh ? `<span class="dash-pill bad">⛔ &gt; Max</span>` : `<span class="dash-pill">✓ Wajar</span>`}</td></tr>`).join("");
+            return `<details class="cad-acc lin-ssh-grp" style="margin-bottom:7px;"${autoOpen ? " open" : ""}>
+              <summary>
+                <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="dt-code-chip">${escapeHtml(kr)}</span>
+                  <span class="dash-pill muted">${list.length} item</span>
+                  ${overCnt > 0 ? `<span class="dash-pill bad">⛔ ${overCnt} &gt; Max</span>` : ""}
+                </span>
+                <strong style="font-size:12px;">${fmtRpFull_(subTot)}</strong>
+              </summary>
+              <div class="cad-acc-body" style="padding:0;overflow-x:auto;">
+                <table class="dash-table" style="margin:0;"><thead><tr><th>Kode SSH</th><th>Komponen</th><th>Vol</th><th>Harga Satuan</th><th>Jumlah</th><th>Cek SSH</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+              </div>
+            </details>`;
+          }).join("");
+          sshWrap.innerHTML = barHtml + accHtml;
+          document.getElementById("linSshExpandAll")?.addEventListener("click", () => sshWrap.querySelectorAll(".lin-ssh-grp").forEach(d => d.open = true));
+          document.getElementById("linSshCollapseAll")?.addEventListener("click", () => sshWrap.querySelectorAll(".lin-ssh-grp").forEach(d => d.open = false));
+        }
       } catch (err) {
         document.getElementById("linTimelineWrap").innerHTML = `<div class="dash-empty">Gagal memuat: ${escapeHtml(err.message || err)}</div>`;
       }
