@@ -1440,28 +1440,129 @@
     }
 
   
-    /* === ACTIVE HIERARCHY L3-L7 GLASS GRID PANEL === */
+    /* === KELOMPOK BELANJA (IMAGE_3B08DC STYLE) === */
+    .kb-list { display: flex; flex-direction: column; gap: 5px; padding: 4px 2px; }
+    .kb-row {
+      display: grid; grid-template-columns: minmax(140px, 44%) 1fr;
+      align-items: center; gap: 0; font-size: 11.5px; min-height: 24px;
+    }
+    .kb-label {
+      text-align: right; padding-right: 10px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: var(--text-primary); font-weight: 500;
+    }
+    .kb-bar-area {
+      display: flex; align-items: center; gap: 8px;
+      border-left: 1.5px solid rgba(148,163,184,0.45);
+      padding: 2px 0 2px 0; min-height: 22px;
+    }
+    .kb-bar {
+      height: 18px; border-radius: 0 3px 3px 0;
+      background: linear-gradient(90deg, rgba(224,242,254,0.45), #5cb2c6 55%, #1e8fa8 100%);
+      transition: width 0.35s ease; min-width: 2px;
+    }
+    [data-theme="dark"] .kb-bar {
+      background: linear-gradient(90deg, rgba(14,116,144,0.22), #06b6d4 65%, #38bdf8 100%);
+    }
+    .kb-pct { font-size: 11.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) {
+      .kb-row { grid-template-columns: minmax(115px, 46%) 1fr; font-size: 10.5px; }
+      .kb-pct { font-size: 10.5px; }
+    }
+
+    /* === RINGKASAN APBD HIERARCHICAL TABLE (IMAGE_3D3045 STYLE) === */
+    .apbd-hier-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .apbd-hier-table th {
+      text-align: left; padding: 8px 10px; font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase;
+      background: #4c1d5e; color: #fff; font-weight: 700; position: sticky; top: 0; z-index: 2;
+    }
+    .apbd-hier-table td { padding: 6px 10px; border-bottom: 1px solid rgba(148,163,184,0.18); font-variant-numeric: tabular-nums; }
+    .apbd-hier-table tr.apbd-row-parent td { background: rgba(245,243,255,0.88); font-weight: 700; color: #1e293b; }
+    .apbd-hier-table tr.apbd-row-child td:first-child { padding-left: 22px; }
+    .apbd-hier-table tr.apbd-row-subtotal td { background: #6b216f; color: #fff; font-weight: 800; letter-spacing: 0.02em; }
+    .apbd-hier-table tr.apbd-row-surplus td { background: rgba(216,180,226,0.42); font-weight: 700; color: #3b0764; }
+    .apbd-hier-table tr.apbd-row-grand td { background: rgba(241,245,249,0.92); font-weight: 800; color: #0f172a; border-top: 2px solid #6b216f; }
+    [data-theme="dark"] .apbd-hier-table tr.apbd-row-parent td { background: rgba(88,28,135,0.28); color: #e2e8f0; }
+    [data-theme="dark"] .apbd-hier-table tr.apbd-row-surplus td { background: rgba(126,34,206,0.26); color: #f3e8ff; }
+    [data-theme="dark"] .apbd-hier-table tr.apbd-row-grand td { background: rgba(30,41,59,0.9); color: #f8fafc; }
+
+    /* === ACTIVE HIERARCHY L3-L7 GLASS GRID PANEL (SASARAN / CASCADING AESTHETIC) === */
     #hierarchyStagePanel { display: flex; flex-direction: column; gap: 12px; padding: 16px; margin-bottom: 18px; }
+    .hs-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 10px 12px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(245,243,255,0.52));
+      border: 1px solid rgba(139,92,246,0.18);
+    }
+    [data-theme="dark"] .hs-filter-bar {
+      background: linear-gradient(135deg, rgba(30,41,59,0.72), rgba(46,16,101,0.22));
+      border-color: rgba(167,139,250,0.22);
+    }
+    .hs-filter-field { display: flex; flex-direction: column; gap: 3px; flex: 1 1 165px; min-width: 145px; max-width: 260px; }
+    .hs-filter-field label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .hs-filter-field select { min-height: 32px; font-size: 11px; padding: 4px 8px; width: 100%; }
     .hs-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-    .hs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .hs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .hs-card {
-      border-radius: 16px; padding: 13px 14px;
-      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(241,245,249,0.62));
-      border: 1px solid rgba(255,255,255,0.82);
-      border-left: 3.5px solid var(--row-accent, #0f766e);
-      box-shadow: 0 8px 20px rgba(15,23,42,0.06);
-      display: flex; flex-direction: column; gap: 6px;
+      position: relative; border-radius: 20px; padding: 14px 14px 12px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.92), rgba(245,243,255,0.72));
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 12px 28px rgba(76,29,149,0.07), inset 0 1px 0 rgba(255,255,255,0.95);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .hs-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: linear-gradient(135deg, rgba(126,34,206,0.35), rgba(14,165,233,0.18), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .hs-card:hover { transform: translateY(-3px); border-color: rgba(126,34,206,0.52); box-shadow: 0 18px 36px rgba(76,29,149,0.12); }
     [data-theme="dark"] .hs-card {
-      background: linear-gradient(160deg, rgba(30,41,59,0.78), rgba(15,23,42,0.64));
-      border-color: rgba(148,163,184,0.2);
+      background: linear-gradient(160deg, rgba(30,41,59,0.82), rgba(15,23,42,0.72));
+      border-color: rgba(148,163,184,0.22);
     }
+    .hs-bread-box {
+      padding: 6px 8px; border-radius: 10px; font-size: 10.5px; line-height: 1.35;
+      background: rgba(241,245,249,0.8); border: 1px solid rgba(148,163,184,0.22);
+      color: var(--text-secondary);
+    }
+    [data-theme="dark"] .hs-bread-box { background: rgba(15,23,42,0.5); border-color: rgba(148,163,184,0.18); }
+    .hs-card-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 2px; }
     .hs-pager { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
-    @media (max-width: 1100px) { .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* === CASCADING INTEGRASI L3-L7 DRAWER === */
+    .cascade-apbd-drawer {
+      margin-top: 14px; border-radius: 18px; padding: 14px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.86), rgba(245,243,255,0.62));
+      border: 1px solid rgba(126,34,206,0.22);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    [data-theme="dark"] .cascade-apbd-drawer {
+      background: linear-gradient(160deg, rgba(30,41,59,0.8), rgba(15,23,42,0.72));
+      border-color: rgba(167,139,250,0.25);
+    }
+    .cad-acc { border: 1px solid rgba(148,163,184,0.24); border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.6); }
+    [data-theme="dark"] .cad-acc { background: rgba(15,23,42,0.42); }
+    .cad-acc > summary {
+      list-style: none; cursor: pointer; padding: 9px 12px; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .cad-acc > summary::-webkit-details-marker { display: none; }
+    .cad-acc-body { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 7px; border-top: 1px solid rgba(148,163,184,0.16); }
+    .cad-item-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 7px 10px; border-radius: 10px; font-size: 11.5px;
+      background: rgba(248,250,252,0.85); border: 1px solid rgba(148,163,184,0.18);
+    }
+    [data-theme="dark"] .cad-item-row { background: rgba(30,41,59,0.55); }
+    @media (max-width: 1280px) { .hs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 960px) { .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
       #hierarchyStagePanel { padding: 12px; margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
       .hs-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hs-grid { grid-template-columns: 1fr; }
+      .hs-filter-field { max-width: none; }
     }
 
   </style>
@@ -1802,11 +1903,12 @@
           <div class="dash-sub" id="hsSub">Daftar aktif terhubung dengan Pagu, Realisasi, Serapan &amp; Tracking SSH</div>
         </div>
         <div class="dash-controls">
-          <input id="hsSearchInput" type="search" class="glass-input" placeholder="Cari kode atau uraian..." style="min-height:34px;font-size:11.5px;width:190px;" />
-          <select id="hsOpdFilter" class="glass-input" style="min-height:34px;font-size:11.5px;max-width:210px;"><option value="ALL">Semua OPD</option></select>
+          <input id="hsSearchInput" type="search" class="glass-input" placeholder="Cari kode atau uraian..." style="min-height:34px;font-size:11.5px;width:200px;" />
+          <button type="button" id="hsResetFilterBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;display:none;">↺ Reset Filter</button>
           <button type="button" id="hsRefreshBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↻ Refresh</button>
         </div>
       </div>
+      <div id="hsCascadingFilters" class="hs-filter-bar" style="display:none;"></div>
       <div class="hs-kpi-strip">
         <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0f766e,#14b8a6);"><div class="dash-kpi-top"><span>Total Item</span><span>📋</span></div><div class="dash-kpi-val" id="hsKpiCount">0</div></div>
         <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0369a1,#38bdf8);"><div class="dash-kpi-top"><span>Total Pagu</span><span>💰</span></div><div class="dash-kpi-val" id="hsKpiPagu">—</div></div>
@@ -5618,12 +5720,26 @@
         }
       }
 
-      // Kelompok Belanja horizontal bars
+      // Kelompok Belanja horizontal bars (image_3b08dc style)
       const kbWrap = document.getElementById("apbdKelompokWrap");
       const kb = d.kelompok_belanja || [];
       if (kbWrap) {
         if (!kb.length) kbWrap.innerHTML = `<div class="dash-empty">Belum ada data kelompok belanja <code>5.x.xx</code>.</div>`;
-        else kbWrap.innerHTML = kb.map(r => `<div class="dash-bar-row" style="--row-accent:#0284c7;cursor:default;"><div class="dash-bar-label"><span class="dash-bar-name"><span class="dt-code-chip">${escapeHtml(r.kode)}</span> ${escapeHtml(r.uraian)}</span><strong>${r.persen}%</strong></div><div class="dash-track-line" style="grid-template-columns:1fr 84px;"><div class="dash-track"><span style="width:${Math.max(1, Math.min(100, r.persen))}%;background:linear-gradient(90deg,#0369a1,#0ea5e9,#38bdf8);"></span></div><span style="text-align:right;font-size:10.5px;">${fmtRupiahShort_(r.pagu)}</span></div></div>`).join("");
+        else {
+          const maxPct = Math.max(1, ...kb.map(x => Number(x.persen) || 0));
+          const fmtPctId = v => Number(v || 0).toFixed(2).replace(".", ",") + "%";
+          kbWrap.className = "kb-list";
+          kbWrap.style.maxHeight = "340px";
+          kbWrap.style.overflowY = "auto";
+          kbWrap.innerHTML = kb.map(r => {
+            const w = Math.max(0.8, ((Number(r.persen) || 0) / maxPct) * 86);
+            const fullLbl = `${r.kode} - ${r.uraian}`;
+            return `<div class="kb-row" title="${escapeHtml(fullLbl)} • ${fmtRpFull_(r.pagu)} (${fmtPctId(r.persen)})">
+              <div class="kb-label">${escapeHtml(fullLbl)}</div>
+              <div class="kb-bar-area"><div class="kb-bar" style="width:${w.toFixed(2)}%;"></div><span class="kb-pct">${fmtPctId(r.persen)}</span></div>
+            </div>`;
+          }).join("");
+        }
       }
 
       // Urusan vertical bars SVG
@@ -5642,7 +5758,7 @@
         }
       }
 
-      // Ringkasan APBD table (4/5/6)
+      // Ringkasan APBD hierarchical table (image_3d3045 style)
       const rtWrap = document.getElementById("apbdRekTableWrap");
       const rtBadge = document.getElementById("apbdRekCountBadge");
       const rek = d.ringkasan_rekening || [];
@@ -5650,8 +5766,67 @@
       if (rtWrap) {
         if (!rek.length) rtWrap.innerHTML = `<div class="dash-empty">Sheet <strong>APBD_Rekening</strong> masih kosong. Klik <strong>📥 Import APBD / SSH</strong> untuk paste dari Excel/CSV.</div>`;
         else {
-          rtWrap.innerHTML = `<table class="dash-table"><thead><tr><th>Kode</th><th>Uraian</th><th style="text-align:right;">Pagu</th><th style="text-align:right;">Realisasi</th><th>Aksi</th></tr></thead><tbody>` +
-            rek.map(r => `<tr><td><span class="dt-code-chip">${escapeHtml(r.kode_rekening)}</span></td><td class="dt-title-cell">${escapeHtml(r.uraian)}</td><td style="text-align:right;"><strong>${fmtRpFull_(r.pagu_sesudah)}</strong></td><td style="text-align:right;">${r.realisasi > 0 ? fmtRpFull_(r.realisasi) : "—"}</td><td><button type="button" class="btn-secondary-glass" style="min-height:26px;padding:2px 8px;font-size:10.5px;" onclick="openLineageSshModal_('', '${escapeHtml(r.kode_rekening)}', '${escapeHtml(r.uraian)}')">🔍 Lacak &amp; SSH</button></td></tr>`).join("") + `</tbody></table>`;
+          const fmtAcct = v => {
+            const n = Number(v || 0);
+            if (!n) return "-";
+            const s = Math.round(Math.abs(n)).toLocaleString("id-ID");
+            return n < 0 ? `(${s})` : s;
+          };
+          const sortKode = (a, b) => {
+            const pa = String(a.kode_rekening || "").split(".").map(x => parseInt(x, 10));
+            const pb = String(b.kode_rekening || "").split(".").map(x => parseInt(x, 10));
+            for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+              const va = isNaN(pa[i]) ? -1 : pa[i], vb = isNaN(pb[i]) ? -1 : pb[i];
+              if (va !== vb) return va - vb;
+            }
+            return 0;
+          };
+          const byParent = (pref) => rek.filter(r => r.kode_rekening === pref || r.kode_rekening.indexOf(pref + ".") === 0).sort(sortKode);
+          const sumTop = (list, pref) => {
+            const l2 = list.filter(r => r.kode_rekening.split(".").length === 2 && r.kode_rekening.indexOf(pref) === 0);
+            if (l2.length) return l2.reduce((s, x) => s + (x.pagu_sesudah || 0), 0);
+            const l3 = list.filter(r => r.kode_rekening.split(".").length === 3 && r.kode_rekening.indexOf(pref) === 0);
+            return l3.reduce((s, x) => s + (x.pagu_sesudah || 0), 0);
+          };
+          const sumRealTop = (list, pref) => {
+            const l2 = list.filter(r => r.kode_rekening.split(".").length === 2 && r.kode_rekening.indexOf(pref) === 0);
+            if (l2.length && l2.some(x => x.realisasi > 0)) return l2.reduce((s, x) => s + (x.realisasi || 0), 0);
+            const l3 = list.filter(r => r.kode_rekening.split(".").length === 3 && r.kode_rekening.indexOf(pref) === 0);
+            return l3.reduce((s, x) => s + (x.realisasi || 0), 0);
+          };
+          const renderRow = r => {
+            const isParent = r.kode_rekening.split(".").length <= 2;
+            const cls = isParent ? "apbd-row-parent" : "apbd-row-child";
+            const lbl = `${r.kode_rekening} - ${r.uraian}`;
+            return `<tr class="${cls}"><td>${escapeHtml(lbl)}</td><td style="text-align:right;">${fmtAcct(r.pagu_sesudah)}</td><td style="text-align:right;">${r.realisasi > 0 ? fmtAcct(r.realisasi) : "-"}</td><td style="text-align:center;"><button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="openLineageSshModal_('', '${escapeHtml(r.kode_rekening)}', '${escapeHtml(r.uraian)}')">🔍</button></td></tr>`;
+          };
+          const pRows = byParent("4");
+          const bRows = byParent("5");
+          const pbInRows = byParent("6.1");
+          const pbOutRows = byParent("6.2");
+          const totPend = (d.kpi?.pendapatan > 0 ? d.kpi.pendapatan : sumTop(pRows, "4."));
+          const totBel = (d.kpi?.belanja > 0 ? d.kpi.belanja : sumTop(bRows, "5."));
+          const totPbIn = sumTop(pbInRows, "6.1");
+          const totPbOut = sumTop(pbOutRows, "6.2");
+          const totPbNet = (d.kpi?.pembiayaan !== undefined ? d.kpi.pembiayaan : (totPbIn - totPbOut));
+          const surplus1 = totPend - totBel;
+          const totalApbd = Math.max(totBel, totPend + totPbNet);
+          const surplusAkhir = surplus1 + totPbNet;
+
+          const bodyHtml = [
+            ...pRows.map(renderRow),
+            `<tr class="apbd-row-subtotal"><td>PENDAPATAN</td><td style="text-align:right;">${fmtAcct(totPend)}</td><td style="text-align:right;">${sumRealTop(pRows, "4.") > 0 ? fmtAcct(sumRealTop(pRows, "4.")) : "-"}</td><td></td></tr>`,
+            ...bRows.map(renderRow),
+            `<tr class="apbd-row-subtotal"><td>BELANJA</td><td style="text-align:right;">${fmtAcct(totBel)}</td><td style="text-align:right;">${sumRealTop(bRows, "5.") > 0 ? fmtAcct(sumRealTop(bRows, "5.")) : "-"}</td><td></td></tr>`,
+            `<tr class="apbd-row-surplus"><td>Surplus / Defisit</td><td style="text-align:right;">${fmtAcct(surplus1)}</td><td></td><td></td></tr>`,
+            ...pbInRows.map(renderRow),
+            ...pbOutRows.map(renderRow),
+            `<tr class="apbd-row-subtotal"><td>PEMBIAYAAN (NETTO)</td><td style="text-align:right;">${fmtAcct(totPbNet)}</td><td></td><td></td></tr>`,
+            `<tr class="apbd-row-grand"><td>TOTAL</td><td style="text-align:right;">${fmtAcct(totalApbd)}</td><td></td><td></td></tr>`,
+            `<tr class="apbd-row-surplus"><td>Surplus / Defisit</td><td style="text-align:right;">${fmtAcct(surplusAkhir)}</td><td></td><td></td></tr>`,
+          ].join("");
+
+          rtWrap.innerHTML = `<table class="apbd-hier-table"><thead><tr><th>RINGKASAN APBD</th><th style="text-align:right;">ANGGARAN (RP)</th><th style="text-align:right;">REALISASI (RP)</th><th style="text-align:center;width:54px;">SSH</th></tr></thead><tbody>${bodyHtml}</tbody></table>`;
         }
       }
     }
@@ -5828,11 +6003,36 @@
 
   
     // ========================================================================
-    // ACTIVE HIERARCHY L3 - L7 PANEL (URUSAN .. SUB KEGIATAN)
+    // ACTIVE HIERARCHY L3 - L7 PANEL (SASARAN STYLE + CASCADING FILTERS + DRILL-DOWN)
     // ========================================================================
     const EXT_HIER_LEVELS = new Set(["urusan", "bidang urusan", "program", "kegiatan", "sub kegiatan"]);
+    const HS_PARENT_META = {
+      "Urusan": { next: "Bidang Urusan", nextKey: "urusan", parents: [] },
+      "Bidang Urusan": { next: "Program", nextKey: "bidang", parents: [{ key: "urusan", label: "Urusan (L3)", kodeField: "kode_urusan", namaField: "nama_urusan" }] },
+      "Program": { next: "Kegiatan", nextKey: "program", parents: [
+        { key: "opd", label: "OPD / SKPD", kodeField: "nama_opd", namaField: "nama_opd" },
+        { key: "urusan", label: "Urusan (L3)", kodeField: "kode_urusan", namaField: "nama_urusan" },
+        { key: "bidang", label: "Bidang Urusan (L4)", kodeField: "kode_bidang", namaField: "nama_bidang" },
+      ] },
+      "Kegiatan": { next: "Sub Kegiatan", nextKey: "kegiatan", parents: [
+        { key: "opd", label: "OPD / SKPD", kodeField: "nama_opd", namaField: "nama_opd" },
+        { key: "urusan", label: "Urusan (L3)", kodeField: "kode_urusan", namaField: "nama_urusan" },
+        { key: "bidang", label: "Bidang Urusan (L4)", kodeField: "kode_bidang", namaField: "nama_bidang" },
+        { key: "program", label: "Program (L5)", kodeField: "kode_program", namaField: "nama_program" },
+      ] },
+      "Sub Kegiatan": { next: "", nextKey: "", parents: [
+        { key: "opd", label: "OPD / SKPD", kodeField: "nama_opd", namaField: "nama_opd" },
+        { key: "urusan", label: "Urusan (L3)", kodeField: "kode_urusan", namaField: "nama_urusan" },
+        { key: "bidang", label: "Bidang Urusan (L4)", kodeField: "kode_bidang", namaField: "nama_bidang" },
+        { key: "program", label: "Program (L5)", kodeField: "kode_program", namaField: "nama_program" },
+        { key: "kegiatan", label: "Kegiatan (L6)", kodeField: "kode_kegiatan", namaField: "nama_kegiatan" },
+      ] },
+    };
+
     let hsDataCache = null;
     let hsPage = 1;
+    let hsFilterState = { opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" };
+    let hsPendingFilters = null;
     const HS_PAGE_SIZE = 24;
 
     function isExtHierLevel_(lvl = activeHierarchyLevel) {
@@ -5844,7 +6044,13 @@
       if (hsP) hsP.style.display = "none";
     }
 
-    const _origSetHierLevel_v31 = setHierarchyLevel;
+    function drillDownExtHier_(targetLevel, presetFilters) {
+      hsPendingFilters = Object.assign({ opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" }, presetFilters || {});
+      setHierarchyLevel(targetLevel, true);
+    }
+    window.drillDownExtHier_ = drillDownExtHier_;
+
+    const _origSetHierLevel_v32 = setHierarchyLevel;
     setHierarchyLevel = function(level, sync = true) {
       const hsP = document.getElementById("hierarchyStagePanel");
       if (isExtHierLevel_(level)) {
@@ -5863,18 +6069,20 @@
         localHeaderBarEl.style.display = "none";
         if (hsP) hsP.style.display = "flex";
         hsPage = 1;
+        hsFilterState = hsPendingFilters || { opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" };
+        hsPendingFilters = null;
         loadExtHierPanel_(level);
         if (typeof syncMobileMenuState === "function") syncMobileMenuState();
         return;
       }
       if (hsP) hsP.style.display = "none";
-      _origSetHierLevel_v31(level, sync);
+      _origSetHierLevel_v32(level, sync);
     };
 
-    const _origSetActiveMod_v31 = setActiveModule;
+    const _origSetActiveMod_v32 = setActiveModule;
     setActiveModule = function(modName, sync = false) {
       hideAllExtHierIfNeeded_();
-      _origSetActiveMod_v31(modName, sync);
+      _origSetActiveMod_v32(modName, sync);
     };
 
     async function loadExtHierPanel_(level) {
@@ -5891,25 +6099,81 @@
         if (!data || !data.ok) throw new Error(data?.message || "Gagal memuat " + level);
         hsDataCache = data;
         document.getElementById("hsCodeBadge").textContent = data.code || "L";
-        const opdSel = document.getElementById("hsOpdFilter");
-        if (opdSel) {
-          const opts = data.opd_options || [];
-          opdSel.style.display = opts.length ? "" : "none";
-          opdSel.innerHTML = `<option value="ALL">Semua OPD (${opts.length})</option>` + opts.map(o => `<option value="${escapeHtml(o.nama)}">${escapeHtml(o.nama)}</option>`).join("");
-        }
         renderExtHierGrid_();
       } catch (err) {
         if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Gagal memuat: ${escapeHtml(err.message || err)}</div>`;
       }
     }
 
+    function renderHsCascadingFilters_(d) {
+      const bar = document.getElementById("hsCascadingFilters");
+      const resetBtn = document.getElementById("hsResetFilterBtn");
+      if (!bar) return;
+      const meta = HS_PARENT_META[d.level] || { parents: [] };
+      const allItems = d.items || [];
+      if (!meta.parents.length || !allItems.length) {
+        bar.style.display = "none";
+        bar.innerHTML = "";
+        if (resetBtn) resetBtn.style.display = "none";
+        return;
+      }
+
+      // Compute dependent options for each parent filter based on ALL OTHER active filters above it
+      bar.style.display = "flex";
+      const htmlFields = meta.parents.map((p, idx) => {
+        const subset = allItems.filter(it => {
+          for (let j = 0; j < idx; j++) {
+            const up = meta.parents[j];
+            const val = hsFilterState[up.key] || "ALL";
+            if (val !== "ALL" && String(it[up.kodeField] || "") !== val) return false;
+          }
+          return true;
+        });
+        const optMap = new Map();
+        subset.forEach(it => {
+          const kv = String(it[p.kodeField] || "").trim();
+          const nm = String(it[p.namaField] || kv).trim();
+          if (kv && !optMap.has(kv)) optMap.set(kv, nm);
+        });
+        const sortedOpts = Array.from(optMap.entries()).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+        const curVal = hsFilterState[p.key] || "ALL";
+        const validVal = (curVal !== "ALL" && optMap.has(curVal)) ? curVal : "ALL";
+        hsFilterState[p.key] = validVal;
+        const optHtml = `<option value="ALL">Semua (${sortedOpts.length})</option>` + sortedOpts.map(([kv, nm]) => {
+          const text = p.key === "opd" ? nm : `${kv} - ${nm}`;
+          return `<option value="${escapeHtml(kv)}" ${validVal === kv ? "selected" : ""}>${escapeHtml(text)}</option>`;
+        }).join("");
+        return `<div class="hs-filter-field"><label>${escapeHtml(p.label)}</label><select class="glass-input hs-casc-sel" data-fkey="${escapeHtml(p.key)}">${optHtml}</select></div>`;
+      }).join("");
+
+      bar.innerHTML = htmlFields;
+      bar.querySelectorAll(".hs-casc-sel").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const fk = sel.dataset.fkey;
+          hsFilterState[fk] = sel.value || "ALL";
+          // Reset downstream filters when a parent changes
+          const idx = meta.parents.findIndex(x => x.key === fk);
+          for (let j = idx + 1; j < meta.parents.length; j++) hsFilterState[meta.parents[j].key] = "ALL";
+          hsPage = 1;
+          renderExtHierGrid_();
+        });
+      });
+
+      const anyActive = meta.parents.some(p => (hsFilterState[p.key] || "ALL") !== "ALL") || Boolean((document.getElementById("hsSearchInput")?.value || "").trim());
+      if (resetBtn) resetBtn.style.display = anyActive ? "" : "none";
+    }
+
     function renderExtHierGrid_() {
       const d = hsDataCache; if (!d) return;
+      renderHsCascadingFilters_(d);
+      const meta = HS_PARENT_META[d.level] || { parents: [], next: "", nextKey: "" };
       const q = (document.getElementById("hsSearchInput")?.value || "").trim().toLowerCase();
-      const opdF = document.getElementById("hsOpdFilter")?.value || "ALL";
       const filtered = (d.items || []).filter(it => {
-        if (opdF !== "ALL" && it.nama_opd !== opdF) return false;
-        if (q && !`${it.kode} ${it.nama} ${it.nama_opd}`.toLowerCase().includes(q)) return false;
+        for (const p of meta.parents) {
+          const fv = hsFilterState[p.key] || "ALL";
+          if (fv !== "ALL" && String(it[p.kodeField] || "") !== fv) return false;
+        }
+        if (q && !`${it.kode} ${it.nama} ${it.nama_opd} ${it.nama_urusan || ""} ${it.nama_bidang || ""} ${it.nama_program || ""} ${it.nama_kegiatan || ""}`.toLowerCase().includes(q)) return false;
         return true;
       });
       const sumPagu = filtered.reduce((s, x) => s + (x.pagu || 0), 0);
@@ -5935,25 +6199,54 @@
 
       grid.innerHTML = slice.map(it => {
         const ser = it.serapan_pct;
-        return `<div class="hs-card" style="--row-accent:${accentIndikator_(ser)};">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <span class="dt-code-chip">${escapeHtml(it.kode)}</span>
-            <span class="dash-pill ${ser !== null && ser < 50 ? "bad" : ""}">${ser !== null ? ser + "%" : "—"}</span>
+        const crumbs = [];
+        if (it.kode_urusan && d.level !== "Urusan") crumbs.push(`L3 ${it.kode_urusan}`);
+        if (it.kode_bidang && !["Urusan", "Bidang Urusan"].includes(d.level)) crumbs.push(`L4 ${it.kode_bidang}`);
+        if (it.kode_program && ["Kegiatan", "Sub Kegiatan"].includes(d.level)) crumbs.push(`L5 ${it.kode_program}`);
+        if (it.kode_kegiatan && d.level === "Sub Kegiatan") crumbs.push(`L6 ${it.kode_kegiatan}`);
+        const drillPayload = {};
+        if (it.nama_opd) drillPayload.opd = it.nama_opd;
+        if (it.kode_urusan) drillPayload.urusan = it.kode_urusan;
+        if (it.kode_bidang) drillPayload.bidang = it.kode_bidang;
+        if (it.kode_program) drillPayload.program = it.kode_program;
+        if (it.kode_kegiatan) drillPayload.kegiatan = it.kode_kegiatan;
+        if (d.level === "Urusan") drillPayload.urusan = it.kode;
+        if (d.level === "Bidang Urusan") drillPayload.bidang = it.kode;
+        if (d.level === "Program") drillPayload.program = it.kode;
+        if (d.level === "Kegiatan") drillPayload.kegiatan = it.kode;
+        const drillAttr = escapeHtml(JSON.stringify(drillPayload));
+
+        return `<article class="hs-card">
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <span class="dt-code-chip">${escapeHtml(it.kode)}</span>
+              <span class="status-badge ${ser !== null && ser >= 75 ? "is-ok" : (ser !== null && ser < 50 ? "is-bad" : "is-warn")}">${ser !== null ? ser + "%" : "—"}</span>
+            </div>
+            <strong class="font-display" style="font-size:13px;line-height:1.38;">${escapeHtml(it.nama)}</strong>
+            ${(it.nama_opd || crumbs.length) ? `<div class="hs-bread-box">${it.nama_opd ? `<div><strong>${escapeHtml(it.nama_opd)}</strong></div>` : ""}${crumbs.length ? `<div style="opacity:0.85;">${escapeHtml(crumbs.join(" › "))}</div>` : ""}</div>` : ""}
           </div>
-          <strong style="font-size:13px;line-height:1.35;">${escapeHtml(it.nama)}</strong>
-          ${it.nama_opd ? `<div style="font-size:11px;color:var(--text-muted);">${escapeHtml(it.nama_opd)}</div>` : ""}
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);">
-            <span>Pagu: <strong>${fmtRupiahShort_(it.pagu)}</strong></span>
-            <span>Real: <strong>${fmtRupiahShort_(it.realisasi)}</strong></span>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="kpi-grid">
+              <div class="kpi-box"><div class="kpi-top"><span>Serapan ${activeTahun}</span><strong class="${toneByPct(ser)}">${ser !== null ? ser + "%" : "—"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:${gradIndikator_(ser)};"></div></div></div>
+              <div class="kpi-box"><div class="kpi-top"><span>Pagu</span><strong>${fmtRupiahShort_(it.pagu)}</strong></div><div style="font-size:10px;color:var(--text-muted);">Real: ${fmtRupiahShort_(it.realisasi)}</div></div>
+            </div>
+            <div class="hs-card-actions">
+              ${canTrace ? `<button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 9px;font-size:10.5px;" onclick="openLineageSshModal_('${escapeHtml(it.kode)}', '', '${escapeHtml(it.nama)}')">🔍 Lacak &amp; SSH</button>` : ""}
+              ${meta.next ? `<button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 9px;font-size:10.5px;margin-left:auto;" data-drill-target="${escapeHtml(meta.next)}" data-drill-json="${drillAttr}">↗ ${escapeHtml(meta.next)}</button>` : ""}
+            </div>
           </div>
-          <div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:${gradIndikator_(ser)};"></span></div>
-          ${canTrace ? `<div style="margin-top:2px;"><button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:11px;" onclick="openLineageSshModal_('${escapeHtml(it.kode)}', '', '${escapeHtml(it.nama)}')">🔍 Lacak &amp; SSH</button></div>` : ""}
-        </div>`;
+        </article>`;
       }).join("");
+
+      grid.querySelectorAll("[data-drill-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          try { drillDownExtHier_(btn.dataset.drillTarget, JSON.parse(btn.dataset.drillJson || "{}")); } catch (e) {}
+        });
+      });
 
       pager.innerHTML = totalPages > 1
         ? `<button type="button" class="btn-secondary-glass" style="min-height:32px;padding:4px 10px;font-size:11.5px;" ${hsPage <= 1 ? "disabled" : ""} id="hsPrevBtn">« Sebelumnya</button>
-           <span class="dash-pill muted">Hal ${hsPage} / ${totalPages}</span>
+           <span class="dash-pill muted">Hal ${hsPage} / ${totalPages} • ${filtered.length} item</span>
            <button type="button" class="btn-secondary-glass" style="min-height:32px;padding:4px 10px;font-size:11.5px;" ${hsPage >= totalPages ? "disabled" : ""} id="hsNextBtn">Berikutnya »</button>`
         : "";
       document.getElementById("hsPrevBtn")?.addEventListener("click", () => { if (hsPage > 1) { hsPage--; renderExtHierGrid_(); } });
@@ -5961,8 +6254,137 @@
     }
 
     document.getElementById("hsSearchInput")?.addEventListener("input", () => { hsPage = 1; renderExtHierGrid_(); });
-    document.getElementById("hsOpdFilter")?.addEventListener("change", () => { hsPage = 1; renderExtHierGrid_(); });
+    document.getElementById("hsResetFilterBtn")?.addEventListener("click", () => {
+      hsFilterState = { opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" };
+      const si = document.getElementById("hsSearchInput"); if (si) si.value = "";
+      hsPage = 1; renderExtHierGrid_();
+    });
     document.getElementById("hsRefreshBtn")?.addEventListener("click", () => loadExtHierPanel_(activeHierarchyLevel));
+
+    // ========================================================================
+    // CASCADING INTEGRASI L3 - L7 (PROGRAM / KEGIATAN / SUB KEGIATAN PER OPD)
+    // ========================================================================
+    let cascadeApbdCache = null;
+    let cascadeApbdOpen = false;
+    let cascadeApbdOpd = "ALL";
+    let cascadeApbdQ = "";
+
+    const _origRenderCascading_v32 = renderCascadingBoard;
+    renderCascadingBoard = function() {
+      _origRenderCascading_v32();
+      const host = cascadeBoardEl.firstElementChild;
+      if (!host) return;
+      const drawer = document.createElement("div");
+      drawer.id = "cascadeApbdDrawer";
+      drawer.className = "cascade-apbd-drawer";
+      drawer.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong class="font-display" style="font-size:14px;">Integrasi Anggaran L3–L7 &amp; Rincian SSH (${activeTahun})</strong>
+          <div style="font-size:11px;color:var(--text-muted);">Terhubung otomatis ke Sasaran jika <code>Kode_Sasaran</code> diisi • data belum terpetakan dikelompokkan per OPD</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="cadToggleBtn" class="btn-secondary-glass" style="min-height:32px;padding:4px 12px;font-size:11.5px;">${cascadeApbdOpen ? "▾ Tutup Panel L3–L7" : "▸ Muat Integrasi L5–L7 (Program / Sub Kegiatan)"}</button>
+        </div>
+      </div>
+      <div id="cadContentWrap" style="display:${cascadeApbdOpen ? "flex" : "none"};flex-direction:column;gap:8px;"></div>`;
+      host.appendChild(drawer);
+
+      document.getElementById("cadToggleBtn")?.addEventListener("click", async () => {
+        cascadeApbdOpen = !cascadeApbdOpen;
+        document.getElementById("cadToggleBtn").textContent = cascadeApbdOpen ? "▾ Tutup Panel L3–L7" : "▸ Muat Integrasi L5–L7 (Program / Sub Kegiatan)";
+        const cw = document.getElementById("cadContentWrap");
+        if (!cw) return;
+        cw.style.display = cascadeApbdOpen ? "flex" : "none";
+        if (cascadeApbdOpen) {
+          if (!cascadeApbdCache || cascadeApbdCache.tahun !== activeTahun) await fetchCascadeApbdData_();
+          renderCascadeApbdDrawer_();
+        }
+      });
+      if (cascadeApbdOpen && cascadeApbdCache && cascadeApbdCache.tahun === activeTahun) renderCascadeApbdDrawer_();
+    };
+
+    async function fetchCascadeApbdData_() {
+      const cw = document.getElementById("cadContentWrap");
+      if (cw) cw.innerHTML = `<div class="dash-empty">Memuat Program, Kegiatan &amp; Sub Kegiatan ${activeTahun}...</div>`;
+      const getLvl = async (lvl) => {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL);
+        u.searchParams.set("action", "get_hierarchy_level");
+        u.searchParams.set("level", lvl);
+        u.searchParams.set("tahun", String(activeTahun));
+        return await parseApiJson(await fetch(u.toString()));
+      };
+      try {
+        const [pRes, kRes, sRes] = await Promise.all([getLvl("Program"), getLvl("Kegiatan"), getLvl("Sub Kegiatan")]);
+        cascadeApbdCache = {
+          tahun: activeTahun,
+          programs: pRes?.items || [],
+          kegiatans: kRes?.items || [],
+          subs: sRes?.items || [],
+        };
+      } catch (err) {
+        if (cw) cw.innerHTML = `<div class="dash-empty">Gagal memuat integrasi L3–L7: ${escapeHtml(err.message || err)}</div>`;
+      }
+    }
+
+    function renderCascadeApbdDrawer_() {
+      const cw = document.getElementById("cadContentWrap");
+      if (!cw || !cascadeApbdCache) return;
+      const progs = cascadeApbdCache.programs || [];
+      const kegs = cascadeApbdCache.kegiatans || [];
+      const subs = cascadeApbdCache.subs || [];
+      const opds = Array.from(new Set(progs.map(p => p.nama_opd).filter(Boolean))).sort();
+      const q = cascadeApbdQ.trim().toLowerCase();
+
+      const filteredProgs = progs.filter(p => {
+        if (cascadeApbdOpd !== "ALL" && p.nama_opd !== cascadeApbdOpd) return false;
+        if (q && !`${p.kode} ${p.nama} ${p.nama_opd}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const byOpd = new Map();
+      filteredProgs.forEach(p => {
+        const nm = p.nama_opd || "OPD Belum Teridentifikasi";
+        if (!byOpd.has(nm)) byOpd.set(nm, []);
+        byOpd.get(nm).push(p);
+      });
+
+      const ctrlHtml = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <select id="cadOpdSel" class="glass-input" style="min-height:32px;font-size:11px;max-width:260px;"><option value="ALL">Semua OPD (${opds.length})</option>${opds.map(o => `<option value="${escapeHtml(o)}" ${cascadeApbdOpd === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select>
+        <input id="cadSearchInp" type="search" class="glass-input" value="${escapeHtml(cascadeApbdQ)}" placeholder="Cari program / OPD..." style="min-height:32px;font-size:11px;width:210px;" />
+        <span class="dash-pill muted">${filteredProgs.length} Program • ${kegs.length} Kegiatan • ${subs.length} Sub</span>
+      </div>`;
+
+      const groupsHtml = Array.from(byOpd.entries()).slice(0, 45).map(([opdName, list]) => {
+        const opdPagu = list.reduce((s, x) => s + (x.pagu || 0), 0);
+        const opdReal = list.reduce((s, x) => s + (x.realisasi || 0), 0);
+        const opdPct = opdPagu > 0 ? Math.round((opdReal / opdPagu) * 10000) / 100 : null;
+        const rows = list.map(p => {
+          const kCnt = kegs.filter(k => k.kode_opd === p.kode_opd && k.kode_program === p.kode).length;
+          const sCnt = subs.filter(sb => sb.kode_opd === p.kode_opd && sb.kode_program === p.kode).length;
+          return `<div class="cad-item-row">
+            <div style="flex:1 1 260px;min-width:0;">
+              <span class="dt-code-chip">${escapeHtml(p.kode)}</span>
+              <strong>${escapeHtml(p.nama)}</strong>
+              ${p.kode_sasaran ? `<span class="bridge-chip" style="margin-left:4px;">↳ Sasaran ${escapeHtml(p.kode_sasaran)}</span>` : ""}
+              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${kCnt} Kegiatan • ${sCnt} Sub Kegiatan</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:11px;"><strong>${fmtRupiahShort_(p.pagu)}</strong> (${p.serapan_pct !== null ? p.serapan_pct + "%" : "—"})</span>
+              <button type="button" class="btn-secondary-glass" style="min-height:26px;padding:2px 8px;font-size:10px;" onclick="drillDownExtHier_('Sub Kegiatan', ${escapeHtml(JSON.stringify({ opd: p.nama_opd, program: p.kode }))})">↗ Sub Kegiatan</button>
+              <button type="button" class="btn-secondary-glass" style="min-height:26px;padding:2px 8px;font-size:10px;" onclick="openLineageSshModal_('${escapeHtml(p.kode)}', '', '${escapeHtml(p.nama)}')">🔍 SSH</button>
+            </div>
+          </div>`;
+        }).join("");
+        return `<details class="cad-acc"${byOpd.size <= 3 ? " open" : ""}>
+          <summary><span>${escapeHtml(opdName)} <span class="dash-pill muted">${list.length} Program</span></span><span>${fmtRupiahShort_(opdPagu)} • <strong class="${toneByPct(opdPct)}">${opdPct !== null ? opdPct + "%" : "—"}</strong></span></summary>
+          <div class="cad-acc-body">${rows}</div>
+        </details>`;
+      }).join("");
+
+      cw.innerHTML = ctrlHtml + (groupsHtml || `<div class="dash-empty">Tidak ada Program yang cocok dengan filter.</div>`);
+      document.getElementById("cadOpdSel")?.addEventListener("change", e => { cascadeApbdOpd = e.target.value || "ALL"; renderCascadeApbdDrawer_(); });
+      document.getElementById("cadSearchInp")?.addEventListener("input", e => { cascadeApbdQ = e.target.value || ""; renderCascadeApbdDrawer_(); });
+    }
 
   </script>
 
