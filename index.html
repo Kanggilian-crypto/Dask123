@@ -906,21 +906,89 @@
     /* === Login Overlay & Admin Control Panel (RBAC 4-Role) === */
     .login-overlay {
       position: fixed; inset: 0; z-index: 200;
-      display: none; align-items: center; justify-content: center; padding: 18px;
-      background: radial-gradient(circle at 20% 20%, rgba(126,34,206,0.28), transparent 55%),
-                  radial-gradient(circle at 80% 80%, rgba(37,99,235,0.24), transparent 55%),
-                  rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(126,34,206,0.38), transparent 46%),
+        radial-gradient(circle at 85% 22%, rgba(37,99,235,0.32), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16,185,129,0.20), transparent 48%),
+        rgba(12, 16, 30, 0.78);
+      backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+      overflow-y: auto;
     }
     .login-overlay.open { display: flex; }
-    .login-card {
-      width: min(400px, 95vw); padding: 26px 24px; border-radius: 24px;
-      background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
-      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.42);
+    .auth-shell {
+      width: min(860px, 96vw); max-height: 94dvh; overflow: hidden;
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      border-radius: 26px;
+      background: var(--glass-bg-strong);
+      border: 1px solid rgba(255,255,255,0.26);
+      box-shadow: 0 30px 80px rgba(8, 12, 26, 0.52), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .auth-hero {
+      position: relative; padding: 34px 30px;
+      background: linear-gradient(155deg, rgba(88,28,135,0.92), rgba(37,99,235,0.86));
+      color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      overflow: hidden;
+    }
+    .auth-hero::after {
+      content: ""; position: absolute; width: 280px; height: 280px; right: -90px; bottom: -90px;
+      border-radius: 999px; background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .auth-logo-frame {
+      width: 66px; height: 66px; border-radius: 18px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.28);
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px; overflow: hidden;
+    }
+    .auth-logo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .auth-logo-fallback { font-weight: 800; font-size: 26px; color: #6d28d9; display: none; }
+    .auth-hero-badges { display: flex; flex-wrap: wrap; gap: 7px; position: relative; z-index: 1; }
+    .auth-hero-pill { font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.26); backdrop-filter: blur(8px); }
+    .auth-panel {
+      padding: 28px 26px; overflow-y: auto; max-height: 94dvh;
       display: flex; flex-direction: column; gap: 14px;
     }
-    .login-err { font-size: 12px; color: #e11d48; background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.3); border-radius: 10px; padding: 8px 10px; display: none; }
+    .auth-mobile-head { display: none; align-items: center; gap: 12px; }
+    .auth-mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+      border-radius: 14px; background: var(--glass-bg-subtle); border: 1px solid var(--input-border);
+    }
+    .auth-mode-tab {
+      border: 0; background: transparent; color: var(--text-secondary);
+      padding: 8px 10px; min-height: 38px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.18s ease;
+    }
+    .auth-mode-tab.is-active {
+      background: linear-gradient(135deg, #7e22ce, #2563eb); color: #fff;
+      box-shadow: 0 6px 16px rgba(126,34,206,0.28);
+    }
+    .auth-field { display: flex; flex-direction: column; gap: 5px; }
+    .auth-field label { font-size: 11px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.02em; }
+    .auth-pw-wrap { position: relative; display: flex; align-items: center; }
+    .auth-pw-wrap .glass-input { width: 100%; padding-right: 42px; }
+    .auth-pw-eye {
+      position: absolute; right: 6px; border: 0; background: transparent;
+      color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .login-err { font-size: 12px; color: #e11d48; background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.3); border-radius: 11px; padding: 9px 11px; display: none; line-height: 1.4; }
     .login-err.show { display: block; }
+    .login-ok { font-size: 12px; color: #059669; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.34); border-radius: 11px; padding: 9px 11px; display: none; line-height: 1.4; }
+    .login-ok.show { display: block; }
+    .pending-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #f59e0b; color: #fff; font-size: 10px; font-weight: 800; margin-left: 4px; }
+    .pending-card { background: rgba(245,158,11,0.09); border: 1px solid rgba(245,158,11,0.34); border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; display: none; flex-direction: column; gap: 8px; }
+    .pending-card.show { display: flex; }
+    .pending-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 11px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); }
+    @media (max-width: 760px) {
+      .auth-shell { grid-template-columns: 1fr; width: min(420px, 95vw); }
+      .auth-hero { display: none; }
+      .auth-mobile-head { display: flex; }
+      .auth-panel { padding: 22px 18px; }
+    }
     .user-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--input-border); font-size: 11px; font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
     .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .admin-tab-btn { border: 1px solid var(--input-border); background: var(--glass-bg-subtle); color: var(--text-secondary); padding: 7px 14px; min-height: 36px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -1084,7 +1152,7 @@
       </div>
       <div class="admin-tabs">
         <button type="button" class="admin-tab-btn is-active" data-admin-tab="perms">🔐 Matriks Hak Akses</button>
-        <button type="button" class="admin-tab-btn" data-admin-tab="users">👥 Kelola Pengguna</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="users">👥 Kelola Pengguna<span id="adminPendingBadge" class="pending-badge" style="display:none;">0</span></button>
         <button type="button" class="admin-tab-btn" data-admin-tab="audit">🧾 Log Aktivitas</button>
       </div>
 
@@ -1105,6 +1173,10 @@
       </div>
 
       <div id="adminTabUsers" style="display:none;">
+        <div id="adminPendingCard" class="pending-card">
+          <div style="font-size:11.5px;font-weight:800;color:#b45309;text-transform:uppercase;letter-spacing:0.04em;">⏳ Permohonan Akun Menunggu Persetujuan</div>
+          <div id="adminPendingList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
         <div class="ca-card" style="margin-bottom:12px;">
           <div class="ca-card-title"><span>Tambah / Perbarui Pengguna</span></div>
           <div class="user-form-grid">
@@ -1556,28 +1628,116 @@
     </div>
   </div>
 
-  <!-- Wajib Login Overlay (Session Token RBAC 4-Role) -->
+  <!-- Wajib Login Overlay (Redesigned Modern Split Glass + LOGO.png + Ajukan Akun) -->
   <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <form id="loginForm" class="login-card">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div class="brand-logo" aria-hidden="true" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7e22ce,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">D</div>
-        <div>
-          <h2 id="loginTitle" class="font-display" style="margin:0;font-size:18px;">Masuk ke Dask</h2>
-          <div style="font-size:11.5px;color:var(--text-muted);">Evaluasi Tujuan, Sasaran &amp; Capaian</div>
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <div style="display:flex;flex-direction:column;gap:18px;position:relative;z-index:1;">
+          <div class="auth-logo-frame">
+            <img src="LOGO.png" alt="Logo Dask" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span class="auth-logo-fallback">D</span>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;opacity:0.82;margin-bottom:6px;">Dask Platform</div>
+            <h1 class="font-display" style="margin:0;font-size:26px;line-height:1.18;">Evaluasi Tujuan, Sasaran &amp; Capaian</h1>
+            <p style="margin:10px 0 0;font-size:13px;line-height:1.55;opacity:0.9;">
+              Sistem evaluasi perencanaan daerah terpadu dengan cascading kinerja, analitik capaian multi-target, pembanding se-Sulawesi Tengah, dan telaah AI.
+            </p>
+          </div>
+        </div>
+        <div class="auth-hero-badges">
+          <span class="auth-hero-pill">🔐 RBAC 4-Role</span>
+          <span class="auth-hero-pill">🌿 Cascading Kinerja</span>
+          <span class="auth-hero-pill">📊 Analitik Sulteng</span>
         </div>
       </div>
-      <div id="loginErrBox" class="login-err"></div>
-      <div style="display:flex;flex-direction:column;gap:5px;">
-        <label for="loginUsername" style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">Username</label>
-        <input id="loginUsername" type="text" class="glass-input" placeholder="Masukkan username" autocomplete="username" required />
+
+      <div class="auth-panel">
+        <div class="auth-mobile-head">
+          <div class="auth-logo-frame" style="width:46px;height:46px;border-radius:13px;padding:5px;flex-shrink:0;">
+            <img src="LOGO.png" alt="Logo Dask" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span class="auth-logo-fallback" style="font-size:20px;">D</span>
+          </div>
+          <div>
+            <h2 class="font-display" style="margin:0;font-size:17px;">Dask • Evaluasi AI</h2>
+            <div style="font-size:11px;color:var(--text-muted);">Perencanaan, Cascading &amp; Capaian</div>
+          </div>
+        </div>
+
+        <div class="auth-mode-tabs" role="tablist" aria-label="Mode Autentikasi">
+          <button type="button" class="auth-mode-tab is-active" data-auth-mode="login">Masuk</button>
+          <button type="button" class="auth-mode-tab" data-auth-mode="request">Ajukan Akun</button>
+        </div>
+
+        <div id="loginErrBox" class="login-err"></div>
+        <div id="loginOkBox" class="login-ok"></div>
+
+        <!-- Form Login -->
+        <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <h2 id="loginTitle" class="font-display" style="margin:0;font-size:19px;">Selamat Datang Kembali</h2>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Masuk dengan akun Dask Anda untuk melanjutkan.</div>
+          </div>
+          <div class="auth-field">
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" type="text" class="glass-input" placeholder="contoh: rina.bappeda" autocomplete="username" required />
+          </div>
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="auth-pw-wrap">
+              <input id="loginPassword" type="password" class="glass-input" placeholder="Masukkan password" autocomplete="current-password" required />
+              <button type="button" class="auth-pw-eye" data-toggle-pw="loginPassword" aria-label="Tampilkan password">👁</button>
+            </div>
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="btn-primary-glass" style="width:100%;justify-content:center;min-height:44px;font-size:13.5px;margin-top:2px;">Masuk ke Aplikasi</button>
+          <div style="font-size:10.5px;color:var(--text-muted);text-align:center;">
+            Sesi otomatis berakhir saat tab ditutup demi keamanan perangkat bersama.
+          </div>
+        </form>
+
+        <!-- Form Ajukan Permohonan Akun -->
+        <form id="reqAccountForm" style="display:none;flex-direction:column;gap:10px;">
+          <div>
+            <h2 class="font-display" style="margin:0;font-size:18px;">Ajukan Permohonan Akun</h2>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Akun akan aktif setelah disetujui Administrator di Control Panel.</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="auth-field">
+              <label for="reqUsername">Username</label>
+              <input id="reqUsername" type="text" class="glass-input" placeholder="min. 3 huruf" required />
+            </div>
+            <div class="auth-field">
+              <label for="reqRole">Role Diminta</label>
+              <select id="reqRole" class="glass-input">
+                <option value="VIEWER">VIEWER (Lihat saja)</option>
+                <option value="OPERATOR">OPERATOR (Capaian &amp; Sulteng)</option>
+                <option value="ANALIS">ANALIS (Perencana)</option>
+              </select>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="reqNama">Nama Lengkap</label>
+            <input id="reqNama" type="text" class="glass-input" placeholder="Nama sesuai NIP / OPD" required />
+          </div>
+          <div class="auth-field">
+            <label for="reqUnit">OPD / Unit Kerja</label>
+            <input id="reqUnit" type="text" class="glass-input" placeholder="contoh: Bappeda / Dinas Pendidikan" required />
+          </div>
+          <div class="auth-field">
+            <label for="reqPassword">Buat Password</label>
+            <div class="auth-pw-wrap">
+              <input id="reqPassword" type="password" class="glass-input" placeholder="min. 6 karakter" autocomplete="new-password" required />
+              <button type="button" class="auth-pw-eye" data-toggle-pw="reqPassword" aria-label="Tampilkan password">👁</button>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="reqCatatan">Keperluan (Opsional)</label>
+            <input id="reqCatatan" type="text" class="glass-input" placeholder="contoh: Entri capaian Renstra 2026" />
+          </div>
+          <button id="reqSubmitBtn" type="submit" class="btn-primary-glass" style="width:100%;justify-content:center;min-height:42px;font-size:13px;margin-top:2px;">Kirim Permohonan Akun</button>
+        </form>
       </div>
-      <div style="display:flex;flex-direction:column;gap:5px;">
-        <label for="loginPassword" style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">Password</label>
-        <input id="loginPassword" type="password" class="glass-input" placeholder="Masukkan password" autocomplete="current-password" required />
-      </div>
-      <button id="loginSubmitBtn" type="submit" class="btn-primary-glass" style="width:100%;justify-content:center;min-height:44px;font-size:13.5px;margin-top:4px;">Masuk</button>
-      <div style="font-size:10.5px;color:var(--text-muted);text-align:center;">Sesi disimpan sementara di tab ini demi keamanan perangkat bersama.</div>
-    </form>
+    </div>
   </div>
 
   <script>
@@ -3802,13 +3962,64 @@
 
     async function loadAdminUsers_() {
       const tb = document.getElementById("adminUsersBody");
+      const pBadge = document.getElementById("adminPendingBadge");
+      const pCard = document.getElementById("adminPendingCard");
+      const pList = document.getElementById("adminPendingList");
       if (!tb) return;
       try {
         const u = new URL(APPS_SCRIPT_WEB_APP_URL); u.searchParams.set("action", "get_users");
         const data = await parseApiJson(await fetch(u.toString()));
         if (!data.ok) { tb.innerHTML = `<tr><td colspan="6">${escapeHtml(data.message || "Akses ditolak.")}</td></tr>`; return; }
         adminUsersRows = Array.isArray(data.items) ? data.items : [];
-        tb.innerHTML = adminUsersRows.map(x => `<tr><td><strong>${escapeHtml(x.username)}</strong></td><td style="text-align:left;">${escapeHtml(x.nama_lengkap)}</td><td><span class="bridge-chip">${escapeHtml(x.role)}</span></td><td>${x.is_active ? "Aktif" : "Nonaktif"}</td><td>${escapeHtml(x.last_login || "-")}</td><td><button type="button" class="btn-secondary-glass" style="min-height:28px;padding:2px 8px;font-size:10.5px;" data-edit-usr="${escapeHtml(x.username)}">Edit</button></td></tr>`).join("");
+        const pendings = adminUsersRows.filter(x => x.status === "PENDING");
+        if (pBadge) { pBadge.textContent = String(pendings.length); pBadge.style.display = pendings.length ? "inline-flex" : "none"; }
+        if (pCard && pList) {
+          pCard.classList.toggle("show", pendings.length > 0);
+          pList.innerHTML = pendings.map(p => `<div class="pending-row" data-p-user="${escapeHtml(p.username)}">
+            <div style="min-width:180px;flex:1;">
+              <strong style="font-size:12.5px;">${escapeHtml(p.nama_lengkap)}</strong> <span class="source-pill">@${escapeHtml(p.username)}</span>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(p.unit_kerja || "-")}${p.catatan ? " • " + escapeHtml(p.catatan) : ""}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <select class="glass-input p-role-sel" style="min-height:32px;padding:2px 8px;font-size:11.5px;">
+                ${["VIEWER","OPERATOR","ANALIS","ADMIN"].map(r => `<option value="${r}" ${p.role === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              <button type="button" class="btn-primary-glass p-approve-btn" style="min-height:32px;padding:3px 10px;font-size:11.5px;background:linear-gradient(135deg,#059669,#10b981);">✓ Setujui</button>
+              <button type="button" class="btn-danger-glass p-reject-btn" style="min-height:32px;padding:3px 10px;font-size:11.5px;">✕ Tolak</button>
+            </div>
+          </div>`).join("");
+          pList.querySelectorAll(".pending-row").forEach(rowEl => {
+            const uname = rowEl.dataset.pUser;
+            rowEl.querySelector(".p-approve-btn")?.addEventListener("click", async () => {
+              const role = rowEl.querySelector(".p-role-sel")?.value || "VIEWER";
+              try {
+                const res = await parseApiJson(await fetch(APPS_SCRIPT_WEB_APP_URL, {
+                  method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                  body: JSON.stringify({ action: "approve_user", username: uname, role }),
+                }));
+                if (!res.ok) throw new Error(res.message || "Gagal menyetujui.");
+                showToast(`Akun @${uname} disetujui sebagai ${role}!`, "success");
+                await loadAdminUsers_();
+              } catch (e) { showToast("Gagal: " + (e.message || e), "error"); }
+            });
+            rowEl.querySelector(".p-reject-btn")?.addEventListener("click", async () => {
+              if (!confirm(`Tolak permohonan akun @${uname}?`)) return;
+              try {
+                const res = await parseApiJson(await fetch(APPS_SCRIPT_WEB_APP_URL, {
+                  method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                  body: JSON.stringify({ action: "reject_user", username: uname }),
+                }));
+                if (!res.ok) throw new Error(res.message || "Gagal menolak.");
+                showToast(`Permohonan @${uname} ditolak.`, "success");
+                await loadAdminUsers_();
+              } catch (e) { showToast("Gagal: " + (e.message || e), "error"); }
+            });
+          });
+        }
+        tb.innerHTML = adminUsersRows.map(x => {
+          const stLbl = x.status === "PENDING" ? "⏳ Pending" : (x.status === "REJECTED" ? "✕ Ditolak" : (x.is_active ? "Aktif" : "Nonaktif"));
+          return `<tr><td><strong>${escapeHtml(x.username)}</strong></td><td style="text-align:left;">${escapeHtml(x.nama_lengkap)}${x.unit_kerja ? `<div style="font-size:10px;color:var(--text-muted);">${escapeHtml(x.unit_kerja)}</div>` : ""}</td><td><span class="bridge-chip">${escapeHtml(x.role)}</span></td><td>${stLbl}</td><td>${escapeHtml(x.last_login || "-")}</td><td><button type="button" class="btn-secondary-glass" style="min-height:28px;padding:2px 8px;font-size:10.5px;" data-edit-usr="${escapeHtml(x.username)}">Edit</button></td></tr>`;
+        }).join("");
         tb.querySelectorAll("[data-edit-usr]").forEach(b => b.addEventListener("click", () => {
           const usr = adminUsersRows.find(r => r.username === b.dataset.editUsr);
           if (!usr) return;
@@ -3876,6 +4087,60 @@
         showLoginOverlay_("");
       }
     })();
+
+
+    // Segmented Auth Mode Tabs (Masuk | Ajukan Akun) & Show/Hide Password
+    document.querySelectorAll("[data-auth-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.authMode;
+        document.querySelectorAll("[data-auth-mode]").forEach(b => b.classList.toggle("is-active", b === btn));
+        document.getElementById("loginForm").style.display = mode === "login" ? "flex" : "none";
+        document.getElementById("reqAccountForm").style.display = mode === "request" ? "flex" : "none";
+        document.getElementById("loginErrBox")?.classList.remove("show");
+        document.getElementById("loginOkBox")?.classList.remove("show");
+      });
+    });
+    document.querySelectorAll("[data-toggle-pw]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById(btn.dataset.togglePw);
+        if (!inp) return;
+        inp.type = inp.type === "password" ? "text" : "password";
+        btn.textContent = inp.type === "password" ? "👁" : "🙈";
+      });
+    });
+    document.getElementById("reqAccountForm")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const eb = document.getElementById("loginErrBox");
+      const ob = document.getElementById("loginOkBox");
+      const btn = document.getElementById("reqSubmitBtn");
+      eb?.classList.remove("show"); ob?.classList.remove("show");
+      if (btn) { btn.disabled = true; btn.textContent = "Mengirim..."; }
+      try {
+        const res = await _origFetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "request_account",
+            username: document.getElementById("reqUsername").value.trim(),
+            nama_lengkap: document.getElementById("reqNama").value.trim(),
+            unit_kerja: document.getElementById("reqUnit").value.trim(),
+            role: document.getElementById("reqRole").value,
+            password: document.getElementById("reqPassword").value,
+            catatan: document.getElementById("reqCatatan").value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          if (eb) { eb.textContent = data?.message || "Gagal mengirim permohonan."; eb.classList.add("show"); }
+        } else {
+          if (ob) { ob.textContent = data.message || "Permohonan berhasil dikirim! Menunggu persetujuan Administrator."; ob.classList.add("show"); }
+          document.getElementById("reqAccountForm").reset();
+        }
+      } catch (err) {
+        if (eb) { eb.textContent = "Gagal menghubungi server: " + (err.message || err); eb.classList.add("show"); }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Kirim Permohonan Akun"; }
+      }
+    });
 
   </script>
 
