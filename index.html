@@ -1087,6 +1087,144 @@
       .dash-viz-grid { grid-template-columns: 1fr; }
     }
 
+  
+    /* === DASHBOARD VISUAL POLISH (SASARAN-STYLE GLASS + ADAPTIVE GRADIENTS) === */
+    #dashboardPanel {
+      background: linear-gradient(155deg, rgba(255,255,255,0.68), rgba(248,250,252,0.46));
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.72);
+      box-shadow: 0 18px 42px rgba(15,23,42,0.09), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    [data-theme="dark"] #dashboardPanel {
+      background: linear-gradient(155deg, rgba(15,23,42,0.76), rgba(15,23,42,0.58));
+      border: 1px solid rgba(148,163,184,0.22);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .dash-kpi-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 14px 15px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(241,245,249,0.62));
+      border: 1px solid rgba(255,255,255,0.82);
+      box-shadow: 0 10px 24px rgba(15,23,42,0.07), inset 0 1px 0 rgba(255,255,255,0.92);
+      transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    [data-theme="dark"] .dash-kpi-card {
+      background: linear-gradient(160deg, rgba(30,41,59,0.78), rgba(15,23,42,0.68));
+      border: 1px solid rgba(148,163,184,0.22);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .dash-kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3.5px;
+      border-radius: 18px 18px 0 0;
+      background: var(--kpi-accent, linear-gradient(90deg, #0f766e, #14b8a6));
+    }
+    .dash-kpi-card::after {
+      content: "";
+      position: absolute;
+      top: -28px; right: -28px;
+      width: 96px; height: 96px;
+      border-radius: 999px;
+      background: var(--kpi-glow, rgba(20,184,166,0.16));
+      filter: blur(22px);
+      pointer-events: none;
+    }
+    .dash-kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(15,23,42,0.12), inset 0 1px 0 rgba(255,255,255,0.95);
+    }
+    #kpiCardCapaian { --kpi-accent: linear-gradient(90deg,#059669,#14b8a6,#2dd4bf); --kpi-glow: rgba(16,185,129,0.20); }
+    #kpiCardAnggaran { --kpi-accent: linear-gradient(90deg,#0369a1,#0ea5e9,#38bdf8); --kpi-glow: rgba(14,165,233,0.20); }
+    #kpiCardAi { --kpi-accent: linear-gradient(90deg,#6d28d9,#8b5cf6,#c084fc); --kpi-glow: rgba(139,92,246,0.20); }
+    #kpiCardBench { --kpi-accent: linear-gradient(90deg,#d97706,#f59e0b,#fcd34d); --kpi-glow: rgba(245,158,11,0.20); }
+    .dash-kpi-card:nth-child(5) { --kpi-accent: linear-gradient(90deg,#0d9488,#06b6d4,#67e8f9); --kpi-glow: rgba(6,182,212,0.18); }
+    .dash-kpi-top > span:last-child {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 10px;
+      background: rgba(255,255,255,0.72); border: 1px solid rgba(148,163,184,0.22);
+      font-size: 14px; box-shadow: 0 3px 8px rgba(15,23,42,0.06);
+    }
+    [data-theme="dark"] .dash-kpi-top > span:last-child { background: rgba(15,23,42,0.65); }
+    .dash-kpi-bar { height: 6px; background: rgba(148,163,184,0.20); }
+    .dash-kpi-bar > span { position: relative; transition: width 0.45s cubic-bezier(.22,1,.36,1); }
+    #dashKpiCapaianBar { background: linear-gradient(90deg,#059669,#14b8a6,#2dd4bf) !important; }
+    #dashKpiSerapanBar { background: linear-gradient(90deg,#0369a1,#0ea5e9,#38bdf8) !important; }
+    #dashKpiAiBar { background: linear-gradient(90deg,#6d28d9,#8b5cf6,#c084fc) !important; }
+    #dashKpiBenchBar { background: linear-gradient(90deg,#d97706,#f59e0b,#fbbf24) !important; }
+    #dashKpiLevelsBar { background: linear-gradient(90deg,#0d9488,#06b6d4,#38bdf8) !important; }
+
+    .dash-card {
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.82), rgba(248,250,252,0.56));
+      border: 1px solid rgba(255,255,255,0.78);
+      box-shadow: 0 10px 26px rgba(15,23,42,0.06), inset 0 1px 0 rgba(255,255,255,0.88);
+    }
+    [data-theme="dark"] .dash-card {
+      background: linear-gradient(160deg, rgba(30,41,59,0.68), rgba(15,23,42,0.60));
+      border: 1px solid rgba(148,163,184,0.20);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .dash-bar-row {
+      position: relative;
+      border-radius: 14px;
+      padding: 10px 12px 10px 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.86), rgba(241,245,249,0.58));
+      border: 1px solid rgba(255,255,255,0.8);
+      border-left: 3.5px solid var(--row-accent, #0f766e);
+      box-shadow: 0 6px 16px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.85);
+      transition: transform 0.18s cubic-bezier(.22,1,.36,1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    [data-theme="dark"] .dash-bar-row {
+      background: linear-gradient(145deg, rgba(30,41,59,0.72), rgba(15,23,42,0.58));
+      border-color: rgba(148,163,184,0.20);
+      border-left: 3.5px solid var(--row-accent, #14b8a6);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .dash-bar-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15,23,42,0.09);
+      border-color: rgba(20,184,166,0.45);
+    }
+    .dash-bar-row:active { transform: scale(0.99); }
+    .dash-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.18);
+      box-shadow: inset 0 1px 2px rgba(15,23,42,0.08);
+      overflow: hidden;
+    }
+    .dash-track > span {
+      position: relative;
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(.22,1,.36,1);
+      box-shadow: 0 1px 6px rgba(15,23,42,0.18);
+    }
+    .dash-track > span::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 50% 0;
+      border-radius: 999px 999px 0 0;
+      background: rgba(255,255,255,0.28);
+    }
+    .dash-seg button.is-active {
+      background: linear-gradient(135deg, #0f766e, #0d9488, #14b8a6);
+      box-shadow: 0 4px 12px rgba(13,148,136,0.34), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    @media (max-width: 640px) {
+      #dashboardPanel { backdrop-filter: blur(14px) saturate(125%); -webkit-backdrop-filter: blur(14px) saturate(125%); }
+      .dash-kpi-card:hover, .dash-bar-row:hover { transform: none; }
+      .dash-kpi-card::after { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dash-kpi-card, .dash-bar-row, .dash-track > span, .dash-kpi-bar > span { transition: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1290,9 +1428,9 @@
             <div class="dash-breadcrumb" id="dashLevelPills"></div>
           </div>
           <div class="dash-legend">
-            <span><i class="dash-dot" style="background:#0f766e;"></i>Capaian Indikator (%)</span>
-            <span><i class="dash-dot" style="background:#0284c7;"></i>Serapan Anggaran (%)</span>
-            <span><i class="dash-dot" style="background:#7c3aed;"></i>Skor AI (%)</span>
+            <span><i class="dash-dot" style="background:linear-gradient(90deg,#059669,#2dd4bf);"></i>Indikator (Adaptif: ≥85 Hijau • 70–84 Biru • &lt;70 Oranye/Merah)</span>
+            <span><i class="dash-dot" style="background:linear-gradient(90deg,#0369a1,#38bdf8);"></i>Serapan Anggaran</span>
+            <span><i class="dash-dot" style="background:linear-gradient(90deg,#6d28d9,#c084fc);"></i>Skor AI (≥80 Ungu • &lt;80 Oranye)</span>
           </div>
           <div class="dash-bar-list" id="dashBarList">
             <div class="dash-empty">Memuat data hierarki...</div>
@@ -3191,7 +3329,7 @@
     document.getElementById("misiFilter").addEventListener("change", () => { currentPos = 0; targetPos = 0; dragBasePos = 0; render(true); });
     document.getElementById("statusFilter").addEventListener("change", () => { currentPos = 0; targetPos = 0; dragBasePos = 0; render(true); });
     document.getElementById("clearFiltersBtn").addEventListener("click", () => { document.getElementById("searchInput").value = ""; document.getElementById("misiFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL"; selectedCascadeBridgeKey = ""; currentPos = 0; targetPos = 0; dragBasePos = 0; render(true); });
-    tahunSelectEl.addEventListener("change", () => { const prevYear = activeTahun, nextYear = Number(tahunSelectEl.value) || 2026; if (nextYear === prevYear) return; activeTahun = nextYear; capaianDirtyMap.clear(); currentPos = 0; targetPos = 0; dragBasePos = 0; const cached = loadCache(activeHierarchyLevel, activeTahun); if (cached?.items?.length) { tujuanData = cached.items; if (Array.isArray(cached.indikator_list) && cached.indikator_list.length) mergeIndikatorCatalog(cached.indikator_list); if (cached.quota) quota = cached.quota; } render(true); syncFromBackend(true, { fromYear: prevYear, toYear: nextYear, isYearSwitch: true }); });
+    tahunSelectEl.addEventListener("change", () => { const prevYear = activeTahun, nextYear = Number(tahunSelectEl.value) || 2026; if (nextYear === prevYear) return; activeTahun = nextYear; capaianDirtyMap.clear(); currentPos = 0; targetPos = 0; dragBasePos = 0; const cached = loadCache(activeHierarchyLevel, activeTahun); if (cached?.items?.length) { tujuanData = cached.items; if (Array.isArray(cached.indikator_list) && cached.indikator_list.length) mergeIndikatorCatalog(cached.indikator_list); if (cached.quota) quota = cached.quota; } render(true); if (activeModule === "dashboard" && typeof initExecDashboard === "function") initExecDashboard(true); syncFromBackend(true, { fromYear: prevYear, toYear: nextYear, isYearSwitch: true }); });
     syncBtnEl.addEventListener("click", () => syncFromBackend(false));
     document.getElementById("fullscreenBtn").addEventListener("click", () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); });
     function applyTheme(theme) { const t = theme === "dark" ? "dark" : "light"; htmlEl.setAttribute("data-theme", t); document.getElementById("btnThemeToggle").textContent = t === "dark" ? "☀" : "☾"; try { localStorage.setItem("dask_theme", t); } catch (_) {} }
@@ -4529,6 +4667,37 @@
       renderDashTable_(d);
     }
 
+    function gradIndikator_(val) {
+      const v = Number(val);
+      if (!Number.isFinite(v)) return "linear-gradient(90deg,#94a3b8,#cbd5e1)";
+      if (v >= 85) return "linear-gradient(90deg,#059669,#10b981,#2dd4bf)";
+      if (v >= 70) return "linear-gradient(90deg,#0284c7,#0ea5e9,#38bdf8)";
+      if (v >= 50) return "linear-gradient(90deg,#d97706,#f59e0b,#fbbf24)";
+      return "linear-gradient(90deg,#dc2626,#ef4444,#f87171)";
+    }
+    function accentIndikator_(val) {
+      const v = Number(val);
+      if (!Number.isFinite(v)) return "#94a3b8";
+      if (v >= 85) return "#10b981";
+      if (v >= 70) return "#0ea5e9";
+      if (v >= 50) return "#f59e0b";
+      return "#ef4444";
+    }
+    function gradAnggaran_(val) {
+      const v = Number(val);
+      if (!Number.isFinite(v)) return "linear-gradient(90deg,#94a3b8,#cbd5e1)";
+      if (v > 100) return "linear-gradient(90deg,#d97706,#dc2626)";
+      if (v >= 75) return "linear-gradient(90deg,#0369a1,#0ea5e9,#38bdf8)";
+      if (v >= 45) return "linear-gradient(90deg,#0284c7,#38bdf8,#7dd3fc)";
+      return "linear-gradient(90deg,#d97706,#f59e0b)";
+    }
+    function gradAi_(val) {
+      const v = Number(val);
+      if (!Number.isFinite(v)) return "linear-gradient(90deg,#94a3b8,#cbd5e1)";
+      if (v >= 80) return "linear-gradient(90deg,#6d28d9,#8b5cf6,#c084fc)";
+      return "linear-gradient(90deg,#d97706,#f59e0b,#fbbf24)";
+    }
+
     function renderDashDrilldown_(d) {
       const pillsEl = document.getElementById("dashLevelPills");
       const listEl = document.getElementById("dashBarList");
@@ -4546,15 +4715,15 @@
         listEl.innerHTML = levels.map(l => {
           const cap = l.avg_capaian, ser = l.serapan_pct, ai = l.avg_skor_ai !== null && l.avg_skor_ai !== undefined ? Math.round(l.avg_skor_ai * 100) : null;
           const empty = l.item_count === 0 && l.anggaran_rows === 0;
-          return `<div class="dash-bar-row" data-jump-level="${escapeHtml(l.level)}">
+          return `<div class="dash-bar-row" style="--row-accent:${empty ? "#94a3b8" : accentIndikator_(cap)};" data-jump-level="${escapeHtml(l.level)}">
             <div class="dash-bar-label">
               <span class="dash-bar-name"><span class="dash-pill ${empty ? "muted" : ""}">${escapeHtml(l.code)}</span> ${escapeHtml(l.level)}</span>
               <span style="font-size:11px;color:var(--text-muted);white-space:nowrap;">${empty ? "Siap diisi" : `${l.item_count} item${l.anggaran_rows ? ` • ${fmtRupiahShort_(l.pagu_aktif)}` : ""}`}</span>
             </div>
             <div class="dash-bar-tracks">
-              ${showInd ? `<div class="dash-track-line"><span>Indikator</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, cap || 0))}%;background:#0f766e;"></span></div><strong style="text-align:right;">${cap !== null ? cap + "%" : "—"}</strong></div>` : ""}
-              ${showAng ? `<div class="dash-track-line"><span>Anggaran</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:#0284c7;"></span></div><strong style="text-align:right;">${ser !== null ? ser + "%" : "—"}</strong></div>` : ""}
-              <div class="dash-track-line"><span>Skor AI</span><div class="dash-track"><span style="width:${ai ?? 0}%;background:#7c3aed;"></span></div><strong style="text-align:right;">${ai !== null ? ai + "%" : "—"}</strong></div>
+              ${showInd ? `<div class="dash-track-line"><span>Indikator</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, cap || 0))}%;background:${gradIndikator_(cap)};"></span></div><strong style="text-align:right;">${cap !== null ? cap + "%" : "—"}</strong></div>` : ""}
+              ${showAng ? `<div class="dash-track-line"><span>Anggaran</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:${gradAnggaran_(ser)};"></span></div><strong style="text-align:right;">${ser !== null ? ser + "%" : "—"}</strong></div>` : ""}
+              <div class="dash-track-line"><span>Skor AI</span><div class="dash-track"><span style="width:${ai ?? 0}%;background:${gradAi_(ai)};"></span></div><strong style="text-align:right;">${ai !== null ? ai + "%" : "—"}</strong></div>
             </div>
           </div>`;
         }).join("");
@@ -4572,15 +4741,15 @@
         }
         listEl.innerHTML = items.map(it => {
           const cap = it.capaian_pct, ser = it.serapan_pct, ai = it.skor_ai !== null && it.skor_ai !== undefined ? Math.round(it.skor_ai * 100) : null;
-          return `<div class="dash-bar-row" data-open-lvl="${escapeHtml(it.level)}" data-open-kode="${escapeHtml(it.kode)}">
+          return `<div class="dash-bar-row" style="--row-accent:${accentIndikator_(cap)};" data-open-lvl="${escapeHtml(it.level)}" data-open-kode="${escapeHtml(it.kode)}">
             <div class="dash-bar-label">
               <span class="dash-bar-name"><strong>[${escapeHtml(it.kode)}]</strong> ${escapeHtml(it.nama)}</span>
               <span class="dash-pill ${it.perlu_review ? "warn" : ""}">${it.perlu_review ? "Review" : escapeHtml(it.level_code)}</span>
             </div>
             <div class="dash-bar-tracks">
-              ${showInd ? `<div class="dash-track-line"><span>Indikator</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, cap || 0))}%;background:#0f766e;"></span></div><strong style="text-align:right;">${cap !== null ? cap + "%" : "—"}</strong></div>` : ""}
-              ${showAng ? `<div class="dash-track-line"><span>Anggaran</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:#0284c7;"></span></div><strong style="text-align:right;">${ser !== null ? ser + "%" : "—"}</strong></div>` : ""}
-              <div class="dash-track-line"><span>Skor AI</span><div class="dash-track"><span style="width:${ai ?? 0}%;background:#7c3aed;"></span></div><strong style="text-align:right;">${ai !== null ? ai + "%" : "—"}</strong></div>
+              ${showInd ? `<div class="dash-track-line"><span>Indikator</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, cap || 0))}%;background:${gradIndikator_(cap)};"></span></div><strong style="text-align:right;">${cap !== null ? cap + "%" : "—"}</strong></div>` : ""}
+              ${showAng ? `<div class="dash-track-line"><span>Anggaran</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:${gradAnggaran_(ser)};"></span></div><strong style="text-align:right;">${ser !== null ? ser + "%" : "—"}</strong></div>` : ""}
+              <div class="dash-track-line"><span>Skor AI</span><div class="dash-track"><span style="width:${ai ?? 0}%;background:${gradAi_(ai)};"></span></div><strong style="text-align:right;">${ai !== null ? ai + "%" : "—"}</strong></div>
             </div>
           </div>`;
         }).join("");
