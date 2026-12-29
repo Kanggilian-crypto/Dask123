@@ -1008,6 +1008,85 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+  
+    /* === EXECUTIVE DASHBOARD & 5-COL MOBILE NAV === */
+    #dashboardPanel { display: flex; flex-direction: column; gap: 14px; padding: 16px; margin-bottom: 18px; }
+    .dash-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .dash-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 200px; }
+    .dash-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dash-sub { font-size: 11.5px; color: var(--text-muted); }
+    .dash-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .dash-seg { display: inline-flex; padding: 3px; border-radius: 12px; background: rgba(148,163,184,0.14); border: 1px solid var(--glass-border); gap: 2px; }
+    .dash-seg button { border: 0; background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 600; padding: 6px 11px; border-radius: 9px; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
+    .dash-seg button.is-active { background: var(--accent-primary); color: #fff; box-shadow: 0 3px 10px rgba(15,118,110,0.28); }
+    .dash-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .dash-kpi-card { position: relative; border-radius: 16px; padding: 13px 14px; background: var(--card-bg, rgba(255,255,255,0.68)); border: 1px solid var(--glass-border); box-shadow: 0 6px 18px rgba(15,23,42,0.05); display: flex; flex-direction: column; gap: 5px; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .dash-kpi-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.09); }
+    .dash-kpi-card.is-clickable { cursor: pointer; }
+    .dash-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .dash-kpi-val { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); }
+    .dash-kpi-meta { font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .dash-kpi-bar { height: 5px; border-radius: 999px; background: rgba(148,163,184,0.22); overflow: hidden; margin-top: 3px; }
+    .dash-kpi-bar > span { display: block; height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .dash-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: rgba(15,118,110,0.12); color: var(--accent-primary); white-space: nowrap; }
+    .dash-pill.warn { background: rgba(217,119,6,0.14); color: #b45309; }
+    .dash-pill.bad { background: rgba(220,38,38,0.13); color: #b91c1c; }
+    .dash-pill.muted { background: rgba(148,163,184,0.18); color: var(--text-muted); }
+    .dash-viz-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 12px; }
+    .dash-card { border-radius: 16px; padding: 14px; background: var(--card-bg, rgba(255,255,255,0.68)); border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .dash-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .dash-card-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+    .dash-card-sub { font-size: 11px; color: var(--text-muted); }
+    .dash-breadcrumb { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 11px; }
+    .dash-breadcrumb button { border: 1px solid var(--glass-border); background: rgba(148,163,184,0.12); color: var(--text-secondary); padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .dash-breadcrumb button.is-active { background: var(--accent-primary); color: #fff; border-color: transparent; }
+    .dash-bar-list { display: flex; flex-direction: column; gap: 9px; max-height: 330px; overflow-y: auto; padding-right: 4px; }
+    .dash-bar-row { border: 1px solid var(--glass-border); border-radius: 12px; padding: 9px 11px; background: rgba(255,255,255,0.38); cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease; }
+    [data-theme="dark"] .dash-bar-row, [data-theme="dark"] .dash-kpi-card, [data-theme="dark"] .dash-card { background: rgba(15,23,42,0.58); }
+    .dash-bar-row:hover { border-color: var(--accent-primary); background: rgba(15,118,110,0.06); }
+    .dash-bar-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 5px; }
+    .dash-bar-name { font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dash-bar-tracks { display: flex; flex-direction: column; gap: 4px; }
+    .dash-track-line { display: grid; grid-template-columns: 62px 1fr 48px; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text-muted); }
+    .dash-track { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; }
+    .dash-track > span { display: block; height: 100%; border-radius: 999px; }
+    .dash-scatter-wrap { width: 100%; position: relative; }
+    .dash-scatter-wrap svg { width: 100%; height: auto; display: block; }
+    .dash-table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--glass-border); }
+    .dash-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 620px; }
+    .dash-table th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); padding: 9px 10px; background: rgba(148,163,184,0.1); border-bottom: 1px solid var(--glass-border); white-space: nowrap; }
+    .dash-table td { padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.14); vertical-align: middle; }
+    .dash-table tr:hover td { background: rgba(15,118,110,0.05); }
+    .dash-empty { text-align: center; padding: 26px 16px; color: var(--text-muted); font-size: 12px; border: 1px dashed var(--glass-border); border-radius: 12px; }
+    .dash-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 10.5px; color: var(--text-muted); }
+    .dash-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dash-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+
+    /* Anggaran Excel Import Modal */
+    .ang-modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.58); backdrop-filter: blur(8px); z-index: 950; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .ang-modal-backdrop.open { display: flex; }
+    .ang-modal { width: min(920px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 20px; padding: 18px; background: var(--card-bg, #ffffff); border: 1px solid var(--glass-border); box-shadow: 0 24px 60px rgba(0,0,0,0.28); display: flex; flex-direction: column; gap: 12px; }
+    [data-theme="dark"] .ang-modal { background: #0f172a; }
+    .ang-textarea { width: 100%; min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; padding: 10px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(148,163,184,0.08); color: var(--text-primary); resize: vertical; }
+
+    /* 5-column Mobile Bottom Navigation */
+    @media (max-width: 640px) {
+      #mobileBottomNav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+      #mobileBottomNav .mbn-item { padding: 6px 2px !important; font-size: 9.5px !important; }
+      #mobileBottomNav .mbn-item .mbn-icon { font-size: 16px !important; }
+      #dashboardPanel { padding: 12px; margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); gap: 11px; }
+      .dash-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .dash-kpi-card:last-child { grid-column: 1 / -1; }
+      .dash-kpi-val { font-size: 18px; }
+      .dash-viz-grid { grid-template-columns: 1fr; }
+      .dash-title { font-size: 16px; }
+      .dash-seg button { padding: 5px 8px; font-size: 10.5px; }
+    }
+    @media (max-width: 1100px) and (min-width: 641px) {
+      .dash-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .dash-viz-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1050,7 +1129,8 @@
           <div class="dd-wrap" id="moduleDropdownWrap">
             <button id="moduleDdBtn" type="button" class="dd-trigger is-module"><span id="moduleLabel">Evaluasi</span><span>▾</span></button>
             <div id="moduleMenu" class="dd-menu">
-              <button type="button" class="dd-item is-selected" data-module="evaluasi"><span>Evaluasi &amp; Cascading</span><span class="dd-tag">Utama</span></button>
+              <button type="button" class="dd-item is-selected" data-module="dashboard"><span>Dashboard</span><span class="dd-tag">Ringkasan</span></button>
+              <button type="button" class="dd-item" data-module="evaluasi"><span>Evaluasi &amp; Cascading</span><span class="dd-tag">Utama</span></button>
               <button type="button" class="dd-item" data-module="matriks_indikator"><span>Matriks Indikator</span><span class="dd-tag">CRUD Master</span></button>
               <button type="button" class="dd-item" data-module="benchmark_sulteng"><span>Benchmark Sulteng</span><span class="dd-tag">13 Kab/Kota</span></button>
               <button type="button" class="dd-item" id="ddAdminPanelItem" data-module="admin_panel" style="display:none;"><span>Control Panel</span><span class="dd-tag">Admin</span></button>
@@ -1139,6 +1219,114 @@
           </div>
         </div>
         <div id="cardIndicators" class="indicator-strip"></div>
+      </div>
+    </section>
+
+        <!-- === DASHBOARD EKSEKUTIF INTERAKTIF (L1 - L7: INDIKATOR & ANGGARAN) === -->
+    <section id="dashboardPanel" class="glass-panel" style="display:none;" aria-label="Dashboard Eksekutif Interaktif">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display">
+            <span>Dashboard Eksekutif</span>
+            <span id="dashFocusKabBadge" class="dash-pill">Banggai Kepulauan</span>
+            <span id="dashTahunBadge" class="dash-pill muted">2026</span>
+          </div>
+          <div class="dash-sub" id="dashSubText">Ringkasan kinerja indikator, anggaran, skor AI &amp; kesiapan hierarki L1–L7</div>
+        </div>
+        <div class="dash-controls">
+          <select id="dashMisiSelect" class="glass-input" style="min-height:34px;font-size:11.5px;padding:4px 8px;" aria-label="Filter Misi Dashboard">
+            <option value="ALL">Semua Misi</option>
+          </select>
+          <div class="dash-seg" id="dashViewModeSeg" role="tablist" aria-label="Mode Tampilan Dashboard">
+            <button type="button" data-dash-mode="gabungan" class="is-active">Gabungan</button>
+            <button type="button" data-dash-mode="indikator">Indikator</button>
+            <button type="button" data-dash-mode="anggaran">Anggaran</button>
+          </div>
+          <button type="button" id="dashOpenAnggaranImportBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;display:none;">📥 Import Anggaran</button>
+          <button type="button" id="dashRefreshBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div class="dash-kpi-grid" id="dashKpiGrid">
+        <div class="dash-kpi-card is-clickable" id="kpiCardCapaian" title="Klik untuk buka tab Capaian">
+          <div class="dash-kpi-top"><span>Capaian Indikator</span><span>📈</span></div>
+          <div class="dash-kpi-val" id="dashKpiCapaian">—</div>
+          <div class="dash-kpi-meta" id="dashKpiCapaianMeta">Memuat rata-rata L1–L2...</div>
+          <div class="dash-kpi-bar"><span id="dashKpiCapaianBar" style="width:0%;background:var(--accent-primary);"></span></div>
+        </div>
+        <div class="dash-kpi-card is-clickable" id="kpiCardAnggaran" title="Klik untuk lihat / import data Anggaran">
+          <div class="dash-kpi-top"><span>Serapan Anggaran</span><span>💰</span></div>
+          <div class="dash-kpi-val" id="dashKpiSerapan">—</div>
+          <div class="dash-kpi-meta" id="dashKpiSerapanMeta">Template siap dihubungkan</div>
+          <div class="dash-kpi-bar"><span id="dashKpiSerapanBar" style="width:0%;background:#0284c7;"></span></div>
+        </div>
+        <div class="dash-kpi-card is-clickable" id="kpiCardAi" title="Klik untuk lihat item Skor AI perlu review">
+          <div class="dash-kpi-top"><span>Rata-rata Skor AI</span><span>🤖</span></div>
+          <div class="dash-kpi-val" id="dashKpiAi">—</div>
+          <div class="dash-kpi-meta" id="dashKpiAiMeta">Evaluasi keselarasan L1–L7</div>
+          <div class="dash-kpi-bar"><span id="dashKpiAiBar" style="width:0%;background:#7c3aed;"></span></div>
+        </div>
+        <div class="dash-kpi-card is-clickable" id="kpiCardBench" title="Klik untuk buka Benchmark Sulteng">
+          <div class="dash-kpi-top"><span>Benchmark Sulteng</span><span>🗺</span></div>
+          <div class="dash-kpi-val" id="dashKpiBench">—</div>
+          <div class="dash-kpi-meta" id="dashKpiBenchMeta">Posisi 13 Kab/Kota</div>
+          <div class="dash-kpi-bar"><span id="dashKpiBenchBar" style="width:0%;background:#d97706;"></span></div>
+        </div>
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-top"><span>Kesiapan L1–L7</span><span>🧩</span></div>
+          <div class="dash-kpi-val" id="dashKpiLevels">—</div>
+          <div class="dash-kpi-meta" id="dashKpiLevelsMeta">Indikator &amp; level aktif</div>
+          <div class="dash-kpi-bar"><span id="dashKpiLevelsBar" style="width:0%;background:#10b981;"></span></div>
+        </div>
+      </div>
+
+      <div class="dash-viz-grid">
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div>
+              <div class="dash-card-title">Drill-Down Hierarki (L1 – L7)</div>
+              <div class="dash-card-sub" id="dashDrillSub">Klik level untuk menelusuri indikator, anggaran &amp; skor AI</div>
+            </div>
+            <div class="dash-breadcrumb" id="dashLevelPills"></div>
+          </div>
+          <div class="dash-legend">
+            <span><i class="dash-dot" style="background:#0f766e;"></i>Capaian Indikator (%)</span>
+            <span><i class="dash-dot" style="background:#0284c7;"></i>Serapan Anggaran (%)</span>
+            <span><i class="dash-dot" style="background:#7c3aed;"></i>Skor AI (%)</span>
+          </div>
+          <div class="dash-bar-list" id="dashBarList">
+            <div class="dash-empty">Memuat data hierarki...</div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div>
+              <div class="dash-card-title" id="dashScatterTitle">Peta Kuadran Kinerja</div>
+              <div class="dash-card-sub" id="dashScatterSub">Otomatis beralih ke Capaian vs Anggaran saat data anggaran terisi</div>
+            </div>
+            <span id="dashScatterBadge" class="dash-pill muted">Mode AI</span>
+          </div>
+          <div class="dash-scatter-wrap" id="dashScatterWrap">
+            <div class="dash-empty">Memuat grafik kuadran...</div>
+          </div>
+          <div id="dashScatterTooltip" style="font-size:11px;color:var(--text-secondary);min-height:18px;">Arahkan kursor atau ketuk titik untuk detail item.</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <div class="dash-card-title">Prioritas &amp; Status Data</div>
+          <div class="dash-seg" id="dashTableSeg">
+            <button type="button" data-dash-tab="low_cap" class="is-active">Perhatian (&lt;70%)</button>
+            <button type="button" data-dash-tab="low_ai">Skor AI &lt;0.80</button>
+            <button type="button" data-dash-tab="levels">Progres L1–L7</button>
+            <button type="button" data-dash-tab="anggaran">Anggaran</button>
+          </div>
+        </div>
+        <div class="dash-table-wrap" id="dashTableWrap">
+          <div class="dash-empty">Memuat tabel...</div>
+        </div>
       </div>
     </section>
 
@@ -1480,9 +1668,35 @@
   <div id="floatingComboMenu" class="combo-menu" role="listbox"></div>
   <div id="toast" class="toast-glass"></div>
 
+  <!-- Modal Import Paste Excel/CSV untuk Sheet Anggaran (0 Library Eksternal) -->
+  <div id="anggaranImportBackdrop" class="ang-modal-backdrop" role="dialog" aria-modal="true" aria-label="Import Anggaran dari Excel">
+    <div class="ang-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong class="font-display" style="font-size:16px;">Import Anggaran (Paste dari Excel / CSV)</strong>
+          <div style="font-size:11.5px;color:var(--text-muted);">Mendukung urutan kolom bebas bila baris header ikut di-copy • 0 library eksternal</div>
+        </div>
+        <button type="button" id="closeAnggaranImportBtn" class="btn-secondary-glass" style="min-height:34px;padding:4px 12px;font-size:12px;">Tutup</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-secondary);background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.2);padding:8px 10px;border-radius:10px;">
+        <strong>Format header fleksibel:</strong> <code>Tahun</code>, <code>Level</code>, <code>Kode_Owner</code>, <code>Nama_Owner</code>, <code>Kode_Rekening</code>, <code>OPD</code>, <code>Pagu_Murni</code>, <code>Pagu_Perubahan</code>, <code>Realisasi_Anggaran</code>, <code>Serapan_Pct</code>, <code>Skor_AI_Anggaran</code>, <code>Catatan_AI</code>, <code>Sumber_Data</code>. Angka format Indonesia (mis. <code>Rp 1.250.000.000,50</code>) dibaca otomatis.
+      </div>
+      <textarea id="anggaranPasteInput" class="ang-textarea" placeholder="Paste (Ctrl+V) baris dari Excel/Google Sheets di sini...&#10;Contoh:&#10;Tahun	Level	Kode_Owner	Nama_Owner	Pagu_Murni	Realisasi_Anggaran	Sumber_Data&#10;2026	Program	1.01.02	Program Pengelolaan Pendidikan	1.500.000.000	1.125.000.000	SIPD"></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div id="anggaranImportStatus" style="font-size:11.5px;color:var(--text-muted);">Belum ada data dipratinjau.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="anggaranPreviewBtn" class="btn-secondary-glass" style="min-height:36px;padding:5px 12px;font-size:12px;">Pratinjau &amp; Validasi</button>
+          <button type="button" id="anggaranSaveBatchBtn" class="btn-primary-glass" style="min-height:36px;padding:5px 14px;font-size:12px;" disabled>Simpan ke Sheet Anggaran</button>
+        </div>
+      </div>
+      <div id="anggaranPreviewWrap" class="dash-table-wrap" style="max-height:240px;overflow-y:auto;display:none;"></div>
+    </div>
+  </div>
+
   <!-- Mobile Thumb-Friendly Bottom Navigation -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigasi Bawah HP">
-    <button type="button" class="mbn-item is-active" data-mbn-level="Tujuan"><span class="mbn-icon">🎯</span><span>Tujuan</span></button>
+    <button type="button" class="mbn-item is-active" data-mbn-module="dashboard"><span class="mbn-icon">📊</span><span>Dashboard</span></button>
+    <button type="button" class="mbn-item" data-mbn-level="Tujuan"><span class="mbn-icon">🎯</span><span>Tujuan</span></button>
     <button type="button" class="mbn-item" data-mbn-level="Sasaran"><span class="mbn-icon">📌</span><span>Sasaran</span></button>
     <button type="button" class="mbn-item" data-mbn-mode="cascading"><span class="mbn-icon">🌿</span><span>Cascading</span></button>
     <button type="button" class="mbn-item" id="mbnMenuTrigger" aria-expanded="false"><span class="mbn-icon">☰</span><span>Menu</span></button>
@@ -1502,7 +1716,8 @@
       <div class="mms-section">
         <span class="mms-label">Modul Utama</span>
         <div class="mms-chip-grid-3">
-          <button type="button" class="mms-chip-btn is-active" data-mms-module="evaluasi">Evaluasi</button>
+          <button type="button" class="mms-chip-btn is-active" data-mms-module="dashboard" style="grid-column:1 / -1;">📊 Dashboard Eksekutif</button>
+          <button type="button" class="mms-chip-btn" data-mms-module="evaluasi">Evaluasi</button>
           <button type="button" class="mms-chip-btn" data-mms-mode="capaian">📊 Capaian</button>
           <button type="button" class="mms-chip-btn" data-mms-module="matriks_indikator">Indikator</button>
           <button type="button" class="mms-chip-btn" data-mms-module="benchmark_sulteng" style="grid-column:1 / -1;">🗺 Benchmark Sulteng (13 Kab/Kota)</button>
@@ -2347,14 +2562,17 @@
       const data = await parseApiJson(res); if (!res.ok || !data.ok) throw new Error(data.message || "Operasi indikator gagal."); return data;
     }
     function setActiveModule(modName, sync = false) {
-      activeModule = (modName === "matriks_indikator" || modName === "benchmark_sulteng" || modName === "admin_panel") ? modName : "evaluasi";
+      activeModule = (modName === "dashboard" || modName === "matriks_indikator" || modName === "benchmark_sulteng" || modName === "admin_panel") ? modName : "evaluasi";
+      const isDash = activeModule === "dashboard";
       const isMatrix = activeModule === "matriks_indikator";
       const isBench = activeModule === "benchmark_sulteng";
       const isAdmin = activeModule === "admin_panel";
       const isEval = activeModule === "evaluasi";
       if (!isEval) setCardBottomSheet(false);
-      document.getElementById("moduleLabel").textContent = isAdmin ? "Control Panel" : (isBench ? "Benchmark Sulteng" : (isMatrix ? "Matriks Indikator" : "Evaluasi"));
+      document.getElementById("moduleLabel").textContent = isDash ? "Dashboard" : (isAdmin ? "Control Panel" : (isBench ? "Benchmark Sulteng" : (isMatrix ? "Matriks Indikator" : "Evaluasi")));
       document.querySelectorAll("#moduleMenu .dd-item").forEach(btn => btn.classList.toggle("is-selected", btn.dataset.module === activeModule));
+      const dashPanelEl = document.getElementById("dashboardPanel");
+      if (dashPanelEl) dashPanelEl.style.display = isDash ? "flex" : "none";
       localHeaderBarEl.style.display = isEval ? "" : "none";
       mainPanelEl.style.display = isEval ? "" : "none";
       matrixPanelEl.style.display = isMatrix ? "" : "none";
@@ -2362,7 +2580,8 @@
       if (bmPanel) bmPanel.style.display = isBench ? "" : "none";
       const admPanel = document.getElementById("adminPanel");
       if (admPanel) admPanel.style.display = isAdmin ? "" : "none";
-      if (isAdmin) { initAdminPanel(); }
+      if (isDash) { if (typeof initExecDashboard === "function") initExecDashboard(sync); }
+      else if (isAdmin) { initAdminPanel(); }
       else if (isBench) { initBenchmarkPanel(sync); }
       else if (isMatrix) { renderIndikatorMatrix(); if (sync) syncFromBackend(true); }
       else render(true);
@@ -3040,9 +3259,12 @@
     function syncMobileMenuState() {
       const cascadeMode = isCascadeMode(), capaianMode = isCapaianMode(), lvl = String(activeHierarchyLevel || "Tujuan"), lvlLower = lvl.toLowerCase();
       if (mobileActivePillEl) {
-        const lbl = activeModule === "matriks_indikator" ? "Master Indikator" : (capaianMode ? "Capaian" : (cascadeMode ? "Cascading" : lvl));
+        const lbl = activeModule === "dashboard" ? "Dashboard" : (activeModule === "benchmark_sulteng" ? "Sulteng" : (activeModule === "admin_panel" ? "Admin" : (activeModule === "matriks_indikator" ? "Master Indikator" : (capaianMode ? "Capaian" : (cascadeMode ? "Cascading" : lvl)))));
         mobileActivePillEl.textContent = `${lbl} • ${activeTahun}`;
       }
+      document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-module]").forEach(btn => {
+        btn.classList.toggle("is-active", activeModule === btn.dataset.mbnModule);
+      });
       document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-level]").forEach(btn => {
         btn.classList.toggle("is-active", activeModule === "evaluasi" && !cascadeMode && !capaianMode && btn.dataset.mbnLevel.toLowerCase() === lvlLower);
       });
@@ -3868,6 +4090,7 @@
           hideLoginOverlay_();
           document.getElementById("loginPassword").value = "";
           showToast(`Selamat datang, ${data.user?.nama || u} (${data.user?.role})`, "success");
+          setActiveModule("dashboard", true);
           if (typeof syncFromBackend === "function") syncFromBackend(true);
         }
       } catch (err) {
@@ -4141,6 +4364,464 @@
         if (btn) { btn.disabled = false; btn.textContent = "Kirim Permohonan Akun"; }
       }
     });
+
+  
+    // ========================================================================
+    // DASHBOARD EKSEKUTIF INTERAKTIF (L1 - L7) + IMPORT ANGGARAN EXCEL/CSV
+    // ========================================================================
+    let execDashData = null;
+    let execDashViewMode = "gabungan";
+    let execDashLevel = "ALL";
+    let execDashTableTab = "low_cap";
+    let execDashMisi = "ALL";
+    let parsedAnggaranPreview = [];
+
+    function fmtRupiahShort_(num) {
+      const n = Number(num) || 0;
+      if (n === 0) return "Rp 0";
+      const abs = Math.abs(n);
+      if (abs >= 1e12) return "Rp " + (n / 1e12).toLocaleString("id-ID", { maximumFractionDigits: 2 }) + " T";
+      if (abs >= 1e9) return "Rp " + (n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 }) + " M";
+      if (abs >= 1e6) return "Rp " + (n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " Jt";
+      return "Rp " + n.toLocaleString("id-ID", { maximumFractionDigits: 0 });
+    }
+
+    function parseIndoNumClient_(val) {
+      if (val === null || val === undefined || val === "") return null;
+      if (typeof val === "number") return Number.isFinite(val) ? val : null;
+      let s = String(val).trim();
+      if (!s || s === "-" || s.toUpperCase() === "N/A") return null;
+      s = s.replace(/rp\.?/gi, "").replace(/\s+/g, "").replace(/%$/, "");
+      const hasComma = s.includes(","), hasDot = s.includes(".");
+      if (hasComma && hasDot) {
+        if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+        else s = s.replace(/,/g, "");
+      } else if (hasComma) {
+        const parts = s.split(",");
+        if (parts.length === 2 && parts[1].length <= 2) s = s.replace(",", ".");
+        else s = s.replace(/,/g, "");
+      } else if (hasDot) {
+        const parts = s.split(".");
+        if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && Number(parts[0]) >= 1)) s = s.replace(/\./g, "");
+      }
+      const n = Number(s);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function canManageAnggaran_() {
+      try {
+        if (typeof daskSession !== "undefined" && daskSession?.user?.role === "ADMIN") return true;
+        if (typeof daskSession !== "undefined" && daskSession?.permissions && "kelola_anggaran" in daskSession.permissions) {
+          return Boolean(daskSession.permissions.kelola_anggaran);
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    async function initExecDashboard(forceFresh = false) {
+      const impBtn = document.getElementById("dashOpenAnggaranImportBtn");
+      if (impBtn) impBtn.style.display = canManageAnggaran_() ? "" : "none";
+      const yrBadge = document.getElementById("dashTahunBadge");
+      if (yrBadge) yrBadge.textContent = String(activeTahun);
+
+      try {
+        const u = new URL(APPS_SCRIPT_WEB_APP_URL);
+        u.searchParams.set("action", "get_exec_dashboard");
+        u.searchParams.set("tahun", String(activeTahun));
+        u.searchParams.set("misi", execDashMisi || "ALL");
+        if (forceFresh) u.searchParams.set("fresh", "1");
+        const res = await fetch(u.toString());
+        const data = await parseApiJson(res);
+        if (!data || !data.ok) throw new Error(data?.message || "Gagal memuat Dashboard");
+        execDashData = data;
+      } catch (err) {
+        execDashData = buildExecDashboardFallback_();
+        const sub = document.getElementById("dashSubText");
+        if (sub) sub.textContent = "Menampilkan ringkasan lokal • " + (err.message || "Belum tersambung backend terbaru");
+      }
+      renderExecDashboard_();
+    }
+
+    function buildExecDashboardFallback_() {
+      const tRows = Array.isArray(window.tujuanData) ? window.tujuanData : [];
+      const sRows = Array.isArray(window.sasaranData) ? window.sasaranData : [];
+      const levels = [
+        { level: "Tujuan", code: "L1", item_count: tRows.length, avg_capaian: null, avg_skor_ai: null, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, anggaran_rows: 0 },
+        { level: "Sasaran", code: "L2", item_count: sRows.length, avg_capaian: null, avg_skor_ai: null, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, anggaran_rows: 0 },
+        { level: "Urusan", code: "L3", item_count: 0, avg_capaian: null, avg_skor_ai: null, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, anggaran_rows: 0 },
+        { level: "Bidang Urusan", code: "L4", item_count: 0, avg_capaian: null, avg_skor_ai: null, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, anggaran_rows: 0 },
+        { level: "Program", code: "L5", item_count: 0, avg_capaian: null, avg_skor_ai: null, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, anggaran_rows: 0 },
+        { level: "Kegiatan", code: "L6", item_count: 0, avg_capaian: null, avg_skor_ai: null, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, anggaran_rows: 0 },
+        { level: "Sub Kegiatan", code: "L7", item_count: 0, avg_capaian: null, avg_skor_ai: null, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, anggaran_rows: 0 },
+      ];
+      return {
+        ok: true, tahun: activeTahun, focus_kab: "Banggai Kepulauan",
+        has_anggaran: false, has_budget_scatter: false,
+        kpi: { avg_capaian: null, capaian_yoy_delta: null, avg_skor_ai: null, ai_review_count: 0, pagu_aktif: 0, realisasi_anggaran: 0, serapan_pct: null, budget_source_level: null, bench_total: 0, bench_top3: 0, bench_mid: 0, bench_low: 0, active_levels: levels.filter(l => l.item_count > 0).length, total_levels: 7, filled_ind: 0, total_ind: 0 },
+        levels, misi_options: [], drilldown: [], scatter: [], priority_low_capaian: [], priority_low_ai: [], anggaran_count: 0, anggaran_sample: []
+      };
+    }
+
+    function renderExecDashboard_() {
+      const d = execDashData;
+      if (!d) return;
+      const k = d.kpi || {};
+      const fk = document.getElementById("dashFocusKabBadge"); if (fk) fk.textContent = d.focus_kab || "Banggai Kepulauan";
+      const yrB = document.getElementById("dashTahunBadge"); if (yrB) yrB.textContent = String(d.tahun || activeTahun);
+
+      // Populate Misi filter safely
+      const mSel = document.getElementById("dashMisiSelect");
+      if (mSel && Array.isArray(d.misi_options)) {
+        const opts = `<option value="ALL">Semua Misi</option>` + d.misi_options.map(m => `<option value="${escapeHtml(m.kode)}">Misi ${escapeHtml(m.kode)}: ${escapeHtml((m.nama || "").slice(0, 42))}</option>`).join("");
+        if (mSel.innerHTML !== opts) { mSel.innerHTML = opts; mSel.value = execDashMisi || "ALL"; }
+      }
+
+      // KPI 1: Capaian Indikator
+      const capEl = document.getElementById("dashKpiCapaian"), capMeta = document.getElementById("dashKpiCapaianMeta"), capBar = document.getElementById("dashKpiCapaianBar");
+      if (capEl) capEl.textContent = k.avg_capaian !== null && k.avg_capaian !== undefined ? k.avg_capaian + "%" : "N/A";
+      if (capMeta) {
+        const delta = k.capaian_yoy_delta;
+        capMeta.innerHTML = delta !== null && delta !== undefined
+          ? `<span class="dash-pill ${delta >= 0 ? "" : "bad"}">${delta >= 0 ? "▲ +" : "▼ "}${delta}% YoY</span>`
+          : `<span>Rata-rata Tujuan &amp; Sasaran</span>`;
+      }
+      if (capBar) capBar.style.width = `${Math.max(0, Math.min(100, Number(k.avg_capaian) || 0))}%`;
+
+      // KPI 2: Serapan Anggaran
+      const serEl = document.getElementById("dashKpiSerapan"), serMeta = document.getElementById("dashKpiSerapanMeta"), serBar = document.getElementById("dashKpiSerapanBar");
+      if (d.has_anggaran && k.pagu_aktif > 0) {
+        if (serEl) serEl.textContent = (k.serapan_pct !== null ? k.serapan_pct + "%" : "0%");
+        if (serMeta) serMeta.innerHTML = `<span>${fmtRupiahShort_(k.realisasi_anggaran)} / ${fmtRupiahShort_(k.pagu_aktif)}</span><span class="dash-pill muted">${escapeHtml(k.budget_source_level || "")}</span>`;
+        if (serBar) serBar.style.width = `${Math.max(0, Math.min(100, Number(k.serapan_pct) || 0))}%`;
+      } else {
+        if (serEl) serEl.textContent = "—";
+        if (serMeta) serMeta.innerHTML = `<span class="dash-pill muted">Sheet Anggaran kosong</span>`;
+        if (serBar) serBar.style.width = "0%";
+      }
+
+      // KPI 3: Skor AI
+      const aiEl = document.getElementById("dashKpiAi"), aiMeta = document.getElementById("dashKpiAiMeta"), aiBar = document.getElementById("dashKpiAiBar");
+      const aiPct = k.avg_skor_ai !== null && k.avg_skor_ai !== undefined ? Math.round(k.avg_skor_ai * 100) : null;
+      if (aiEl) aiEl.textContent = k.avg_skor_ai !== null && k.avg_skor_ai !== undefined ? k.avg_skor_ai.toFixed(2) : "N/A";
+      if (aiMeta) aiMeta.innerHTML = k.ai_review_count > 0 ? `<span class="dash-pill warn">${k.ai_review_count} Perlu Review</span>` : `<span class="dash-pill">Semua selaras</span>`;
+      if (aiBar) aiBar.style.width = `${aiPct ?? 0}%`;
+
+      // KPI 4: Benchmark Sulteng
+      const bEl = document.getElementById("dashKpiBench"), bMeta = document.getElementById("dashKpiBenchMeta"), bBar = document.getElementById("dashKpiBenchBar");
+      if (k.bench_total > 0) {
+        if (bEl) bEl.textContent = `${k.bench_top3}/${k.bench_total}`;
+        if (bMeta) bMeta.innerHTML = `<span>Top 3 • Mid ${k.bench_mid} • Low ${k.bench_low}</span>`;
+        if (bBar) bBar.style.width = `${Math.round((k.bench_top3 / k.bench_total) * 100)}%`;
+      } else {
+        if (bEl) bEl.textContent = "—";
+        if (bMeta) bMeta.innerHTML = `<span>Belum ada data ${escapeHtml(String(d.tahun))}</span>`;
+        if (bBar) bBar.style.width = "0%";
+      }
+
+      // KPI 5: Kesiapan L1-L7
+      const lvEl = document.getElementById("dashKpiLevels"), lvMeta = document.getElementById("dashKpiLevelsMeta"), lvBar = document.getElementById("dashKpiLevelsBar");
+      if (lvEl) lvEl.textContent = `${k.active_levels || 0}/${k.total_levels || 7}`;
+      if (lvMeta) lvMeta.innerHTML = `<span>${k.filled_ind || 0}/${k.total_ind || 0} Indikator berdata</span>`;
+      if (lvBar) lvBar.style.width = `${Math.round(((k.active_levels || 0) / (k.total_levels || 7)) * 100)}%`;
+
+      renderDashDrilldown_(d);
+      renderDashScatter_(d);
+      renderDashTable_(d);
+    }
+
+    function renderDashDrilldown_(d) {
+      const pillsEl = document.getElementById("dashLevelPills");
+      const listEl = document.getElementById("dashBarList");
+      if (!listEl || !pillsEl) return;
+
+      const levels = d.levels || [];
+      pillsEl.innerHTML = `<button type="button" data-dl="ALL" class="${execDashLevel === "ALL" ? "is-active" : ""}">Semua L1–L7</button>` +
+        levels.filter(l => l.item_count > 0 || l.anggaran_rows > 0).map(l => `<button type="button" data-dl="${escapeHtml(l.level)}" class="${execDashLevel === l.level ? "is-active" : ""}">${escapeHtml(l.code)}</button>`).join("");
+      pillsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { execDashLevel = b.dataset.dl; renderDashDrilldown_(d); }));
+
+      const showInd = execDashViewMode !== "anggaran";
+      const showAng = execDashViewMode !== "indikator";
+
+      if (execDashLevel === "ALL") {
+        listEl.innerHTML = levels.map(l => {
+          const cap = l.avg_capaian, ser = l.serapan_pct, ai = l.avg_skor_ai !== null && l.avg_skor_ai !== undefined ? Math.round(l.avg_skor_ai * 100) : null;
+          const empty = l.item_count === 0 && l.anggaran_rows === 0;
+          return `<div class="dash-bar-row" data-jump-level="${escapeHtml(l.level)}">
+            <div class="dash-bar-label">
+              <span class="dash-bar-name"><span class="dash-pill ${empty ? "muted" : ""}">${escapeHtml(l.code)}</span> ${escapeHtml(l.level)}</span>
+              <span style="font-size:11px;color:var(--text-muted);white-space:nowrap;">${empty ? "Siap diisi" : `${l.item_count} item${l.anggaran_rows ? ` • ${fmtRupiahShort_(l.pagu_aktif)}` : ""}`}</span>
+            </div>
+            <div class="dash-bar-tracks">
+              ${showInd ? `<div class="dash-track-line"><span>Indikator</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, cap || 0))}%;background:#0f766e;"></span></div><strong style="text-align:right;">${cap !== null ? cap + "%" : "—"}</strong></div>` : ""}
+              ${showAng ? `<div class="dash-track-line"><span>Anggaran</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:#0284c7;"></span></div><strong style="text-align:right;">${ser !== null ? ser + "%" : "—"}</strong></div>` : ""}
+              <div class="dash-track-line"><span>Skor AI</span><div class="dash-track"><span style="width:${ai ?? 0}%;background:#7c3aed;"></span></div><strong style="text-align:right;">${ai !== null ? ai + "%" : "—"}</strong></div>
+            </div>
+          </div>`;
+        }).join("");
+        listEl.querySelectorAll("[data-jump-level]").forEach(row => row.addEventListener("click", () => {
+          const lv = row.dataset.jumpLevel;
+          const found = levels.find(x => x.level === lv);
+          if (found && (found.item_count > 0 || found.anggaran_rows > 0)) { execDashLevel = lv; renderDashDrilldown_(d); }
+          else { showToast(`Level ${lv} siap dihubungkan. Tambahkan sheet/data ${lv} di Spreadsheet saat sudah tersedia.`, "info"); }
+        }));
+      } else {
+        const items = (d.drilldown || []).filter(it => it.level === execDashLevel);
+        if (!items.length) {
+          listEl.innerHTML = `<div class="dash-empty">Belum ada item di level ${escapeHtml(execDashLevel)}.</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(it => {
+          const cap = it.capaian_pct, ser = it.serapan_pct, ai = it.skor_ai !== null && it.skor_ai !== undefined ? Math.round(it.skor_ai * 100) : null;
+          return `<div class="dash-bar-row" data-open-lvl="${escapeHtml(it.level)}" data-open-kode="${escapeHtml(it.kode)}">
+            <div class="dash-bar-label">
+              <span class="dash-bar-name"><strong>[${escapeHtml(it.kode)}]</strong> ${escapeHtml(it.nama)}</span>
+              <span class="dash-pill ${it.perlu_review ? "warn" : ""}">${it.perlu_review ? "Review" : escapeHtml(it.level_code)}</span>
+            </div>
+            <div class="dash-bar-tracks">
+              ${showInd ? `<div class="dash-track-line"><span>Indikator</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, cap || 0))}%;background:#0f766e;"></span></div><strong style="text-align:right;">${cap !== null ? cap + "%" : "—"}</strong></div>` : ""}
+              ${showAng ? `<div class="dash-track-line"><span>Anggaran</span><div class="dash-track"><span style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:#0284c7;"></span></div><strong style="text-align:right;">${ser !== null ? ser + "%" : "—"}</strong></div>` : ""}
+              <div class="dash-track-line"><span>Skor AI</span><div class="dash-track"><span style="width:${ai ?? 0}%;background:#7c3aed;"></span></div><strong style="text-align:right;">${ai !== null ? ai + "%" : "—"}</strong></div>
+            </div>
+          </div>`;
+        }).join("");
+        listEl.querySelectorAll("[data-open-lvl]").forEach(row => row.addEventListener("click", () => {
+          const lv = row.dataset.openLvl;
+          if (lv === "Tujuan" || lv === "Sasaran") {
+            setActiveModule("evaluasi", false);
+            setHierarchyLevel(lv, true);
+          }
+        }));
+      }
+    }
+
+    function renderDashScatter_(d) {
+      const wrap = document.getElementById("dashScatterWrap");
+      const title = document.getElementById("dashScatterTitle");
+      const sub = document.getElementById("dashScatterSub");
+      const badge = document.getElementById("dashScatterBadge");
+      const tip = document.getElementById("dashScatterTooltip");
+      if (!wrap) return;
+
+      const useBudget = Boolean(d.has_budget_scatter);
+      const pts = (d.scatter || []).filter(p => useBudget ? (p.serapan_pct !== null && p.capaian_pct !== null) : (p.skor_ai !== null && p.capaian_pct !== null));
+      if (title) title.textContent = useBudget ? "Kuadran Capaian vs Serapan Anggaran" : "Kuadran Capaian vs Skor AI";
+      if (sub) sub.textContent = useBudget ? "Sumbu X: Serapan (%) • Sumbu Y: Capaian Indikator (%)" : "Data Anggaran kosong • Otomatis tampil Capaian vs Skor AI";
+      if (badge) { badge.textContent = useBudget ? "Anggaran + Kinerja" : "Mode AI"; badge.className = "dash-pill " + (useBudget ? "" : "muted"); }
+
+      if (!pts.length) {
+        wrap.innerHTML = `<div class="dash-empty">Belum ada titik data lengkap untuk grafik kuadran tahun ${escapeHtml(String(d.tahun))}.</div>`;
+        return;
+      }
+
+      const W = 420, H = 265, PL = 42, PR = 16, PT = 16, PB = 34;
+      const pw = W - PL - PR, ph = H - PT - PB;
+      const maxX = Math.max(100, ...pts.map(p => Number(useBudget ? p.serapan_pct : p.skor_ai) || 0));
+      const maxY = Math.max(100, ...pts.map(p => Number(p.capaian_pct) || 0));
+      const sx = v => PL + (Math.max(0, v) / maxX) * pw;
+      const sy = v => PT + ph - (Math.max(0, v) / maxY) * ph;
+      const mx = sx(80), my = sy(80);
+
+      const circles = pts.map((p, i) => {
+        const xv = Number(useBudget ? p.serapan_pct : p.skor_ai) || 0;
+        const yv = Number(p.capaian_pct) || 0;
+        const color = (xv >= 80 && yv >= 80) ? "#0f766e" : ((xv >= 80 && yv < 80) ? "#dc2626" : ((xv < 80 && yv >= 80) ? "#0284c7" : "#d97706"));
+        return `<circle cx="${sx(xv).toFixed(1)}" cy="${sy(yv).toFixed(1)}" r="6" fill="${color}" fill-opacity="0.82" stroke="#fff" stroke-width="1.5" style="cursor:pointer;" data-sidx="${i}" />`;
+      }).join("");
+
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peta Kuadran">
+        <rect x="${PL}" y="${PT}" width="${pw}" height="${ph}" rx="6" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.28)" />
+        <line x1="${mx}" y1="${PT}" x2="${mx}" y2="${PT + ph}" stroke="rgba(148,163,184,0.45)" stroke-dasharray="4 3" />
+        <line x1="${PL}" y1="${my}" x2="${PL + pw}" y2="${my}" stroke="rgba(148,163,184,0.45)" stroke-dasharray="4 3" />
+        <text x="${PL + 6}" y="${PT + 13}" font-size="9" fill="#0284c7" font-weight="700">Efisien</text>
+        <text x="${W - PR - 44}" y="${PT + 13}" font-size="9" fill="#0f766e" font-weight="700">Optimal</text>
+        <text x="${PL + 6}" y="${PT + ph - 6}" font-size="9" fill="#d97706" font-weight="700">Stagnan</text>
+        <text x="${W - PR - 52}" y="${PT + ph - 6}" font-size="9" fill="#dc2626" font-weight="700">${useBudget ? "Boros" : "Review AI"}</text>
+        ${circles}
+        <text x="${PL - 6}" y="${PT + 8}" font-size="9" fill="currentColor" opacity="0.6" text-anchor="end">${Math.round(maxY)}%</text>
+        <text x="${PL - 6}" y="${PT + ph}" font-size="9" fill="currentColor" opacity="0.6" text-anchor="end">0%</text>
+        <text x="${PL + pw / 2}" y="${H - 8}" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle">${useBudget ? "Serapan Anggaran (%)" : "Skor Kesesuaian AI (%)"}</text>
+      </svg>`;
+      wrap.querySelectorAll("circle[data-sidx]").forEach(c => {
+        const show = () => {
+          const p = pts[Number(c.dataset.sidx)];
+          if (!p || !tip) return;
+          tip.innerHTML = `<strong>[${escapeHtml(p.level_code)} ${escapeHtml(p.kode)}]</strong> ${escapeHtml(p.nama)} • Capaian <strong>${p.capaian_pct}%</strong> • ${useBudget ? `Serapan <strong>${p.serapan_pct}%</strong>` : `Skor AI <strong>${p.skor_ai}%</strong>`}`;
+        };
+        c.addEventListener("mouseenter", show);
+        c.addEventListener("click", show);
+      });
+    }
+
+    function renderDashTable_(d) {
+      const wrap = document.getElementById("dashTableWrap");
+      if (!wrap) return;
+      if (execDashTableTab === "low_cap") {
+        const rows = d.priority_low_capaian || [];
+        if (!rows.length) { wrap.innerHTML = `<div class="dash-empty">Tidak ada item dengan capaian di bawah 70% untuk tahun ${escapeHtml(String(d.tahun))}. 🎉</div>`; return; }
+        wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Level</th><th>Kode</th><th>Uraian</th><th>Capaian</th><th>Serapan</th><th>Skor AI</th></tr></thead><tbody>` +
+          rows.map(r => `<tr><td><span class="dash-pill muted">${escapeHtml(r.level_code)}</span></td><td><strong>${escapeHtml(r.kode)}</strong></td><td>${escapeHtml(r.nama)}</td><td><span class="dash-pill bad">${r.capaian_pct}%</span></td><td>${r.serapan_pct !== null ? r.serapan_pct + "%" : "—"}</td><td>${r.skor_ai !== null ? r.skor_ai.toFixed(2) : "—"}</td></tr>`).join("") + `</tbody></table>`;
+      } else if (execDashTableTab === "low_ai") {
+        const rows = d.priority_low_ai || [];
+        if (!rows.length) { wrap.innerHTML = `<div class="dash-empty">Semua item yang sudah dievaluasi memiliki Skor AI &ge; 0.80.</div>`; return; }
+        wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Level</th><th>Kode</th><th>Uraian</th><th>Skor AI</th><th>Capaian</th><th>Status</th></tr></thead><tbody>` +
+          rows.map(r => `<tr><td><span class="dash-pill muted">${escapeHtml(r.level_code)}</span></td><td><strong>${escapeHtml(r.kode)}</strong></td><td>${escapeHtml(r.nama)}</td><td><span class="dash-pill warn">${r.skor_ai.toFixed(2)}</span></td><td>${r.capaian_pct !== null ? r.capaian_pct + "%" : "—"}</td><td>${escapeHtml(r.status_ai || "-")}</td></tr>`).join("") + `</tbody></table>`;
+      } else if (execDashTableTab === "levels") {
+        const rows = d.levels || [];
+        wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Level</th><th>Sheet</th><th>Jumlah</th><th>Avg Capaian</th><th>Pagu Aktif</th><th>Realisasi</th><th>Serapan</th><th>Skor AI</th></tr></thead><tbody>` +
+          rows.map(l => `<tr><td><strong>${escapeHtml(l.code)}</strong> ${escapeHtml(l.level)}</td><td><span class="dash-pill ${l.sheet_exists ? "" : "muted"}">${l.sheet_exists ? "Siap" : "Belum Ada"}</span></td><td>${l.item_count}</td><td>${l.avg_capaian !== null ? l.avg_capaian + "%" : "—"}</td><td>${l.pagu_aktif > 0 ? fmtRupiahShort_(l.pagu_aktif) : "—"}</td><td>${l.realisasi_anggaran > 0 ? fmtRupiahShort_(l.realisasi_anggaran) : "—"}</td><td>${l.serapan_pct !== null ? l.serapan_pct + "%" : "—"}</td><td>${l.avg_skor_ai !== null ? l.avg_skor_ai.toFixed(2) : "—"}</td></tr>`).join("") + `</tbody></table>`;
+      } else {
+        const rows = d.anggaran_sample || [];
+        if (!rows.length) {
+          wrap.innerHTML = `<div class="dash-empty">Sheet <strong>Anggaran</strong> masih kosong (header siap isi). ${canManageAnggaran_() ? `Klik <strong>📥 Import Anggaran</strong> di atas untuk paste dari Excel/CSV.` : ""}</div>`;
+          return;
+        }
+        wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Level</th><th>Kode</th><th>Nama / Uraian</th><th>OPD</th><th>Pagu Aktif</th><th>Realisasi</th><th>Serapan</th></tr></thead><tbody>` +
+          rows.map(a => `<tr><td><span class="dash-pill muted">${escapeHtml(a.level)}</span></td><td><strong>${escapeHtml(a.kode_owner)}</strong></td><td>${escapeHtml(a.nama_owner || "-")}</td><td>${escapeHtml(a.opd || "-")}</td><td>${fmtRupiahShort_(a.pagu_aktif)}</td><td>${fmtRupiahShort_(a.realisasi_anggaran)}</td><td><span class="dash-pill ${(a.serapan_pct || 0) >= 80 ? "" : "warn"}">${a.serapan_pct !== null ? a.serapan_pct + "%" : "—"}</span></td></tr>`).join("") + `</tbody></table>`;
+      }
+    }
+
+    // Dashboard listeners
+    document.querySelectorAll("#dashViewModeSeg button").forEach(b => b.addEventListener("click", () => {
+      execDashViewMode = b.dataset.dashMode;
+      document.querySelectorAll("#dashViewModeSeg button").forEach(x => x.classList.toggle("is-active", x === b));
+      if (execDashData) renderDashDrilldown_(execDashData);
+    }));
+    document.querySelectorAll("#dashTableSeg button").forEach(b => b.addEventListener("click", () => {
+      execDashTableTab = b.dataset.dashTab;
+      document.querySelectorAll("#dashTableSeg button").forEach(x => x.classList.toggle("is-active", x === b));
+      if (execDashData) renderDashTable_(execDashData);
+    }));
+    document.getElementById("dashMisiSelect")?.addEventListener("change", e => { execDashMisi = e.target.value || "ALL"; initExecDashboard(true); });
+    document.getElementById("dashRefreshBtn")?.addEventListener("click", () => initExecDashboard(true));
+    document.getElementById("kpiCardCapaian")?.addEventListener("click", () => { setActiveModule("evaluasi", false); setViewMode("capaian", true); });
+    document.getElementById("kpiCardBench")?.addEventListener("click", () => setActiveModule("benchmark_sulteng", true));
+    document.getElementById("kpiCardAi")?.addEventListener("click", () => {
+      execDashTableTab = "low_ai";
+      document.querySelectorAll("#dashTableSeg button").forEach(x => x.classList.toggle("is-active", x.dataset.dashTab === "low_ai"));
+      if (execDashData) renderDashTable_(execDashData);
+      document.getElementById("dashTableWrap")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    document.getElementById("kpiCardAnggaran")?.addEventListener("click", () => {
+      if (canManageAnggaran_() && (!execDashData || !execDashData.has_anggaran)) openAnggaranImportModal_();
+      else {
+        execDashTableTab = "anggaran";
+        document.querySelectorAll("#dashTableSeg button").forEach(x => x.classList.toggle("is-active", x.dataset.dashTab === "anggaran"));
+        if (execDashData) renderDashTable_(execDashData);
+      }
+    });
+
+    // Mobile bottom nav Dashboard button handler
+    document.querySelectorAll("#mobileBottomNav .mbn-item[data-mbn-module]").forEach(btn => btn.addEventListener("click", () => {
+      setActiveModule(btn.dataset.mbnModule, false);
+      setMobileMenuOpen(false);
+    }));
+
+    // Anggaran Excel/CSV Paste Importer
+    function openAnggaranImportModal_() {
+      parsedAnggaranPreview = [];
+      document.getElementById("anggaranPreviewWrap").style.display = "none";
+      document.getElementById("anggaranSaveBatchBtn").disabled = true;
+      document.getElementById("anggaranImportStatus").textContent = "Paste baris dari Excel/Sheets lalu klik Pratinjau & Validasi.";
+      document.getElementById("anggaranImportBackdrop")?.classList.add("open");
+    }
+    document.getElementById("dashOpenAnggaranImportBtn")?.addEventListener("click", openAnggaranImportModal_);
+    document.getElementById("closeAnggaranImportBtn")?.addEventListener("click", () => document.getElementById("anggaranImportBackdrop")?.classList.remove("open"));
+    document.getElementById("anggaranImportBackdrop")?.addEventListener("click", e => { if (e.target.id === "anggaranImportBackdrop") e.currentTarget.classList.remove("open"); });
+
+    function splitPasteLine_(line, delim) {
+      if (delim === "\t") return line.split("\t").map(c => c.trim());
+      const out = []; let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; continue; }
+        if (ch === delim && !inQ) { out.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    document.getElementById("anggaranPreviewBtn")?.addEventListener("click", () => {
+      const raw = (document.getElementById("anggaranPasteInput").value || "").trim();
+      const statusEl = document.getElementById("anggaranImportStatus");
+      const wrap = document.getElementById("anggaranPreviewWrap");
+      const saveBtn = document.getElementById("anggaranSaveBatchBtn");
+      if (!raw) { statusEl.textContent = "Textarea masih kosong."; return; }
+      const lines = raw.split(/\r?\n/).filter(l => l.trim() !== "");
+      const delim = lines[0].includes("\t") ? "\t" : (lines[0].includes(";") ? ";" : ",");
+      const firstCols = splitPasteLine_(lines[0], delim).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+      const looksHeader = firstCols.some(c => ["tahun", "level", "kodeowner", "pagumurni", "pagu", "realisasianggaran", "realisasi"].includes(c));
+      const defaultCols = ["tahun", "level", "kodeowner", "namaowner", "koderekening", "opd", "pagumurni", "paguperubahan", "realisasianggaran", "serapanpct", "skoraianggaran", "catatanai", "sumberdata"];
+      const cols = looksHeader ? firstCols : defaultCols;
+      const startRow = looksHeader ? 1 : 0;
+
+      const parsed = [];
+      let errCount = 0;
+      for (let i = startRow; i < lines.length; i++) {
+        const vals = splitPasteLine_(lines[i], delim);
+        const map = {};
+        cols.forEach((ck, idx) => { map[ck] = vals[idx] ?? ""; });
+        const kode = String(map.kodeowner || map.kode || "").trim();
+        const item = {
+          tahun: parseInt(map.tahun, 10) || activeTahun,
+          level: String(map.level || "Program").trim(),
+          kode_owner: kode,
+          nama_owner: String(map.namaowner || map.nama || "").trim(),
+          kode_rekening: String(map.koderekening || map.koderek || "").trim(),
+          opd: String(map.opd || map.perangkatdaerah || "").trim(),
+          pagu_murni: parseIndoNumClient_(map.pagumurni || map.pagu) || 0,
+          pagu_perubahan: parseIndoNumClient_(map.paguperubahan) || 0,
+          realisasi_anggaran: parseIndoNumClient_(map.realisasianggaran || map.realisasi) || 0,
+          serapan_pct: parseIndoNumClient_(map.serapanpct),
+          skor_ai_anggaran: parseIndoNumClient_(map.skoraianggaran || map.skorai),
+          catatan_ai: String(map.catatanai || "").trim(),
+          sumber_data: String(map.sumberdata || "Excel Import").trim(),
+          _err: !kode ? "Kode_Owner kosong" : "",
+        };
+        if (item._err) errCount++;
+        parsed.push(item);
+      }
+      parsedAnggaranPreview = parsed.filter(x => !x._err);
+      statusEl.innerHTML = `Terdeteksi <strong>${parsed.length}</strong> baris • Valid: <strong style="color:#0f766e;">${parsedAnggaranPreview.length}</strong>${errCount ? ` • Error: <strong style="color:#dc2626;">${errCount}</strong>` : ""}`;
+      wrap.style.display = "block";
+      wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Status</th><th>Tahun</th><th>Level</th><th>Kode</th><th>Pagu Aktif</th><th>Realisasi</th></tr></thead><tbody>` +
+        parsed.slice(0, 80).map(r => {
+          const pAktif = r.pagu_perubahan > 0 ? r.pagu_perubahan : r.pagu_murni;
+          return `<tr><td><span class="dash-pill ${r._err ? "bad" : ""}">${r._err ? escapeHtml(r._err) : "SIAP"}</span></td><td>${r.tahun}</td><td>${escapeHtml(r.level)}</td><td><strong>${escapeHtml(r.kode_owner || "-")}</strong></td><td>${fmtRupiahShort_(pAktif)}</td><td>${fmtRupiahShort_(r.realisasi_anggaran)}</td></tr>`;
+        }).join("") + `</tbody></table>`;
+      saveBtn.disabled = parsedAnggaranPreview.length === 0;
+    });
+
+    document.getElementById("anggaranSaveBatchBtn")?.addEventListener("click", async () => {
+      if (!parsedAnggaranPreview.length) return;
+      const btn = document.getElementById("anggaranSaveBatchBtn");
+      btn.disabled = true; btn.textContent = "Menyimpan...";
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_anggaran_batch", items: parsedAnggaranPreview }),
+        });
+        const data = await parseApiJson(res);
+        if (!data || !data.ok) throw new Error(data?.message || "Gagal menyimpan anggaran.");
+        showToast(`Anggaran tersimpan: ${data.data?.inserted || 0} baru, ${data.data?.updated || 0} update!`, "success");
+        document.getElementById("anggaranImportBackdrop")?.classList.remove("open");
+        document.getElementById("anggaranPasteInput").value = "";
+        await initExecDashboard(true);
+      } catch (err) {
+        showToast("Gagal simpan anggaran: " + (err.message || err), "error");
+      } finally {
+        btn.disabled = false; btn.textContent = "Simpan ke Sheet Anggaran";
+      }
+    });
+
+    // Trigger Dashboard automatically if session is already valid on load
+    setTimeout(() => {
+      try {
+        if (typeof daskSession !== "undefined" && daskSession?.session_token) {
+          setActiveModule("dashboard", true);
+        }
+      } catch (_) {}
+    }, 120);
 
   </script>
 
