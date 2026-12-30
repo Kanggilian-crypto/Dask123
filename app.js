@@ -3649,10 +3649,14 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       const sumReal = filtered.reduce((s, x) => s + (x.realisasi || 0), 0);
       const avgPct = sumPagu > 0 ? Math.round((sumReal / sumPagu) * 10000) / 100 : null;
 
+      const withInd = filtered.filter(x => Boolean(x.kode_indikator || x.nama_indikator)).length;
+      const aiVals = filtered.filter(x => x.skor_ai !== null && x.skor_ai !== undefined).map(x => Number(x.skor_ai) <= 1 ? Number(x.skor_ai) * 100 : Number(x.skor_ai));
+      const avgAi = aiVals.length ? Math.round((aiVals.reduce((a, b) => a + b, 0) / aiVals.length) * 10) / 10 : null;
+      const revCnt = filtered.filter(x => x.perlu_review).length;
       document.getElementById("hsKpiCount").textContent = filtered.length.toLocaleString("id-ID");
-      document.getElementById("hsKpiPagu").textContent = fmtRupiahShort_(sumPagu);
-      document.getElementById("hsKpiReal").textContent = fmtRupiahShort_(sumReal);
-      document.getElementById("hsKpiPct").textContent = avgPct !== null ? `${avgPct}%` : "—";
+      const k2 = document.getElementById("hsKpiPagu"); if (k2) { k2.textContent = withInd.toLocaleString("id-ID"); const t = k2.previousElementSibling?.querySelector("span"); if (t) t.textContent = "Ada Indikator"; }
+      const k3 = document.getElementById("hsKpiReal"); if (k3) { k3.textContent = revCnt.toLocaleString("id-ID"); const t = k3.previousElementSibling?.querySelector("span"); if (t) t.textContent = "Perlu Review"; }
+      const k4 = document.getElementById("hsKpiPct"); if (k4) { k4.textContent = avgAi !== null ? `${avgAi}%` : "—"; const t = k4.previousElementSibling?.querySelector("span"); if (t) t.textContent = "Rata-rata Skor AI"; }
 
       const grid = document.getElementById("hsGrid");
       const pager = document.getElementById("hsPager");
@@ -3667,12 +3671,17 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       const canTrace = ["Program", "Kegiatan", "Sub Kegiatan"].includes(d.level);
 
       grid.innerHTML = slice.map(it => {
-        const ser = it.serapan_pct;
-        const crumbs = [];
-        if (it.kode_urusan && d.level !== "Urusan") crumbs.push(`L3 ${it.kode_urusan}`);
-        if (it.kode_bidang && !["Urusan", "Bidang Urusan"].includes(d.level)) crumbs.push(`L4 ${it.kode_bidang}`);
-        if (it.kode_program && ["Kegiatan", "Sub Kegiatan"].includes(d.level)) crumbs.push(`L5 ${it.kode_program}`);
-        if (it.kode_kegiatan && d.level === "Sub Kegiatan") crumbs.push(`L6 ${it.kode_kegiatan}`);
+        const rawAi = it.skor_ai !== null && it.skor_ai !== undefined ? (Number(it.skor_ai) <= 1 ? Math.round(Number(it.skor_ai) * 100) : Math.round(Number(it.skor_ai))) : null;
+        const cap = it.capaian_pct;
+        const st = normalizeStatus(it.status_ai || (rawAi !== null ? "SELESAI" : "SIAP"));
+        const indTxt = it.nama_indikator || (it.kode_indikator ? `Indikator #${it.kode_indikator}` : "Belum ada indikator");
+        const indCodes = it.kode_indikator ? it.kode_indikator.split(/[;,]+/).map(x => x.trim()).filter(Boolean) : [];
+        const parentLbl = d.level === "Bidang Urusan" ? `Urusan #${it.kode_urusan}: ${it.nama_urusan || "-"}`
+          : d.level === "Program" ? `Bidang #${it.kode_bidang}: ${it.nama_bidang || "-"}`
+          : d.level === "Kegiatan" ? `Program #${it.kode_program}: ${it.nama_program || "-"}`
+          : d.level === "Sub Kegiatan" ? `Kegiatan #${it.kode_kegiatan}: ${it.nama_kegiatan || "-"}`
+          : `Hierarki RPJMD & APBD (L3)`;
+
         const drillPayload = {};
         if (it.nama_opd) drillPayload.opd = it.nama_opd;
         if (it.kode_urusan) drillPayload.urusan = it.kode_urusan;
@@ -3684,29 +3693,44 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         if (d.level === "Program") drillPayload.program = it.kode;
         if (d.level === "Kegiatan") drillPayload.kegiatan = it.kode;
         const drillAttr = escapeHtml(JSON.stringify(drillPayload));
+        const itemJson = escapeHtml(JSON.stringify(it));
 
-        return `<article class="hs-card">
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-              <span class="dt-code-chip">${escapeHtml(it.kode)}</span>
-              <span class="status-badge ${ser !== null && ser >= 75 ? "is-ok" : (ser !== null && ser < 50 ? "is-bad" : "is-warn")}">${ser !== null ? ser + "%" : "—"}</span>
+        return `<article class="stage-card is-sasaran-card" style="padding:14px;">
+          <div class="card-body" style="height:100%;justify-content:space-between;gap:9px;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="card-head">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong class="font-display" style="font-size:14px;"># ${escapeHtml(d.level)} ${escapeHtml(it.kode)}</strong>
+                </div>
+                <span class="status-badge ${statusClass(st)}">${escapeHtml(st)}</span>
+              </div>
+              <div class="misi-box" style="font-size:11px;">
+                <div><strong>${escapeHtml(parentLbl)}</strong></div>
+                ${it.nama_opd ? `<div style="margin-top:2px;color:var(--text-secondary);">SKPD: ${escapeHtml(it.nama_opd)}</div>` : ""}
+              </div>
+              <div style="font-size:13px;font-weight:600;line-height:1.38;">${escapeHtml(it.nama)}</div>
+              <div class="kpi-grid">
+                <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(cap)}">${cap !== null ? cap + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, cap ?? 0)}%;background:${barGradientByPct(cap)};"></div></div></div>
+                <div class="kpi-box"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(rawAi)}">${rawAi !== null ? rawAi + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${rawAi ?? 0}%;background:${barGradientByPct(rawAi)};"></div></div></div>
+              </div>
+              <div style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <span><strong>Indikator:</strong> ${escapeHtml(indTxt)}</span>
+                <span class="bridge-chip">${indCodes.length} Ind</span>
+              </div>
             </div>
-            <strong class="font-display" style="font-size:13px;line-height:1.38;">${escapeHtml(it.nama)}</strong>
-            ${(it.nama_opd || crumbs.length) ? `<div class="hs-bread-box">${it.nama_opd ? `<div><strong>${escapeHtml(it.nama_opd)}</strong></div>` : ""}${crumbs.length ? `<div style="opacity:0.85;">${escapeHtml(crumbs.join(" › "))}</div>` : ""}</div>` : ""}
-          </div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <div class="kpi-grid">
-              <div class="kpi-box"><div class="kpi-top"><span>Serapan ${activeTahun}</span><strong class="${toneByPct(ser)}">${ser !== null ? ser + "%" : "—"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, Math.min(100, ser || 0))}%;background:${gradIndikator_(ser)};"></div></div></div>
-              <div class="kpi-box"><div class="kpi-top"><span>Pagu</span><strong>${fmtRupiahShort_(it.pagu)}</strong></div><div style="font-size:10px;color:var(--text-muted);">Real: ${fmtRupiahShort_(it.realisasi)}</div></div>
-            </div>
-            <div class="hs-card-actions">
-              ${canTrace ? `<button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 9px;font-size:10.5px;" onclick="openLineageSshModal_('${escapeHtml(it.kode)}', '', '${escapeHtml(it.nama)}')">🔍 Lacak &amp; SSH</button>` : ""}
+            <div class="hs-card-actions" style="margin-top:4px;">
+              <button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:10.5px;" data-hs-detail-json="${itemJson}" data-hs-lvl="${escapeHtml(d.level)}">Detail AI &amp; Indikator</button>
               ${meta.next ? `<button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 9px;font-size:10.5px;margin-left:auto;" data-drill-target="${escapeHtml(meta.next)}" data-drill-json="${drillAttr}">↗ ${escapeHtml(meta.next)}</button>` : ""}
             </div>
           </div>
         </article>`;
       }).join("");
 
+      grid.querySelectorAll("[data-hs-detail-json]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          try { openUnifiedNodeModal_(JSON.parse(btn.dataset.hsDetailJson || "{}"), btn.dataset.hsLvl || d.level, "kinerja"); } catch (e) {}
+        });
+      });
       grid.querySelectorAll("[data-drill-target]").forEach(btn => {
         btn.addEventListener("click", () => {
           try { drillDownExtHier_(btn.dataset.drillTarget, JSON.parse(btn.dataset.drillJson || "{}")); } catch (e) {}
@@ -4096,11 +4120,11 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     });
   }
 
-  // === ANGGARAN -> SKPD (MATRIKS EXPAND / COLLAPSE) ===
+  // === ANGGARAN -> SKPD (MATRIKS EXPAND / COLLAPSE + FULL NARASI L3-L7 + HYBRID PRO) ===
   async function loadAnggaranMatrix_() {
     const wrap = document.getElementById("amxTreeWrap");
     document.getElementById("amxYearBadge").textContent = String(activeTahun);
-    if (wrap) wrap.innerHTML = `<div class="dash-empty">Memuat matriks SKPD → Urusan → Bidang → Program → Kegiatan → Sub Kegiatan...</div>`;
+    if (wrap) wrap.innerHTML = `<div class="dash-empty">Memuat matriks lengkap SKPD → Urusan → Bidang → Program → Kegiatan → Sub Kegiatan...</div>`;
     const getLvl = async (lvl) => {
       const u = new URL(APPS_SCRIPT_WEB_APP_URL);
       u.searchParams.set("action", "get_hierarchy_level");
@@ -4109,8 +4133,27 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       return await parseApiJson(await fetch(u.toString()));
     };
     try {
-      const [pRes, kRes, sRes] = await Promise.all([getLvl("Program"), getLvl("Kegiatan"), getLvl("Sub Kegiatan")]);
-      amxCache = { tahun: activeTahun, progs: pRes?.items || [], kegs: kRes?.items || [], subs: sRes?.items || [] };
+      const [uRes, bRes, pRes, kRes, sRes] = await Promise.all([
+        getLvl("Urusan"), getLvl("Bidang Urusan"), getLvl("Program"), getLvl("Kegiatan"), getLvl("Sub Kegiatan")
+      ]);
+      const urMap = {}, bdMap = {}, prMap = {}, kgMap = {}, prObj = {}, kgObj = {};
+      (uRes?.items || []).forEach(x => { if (x.kode) urMap[x.kode] = x.nama || x.kode; });
+      (bRes?.items || []).forEach(x => { if (x.kode) bdMap[x.kode] = x.nama || x.kode; });
+      (pRes?.items || []).forEach(x => {
+        if (x.kode) {
+          if (x.kode_opd) { prMap[x.kode_opd + "|" + x.kode] = x.nama || x.kode; prObj[x.kode_opd + "|" + x.kode] = x; }
+          if (!prMap[x.kode]) prMap[x.kode] = x.nama || x.kode;
+          if (!prObj[x.kode]) prObj[x.kode] = x;
+        }
+      });
+      (kRes?.items || []).forEach(x => {
+        if (x.kode) {
+          if (x.kode_opd) { kgMap[x.kode_opd + "|" + x.kode] = x.nama || x.kode; kgObj[x.kode_opd + "|" + x.kode] = x; }
+          if (!kgMap[x.kode]) kgMap[x.kode] = x.nama || x.kode;
+          if (!kgObj[x.kode]) kgObj[x.kode] = x;
+        }
+      });
+      amxCache = { tahun: activeTahun, progs: pRes?.items || [], kegs: kRes?.items || [], subs: sRes?.items || [], urMap, bdMap, prMap, kgMap, prObj, kgObj };
       const opds = Array.from(new Set(amxCache.progs.map(p => p.nama_opd).filter(Boolean))).sort();
       const opdSel = document.getElementById("amxOpdFilter");
       if (opdSel) opdSel.innerHTML = `<option value="ALL">Semua SKPD (${opds.length})</option>` + opds.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
@@ -4120,24 +4163,43 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     }
   }
 
+  function renderAiPill_(item, levelLabel) {
+    if (!item) return "";
+    const indCnt = item.kode_indikator ? item.kode_indikator.split(/[;,]+/).map(x => x.trim()).filter(Boolean).length : 0;
+    const rawAi = item.skor_ai !== null && item.skor_ai !== undefined ? (Number(item.skor_ai) <= 1 ? Math.round(Number(item.skor_ai) * 100) : Math.round(Number(item.skor_ai))) : null;
+    const cls = rawAi === null ? "muted" : (rawAi >= 80 ? "" : (rawAi >= 60 ? "warn" : "bad"));
+    const lbl = rawAi !== null ? `🎯 ${indCnt} Ind • AI ${rawAi}%` : (indCnt ? `🎯 ${indCnt} Ind • AI —` : `🎯 Kinerja & AI`);
+    const payload = escapeHtml(JSON.stringify(item));
+    return `<button type="button" class="dash-pill ${cls}" style="cursor:pointer;border:none;" data-amx-node-json="${payload}" data-amx-node-lvl="${escapeHtml(levelLabel)}" onclick="event.stopPropagation();">${escapeHtml(lbl)}</button>`;
+  }
+
   function renderAnggaranMatrix_() {
     const wrap = document.getElementById("amxTreeWrap");
     if (!wrap || !amxCache) return;
+    const { urMap, bdMap, prMap, kgMap, prObj, kgObj } = amxCache;
     const q = (document.getElementById("amxSearchInput")?.value || "").trim().toLowerCase();
     const opdF = document.getElementById("amxOpdFilter")?.value || "ALL";
     const subs = (amxCache.subs || []).filter(s => {
       if (opdF !== "ALL" && s.nama_opd !== opdF) return false;
-      if (q && !`${s.kode} ${s.nama} ${s.nama_opd} ${s.nama_urusan} ${s.nama_bidang} ${s.nama_program} ${s.nama_kegiatan}`.toLowerCase().includes(q)) return false;
+      const uN = urMap[s.kode_urusan] || s.nama_urusan || "";
+      const bN = bdMap[s.kode_bidang] || s.nama_bidang || "";
+      const pN = prMap[s.kode_opd + "|" + s.kode_program] || prMap[s.kode_program] || s.nama_program || "";
+      const kN = kgMap[s.kode_opd + "|" + s.kode_kegiatan] || kgMap[s.kode_kegiatan] || s.nama_kegiatan || "";
+      if (q && !`${s.kode} ${s.nama} ${s.nama_opd} ${uN} ${bN} ${pN} ${kN}`.toLowerCase().includes(q)) return false;
       return true;
     });
 
     const skpdMap = new Map();
     subs.forEach(s => {
       const opd = s.nama_opd || "SKPD Belum Teridentifikasi";
-      const ur = `${s.kode_urusan || "-"}|${s.nama_urusan || "Urusan"}`;
-      const bd = `${s.kode_bidang || "-"}|${s.nama_bidang || "Bidang"}`;
-      const pr = `${s.kode_program || "-"}|${s.nama_program || "Program"}`;
-      const kg = `${s.kode_kegiatan || "-"}|${s.nama_kegiatan || "Kegiatan"}`;
+      const uNama = urMap[s.kode_urusan] || s.nama_urusan || s.kode_urusan || "Urusan";
+      const bNama = bdMap[s.kode_bidang] || s.nama_bidang || s.kode_bidang || "Bidang";
+      const pNama = prMap[s.kode_opd + "|" + s.kode_program] || prMap[s.kode_program] || s.nama_program || s.kode_program || "Program";
+      const kNama = kgMap[s.kode_opd + "|" + s.kode_kegiatan] || kgMap[s.kode_kegiatan] || s.nama_kegiatan || s.kode_kegiatan || "Kegiatan";
+      const ur = `${s.kode_urusan || "-"}||${uNama}`;
+      const bd = `${s.kode_bidang || "-"}||${bNama}`;
+      const pr = `${s.kode_opd || ""}|${s.kode_program || "-"}||${pNama}`;
+      const kg = `${s.kode_opd || ""}|${s.kode_kegiatan || "-"}||${kNama}`;
       if (!skpdMap.has(opd)) skpdMap.set(opd, new Map());
       const mUr = skpdMap.get(opd);
       if (!mUr.has(ur)) mUr.set(ur, new Map());
@@ -4173,31 +4235,39 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     const html = Array.from(skpdMap.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([opdName, mUr]) => {
       const allOpdSubs = [];
       const urHtml = Array.from(mUr.entries()).map(([urKey, mBd]) => {
-        const [uKode, uNama] = urKey.split("|");
+        const [uKode, uNama] = urKey.split("||");
         const allUrSubs = [];
         const bdHtml = Array.from(mBd.entries()).map(([bdKey, mPr]) => {
-          const [bKode, bNama] = bdKey.split("|");
+          const [bKode, bNama] = bdKey.split("||");
           const allBdSubs = [];
           const prHtml = Array.from(mPr.entries()).map(([prKey, mKg]) => {
-            const [pKode, pNama] = prKey.split("|");
+            const [pFullKey, pNama] = prKey.split("||");
+            const pKode = pFullKey.split("|")[1] || pFullKey;
+            const pItem = prObj[pFullKey] || prObj[pKode] || { kode: pKode, nama: pNama, nama_opd: opdName, kode_urusan: uKode, nama_urusan: uNama, kode_bidang: bKode, nama_bidang: bNama };
             const allPrSubs = [];
             const kgHtml = Array.from(mKg.entries()).map(([kgKey, leafArr]) => {
-              const [kKode, kNama] = kgKey.split("|");
+              const [kFullKey, kNama] = kgKey.split("||");
+              const kKode = kFullKey.split("|")[1] || kFullKey;
+              const kItem = kgObj[kFullKey] || kgObj[kKode] || { kode: kKode, nama: kNama, nama_opd: opdName, kode_urusan: uKode, nama_urusan: uNama, kode_bidang: bKode, nama_bidang: bNama, kode_program: pKode, nama_program: pNama };
               allPrSubs.push(...leafArr);
               const kt = sumList(leafArr);
-              const leavesHtml = leafArr.map(lf => `<div class="amx-leaf">
-                <div style="flex:1 1 240px;min-width:0;"><span class="dt-code-chip">${escapeHtml(lf.kode)}</span> <strong>${escapeHtml(lf.nama)}</strong></div>
-                <div class="amx-metrics">
-                  <span>${fmtRupiahShort_(lf.pagu)}</span>
-                  <strong class="${toneByPct(lf.serapan_pct)}">${lf.serapan_pct !== null ? lf.serapan_pct + "%" : "—"}</strong>
-                  <button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="openLineageSshModal_('${escapeHtml(lf.kode)}', '', '${escapeHtml(lf.nama)}')">📋 Rekening &amp; SSH</button>
-                </div>
-              </div>`).join("");
-              return `<details class="amx-node"><summary><span><span class="dt-code-chip">L6 ${escapeHtml(kKode)}</span> ${escapeHtml(kNama)}</span><span style="display:flex;align-items:center;gap:6px;">${fmtMetrics(kt.p, kt.r)}<button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="event.stopPropagation();openLineageSshModal_('${escapeHtml(kKode)}', '', '${escapeHtml(kNama)}')">🔍 Lacak</button></span></summary><div class="amx-body">${leavesHtml}</div></details>`;
+              const leavesHtml = leafArr.map(lf => {
+                const lfEnriched = Object.assign({}, lf, { nama_urusan: uNama, nama_bidang: bNama, nama_program: pNama, nama_kegiatan: kNama });
+                return `<div class="amx-leaf">
+                  <div style="flex:1 1 240px;min-width:0;"><span class="dt-code-chip">${escapeHtml(lf.kode)}</span> <strong>${escapeHtml(lf.nama)}</strong></div>
+                  <div class="amx-metrics">
+                    ${renderAiPill_(lfEnriched, "Sub Kegiatan")}
+                    <span>${fmtRupiahShort_(lf.pagu)}</span>
+                    <strong class="${toneByPct(lf.serapan_pct)}">${lf.serapan_pct !== null ? lf.serapan_pct + "%" : "—"}</strong>
+                    <button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="openUnifiedNodeModal_(${escapeHtml(JSON.stringify(lfEnriched))}, 'Sub Kegiatan', 'anggaran')">📋 Rekening &amp; SSH</button>
+                  </div>
+                </div>`;
+              }).join("");
+              return `<details class="amx-node"><summary><span><span class="dt-code-chip">L6 ${escapeHtml(kKode)}</span> ${escapeHtml(kNama)}</span><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${renderAiPill_(kItem, "Kegiatan")}${fmtMetrics(kt.p, kt.r)}</span></summary><div class="amx-body">${leavesHtml}</div></details>`;
             }).join("");
             allBdSubs.push(...allPrSubs);
             const pt = sumList(allPrSubs);
-            return `<details class="amx-node lvl-prog"><summary><span><span class="dt-code-chip">L5 ${escapeHtml(pKode)}</span> ${escapeHtml(pNama)}</span><span style="display:flex;align-items:center;gap:6px;">${fmtMetrics(pt.p, pt.r)}<button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="event.stopPropagation();openLineageSshModal_('${escapeHtml(pKode)}', '', '${escapeHtml(pNama)}')">🔍 Lacak</button></span></summary><div class="amx-body">${kgHtml}</div></details>`;
+            return `<details class="amx-node lvl-prog"><summary><span><span class="dt-code-chip">L5 ${escapeHtml(pKode)}</span> ${escapeHtml(pNama)}</span><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${renderAiPill_(pItem, "Program")}${fmtMetrics(pt.p, pt.r)}</span></summary><div class="amx-body">${kgHtml}</div></details>`;
           }).join("");
           allUrSubs.push(...allBdSubs);
           const bt = sumList(allBdSubs);
@@ -4212,7 +4282,72 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     }).join("");
 
     wrap.innerHTML = html;
+    wrap.querySelectorAll("[data-amx-node-json]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        try { openUnifiedNodeModal_(JSON.parse(btn.dataset.amxNodeJson || "{}"), btn.dataset.amxNodeLvl || "Program", "kinerja"); } catch (err) {}
+      });
+    });
   }
+
+  // === UNIFIED 2-TAB MODAL: KINERJA & AI | ANGGARAN & SSH ===
+  function openUnifiedNodeModal_(item, levelLabel, initialTab) {
+    if (!item) return;
+    const kode = item.kode || "";
+    const nama = item.nama || kode;
+    openLineageSshModal_(kode, "", nama);
+
+    // Inject sleek 2-tab bar inside existing #lineageSshBackdrop modal
+    const tlWrap = document.getElementById("linTimelineWrap");
+    const sshWrap = document.getElementById("linSshTableWrap");
+    const recBan = document.getElementById("linReconcileBanner");
+    if (!tlWrap || !tlWrap.parentElement) return;
+    const bodyEl = tlWrap.parentElement;
+
+    let tabBar = document.getElementById("uniNodeTabBar");
+    let kinPane = document.getElementById("uniKinerjaPane");
+    if (!tabBar) {
+      tabBar = document.createElement("div");
+      tabBar.id = "uniNodeTabBar";
+      tabBar.style.cssText = "display:flex;gap:6px;margin-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.25);padding-bottom:8px;";
+      tabBar.innerHTML = `<button type="button" class="ctx-tab-btn" data-uni-tab="kinerja">🎯 Kinerja &amp; AI</button><button type="button" class="ctx-tab-btn" data-uni-tab="anggaran">💰 Anggaran &amp; SSH</button>`;
+      bodyEl.insertBefore(tabBar, bodyEl.firstChild);
+
+      kinPane = document.createElement("div");
+      kinPane.id = "uniKinerjaPane";
+      kinPane.style.cssText = "display:none;flex-direction:column;gap:10px;margin-bottom:10px;";
+      bodyEl.insertBefore(kinPane, tabBar.nextSibling);
+    }
+
+    const rawAi = item.skor_ai !== null && item.skor_ai !== undefined ? (Number(item.skor_ai) <= 1 ? Math.round(Number(item.skor_ai) * 100) : Math.round(Number(item.skor_ai))) : null;
+    const crumbs = [item.nama_opd, item.nama_urusan, item.nama_bidang, item.nama_program, item.nama_kegiatan].filter(Boolean);
+    kinPane.innerHTML = `
+      <div class="hs-bread-box"><strong>${escapeHtml(levelLabel)} • ${escapeHtml(kode)}</strong>${crumbs.length ? `<div style="margin-top:3px;font-size:11px;opacity:0.88;">${escapeHtml(crumbs.join(" › "))}</div>` : ""}</div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-top"><span>Agregat Capaian ${activeTahun}</span><strong class="${toneByPct(item.capaian_pct)}">${item.capaian_pct !== null && item.capaian_pct !== undefined ? item.capaian_pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, item.capaian_pct || 0)}%;background:${barGradientByPct(item.capaian_pct)};"></div></div></div>
+        <div class="kpi-box"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(rawAi)}">${rawAi !== null ? rawAi + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${rawAi || 0}%;background:${barGradientByPct(rawAi)};"></div></div></div>
+      </div>
+      <div class="hs-bread-box">
+        <strong>Indikator &amp; Target</strong>
+        ${(item.kode_indikator || item.nama_indikator)
+          ? `<div style="margin-top:5px;font-size:12px;"><code>${escapeHtml(item.kode_indikator || "-")}</code> — ${escapeHtml(item.nama_indikator || "Indikator terpetakan")}<div style="margin-top:3px;color:var(--text-muted);">Target: <strong>${escapeHtml(item.target_indikator || "-")}</strong> • Realisasi: <strong>${escapeHtml(item.realisasi_indikator || "-")}</strong> ${escapeHtml(item.satuan_indikator || "")}</div></div>`
+          : `<div style="margin-top:4px;font-size:11.5px;color:var(--text-muted);">Belum ada indikator &amp; target terdaftar untuk item ini. Isi kolom <code>Kode_Indikator</code>, <code>Indikator</code>, <code>Target_${activeTahun}</code>, dan <code>Satuan</code> pada sheet <strong>${escapeHtml(levelLabel.replace(/ /g, "_"))}</strong>.</div>`}
+      </div>
+      <div class="hs-bread-box">
+        <strong>Ulasan AI</strong>
+        <div style="margin-top:4px;font-size:12px;line-height:1.45;">${item.ulasan_ai ? escapeHtml(item.ulasan_ai) : `<span style="color:var(--text-muted);">Belum ada ulasan AI untuk item ini. Kolom <code>Ulasan_AI</code> siap diisi otomatis saat evaluasi dijalankan.</span>`}</div>
+      </div>`;
+
+    const angChildren = Array.from(bodyEl.children).filter(el => el !== tabBar && el !== kinPane);
+    const applyTab = (tab) => {
+      tabBar.querySelectorAll("[data-uni-tab]").forEach(b => b.classList.toggle("is-active", b.dataset.uniTab === tab));
+      kinPane.style.display = tab === "kinerja" ? "flex" : "none";
+      angChildren.forEach(el => { if (el.dataset._origDisp === undefined) el.dataset._origDisp = el.style.display || ""; el.style.display = tab === "anggaran" ? el.dataset._origDisp : "none"; });
+    };
+    tabBar.querySelectorAll("[data-uni-tab]").forEach(b => b.onclick = () => applyTab(b.dataset.uniTab));
+    applyTab(initialTab || "kinerja");
+  }
+  window.openUnifiedNodeModal_ = openUnifiedNodeModal_;
 
   // === EVALUASI -> REALISASI ANGGARAN PER OPD ===
   async function loadRealisasiOpdPanel_() {
