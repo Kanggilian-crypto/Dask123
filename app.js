@@ -903,9 +903,9 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       }
       if (cascadeMode) {
         setCardBottomSheet(false);
-        document.getElementById("stageHintText").textContent = "Cascading 2-Level: Level 1 (Tujuan & Indikator) → Level 2 (Sasaran & Indikator)";
-        document.getElementById("activeLevelHint").textContent = `Mode: Cascading 3-Node • ${activeTahun}`;
-        renderCascadingBoard();
+        document.getElementById("stageHintText").textContent = "Cascading Full-Tree: Level 1 (Tujuan) → Level 2 (Sasaran) → Indikator → L5 Program → L6 Kegiatan → L7 Sub Kegiatan";
+        document.getElementById("activeLevelHint").textContent = `Mode: Cascading L1–L7 • ${activeTahun}`;
+        if (typeof window.renderCascadingFullTree === "function") window.renderCascadingFullTree(); else renderCascadingBoard();
         return;
       }
       const readOnly = isReadOnlyLevel(activeHierarchyLevel);
@@ -4438,4 +4438,570 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
   setInterval(syncV34RbacVisibility_, 1500);
   syncV34RbacVisibility_();
   renderContextSubTabBar_("home", "kinerja");
+})();
+
+/**
+ * ============================================================================
+ * FULL-TREE CASCADING ENGINE (L0 Misi -> L1 Tujuan -> L2 Sasaran ->
+ * L3 Urusan -> L4 Bidang Urusan -> L5 Program -> L6 Kegiatan -> L7 Sub Kegiatan)
+ *
+ * Fitur:
+ * 1. Memuat semua level L1-L7 beserta indikator & metrik (Target, Realisasi,
+ *    Polaritas/Satuan, Capaian %, Pagu, Realisasi Keuangan, Serapan %).
+ * 2. Penghubung pohon kinerja via Indikator menggunakan Relasi_Cascading
+ *    (IND_L1 -> L2, L2 -> L4, IND_L2 -> L5) + hierarki kode SIPD (L3 -> L7).
+ * 3. Behavior klik identik dengan Cascading lama:
+ *    - Klik Indikator Tujuan (IND L1) atau Indikator Sasaran (IND L2)
+ *      untuk menyorot (highlight) rantai atas-bawah dan meredupkan cabang lain.
+ *    - Expand/Collapse per node + tombol kedalaman cepat (L2 / L5 / L6 / L7).
+ *    - Deteksi otomatis Indikator Orphan (belum punya Sasaran / Program).
+ *
+ * Cara pakai:
+ * Muat file ini SETELAH app.js, atau tempel isinya di bawah fungsi
+ * renderCascadingBoard() di dalam app.js.
+ * ============================================================================
+ */
+
+(function () {
+  "use strict";
+
+  // State khusus Full-Tree Cascading (tidak menimpa state lama)
+  const ftState = {
+    loading: false,
+    loadedKey: "", // `${tahun}::${dokumen}`
+    dokumen: "ALL", // ALL | RPJMD | RENSTRA | RENJA
+    maxDepth: 5, // 2 = L1-L2, 5 = sampai Program, 6 = sampai Kegiatan, 7 = penuh sampai Sub Kegiatan
+    selectedFocus: null, // { type: 'ind_l1' | 'ind_l2' | 'node', key: string }
+    expandedNodes: new Set(), // node keys yang dibuka (lazy expand)
+    rawV2: null, // { nodes, relasi, fakta }
+    hierarchyByLevel: {
+      "Urusan": [],
+      "Bidang Urusan": [],
+      "Program": [],
+      "Kegiatan": [],
+      "Sub Kegiatan": [],
+    },
+    indByCode: new Map(),
+    nodeByKode: new Map(),
+    childrenByParent: new Map(), // kode_parent -> child nodes[]
+    relasiByDari: new Map(),     // norm(Dari_Kode) -> relasi[]
+    relasiByKe: new Map(),       // normSipd(Ke_Kode) -> relasi[]
+    faktaByNode: new Map(),      // normSipd(Kode_Node) -> fakta[]
+    faktaByInd: new Map(),       // normCode(Kode_Indikator) -> fakta[]
+  };
+
+  function ftNormCode(v) {
+    return String(v === null || v === undefined ? "" : v)
+      .trim()
+      .replace(/\.0+$/, "")
+      .toLowerCase()
+      .replace(/^(ind|i)[-_.\s:]*/i, "")
+      .replace(/^0+(?=\d)/, "");
+  }
+
+  function ftNormSipd(kode) {
+    const s = String(kode || "").trim().replace(/\.0+$/, "");
+    if (!s) return "";
+    const parts = s.split(".");
+    if (parts.length >= 2 && /^0\d$/.test(parts[0])) {
+      parts[0] = String(parseInt(parts[0], 10));
+    }
+    return parts.join(".");
+  }
+
+  function ftEsc(str) {
+    return String(str === null || str === undefined ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function ftNum(v) {
+    if (v === null || v === undefined || v === "") return null;
+    if (typeof v === "number") return Number.isFinite(v) ? v : null;
+    const n = Number(String(v).trim().replace(/[^\d.,-]/g, "").replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function ftFmtRp(v) {
+    const n = ftNum(v);
+    if (n === null || n === 0) return "-";
+    if (n >= 1e12) return "Rp " + (n / 1e12).toFixed(2).replace(".", ",") + " T";
+    if (n >= 1e9) return "Rp " + (n / 1e9).toFixed(2).replace(".", ",") + " M";
+    if (n >= 1e6) return "Rp " + (n / 1e6).toFixed(1).replace(".", ",") + " Jt";
+    return "Rp " + Math.round(n).toLocaleString("id-ID");
+  }
+
+  function ftFmtNum(v) {
+    const n = ftNum(v);
+    if (n === null) return "-";
+    return n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+  }
+
+  function ftTone(pct) {
+    const n = ftNum(pct);
+    if (n === null) return "";
+    if (n >= 80) return "text-good";
+    if (n >= 60) return "text-warn";
+    return "text-bad";
+  }
+
+  function ftGetSessionToken() {
+    try {
+      return (
+        localStorage.getItem("dask_session_token") ||
+        sessionStorage.getItem("dask_session_token") ||
+        (typeof sessionToken !== "undefined" ? sessionToken : "") ||
+        ""
+      );
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function ftGetApiUrl() {
+    if (typeof APPS_SCRIPT_WEB_APP_URL !== "undefined" && APPS_SCRIPT_WEB_APP_URL) {
+      return APPS_SCRIPT_WEB_APP_URL;
+    }
+    return "";
+  }
+
+  async function ftFetchJson(action, extraParams = {}) {
+    const base = ftGetApiUrl();
+    if (!base) throw new Error("APPS_SCRIPT_WEB_APP_URL belum tersedia.");
+    const url = new URL(base);
+    url.searchParams.set("action", action);
+    Object.keys(extraParams).forEach((k) => {
+      if (extraParams[k] !== undefined && extraParams[k] !== null && extraParams[k] !== "") {
+        url.searchParams.set(k, String(extraParams[k]));
+      }
+    });
+    const tok = ftGetSessionToken();
+    if (tok) url.searchParams.set("session_token", tok);
+    url.searchParams.set("_t", String(Date.now()));
+    const res = await fetch(url.toString());
+    const data = await res.json();
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.message || `Gagal memuat ${action}`);
+    }
+    return data;
+  }
+
+  function ftBuildIndexes() {
+    ftState.nodeByKode.clear();
+    ftState.childrenByParent.clear();
+    ftState.relasiByDari.clear();
+    ftState.relasiByKe.clear();
+    ftState.faktaByNode.clear();
+    ftState.faktaByInd.clear();
+
+    const addToMapList = (map, key, val) => {
+      if (!key) return;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(val);
+    };
+
+    // 1. Index dari Master_Node + Relasi_Cascading + Fakta (V2)
+    if (ftState.rawV2) {
+      (ftState.rawV2.nodes || []).forEach((n) => {
+        const k = ftNormSipd(n.kode);
+        if (k) ftState.nodeByKode.set(k, n);
+        if (n.parent) addToMapList(ftState.childrenByParent, ftNormSipd(n.parent), n);
+      });
+      (ftState.rawV2.relasi || []).forEach((r) => {
+        addToMapList(ftState.relasiByDari, ftNormCode(r.dari), r);
+        addToMapList(ftState.relasiByKe, ftNormSipd(r.ke), r);
+      });
+      (ftState.rawV2.fakta || []).forEach((f) => {
+        const kn = ftNormSipd(f.Kode_Node);
+        const ki = ftNormCode(f.Kode_Indikator);
+        if (kn) addToMapList(ftState.faktaByNode, kn, f);
+        if (ki) addToMapList(ftState.faktaByInd, ki, f);
+      });
+    }
+
+    // 2. Index tambahan dari get_hierarchy_level (L3-L7) agar indikator/pagu/SKPD lengkap
+    ["Urusan", "Bidang Urusan", "Program", "Kegiatan", "Sub Kegiatan"].forEach((lvlName) => {
+      const rows = ftState.hierarchyByLevel[lvlName] || [];
+      rows.forEach((it) => {
+        const kSipd = ftNormSipd(it.kode);
+        if (!kSipd) return;
+        const existing = ftState.nodeByKode.get(kSipd) || {};
+        ftState.nodeByKode.set(kSipd, Object.assign({}, existing, {
+          kode: kSipd,
+          level: lvlName === "Urusan" ? "L3"
+               : lvlName === "Bidang Urusan" ? "L4"
+               : lvlName === "Program" ? "L5"
+               : lvlName === "Kegiatan" ? "L6" : "L7",
+          narasi: it.nama || existing.narasi || kSipd,
+          opd: it.nama_opd || it.kode_opd || existing.opd || "",
+          kode_opd: it.kode_opd || "",
+          kode_urusan: ftNormSipd(it.kode_urusan),
+          kode_bidang: ftNormSipd(it.kode_bidang),
+          kode_program: ftNormSipd(it.kode_program),
+          kode_kegiatan: ftNormSipd(it.kode_kegiatan),
+          kode_sasaran: it.kode_sasaran || "",
+          kode_indikator: it.kode_indikator || "",
+          nama_indikator: it.nama_indikator || "",
+          target_indikator: it.target_indikator,
+          realisasi_indikator: it.realisasi_indikator,
+          satuan_indikator: it.satuan_indikator || "",
+          capaian_pct: it.capaian_pct,
+          pagu: it.pagu || 0,
+          realisasi: it.realisasi || 0,
+          serapan_pct: it.serapan_pct,
+          skor_ai: it.skor_ai,
+          status_ai: it.status_ai || "",
+          parent: ftNormSipd(
+            lvlName === "Bidang Urusan" ? it.kode_urusan
+            : lvlName === "Program" ? it.kode_bidang
+            : lvlName === "Kegiatan" ? it.kode_program
+            : lvlName === "Sub Kegiatan" ? it.kode_kegiatan
+            : ""
+          ),
+        }));
+      });
+    });
+
+    // Rebuild childrenByParent untuk L3 -> L4 -> L5 -> L6 -> L7 agar konsisten
+    ftState.childrenByParent.clear();
+    ftState.nodeByKode.forEach((node) => {
+      if (node.parent && ["L4", "L5", "L6", "L7"].includes(node.level)) {
+        addToMapList(ftState.childrenByParent, ftNormSipd(node.parent), node);
+      }
+    });
+  }
+
+  async function ftEnsureLoaded(tahun, force = false) {
+    const key = `${tahun}::${ftState.dokumen}`;
+    if (!force && ftState.loadedKey === key) return;
+    if (ftState.loading) return;
+    ftState.loading = true;
+    try {
+      const [v2Res, l3, l4, l5, l6, l7] = await Promise.allSettled([
+        ftFetchJson("bootstrap_v2", { tahun, dokumen: ftState.dokumen === "ALL" ? "" : ftState.dokumen }),
+        ftFetchJson("get_hierarchy_level", { level: "Urusan", tahun }),
+        ftFetchJson("get_hierarchy_level", { level: "Bidang Urusan", tahun }),
+        ftFetchJson("get_hierarchy_level", { level: "Program", tahun }),
+        ftFetchJson("get_hierarchy_level", { level: "Kegiatan", tahun }),
+        ftFetchJson("get_hierarchy_level", { level: "Sub Kegiatan", tahun }),
+      ]);
+
+      ftState.rawV2 = v2Res.status === "fulfilled" ? (v2Res.value.data || null) : null;
+      ftState.hierarchyByLevel["Urusan"] = l3.status === "fulfilled" ? (l3.value.items || []) : [];
+      ftState.hierarchyByLevel["Bidang Urusan"] = l4.status === "fulfilled" ? (l4.value.items || []) : [];
+      ftState.hierarchyByLevel["Program"] = l5.status === "fulfilled" ? (l5.value.items || []) : [];
+      ftState.hierarchyByLevel["Kegiatan"] = l6.status === "fulfilled" ? (l6.value.items || []) : [];
+      ftState.hierarchyByLevel["Sub Kegiatan"] = l7.status === "fulfilled" ? (l7.value.items || []) : [];
+
+      ftBuildIndexes();
+      ftState.loadedKey = key;
+    } finally {
+      ftState.loading = false;
+    }
+  }
+
+  // Ambil daftar Program (L5) yang terhubung ke satu Indikator Sasaran (IND L2)
+  function ftGetProgramsForIndikatorL2(indCode, sasaranKode) {
+    const normInd = ftNormCode(indCode);
+    const matches = [];
+    const seen = new Set();
+
+    // Sumber utama: Relasi_Cascading (Dari_Level = IND_L2 -> Ke_Level = L5)
+    const rels = ftState.relasiByDari.get(normInd) || [];
+    rels.forEach((rel) => {
+      if (String(rel.keLevel || "").toUpperCase() !== "L5") return;
+      const kp = ftNormSipd(rel.ke);
+      if (!kp || seen.has(kp)) return;
+      seen.add(kp);
+      const node = ftState.nodeByKode.get(kp) || { kode: kp, level: "L5", narasi: kp, pagu: 0, realisasi: 0 };
+      matches.push({ node, rel });
+    });
+
+    // Fallback: jika relasi IND_L2 belum ada, cek kolom Kode_Sasaran pada sheet Program
+    if (!matches.length && sasaranKode) {
+      const skNorm = ftNormCode(sasaranKode);
+      ftState.nodeByKode.forEach((node) => {
+        if (node.level !== "L5") return;
+        const ksList = String(node.kode_sasaran || "").split(/[,;|]/).map(ftNormCode).filter(Boolean);
+        if (ksList.includes(skNorm) && !seen.has(node.kode)) {
+          seen.add(node.kode);
+          matches.push({ node, rel: { tipe: "Via Sasaran", catatan: "" } });
+        }
+      });
+    }
+
+    return matches;
+  }
+
+  function ftRenderIndBox(node) {
+    const hasInd = Boolean(node.nama_indikator || node.kode_indikator);
+    if (!hasInd) {
+      return `<div class="cascade-node-ind-box" style="color:var(--text-muted);font-style:italic;">Indikator belum dipetakan pada node ini.</div>`;
+    }
+    return `
+      <div class="cascade-node-ind-box">
+        <div><strong style="color:var(--accent-primary);">[${ftEsc(node.kode_indikator || node.level)}]</strong> ${ftEsc(node.nama_indikator || "-")}</div>
+        <div class="cascade-node-metrics">
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Target</span><span class="cascade-ind-metric-val">${ftEsc(node.target_indikator || "-")}</span></div>
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Realisasi</span><span class="cascade-ind-metric-val">${ftEsc(node.realisasi_indikator || "-")}</span></div>
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Satuan</span><span class="cascade-ind-metric-val">${ftEsc(node.satuan_indikator || "-")}</span></div>
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Capaian</span><span class="cascade-ind-metric-val ${ftTone(node.capaian_pct)}">${node.capaian_pct !== null && node.capaian_pct !== undefined ? ftEsc(node.capaian_pct) + "%" : "N/A"}</span></div>
+        </div>
+      </div>`;
+  }
+
+  function ftRenderNodeTree(node, levelNum, maxDepth, q, relMeta) {
+    const lvlTag = `L${levelNum}`;
+    const lvlLabel = levelNum === 5 ? "Program" : levelNum === 6 ? "Kegiatan" : "Sub Kegiatan";
+    const children = levelNum < 7 ? (ftState.childrenByParent.get(ftNormSipd(node.kode)) || []) : [];
+    const nodeKey = `${lvlTag}::${node.kode}`;
+    const isExpanded = ftState.expandedNodes.has(nodeKey) || (levelNum < maxDepth && Boolean(q));
+    const canExpand = levelNum < 7 && children.length > 0;
+    const isMatchFocus = ftState.selectedFocus && ftState.selectedFocus.type === "node" && ftState.selectedFocus.key === nodeKey;
+
+    let childrenHtml = "";
+    if (canExpand && isExpanded && levelNum < maxDepth) {
+      const renderedKids = children
+        .filter((ch) => !q || `${ch.kode} ${ch.narasi} ${ch.nama_indikator || ""} ${ch.opd || ""}`.toLowerCase().includes(q) || levelNum < 6)
+        .map((ch) => ftRenderNodeTree(ch, levelNum + 1, maxDepth, q, null))
+        .join("");
+      if (renderedKids) {
+        childrenHtml = `<div class="cascade-lvl-list">${renderedKids}</div>`;
+      }
+    }
+
+    const relChip = relMeta
+      ? `<span class="cascade-rel-chip">${ftEsc(relMeta.tipe || "Terkait")}${relMeta.bobot ? " • " + ftEsc(relMeta.bobot) + "%" : ""}</span>`
+      : "";
+
+    return `
+      <article class="cascade-node-card ${isMatchFocus ? "is-highlighted" : ""}" data-lvl="${lvlTag}" data-node-key="${ftEsc(nodeKey)}">
+        <div class="cascade-node-head">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;">
+            <span class="cascade-lvl-badge lvl-${lvlTag.toLowerCase()}">${lvlTag} ${lvlLabel}</span>
+            <strong style="font-size:10.5px;">${ftEsc(node.kode)}</strong>
+            ${relChip}
+            ${node.opd ? `<span style="font-size:9.5px;color:var(--text-muted);">• ${ftEsc(node.opd)}</span>` : ""}
+          </div>
+          ${canExpand ? `<button type="button" class="cascade-node-toggle" data-toggle-node="${ftEsc(nodeKey)}">${isExpanded ? "▾" : "▸"} ${children.length}</button>` : ""}
+        </div>
+        <div style="font-size:11px;line-height:1.35;font-weight:600;">${ftEsc(node.narasi || node.kode)}</div>
+        ${ftRenderIndBox(node)}
+        <div class="cascade-node-metrics">
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Pagu</span><span class="cascade-ind-metric-val">${ftFmtRp(node.pagu)}</span></div>
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Realisasi Rp</span><span class="cascade-ind-metric-val">${ftFmtRp(node.realisasi)}</span></div>
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Serapan</span><span class="cascade-ind-metric-val ${ftTone(node.serapan_pct)}">${node.serapan_pct !== null && node.serapan_pct !== undefined ? ftEsc(node.serapan_pct) + "%" : "-"}</span></div>
+          <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Skor AI</span><span class="cascade-ind-metric-val">${node.skor_ai !== null && node.skor_ai !== undefined ? Math.round(Number(node.skor_ai) * 100) + "%" : "-"}</span></div>
+        </div>
+        ${childrenHtml}
+      </article>`;
+  }
+
+  // Override renderCascadingBoard() bawaan app.js secara aman
+  window.renderCascadingFullTree = async function renderCascadingFullTree() {
+    const board = document.getElementById("cascadeBoard");
+    if (!board) return;
+
+    const tahun = typeof activeTahun !== "undefined" ? activeTahun : 2025;
+    const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+    const misiKode = document.getElementById("misiFilter")?.value || "ALL";
+    const st = document.getElementById("statusFilter")?.value || "ALL";
+
+    const tPool = (typeof cascadeTujuanCache !== "undefined" && cascadeTujuanCache.length)
+      ? cascadeTujuanCache
+      : (typeof tujuanData !== "undefined" ? tujuanData : []);
+    const sPool = (typeof cascadeSasaranCache !== "undefined" && cascadeSasaranCache.length)
+      ? cascadeSasaranCache : [];
+
+    // Lazy load V2 + L3-L7 pertama kali saat tab Cascading dibuka
+    if (ftState.loadedKey !== `${tahun}::${ftState.dokumen}`) {
+      board.innerHTML = `<div class="glass-panel" style="text-align:center;color:var(--text-muted);padding:20px;">Memuat pohon kinerja lengkap (L1–L7) &amp; relasi indikator tahun ${ftEsc(tahun)}...</div>`;
+      try {
+        await ftEnsureLoaded(tahun);
+      } catch (err) {
+        console.warn("Full-tree fallback ke L1-L2:", err);
+      }
+    }
+
+    const filteredTujuan = tPool.filter((t) => {
+      const km = String(t.Kode_Misi ?? "").trim();
+      const stT = typeof normalizeStatus === "function" ? normalizeStatus(t.Status_AI) : String(t.Status_AI || "");
+      return (misiKode === "ALL" || km === misiKode) &&
+        (st === "ALL" || stT === st) &&
+        (!q || `${t.Kode || ""} ${t.Tujuan || ""}`.toLowerCase().includes(q));
+    });
+
+    const totalL5 = ftState.hierarchyByLevel["Program"].length;
+    const totalL6 = ftState.hierarchyByLevel["Kegiatan"].length;
+    const totalL7 = ftState.hierarchyByLevel["Sub Kegiatan"].length;
+    const totalRel = ftState.rawV2 ? (ftState.rawV2.relasi || []).length : 0;
+
+    const focus = ftState.selectedFocus;
+    const toolbarHtml = `
+      <div class="cascade-toolbar">
+        <div class="cascade-toolbar-group">
+          <strong>Kedalaman Pohon:</strong>
+          ${[
+            { d: 2, lbl: "L1–L2 (RPJMD)" },
+            { d: 5, lbl: "L1–L5 (+Program)" },
+            { d: 6, lbl: "L1–L6 (+Kegiatan)" },
+            { d: 7, lbl: "L1–L7 (Penuh)" },
+          ].map((opt) => `<button type="button" class="cascade-depth-pill ${ftState.maxDepth === opt.d ? "is-active" : ""}" data-depth="${opt.d}">${opt.lbl}</button>`).join("")}
+        </div>
+        <div class="cascade-toolbar-group">
+          ${focus ? `<button type="button" id="ftClearFocusBtn" class="btn-secondary-glass" style="padding:3px 9px;min-height:26px;font-size:11px;">Lepas Fokus (${ftEsc(focus.key)})</button>` : `<span>Klik Indikator L1 atau Indikator L2 untuk menyorot rantai kinerja</span>`}
+        </div>
+      </div>
+      <div class="cascade-summary-strip">
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">L1 Tujuan</span><span class="cascade-stat-chip-val">${filteredTujuan.length}</span></div>
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">L2 Sasaran</span><span class="cascade-stat-chip-val">${sPool.length}</span></div>
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">L3 Urusan</span><span class="cascade-stat-chip-val">${ftState.hierarchyByLevel["Urusan"].length}</span></div>
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">L4 Bidang</span><span class="cascade-stat-chip-val">${ftState.hierarchyByLevel["Bidang Urusan"].length}</span></div>
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">L5 Program</span><span class="cascade-stat-chip-val">${totalL5}</span></div>
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">L6 Kegiatan</span><span class="cascade-stat-chip-val">${totalL6}</span></div>
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">L7 Sub Keg.</span><span class="cascade-stat-chip-val">${totalL7}</span></div>
+        <div class="cascade-stat-chip"><span class="cascade-stat-chip-lbl">Relasi Indikator</span><span class="cascade-stat-chip-val">${totalRel}</span></div>
+      </div>`;
+
+    if (!filteredTujuan.length) {
+      board.innerHTML = toolbarHtml + `<div class="glass-panel" style="text-align:center;color:var(--text-muted);">Tidak ada data Tujuan untuk ditampilkan.</div>`;
+      return;
+    }
+
+    const rowsHtml = filteredTujuan.map((t) => {
+      const kodeT = String(t.Kode || t.Kode_Tujuan || "").trim();
+      const detT = typeof getNormalizedDetails === "function" ? getNormalizedDetails(t, kodeT) : (t.indikator_detail || []);
+      const linkedSas = sPool.filter((s) => ftNormCode(s.Kode_Tujuan) === ftNormCode(kodeT));
+
+      const bridgeHtml = detT.map((ind) => {
+        const indKey = `IND_L1::${kodeT}::${ftNormCode(ind.kode_indikator)}`;
+        const isSel = focus && focus.type === "ind_l1" && focus.key === indKey;
+        const isDim = focus && focus.type === "ind_l1" && focus.key !== indKey;
+        return `
+          <div class="cascade-ind-node ${isSel ? "is-selected" : ""}" style="${isDim ? "opacity:0.38;" : ""}" data-ft-focus="ind_l1" data-ft-key="${ftEsc(indKey)}">
+            <div class="card-head">
+              <span class="bridge-chip">IND L1 #${ftEsc(ind.kode_indikator)}</span>
+              <span class="bridge-chip">${ftEsc(ind.polaritas || "Maximize")}</span>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;">${ftEsc(ind.indikator)}</div>
+            <div class="cascade-ind-metrics">
+              <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Target</span><span class="cascade-ind-metric-val">${ftFmtNum(ind.target)}</span></div>
+              <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Realisasi</span><span class="cascade-ind-metric-val">${ftFmtNum(ind.realisasi)}</span></div>
+              <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Satuan</span><span class="cascade-ind-metric-val">${ftEsc(ind.satuan || "-")}</span></div>
+              <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Capaian</span><span class="cascade-ind-metric-val ${ftTone(ind.capaian_pct)}">${ind.capaian_pct !== null && ind.capaian_pct !== undefined ? ind.capaian_pct + "%" : "N/A"}</span></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const sasHtml = linkedSas.map((s) => {
+        const sKode = String(s.Kode_Sasaran || s.Kode || "").trim();
+        const detS = typeof getNormalizedDetails === "function" ? getNormalizedDetails(s, sKode) : (s.indikator_detail || []);
+        const l2IndsHtml = detS.map((sd) => {
+          const l2Key = `IND_L2::${ftNormCode(sd.kode_indikator)}`;
+          const progs = ftState.maxDepth >= 5 ? ftGetProgramsForIndikatorL2(sd.kode_indikator, sKode) : [];
+          const isSel = focus && focus.type === "ind_l2" && focus.key === l2Key;
+          const isDim = focus && focus.type === "ind_l2" && focus.key !== l2Key;
+          const isOpen = ftState.expandedNodes.has(l2Key) || Boolean(q) || isSel;
+
+          const progHtml = (ftState.maxDepth >= 5 && isOpen)
+            ? (progs.length
+                ? `<div class="cascade-lvl-list">${progs.map((p) => ftRenderNodeTree(p.node, 5, ftState.maxDepth, q, p.rel)).join("")}</div>`
+                : `<div style="font-size:10px;color:#b45309;padding:3px 2px;">Belum ada Program L5 terhubung ke indikator ini di Relasi_Cascading.</div>`)
+            : "";
+
+          return `
+            <div class="cascade-ind-bridge-l2 ${isSel ? "is-selected" : ""} ${isDim ? "is-dimmed" : ""} ${ftState.maxDepth >= 5 && !progs.length ? "is-orphan" : ""}" data-ft-focus="ind_l2" data-ft-key="${ftEsc(l2Key)}">
+              <div class="cascade-node-head">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
+                  <span class="bridge-chip">IND L2 #${ftEsc(sd.kode_indikator)}</span>
+                  <span class="cascade-rel-chip ${progs.length ? "" : "is-warn"}">${progs.length} Program</span>
+                </div>
+                ${ftState.maxDepth >= 5 ? `<button type="button" class="cascade-node-toggle" data-toggle-node="${ftEsc(l2Key)}">${isOpen ? "▾ Sembunyi" : "▸ Buka L5–L" + ftState.maxDepth}</button>` : ""}
+              </div>
+              <div style="font-size:11px;font-weight:700;">${ftEsc(sd.indikator)}</div>
+              <div class="cascade-ind-metrics">
+                <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Target</span><span class="cascade-ind-metric-val">${ftFmtNum(sd.target)}</span></div>
+                <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Realisasi</span><span class="cascade-ind-metric-val">${ftFmtNum(sd.realisasi)}</span></div>
+                <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Satuan</span><span class="cascade-ind-metric-val">${ftEsc(sd.satuan || "-")}</span></div>
+                <div class="cascade-ind-metric"><span class="cascade-ind-metric-lbl">Capaian</span><span class="cascade-ind-metric-val ${ftTone(sd.capaian_pct)}">${sd.capaian_pct !== null && sd.capaian_pct !== undefined ? sd.capaian_pct + "%" : "N/A"}</span></div>
+              </div>
+              ${progHtml}
+            </div>`;
+        }).join("");
+
+        return `
+          <article class="cascade-sasaran-card">
+            <div class="card-head">
+              <strong style="font-size:12px;">Sasaran L2 #${ftEsc(sKode)}</strong>
+              <span class="status-badge">${ftEsc(s.Status_AI || "SIAP")}</span>
+            </div>
+            <div style="font-size:11.5px;line-height:1.38;">${ftEsc(s.Sasaran || "-")}</div>
+            <div class="cascade-subtree-wrap">${l2IndsHtml || `<div style="font-size:10.5px;color:var(--text-muted);">Belum ada indikator sasaran.</div>`}</div>
+          </article>`;
+      }).join("");
+
+      return `
+        <div class="cascade-row">
+          <div>
+            <div class="cascade-col-head"><span>1. Tujuan L1 &amp; Indikator</span><span>${detT.length} Ind</span></div>
+            <article class="cascade-tujuan-card">
+              <div class="card-head">
+                <strong class="font-display" style="font-size:14.5px;"># Tujuan ${ftEsc(kodeT)}</strong>
+                <span class="status-badge">${ftEsc(t.Status_AI || "SIAP")}</span>
+              </div>
+              <div style="font-size:12.5px;font-weight:600;line-height:1.4;">${ftEsc(t.Tujuan || "-")}</div>
+              <div class="cascade-embedded-inds">
+                <div class="cascade-embedded-label"><span>Indikator Tujuan (IND L1)</span><span>${detT.length} Ind</span></div>
+                <div class="cascade-bridge-stack">${bridgeHtml}</div>
+              </div>
+            </article>
+          </div>
+          <div class="cascade-connector" aria-hidden="true"><div class="cascade-connector-line"></div><span class="cascade-connector-arrow">›</span></div>
+          <div>
+            <div class="cascade-col-head"><span>2. Sasaran L2 → Indikator L2 → Program–Sub Kegiatan (L5–L7)</span><span>${linkedSas.length} Sasaran</span></div>
+            <div class="cascade-sasaran-stack">${sasHtml || `<div style="font-size:11.5px;color:var(--text-muted);">Belum ada Sasaran terkait.</div>`}</div>
+          </div>
+        </div>`;
+    }).join("");
+
+    board.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">${toolbarHtml}${rowsHtml}</div>`;
+
+    // Event bindings
+    board.querySelectorAll("[data-depth]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ftState.maxDepth = Number(btn.dataset.depth) || 5;
+        window.renderCascadingFullTree();
+      });
+    });
+
+    document.getElementById("ftClearFocusBtn")?.addEventListener("click", () => {
+      ftState.selectedFocus = null;
+      window.renderCascadingFullTree();
+    });
+
+    board.querySelectorAll("[data-toggle-node]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const k = btn.dataset.toggleNode;
+        if (ftState.expandedNodes.has(k)) ftState.expandedNodes.delete(k);
+        else ftState.expandedNodes.add(k);
+        window.renderCascadingFullTree();
+      });
+    });
+
+    board.querySelectorAll("[data-ft-focus]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        const type = el.dataset.ftFocus;
+        const key = el.dataset.ftKey;
+        const same = ftState.selectedFocus && ftState.selectedFocus.type === type && ftState.selectedFocus.key === key;
+        ftState.selectedFocus = same ? null : { type, key };
+        if (!same && type === "ind_l2") ftState.expandedNodes.add(key);
+        window.renderCascadingFullTree();
+      });
+    });
+  };
 })();
