@@ -3568,6 +3568,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         if (!data || !data.ok) throw new Error(data?.message || "Gagal memuat " + level);
         hsDataCache = data;
         document.getElementById("hsCodeBadge").textContent = data.code || "L";
+        const hsSubEl = document.getElementById("hsSub"); if (hsSubEl) hsSubEl.textContent = "Grid berderet proporsional • Indikator & Skor AI";
         renderExtHierGrid_();
       } catch (err) {
         if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Gagal memuat: ${escapeHtml(err.message || err)}</div>`;
@@ -3653,7 +3654,9 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       const aiVals = filtered.filter(x => x.skor_ai !== null && x.skor_ai !== undefined).map(x => Number(x.skor_ai) <= 1 ? Number(x.skor_ai) * 100 : Number(x.skor_ai));
       const avgAi = aiVals.length ? Math.round((aiVals.reduce((a, b) => a + b, 0) / aiVals.length) * 10) / 10 : null;
       const revCnt = filtered.filter(x => x.perlu_review).length;
-      document.getElementById("hsKpiCount").textContent = filtered.length.toLocaleString("id-ID");
+      const hsSubEl2 = document.getElementById("hsSub");
+      if (hsSubEl2) hsSubEl2.innerHTML = `<span class="badge-glass" style="font-size:11px;padding:3px 9px;"><strong>${filtered.length.toLocaleString("id-ID")}</strong> ${escapeHtml(d.level)}</span> <span class="badge-glass" style="font-size:11px;padding:3px 9px;">Rata-rata: <strong>${avgAi !== null ? avgAi + "%" : "-"}</strong></span>`;
+      const _hc = document.getElementById("hsKpiCount"); if (_hc) _hc.textContent = filtered.length.toLocaleString("id-ID");
       const k2 = document.getElementById("hsKpiPagu"); if (k2) { k2.textContent = withInd.toLocaleString("id-ID"); const t = k2.previousElementSibling?.querySelector("span"); if (t) t.textContent = "Ada Indikator"; }
       const k3 = document.getElementById("hsKpiReal"); if (k3) { k3.textContent = revCnt.toLocaleString("id-ID"); const t = k3.previousElementSibling?.querySelector("span"); if (t) t.textContent = "Perlu Review"; }
       const k4 = document.getElementById("hsKpiPct"); if (k4) { k4.textContent = avgAi !== null ? `${avgAi}%` : "—"; const t = k4.previousElementSibling?.querySelector("span"); if (t) t.textContent = "Rata-rata Skor AI"; }
