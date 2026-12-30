@@ -49,6 +49,14 @@
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <div class="v34-pillar-nav" id="v34PillarNav" role="tablist" aria-label="Menu Utama Dask">
+          <button type="button" class="v34-pillar-btn is-active" data-pillar="home">Home</button>
+          <button type="button" class="v34-pillar-btn" data-pillar="perencanaan">Perencanaan</button>
+          <button type="button" class="v34-pillar-btn" data-pillar="anggaran">Anggaran</button>
+          <button type="button" class="v34-pillar-btn" data-pillar="evaluasi">Evaluasi</button>
+          <button type="button" class="v34-pillar-btn" id="pillarInputBtn" data-pillar="input">Input</button>
+          <button type="button" class="v34-pillar-btn" id="pillarSettingsBtn" data-pillar="settings" style="display:none;">Settings</button>
+        </div>
           <div class="dd-wrap" id="moduleDropdownWrap">
             <button id="moduleDdBtn" type="button" class="dd-trigger is-module"><span id="moduleLabel">Evaluasi</span><span>▾</span></button>
             <div id="moduleMenu" class="dd-menu">
@@ -95,6 +103,8 @@
       </div>
     </nav>
 
+
+    <div id="contextSubTabBar" role="tablist" aria-label="Sub-Menu Aktif"></div>
     <section id="localHeaderBar" class="local-header-bar">
       <div class="toolbar-row">
         <span class="tab-pill" id="activeStageLevelText">Tab Tujuan</span>
@@ -364,6 +374,74 @@
       </div>
       <div id="hsGrid" class="hs-grid"><div class="dash-empty" style="grid-column:1 / -1;">Memuat data...</div></div>
       <div id="hsPager" class="hs-pager"></div>
+    </section>
+
+
+    <!-- === V34: ANGGARAN -> SKPD (MATRIKS EXPAND / COLLAPSE) === -->
+    <section id="anggaranMatrixPanel" class="glass-panel" style="display:none;" aria-label="Matriks Anggaran SKPD Expand Collapse">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display"><span>Matriks Anggaran SKPD</span><span id="amxYearBadge" class="dash-pill muted">2025</span><span id="amxCountBadge" class="dash-pill">0 SKPD</span></div>
+          <div class="dash-sub">Expand / Collapse: SKPD → Urusan → Bidang Urusan → Program → Kegiatan → Sub Kegiatan • Klik Lacak untuk jejak tahapan atau Rekening &amp; SSH pada Sub Kegiatan</div>
+        </div>
+        <div class="dash-controls">
+          <input id="amxSearchInput" type="search" class="glass-input" placeholder="Cari SKPD / program / sub..." style="min-height:34px;font-size:11.5px;width:210px;" />
+          <select id="amxOpdFilter" class="glass-input" style="min-height:34px;font-size:11.5px;max-width:220px;"><option value="ALL">Semua SKPD</option></select>
+          <button type="button" id="amxExpandAllBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">▾ Buka SKPD</button>
+          <button type="button" id="amxCollapseAllBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">▸ Tutup</button>
+          <button type="button" id="amxRefreshBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="hs-kpi-strip">
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#6d28d9,#a78bfa);"><div class="dash-kpi-top"><span>Total SKPD</span><span>🏛</span></div><div class="dash-kpi-val" id="amxKpiSkpd">0</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0369a1,#38bdf8);"><div class="dash-kpi-top"><span>Total Pagu</span><span>💰</span></div><div class="dash-kpi-val" id="amxKpiPagu">—</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#059669,#34d399);"><div class="dash-kpi-top"><span>Total Realisasi</span><span>✅</span></div><div class="dash-kpi-val" id="amxKpiReal">—</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0f766e,#14b8a6);"><div class="dash-kpi-top"><span>Serapan Rata-Rata</span><span>📊</span></div><div class="dash-kpi-val" id="amxKpiPct">—</div></div>
+      </div>
+      <div id="amxTreeWrap"><div class="dash-empty">Memuat matriks anggaran SKPD...</div></div>
+    </section>
+
+    <!-- === V34: EVALUASI -> REALISASI ANGGARAN PER OPD === -->
+    <section id="realisasiOpdPanel" class="glass-panel" style="display:none;" aria-label="Realisasi Anggaran per OPD">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display"><span>Realisasi Anggaran per OPD</span><span id="roYearBadge" class="dash-pill muted">2025</span><span id="roCountBadge" class="dash-pill">0 OPD</span></div>
+          <div class="dash-sub">Rekapitulasi pagu, realisasi, sisa anggaran &amp; persentase serapan tiap perangkat daerah</div>
+        </div>
+        <div class="dash-controls">
+          <input id="roSearchInput" type="search" class="glass-input" placeholder="Cari OPD..." style="min-height:34px;font-size:11.5px;width:200px;" />
+          <select id="roSortSelect" class="glass-input" style="min-height:34px;font-size:11.5px;">
+            <option value="serapan_desc">Serapan Tertinggi</option>
+            <option value="serapan_asc">Serapan Terendah</option>
+            <option value="pagu_desc">Pagu Terbesar</option>
+          </select>
+          <button type="button" id="roRefreshBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="hs-kpi-strip" id="roKpiStrip"></div>
+      <div class="dash-table-wrap" id="roTableWrap"><div class="dash-empty">Memuat realisasi per OPD...</div></div>
+    </section>
+
+    <!-- === V34: EVALUASI -> PLACEHOLDER (TAGGING / SUMBER DANA) === -->
+    <section id="placeholderEvalPanel" class="glass-panel" style="display:none;" aria-label="Modul Siap Diisi">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display"><span id="peTitle">Tagging</span><span class="dash-pill warn">Siap Diisi</span></div>
+          <div class="dash-sub" id="peSub">Tempat sudah disediakan — unggah data ketika tersedia untuk mengaktifkan analisis otomatis</div>
+        </div>
+      </div>
+      <div id="peBody" class="hs-bread-box" style="padding:18px;font-size:13px;line-height:1.55;"></div>
+    </section>
+
+    <!-- === V34: INPUT HUB (PUSAT IMPORT & CRUD TERKELOMPOK) === -->
+    <section id="inputHubPanel" class="glass-panel" style="display:none;" aria-label="Pusat Import dan CRUD Data">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display"><span id="ihTitle">Input Data — Kinerja &amp; Referensi</span><span class="dash-pill muted">Excel / CSV</span></div>
+          <div class="dash-sub">Seluruh operasi tambah/ubah/import terpusat di sini — gunakan tombol sesuai kategori data</div>
+        </div>
+      </div>
+      <div id="inputHubGrid" class="input-hub-grid"></div>
     </section>
 
     <section id="opdPanel" class="glass-panel" style="display:none;" aria-label="Master OPD dan SKPD">
@@ -805,10 +883,10 @@
 
   <!-- Mobile Thumb-Friendly Bottom Navigation -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigasi Bawah HP">
-    <button type="button" class="mbn-item is-active" data-mbn-module="dashboard"><span class="mbn-icon">📊</span><span>Dashboard</span></button>
-    <button type="button" class="mbn-item" data-mbn-level="Tujuan"><span class="mbn-icon">🎯</span><span>Tujuan</span></button>
-    <button type="button" class="mbn-item" data-mbn-level="Sasaran"><span class="mbn-icon">📌</span><span>Sasaran</span></button>
-    <button type="button" class="mbn-item" data-mbn-mode="cascading"><span class="mbn-icon">🌿</span><span>Cascading</span></button>
+    <button type="button" class="mbn-item is-active" data-v34-mbn="home"><span class="mbn-icon">🏠</span><span>Home</span></button>
+    <button type="button" class="mbn-item" data-v34-mbn="perencanaan"><span class="mbn-icon">🎯</span><span>Perencanaan</span></button>
+    <button type="button" class="mbn-item" data-v34-mbn="anggaran"><span class="mbn-icon">💰</span><span>Anggaran</span></button>
+    <button type="button" class="mbn-item" data-v34-mbn="evaluasi"><span class="mbn-icon">📈</span><span>Evaluasi</span></button>
     <button type="button" class="mbn-item" id="mbnMenuTrigger" aria-expanded="false"><span class="mbn-icon">☰</span><span>Menu</span></button>
   </nav>
 
