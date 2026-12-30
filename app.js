@@ -3319,9 +3319,15 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           ban.innerHTML = `<strong>Rekonsiliasi Bottom-Up:</strong> ${stTxt} • Pagu: <strong>${fmtRpFull_(rec.pagu_tahap_berjalan || 0)}</strong> vs SSH: <strong>${fmtRpFull_(rec.total_rincian_ssh || 0)}</strong>${rec.over_ssh_count ? ` • <span class="dash-pill bad">⛔ ${rec.over_ssh_count} item melebihi harga SSH</span>` : ""}`;
         }
         const tl = data.timeline || [];
-        document.getElementById("linTimelineWrap").innerHTML = tl.length
-          ? tl.map(t => `<div class="lin-item"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><strong>${escapeHtml(t.kode_tahap)} • ${escapeHtml(t.jenis_perubahan || "UPDATE")}</strong><span class="dash-pill ${t.delta_rp < 0 ? "bad" : ""}">${t.delta_rp >= 0 ? "+" : ""}${fmtRupiahShort_(t.delta_rp)} ${t.delta_pct !== null ? `(${t.delta_pct}%)` : ""}</span></div><div>Asal usulan: <strong>${escapeHtml(t.sumber_usulan || "-")}</strong> • Pagu: ${fmtRpFull_(t.pagu_sebelum)} → <strong>${fmtRpFull_(t.pagu_sesudah)}</strong></div>${t.alasan_perubahan ? `<div style="color:var(--text-muted);">${escapeHtml(t.alasan_perubahan)}</div>` : ""}</div>`).join("")
-          : `<div class="dash-empty">Belum ada jejak perubahan di <strong>APBD_Lineage</strong>.</div>`;
+        const tlWrap = document.getElementById("linTimelineWrap");
+        if (!tl.length) {
+          tlWrap.innerHTML = `<div class="dash-empty">Belum ada jejak perubahan di <strong>APBD_Lineage</strong>.</div>`;
+        } else {
+          const lastPagu = tl[tl.length - 1]?.pagu_sesudah || 0;
+          const openDef = tl.length <= 2 ? " open" : "";
+          const tlItemsHtml = tl.map(t => `<div class="lin-item"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><strong>${escapeHtml(t.kode_tahap)} • ${escapeHtml(t.jenis_perubahan || "UPDATE")}</strong><span class="dash-pill ${t.delta_rp < 0 ? "bad" : ""}">${t.delta_rp >= 0 ? "+" : ""}${fmtRupiahShort_(t.delta_rp)} ${t.delta_pct !== null ? `(${t.delta_pct}%)` : ""}</span></div><div>Asal usulan: <strong>${escapeHtml(t.sumber_usulan || "-")}</strong> • Pagu: ${fmtRpFull_(t.pagu_sebelum)} → <strong>${fmtRpFull_(t.pagu_sesudah)}</strong></div>${t.alasan_perubahan ? `<div style="color:var(--text-muted);">${escapeHtml(t.alasan_perubahan)}</div>` : ""}</div>`).join("");
+          tlWrap.innerHTML = `<details class="cad-acc"${openDef}><summary><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong>Timeline Kelahiran &amp; Perubahan Anggaran</strong><span class="dash-pill muted">${tl.length} tahapan</span></span><span style="font-size:11.5px;">Pagu akhir: <strong>${fmtRpFull_(lastPagu)}</strong></span></summary><div class="cad-acc-body" style="display:flex;flex-direction:column;gap:6px;">${tlItemsHtml}</div></details>`;
+        }
         const ss = data.ssh_items || [];
         const sshWrap = document.getElementById("linSshTableWrap");
         if (!ss.length) {
@@ -3357,18 +3363,34 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
             const list = grpMap.get(kr);
             const subTot = list.reduce((sum, x) => sum + (x.jumlah_rp || 0), 0);
             const overCnt = list.filter(x => x.over_ssh).length;
-            const rowsHtml = list.map(s => `<tr><td><span class="dt-code-chip">${escapeHtml(s.kode_ssh || "-")}</span></td><td>${escapeHtml(s.nama_komponen)}<div style="font-size:10px;color:var(--text-muted);">${escapeHtml(s.spesifikasi || "")}</div></td><td>${s.volume} ${escapeHtml(s.satuan || "")}</td><td>${fmtRpFull_(s.harga_satuan)}</td><td><strong>${fmtRpFull_(s.jumlah_rp)}</strong></td><td>${s.over_ssh ? `<span class="dash-pill bad">⛔ &gt; Max</span>` : `<span class="dash-pill">✓ Wajar</span>`}</td></tr>`).join("");
+            const rekNarasi = (list.find(x => x.nama_rekening) || {}).nama_rekening || "";
+            const fmtVolKoef = (s) => {
+              const kt = String(s.koefisien_teks || "").trim();
+              const kNum = Number(s.koefisien);
+              const vNum = Number(s.volume);
+              if (kt && /[a-zA-Z]/.test(kt)) return `${escapeHtml(kt)}`;
+              if (!isNaN(kNum) && kNum > 0 && kNum !== 1) {
+                const kFmt = kNum.toLocaleString("id-ID");
+                return (vNum && vNum !== 1) ? `${vNum.toLocaleString("id-ID")} × ${kFmt}` : `${kFmt} ${escapeHtml(s.satuan || "")}`.trim();
+              }
+              return `${(isNaN(vNum) ? s.volume : vNum.toLocaleString("id-ID"))} ${escapeHtml(s.satuan || "")}`.trim();
+            };
+            const rowsHtml = list.map(s => {
+              const vkTip = `Vol: ${s.volume ?? 0} • Koef: ${s.koefisien ?? 1}${s.koefisien_teks ? " (" + s.koefisien_teks + ")" : ""}`;
+              return `<tr><td><span class="dt-code-chip">${escapeHtml(s.kode_ssh || "-")}</span></td><td>${escapeHtml(s.nama_komponen)}<div style="font-size:10px;color:var(--text-muted);">${escapeHtml(s.spesifikasi || "")}</div></td><td title="${escapeHtml(vkTip)}" style="white-space:nowrap;">${fmtVolKoef(s)}</td><td>${fmtRpFull_(s.harga_satuan)}</td><td><strong>${fmtRpFull_(s.jumlah_rp)}</strong></td><td>${s.over_ssh ? `<span class="dash-pill bad">⛔ &gt; Max</span>` : `<span class="dash-pill">✓ Wajar</span>`}</td></tr>`;
+            }).join("");
             return `<details class="cad-acc lin-ssh-grp" style="margin-bottom:7px;"${autoOpen ? " open" : ""}>
               <summary>
-                <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 240px;min-width:0;">
                   <span class="dt-code-chip">${escapeHtml(kr)}</span>
+                  ${rekNarasi ? `<strong style="font-size:12px;">${escapeHtml(rekNarasi)}</strong>` : ""}
                   <span class="dash-pill muted">${list.length} item</span>
                   ${overCnt > 0 ? `<span class="dash-pill bad">⛔ ${overCnt} &gt; Max</span>` : ""}
                 </span>
-                <strong style="font-size:12px;">${fmtRpFull_(subTot)}</strong>
+                <strong style="font-size:12px;white-space:nowrap;">${fmtRpFull_(subTot)}</strong>
               </summary>
               <div class="cad-acc-body" style="padding:0;overflow-x:auto;">
-                <table class="dash-table" style="margin:0;"><thead><tr><th>Kode SSH</th><th>Komponen</th><th>Vol</th><th>Harga Satuan</th><th>Jumlah</th><th>Cek SSH</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+                <table class="dash-table" style="margin:0;"><thead><tr><th>Kode SSH</th><th>Komponen</th><th>Vol / Koef</th><th>Harga Satuan</th><th>Jumlah</th><th>Cek SSH</th></tr></thead><tbody>${rowsHtml}</tbody></table>
               </div>
             </details>`;
           }).join("");
