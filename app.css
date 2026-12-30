@@ -1638,3 +1638,62 @@
     padding: 12px; margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* === V36: PURE SASARAN-STYLE L3-L7 GRID (FIX STACKING & REMOVE KPI STRIP) === */
+#hierarchyStagePanel .hs-kpi-strip { display: none !important; }
+#hierarchyStagePanel { gap: 10px; padding: 14px 16px; }
+#hierarchyStagePanel .dash-topbar { margin-bottom: 0; }
+#hierarchyStagePanel .hs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+#hierarchyStagePanel .hs-grid > .stage-card,
+#hierarchyStagePanel .hs-grid > .stage-card.is-sasaran-card {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  border-radius: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  z-index: 1 !important;
+}
+#hierarchyStagePanel .hs-grid > .stage-card.is-sasaran-card:hover {
+  transform: translateY(-3px) !important;
+  z-index: 2 !important;
+}
+#hierarchyStagePanel .hs-grid > .stage-card .card-body {
+  padding: 0 !important;
+  overflow: visible !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+@media (max-width: 1280px) {
+  #hierarchyStagePanel .hs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  #hierarchyStagePanel .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #hierarchyStagePanel .hs-grid { grid-template-columns: 1fr; }
+}
