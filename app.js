@@ -3873,3 +3873,409 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         }
       } catch (e) {}
     }, 1800);
+
+// ============================================================================
+// V34: 6-PILLAR NAVIGATION, CONTEXT SUB-TAB BAR & NEW PANELS
+// ============================================================================
+(function initV34Navigation_() {
+  let v34Pillar = "home";
+  let v34Sub = "kinerja";
+  let amxCache = null;
+
+  const V34_SUBTABS = {
+    home: [
+      { id: "kinerja", label: "Kinerja & AI" },
+      { id: "apbd", label: "Struktur APBD" },
+    ],
+    perencanaan: [
+      { id: "Tujuan", label: "Tujuan", tag: "L1" },
+      { id: "Sasaran", label: "Sasaran", tag: "L2" },
+      { id: "Urusan", label: "Urusan", tag: "L3" },
+      { id: "Bidang Urusan", label: "Bidang Urusan", tag: "L4" },
+      { id: "Program", label: "Program", tag: "L5" },
+      { id: "Kegiatan", label: "Kegiatan", tag: "L6" },
+      { id: "Sub Kegiatan", label: "Sub Kegiatan", tag: "L7" },
+      { id: "cascading", label: "Cascading" },
+    ],
+    anggaran: [], // Single view (SKPD Matriks Expand/Collapse) -> Panel judul kedua hidden
+    evaluasi: [
+      { id: "capaian", label: "Capaian Indikator" },
+      { id: "benchmark", label: "Benchmark Sulteng" },
+      { id: "realisasi_opd", label: "Realisasi Anggaran" },
+      { id: "tagging", label: "Tagging", tag: "Segera" },
+      { id: "sumber_dana", label: "Sumber Dana", tag: "Segera" },
+    ],
+    input: [
+      { id: "kinerja_ref", label: "Kinerja & Referensi" },
+      { id: "hierarki_org", label: "Hierarki Organisasi" },
+      { id: "transaksi_apbd", label: "Transaksi APBD" },
+    ],
+    settings: [], // Single view (Kontrol Panel) -> Panel judul kedua hidden
+  };
+
+  function hideAllV34Panels_() {
+    ["anggaranMatrixPanel", "realisasiOpdPanel", "placeholderEvalPanel", "inputHubPanel"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+  }
+
+  function hideAllCorePanels_() {
+    ["dashboardPanel", "hierarchyStagePanel", "opdPanel", "benchmarkPanel", "adminPanel"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+    if (typeof matrixPanelEl !== "undefined" && matrixPanelEl) matrixPanelEl.style.display = "none";
+    if (typeof mainPanelEl !== "undefined" && mainPanelEl) mainPanelEl.style.display = "none";
+    if (typeof localHeaderBarEl !== "undefined" && localHeaderBarEl) localHeaderBarEl.style.display = "none";
+  }
+
+  function syncV34RbacVisibility_() {
+    const role = String(daskSession?.user?.role || "").toUpperCase();
+    const inpBtn = document.getElementById("pillarInputBtn");
+    const setBtn = document.getElementById("pillarSettingsBtn");
+    if (inpBtn) inpBtn.style.display = (!role || role === "VIEWER") ? "none" : "";
+    if (setBtn) setBtn.style.display = (role === "ADMIN") ? "" : "none";
+  }
+
+  function renderContextSubTabBar_(pillar, activeSub) {
+    const bar = document.getElementById("contextSubTabBar");
+    if (!bar) return;
+    const tabs = V34_SUBTABS[pillar] || [];
+    if (tabs.length < 2) {
+      bar.style.display = "none";
+      bar.innerHTML = "";
+      return;
+    }
+    bar.style.display = "flex";
+    bar.innerHTML = tabs.map(t => `<button type="button" class="ctx-tab-btn ${t.id === activeSub ? "is-active" : ""}" data-ctx-sub="${escapeHtml(t.id)}">${escapeHtml(t.label)}${t.tag ? `<span class="ctx-tab-tag">${escapeHtml(t.tag)}</span>` : ""}</button>`).join("");
+    bar.querySelectorAll("[data-ctx-sub]").forEach(btn => {
+      btn.addEventListener("click", () => selectV34Route_(pillar, btn.dataset.ctxSub));
+    });
+  }
+
+  function updateActivePillarButtons_(pillar) {
+    document.querySelectorAll(".v34-pillar-btn").forEach(b => b.classList.toggle("is-active", b.dataset.pillar === pillar));
+    document.querySelectorAll("[data-v34-mbn]").forEach(b => b.classList.toggle("is-active", b.dataset.v34Mbn === pillar));
+  }
+
+  function selectV34Route_(pillar, sub) {
+    v34Pillar = pillar;
+    const tabs = V34_SUBTABS[pillar] || [];
+    v34Sub = sub || (tabs.length ? tabs[0].id : "");
+    updateActivePillarButtons_(pillar);
+    renderContextSubTabBar_(pillar, v34Sub);
+    hideAllV34Panels_();
+
+    if (pillar === "home") {
+      setActiveModule("dashboard", true);
+      if (typeof switchDashMainSubTab_ === "function") switchDashMainSubTab_(v34Sub === "apbd" ? "apbd" : "kinerja");
+      return;
+    }
+
+    if (pillar === "perencanaan") {
+      if (v34Sub === "cascading") {
+        setActiveModule("evaluasi", false);
+        setViewMode("cascading", true);
+      } else {
+        setActiveModule("evaluasi", false);
+        setHierarchyLevel(v34Sub, true);
+      }
+      return;
+    }
+
+    if (pillar === "anggaran") {
+      hideAllCorePanels_();
+      const p = document.getElementById("anggaranMatrixPanel");
+      if (p) p.style.display = "flex";
+      loadAnggaranMatrix_();
+      return;
+    }
+
+    if (pillar === "evaluasi") {
+      if (v34Sub === "capaian") {
+        setActiveModule("evaluasi", false);
+        setViewMode("capaian", true);
+      } else if (v34Sub === "benchmark") {
+        setActiveModule("benchmark_sulteng", true);
+      } else if (v34Sub === "realisasi_opd") {
+        hideAllCorePanels_();
+        const p = document.getElementById("realisasiOpdPanel");
+        if (p) p.style.display = "flex";
+        loadRealisasiOpdPanel_();
+      } else {
+        hideAllCorePanels_();
+        const p = document.getElementById("placeholderEvalPanel");
+        if (p) p.style.display = "flex";
+        const isTag = v34Sub === "tagging";
+        document.getElementById("peTitle").textContent = isTag ? "Tagging Prioritas" : "Sumber Dana";
+        document.getElementById("peSub").textContent = isTag
+          ? "Pemetaan anggaran ke prioritas tematik (Stunting, Kemiskinan Ekstrem, Infrastruktur, dll.)"
+          : "Distribusi anggaran menurut sumber pendanaan (DAU, DAK, PAD, DBH, dll.)";
+        document.getElementById("peBody").innerHTML = isTag
+          ? `<strong>Belum ada data Tagging untuk tahun ${activeTahun}.</strong><br/>Struktur halaman sudah siap. Ketika file Tagging tersedia, unggah melalui menu <strong>Input → Kinerja &amp; Referensi</strong> untuk mengaktifkan grafik dan filter otomatis.`
+          : `<strong>Belum ada data Sumber Dana untuk tahun ${activeTahun}.</strong><br/>Struktur halaman sudah siap. Siapkan kolom <code>Tahun, Kode_SKPD, Kode_Sub_Kegiatan, Sumber_Dana, Pagu, Realisasi</code> dan impor melalui menu <strong>Input → Transaksi APBD</strong>.`;
+      }
+      return;
+    }
+
+    if (pillar === "input") {
+      hideAllCorePanels_();
+      const p = document.getElementById("inputHubPanel");
+      if (p) p.style.display = "flex";
+      renderInputHub_(v34Sub || "kinerja_ref");
+      return;
+    }
+
+    if (pillar === "settings") {
+      setActiveModule("admin_panel", true);
+      return;
+    }
+  }
+  window.selectV34Route_ = selectV34Route_;
+
+  // === INPUT HUB (3 GROUPED CATEGORIES) ===
+  const INPUT_HUB_ITEMS = {
+    kinerja_ref: {
+      title: "Input Data — Kinerja & Referensi",
+      cards: [
+        { title: "Matriks Indikator", desc: "Kelola master indikator RPJMD & Renstra (tambah, edit, hapus).", action: "matriks" },
+        { title: "Tujuan (L1)", desc: "CRUD & import daftar Tujuan pembangunan daerah.", action: "hier", val: "Tujuan" },
+        { title: "Sasaran (L2)", desc: "CRUD & import daftar Sasaran serta tautan ke Indikator Tujuan.", action: "hier", val: "Sasaran" },
+        { title: "Benchmark Sulteng", desc: "Kelola data pembanding 13 Kabupaten/Kota Sulawesi Tengah.", action: "benchmark" },
+        { title: "Tagging Prioritas", desc: "Siap pakai untuk impor daftar tagging prioritas (Paste Excel/CSV).", action: "apbd_imp", val: "APBD_PRIORITAS" },
+      ],
+    },
+    hierarki_org: {
+      title: "Input Data — Hierarki Organisasi",
+      cards: [
+        { title: "OPD / SKPD", desc: "Import daftar SKPD dan penugasan akun PIC Operator.", action: "apbd_imp", val: "OPD_SKPD" },
+        { title: "Urusan (L3)", desc: "Kelola referensi Urusan pemerintahan (Kode_Urusan, Pagu, Realisasi).", action: "hier", val: "Urusan" },
+        { title: "Bidang Urusan (L4)", desc: "Kelola Bidang Urusan di bawah masing-masing Urusan.", action: "hier", val: "Bidang Urusan" },
+        { title: "Program (L5)", desc: "Kelola Program per SKPD (kunci Kode_SKPD|Kode).", action: "hier", val: "Program" },
+        { title: "Kegiatan (L6)", desc: "Kelola Kegiatan di bawah Program per SKPD.", action: "hier", val: "Kegiatan" },
+        { title: "Sub Kegiatan (L7)", desc: "Kelola Sub Kegiatan & realisasi anggaran per SKPD.", action: "hier", val: "Sub Kegiatan" },
+      ],
+    },
+    transaksi_apbd: {
+      title: "Input Data — Transaksi APBD & SSH",
+      cards: [
+        { title: "APBD_Tahapan", desc: "Import daftar tahapan anggaran (T1–T25) & total belanja.", action: "apbd_imp", val: "APBD_TAHAPAN" },
+        { title: "APBD_Rekening", desc: "Import ringkasan rekening 4.x / 5.x / 6.x (otomatis Plain Text).", action: "apbd_imp", val: "APBD_REKENING" },
+        { title: "APBD_Urusan", desc: "Import rekapitulasi anggaran menurut Urusan.", action: "apbd_imp", val: "APBD_URUSAN" },
+        { title: "APBD_Lineage", desc: "Import jejak perubahan/kelahiran anggaran antar tahapan.", action: "apbd_imp", val: "APBD_LINEAGE" },
+        { title: "APBD_Rincian_SSH", desc: "Import rincian komponen SSH (jendela aktif 2 tahun).", action: "apbd_imp", val: "APBD_RINCIAN_SSH" },
+        { title: "APBD_SSH_Master", desc: "Import daftar harga satuan standar maksimum (cek > Max).", action: "apbd_imp", val: "APBD_SSH_MASTER" },
+      ],
+    },
+  };
+
+  function renderInputHub_(cat) {
+    const def = INPUT_HUB_ITEMS[cat] || INPUT_HUB_ITEMS.kinerja_ref;
+    document.getElementById("ihTitle").textContent = def.title;
+    const grid = document.getElementById("inputHubGrid");
+    if (!grid) return;
+    grid.innerHTML = def.cards.map((c, i) => `<article class="hs-card">
+      <div>
+        <strong class="font-display" style="font-size:14px;">${escapeHtml(c.title)}</strong>
+        <p style="margin:6px 0 0;font-size:12px;color:var(--text-secondary);line-height:1.45;">${escapeHtml(c.desc)}</p>
+      </div>
+      <div class="hs-card-actions" style="margin-top:8px;">
+        <button type="button" class="btn-primary-glass" style="min-height:32px;padding:5px 14px;font-size:11.5px;" data-ih-idx="${i}">Buka / Import</button>
+      </div>
+    </article>`).join("");
+    grid.querySelectorAll("[data-ih-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = def.cards[Number(btn.dataset.ihIdx)];
+        if (!c) return;
+        if (c.action === "matriks") setActiveModule("matriks_indikator", true);
+        else if (c.action === "benchmark") setActiveModule("benchmark_sulteng", true);
+        else if (c.action === "apbd_imp") openApbdImportModal_(c.val);
+        else if (c.action === "hier") selectV34Route_("perencanaan", c.val);
+      });
+    });
+  }
+
+  // === ANGGARAN -> SKPD (MATRIKS EXPAND / COLLAPSE) ===
+  async function loadAnggaranMatrix_() {
+    const wrap = document.getElementById("amxTreeWrap");
+    document.getElementById("amxYearBadge").textContent = String(activeTahun);
+    if (wrap) wrap.innerHTML = `<div class="dash-empty">Memuat matriks SKPD → Urusan → Bidang → Program → Kegiatan → Sub Kegiatan...</div>`;
+    const getLvl = async (lvl) => {
+      const u = new URL(APPS_SCRIPT_WEB_APP_URL);
+      u.searchParams.set("action", "get_hierarchy_level");
+      u.searchParams.set("level", lvl);
+      u.searchParams.set("tahun", String(activeTahun));
+      return await parseApiJson(await fetch(u.toString()));
+    };
+    try {
+      const [pRes, kRes, sRes] = await Promise.all([getLvl("Program"), getLvl("Kegiatan"), getLvl("Sub Kegiatan")]);
+      amxCache = { tahun: activeTahun, progs: pRes?.items || [], kegs: kRes?.items || [], subs: sRes?.items || [] };
+      const opds = Array.from(new Set(amxCache.progs.map(p => p.nama_opd).filter(Boolean))).sort();
+      const opdSel = document.getElementById("amxOpdFilter");
+      if (opdSel) opdSel.innerHTML = `<option value="ALL">Semua SKPD (${opds.length})</option>` + opds.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+      renderAnggaranMatrix_();
+    } catch (err) {
+      if (wrap) wrap.innerHTML = `<div class="dash-empty">Gagal memuat matriks: ${escapeHtml(err.message || err)}</div>`;
+    }
+  }
+
+  function renderAnggaranMatrix_() {
+    const wrap = document.getElementById("amxTreeWrap");
+    if (!wrap || !amxCache) return;
+    const q = (document.getElementById("amxSearchInput")?.value || "").trim().toLowerCase();
+    const opdF = document.getElementById("amxOpdFilter")?.value || "ALL";
+    const subs = (amxCache.subs || []).filter(s => {
+      if (opdF !== "ALL" && s.nama_opd !== opdF) return false;
+      if (q && !`${s.kode} ${s.nama} ${s.nama_opd} ${s.nama_urusan} ${s.nama_bidang} ${s.nama_program} ${s.nama_kegiatan}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const skpdMap = new Map();
+    subs.forEach(s => {
+      const opd = s.nama_opd || "SKPD Belum Teridentifikasi";
+      const ur = `${s.kode_urusan || "-"}|${s.nama_urusan || "Urusan"}`;
+      const bd = `${s.kode_bidang || "-"}|${s.nama_bidang || "Bidang"}`;
+      const pr = `${s.kode_program || "-"}|${s.nama_program || "Program"}`;
+      const kg = `${s.kode_kegiatan || "-"}|${s.nama_kegiatan || "Kegiatan"}`;
+      if (!skpdMap.has(opd)) skpdMap.set(opd, new Map());
+      const mUr = skpdMap.get(opd);
+      if (!mUr.has(ur)) mUr.set(ur, new Map());
+      const mBd = mUr.get(ur);
+      if (!mBd.has(bd)) mBd.set(bd, new Map());
+      const mPr = mBd.get(bd);
+      if (!mPr.has(pr)) mPr.set(pr, new Map());
+      const mKg = mPr.get(pr);
+      if (!mKg.has(kg)) mKg.set(kg, []);
+      mKg.get(kg).push(s);
+    });
+
+    const totPagu = subs.reduce((a, b) => a + (b.pagu || 0), 0);
+    const totReal = subs.reduce((a, b) => a + (b.realisasi || 0), 0);
+    const avgPct = totPagu > 0 ? Math.round((totReal / totPagu) * 10000) / 100 : null;
+    document.getElementById("amxCountBadge").textContent = `${skpdMap.size} SKPD`;
+    document.getElementById("amxKpiSkpd").textContent = String(skpdMap.size);
+    document.getElementById("amxKpiPagu").textContent = fmtRupiahShort_(totPagu);
+    document.getElementById("amxKpiReal").textContent = fmtRupiahShort_(totReal);
+    document.getElementById("amxKpiPct").textContent = avgPct !== null ? `${avgPct}%` : "—";
+
+    const fmtMetrics = (pg, rl) => {
+      const pct = pg > 0 ? Math.round((rl / pg) * 10000) / 100 : null;
+      return `<div class="amx-metrics"><span>${fmtRupiahShort_(pg)}</span><span style="color:var(--text-muted);">Real ${fmtRupiahShort_(rl)}</span><span class="amx-mini-bar"><span style="width:${Math.max(0, Math.min(100, pct || 0))}%;background:${gradIndikator_(pct)};"></span></span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "—"}</strong></div>`;
+    };
+    const sumList = (arr) => ({ p: arr.reduce((a, x) => a + (x.pagu || 0), 0), r: arr.reduce((a, x) => a + (x.realisasi || 0), 0) });
+
+    if (!skpdMap.size) {
+      wrap.innerHTML = `<div class="dash-empty">Tidak ada data cocok untuk matriks SKPD.</div>`;
+      return;
+    }
+
+    const html = Array.from(skpdMap.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([opdName, mUr]) => {
+      const allOpdSubs = [];
+      const urHtml = Array.from(mUr.entries()).map(([urKey, mBd]) => {
+        const [uKode, uNama] = urKey.split("|");
+        const allUrSubs = [];
+        const bdHtml = Array.from(mBd.entries()).map(([bdKey, mPr]) => {
+          const [bKode, bNama] = bdKey.split("|");
+          const allBdSubs = [];
+          const prHtml = Array.from(mPr.entries()).map(([prKey, mKg]) => {
+            const [pKode, pNama] = prKey.split("|");
+            const allPrSubs = [];
+            const kgHtml = Array.from(mKg.entries()).map(([kgKey, leafArr]) => {
+              const [kKode, kNama] = kgKey.split("|");
+              allPrSubs.push(...leafArr);
+              const kt = sumList(leafArr);
+              const leavesHtml = leafArr.map(lf => `<div class="amx-leaf">
+                <div style="flex:1 1 240px;min-width:0;"><span class="dt-code-chip">${escapeHtml(lf.kode)}</span> <strong>${escapeHtml(lf.nama)}</strong></div>
+                <div class="amx-metrics">
+                  <span>${fmtRupiahShort_(lf.pagu)}</span>
+                  <strong class="${toneByPct(lf.serapan_pct)}">${lf.serapan_pct !== null ? lf.serapan_pct + "%" : "—"}</strong>
+                  <button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="openLineageSshModal_('${escapeHtml(lf.kode)}', '', '${escapeHtml(lf.nama)}')">📋 Rekening &amp; SSH</button>
+                </div>
+              </div>`).join("");
+              return `<details class="amx-node"><summary><span><span class="dt-code-chip">L6 ${escapeHtml(kKode)}</span> ${escapeHtml(kNama)}</span><span style="display:flex;align-items:center;gap:6px;">${fmtMetrics(kt.p, kt.r)}<button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="event.stopPropagation();openLineageSshModal_('${escapeHtml(kKode)}', '', '${escapeHtml(kNama)}')">🔍 Lacak</button></span></summary><div class="amx-body">${leavesHtml}</div></details>`;
+            }).join("");
+            allBdSubs.push(...allPrSubs);
+            const pt = sumList(allPrSubs);
+            return `<details class="amx-node lvl-prog"><summary><span><span class="dt-code-chip">L5 ${escapeHtml(pKode)}</span> ${escapeHtml(pNama)}</span><span style="display:flex;align-items:center;gap:6px;">${fmtMetrics(pt.p, pt.r)}<button type="button" class="btn-secondary-glass" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="event.stopPropagation();openLineageSshModal_('${escapeHtml(pKode)}', '', '${escapeHtml(pNama)}')">🔍 Lacak</button></span></summary><div class="amx-body">${kgHtml}</div></details>`;
+          }).join("");
+          allUrSubs.push(...allBdSubs);
+          const bt = sumList(allBdSubs);
+          return `<details class="amx-node"><summary><span><span class="dt-code-chip">L4 ${escapeHtml(bKode)}</span> ${escapeHtml(bNama)}</span>${fmtMetrics(bt.p, bt.r)}</summary><div class="amx-body">${prHtml}</div></details>`;
+        }).join("");
+        allOpdSubs.push(...allUrSubs);
+        const ut = sumList(allUrSubs);
+        return `<details class="amx-node lvl-urusan"><summary><span><span class="dt-code-chip">L3 ${escapeHtml(uKode)}</span> ${escapeHtml(uNama)}</span>${fmtMetrics(ut.p, ut.r)}</summary><div class="amx-body">${bdHtml}</div></details>`;
+      }).join("");
+      const ot = sumList(allOpdSubs);
+      return `<details class="amx-node lvl-skpd"${skpdMap.size <= 2 ? " open" : ""}><summary><span>🏛 ${escapeHtml(opdName)} <span class="dash-pill muted">${allOpdSubs.length} Sub</span></span>${fmtMetrics(ot.p, ot.r)}</summary><div class="amx-body">${urHtml}</div></details>`;
+    }).join("");
+
+    wrap.innerHTML = html;
+  }
+
+  // === EVALUASI -> REALISASI ANGGARAN PER OPD ===
+  async function loadRealisasiOpdPanel_() {
+    const wrap = document.getElementById("roTableWrap");
+    document.getElementById("roYearBadge").textContent = String(activeTahun);
+    if (wrap) wrap.innerHTML = `<div class="dash-empty">Memuat realisasi per OPD...</div>`;
+    try {
+      const u = new URL(APPS_SCRIPT_WEB_APP_URL);
+      u.searchParams.set("action", "get_opd_list");
+      u.searchParams.set("tahun", String(activeTahun));
+      const data = await parseApiJson(await fetch(u.toString()));
+      opdRowsCache = data?.items || [];
+      renderRealisasiOpdPanel_();
+    } catch (err) {
+      if (wrap) wrap.innerHTML = `<div class="dash-empty">Gagal memuat: ${escapeHtml(err.message || err)}</div>`;
+    }
+  }
+
+  function renderRealisasiOpdPanel_() {
+    const wrap = document.getElementById("roTableWrap");
+    const kpi = document.getElementById("roKpiStrip");
+    if (!wrap) return;
+    const q = (document.getElementById("roSearchInput")?.value || "").trim().toLowerCase();
+    const srt = document.getElementById("roSortSelect")?.value || "serapan_desc";
+    const list = (opdRowsCache || []).filter(o => !q || `${o.kode_opd} ${o.nama_opd}`.toLowerCase().includes(q)).slice();
+    if (srt === "serapan_desc") list.sort((a, b) => (b.serapan_pct ?? -1) - (a.serapan_pct ?? -1));
+    else if (srt === "serapan_asc") list.sort((a, b) => (a.serapan_pct ?? 999) - (b.serapan_pct ?? 999));
+    else list.sort((a, b) => (b.pagu || 0) - (a.pagu || 0));
+
+    const totP = list.reduce((s, x) => s + (x.pagu || 0), 0);
+    const totR = list.reduce((s, x) => s + (x.realisasi || 0), 0);
+    const avg = totP > 0 ? Math.round((totR / totP) * 10000) / 100 : null;
+    document.getElementById("roCountBadge").textContent = `${list.length} OPD`;
+    if (kpi) {
+      kpi.innerHTML = `
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#6d28d9,#a78bfa);"><div class="dash-kpi-top"><span>Total OPD</span><span>🏛</span></div><div class="dash-kpi-val">${list.length}</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0369a1,#38bdf8);"><div class="dash-kpi-top"><span>Total Pagu</span><span>💰</span></div><div class="dash-kpi-val">${fmtRupiahShort_(totP)}</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#059669,#34d399);"><div class="dash-kpi-top"><span>Total Realisasi</span><span>✅</span></div><div class="dash-kpi-val">${fmtRupiahShort_(totR)}</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0f766e,#14b8a6);"><div class="dash-kpi-top"><span>Serapan Rata-Rata</span><span>📊</span></div><div class="dash-kpi-val">${avg !== null ? avg + "%" : "—"}</div></div>`;
+    }
+    if (!list.length) { wrap.innerHTML = `<div class="dash-empty">Belum ada data realisasi OPD.</div>`; return; }
+    wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Kode</th><th>Nama OPD / SKPD</th><th style="text-align:right;">Pagu</th><th style="text-align:right;">Realisasi</th><th style="text-align:right;">Sisa</th><th style="min-width:130px;">Serapan</th></tr></thead><tbody>` +
+      list.map(o => {
+        const sisa = Math.max(0, (o.pagu || 0) - (o.realisasi || 0));
+        const pct = o.serapan_pct;
+        return `<tr><td><span class="dt-code-chip">${escapeHtml(o.kode_opd)}</span></td><td><strong>${escapeHtml(o.nama_opd)}</strong></td><td style="text-align:right;">${fmtRpFull_(o.pagu || 0)}</td><td style="text-align:right;">${fmtRpFull_(o.realisasi || 0)}</td><td style="text-align:right;">${fmtRpFull_(sisa)}</td><td><div style="display:flex;align-items:center;gap:6px;"><span class="amx-mini-bar" style="flex:1;"><span style="width:${Math.max(0, Math.min(100, pct || 0))}%;background:${gradIndikator_(pct)};"></span></span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "—"}</strong></div></td></tr>`;
+      }).join("") + `</tbody></table>`;
+  }
+
+  // Bind listeners
+  document.querySelectorAll(".v34-pillar-btn").forEach(btn => btn.addEventListener("click", () => selectV34Route_(btn.dataset.pillar)));
+  document.querySelectorAll("[data-v34-mbn]").forEach(btn => btn.addEventListener("click", () => selectV34Route_(btn.dataset.v34Mbn)));
+  document.getElementById("amxSearchInput")?.addEventListener("input", renderAnggaranMatrix_);
+  document.getElementById("amxOpdFilter")?.addEventListener("change", renderAnggaranMatrix_);
+  document.getElementById("amxRefreshBtn")?.addEventListener("click", loadAnggaranMatrix_);
+  document.getElementById("amxExpandAllBtn")?.addEventListener("click", () => document.querySelectorAll("#amxTreeWrap > details.lvl-skpd").forEach(d => d.open = true));
+  document.getElementById("amxCollapseAllBtn")?.addEventListener("click", () => document.querySelectorAll("#amxTreeWrap details").forEach(d => d.open = false));
+  document.getElementById("roSearchInput")?.addEventListener("input", renderRealisasiOpdPanel_);
+  document.getElementById("roSortSelect")?.addEventListener("change", renderRealisasiOpdPanel_);
+  document.getElementById("roRefreshBtn")?.addEventListener("click", loadRealisasiOpdPanel_);
+
+  // Sync RBAC visibility & initial context bar after auth
+  setInterval(syncV34RbacVisibility_, 1500);
+  syncV34RbacVisibility_();
+  renderContextSubTabBar_("home", "kinerja");
+})();
