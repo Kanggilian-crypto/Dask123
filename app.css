@@ -1551,3 +1551,90 @@
       .hs-grid { grid-template-columns: 1fr; }
       .hs-filter-field { max-width: none; }
     }
+
+/* === V34: 6-PILLAR NAVIGATION & UNIFIED PANEL JUDUL KEDUA === */
+.v34-pillar-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.v34-pillar-btn {
+  appearance: none; border: 1px solid transparent; background: transparent;
+  color: var(--text-secondary); font-family: inherit; font-size: 12.5px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  transition: all 0.18s ease; min-height: 32px;
+}
+.v34-pillar-btn:hover { background: rgba(126,34,206,0.09); color: var(--text-primary); }
+.v34-pillar-btn.is-active {
+  background: linear-gradient(135deg, #6d28d9, #0284c7);
+  color: #fff; box-shadow: 0 6px 16px rgba(109,40,217,0.24);
+}
+#moduleDropdownWrap, #hierarchyDropdownWrap, #localHeaderBar .tab-switcher, #dashboardPanel .dash-subtabs {
+  display: none !important;
+}
+#contextSubTabBar {
+  display: none; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  padding: 7px 12px; margin: 0 0 12px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(245,243,255,0.68));
+  border: 1px solid rgba(126,34,206,0.16);
+  box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+  scrollbar-width: none;
+}
+#contextSubTabBar::-webkit-scrollbar { display: none; }
+[data-theme="dark"] #contextSubTabBar {
+  background: linear-gradient(135deg, rgba(30,41,59,0.8), rgba(46,16,101,0.28));
+  border-color: rgba(167,139,250,0.22);
+}
+.ctx-tab-btn {
+  appearance: none; border: 1px solid transparent; background: transparent;
+  color: var(--text-secondary); font-family: inherit; font-size: 12px; font-weight: 600;
+  padding: 6px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  transition: all 0.16s ease; min-height: 32px;
+}
+.ctx-tab-btn:hover { background: rgba(14,165,233,0.11); color: var(--text-primary); }
+.ctx-tab-btn.is-active {
+  background: #fff; color: #5b21b6; border-color: rgba(109,40,217,0.28);
+  box-shadow: 0 3px 10px rgba(76,29,149,0.12);
+}
+[data-theme="dark"] .ctx-tab-btn.is-active {
+  background: rgba(109,40,217,0.34); color: #f3e8ff; border-color: rgba(167,139,250,0.42);
+}
+.ctx-tab-tag { font-size: 9.5px; opacity: 0.7; margin-left: 4px; font-weight: 500; }
+
+/* === V34: ANGGARAN MATRIKS EXPAND / COLLAPSE === */
+#anggaranMatrixPanel, #realisasiOpdPanel, #placeholderEvalPanel, #inputHubPanel {
+  display: flex; flex-direction: column; gap: 12px; padding: 16px; margin-bottom: 18px;
+}
+.amx-node {
+  border: 1px solid rgba(148,163,184,0.22); border-radius: 12px; overflow: hidden;
+  background: rgba(255,255,255,0.68); margin-bottom: 6px;
+}
+[data-theme="dark"] .amx-node { background: rgba(15,23,42,0.45); border-color: rgba(148,163,184,0.18); }
+.amx-node > summary {
+  list-style: none; cursor: pointer; padding: 8px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: 12px; transition: background 0.14s ease;
+}
+.amx-node > summary::-webkit-details-marker { display: none; }
+.amx-node > summary:hover { background: rgba(109,40,217,0.06); }
+.amx-node.lvl-skpd > summary { background: linear-gradient(90deg, rgba(109,40,217,0.09), rgba(14,165,233,0.05)); font-weight: 700; }
+.amx-node.lvl-urusan > summary { background: rgba(241,245,249,0.65); font-weight: 600; }
+.amx-node.lvl-prog > summary { font-weight: 600; }
+[data-theme="dark"] .amx-node.lvl-urusan > summary { background: rgba(30,41,59,0.55); }
+.amx-body { padding: 6px 8px 6px 16px; border-top: 1px solid rgba(148,163,184,0.14); }
+.amx-leaf {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 7px 10px; border-radius: 9px; margin-bottom: 4px; font-size: 11.5px;
+  background: rgba(248,250,252,0.88); border: 1px solid rgba(148,163,184,0.16);
+}
+[data-theme="dark"] .amx-leaf { background: rgba(30,41,59,0.52); }
+.amx-metrics { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.amx-mini-bar { width: 58px; height: 6px; border-radius: 999px; background: rgba(148,163,184,0.25); overflow: hidden; display: inline-block; vertical-align: middle; }
+.amx-mini-bar > span { display: block; height: 100%; border-radius: 999px; }
+
+/* === V34: INPUT HUB CARDS === */
+.input-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1024px) { .input-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .v34-pillar-nav { display: none; }
+  .input-hub-grid { grid-template-columns: 1fr; }
+  #anggaranMatrixPanel, #realisasiOpdPanel, #placeholderEvalPanel, #inputHubPanel {
+    padding: 12px; margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
