@@ -3720,6 +3720,28 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         const drillAttr = escapeHtml(JSON.stringify(drillPayload));
         const itemJson = escapeHtml(JSON.stringify(it));
 
+        const pIndLabel = it.parent_ind_label || (d.level === "Program" ? "Indikator Sasaran" : d.level === "Kegiatan" ? "Indikator Program" : d.level === "Sub Kegiatan" ? "Indikator Kegiatan" : d.level === "Bidang Urusan" ? "Indikator Sasaran Terkait" : "");
+        const pInds = Array.isArray(it.parent_indikators) ? it.parent_indikators : [];
+        const pIndHtml = pIndLabel
+          ? `<div class="hs-parent-ind-divider">
+              <div class="hs-parent-ind-head">
+                <span class="hs-parent-ind-title">${escapeHtml(pIndLabel.toUpperCase())}:</span>
+                ${pInds.length
+                  ? `<span class="hs-parent-ind-count">${pInds.length} IND</span>`
+                  : `<span class="hs-unmapped-pill">Belum dipetakan</span>`}
+              </div>
+              ${pInds.length
+                ? `<div class="hs-parent-ind-list">${pInds.map(pi => `<div class="hs-parent-ind-item">${pi.kode ? `<span class="hs-parent-ind-chip">IND #${escapeHtml(pi.kode)}</span>` : ""}<span>${escapeHtml(pi.nama || ("Indikator #" + (pi.kode || "-")))}</span></div>`).join("")}</div>`
+                : `<div class="hs-parent-ind-empty">${d.level === "Program" ? "Hubungkan di sheet Relasi_Cascading (IND_L2 → L5)" : "Isi indikator pada level induk"}</div>`}
+            </div>`
+          : "";
+        const isDoneEval = st === "SELESAI" && rawAi !== null;
+        const isRev = Boolean(it.perlu_review) || (rawAi !== null && rawAi < 80);
+        const sisaQuota = typeof quota === "object" && quota && typeof quota.remaining === "number" ? quota.remaining : 250;
+        const evalBtnLabel = isDoneEval ? (isRev ? "↻ Review" : "✓ Selesai") : (st === "ANTRI" ? "Menilai..." : "Evaluasi AI");
+        const evalBtnCls = isDoneEval ? (isRev ? "btn-primary-glass hs-eval-btn is-review" : "btn-primary-glass hs-eval-btn is-done") : "btn-primary-glass hs-eval-btn";
+        const readOnlyLvl = typeof isReadOnlyLevel === "function" ? isReadOnlyLevel(d.level) : false;
+
         return `<article class="stage-card is-sasaran-card" style="padding:14px;">
           <div class="card-body" style="height:100%;justify-content:space-between;gap:9px;">
             <div style="display:flex;flex-direction:column;gap:8px;">
@@ -3732,6 +3754,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
               <div class="misi-box" style="font-size:11px;">
                 <div><strong>${escapeHtml(parentLbl)}</strong></div>
                 ${it.nama_opd ? `<div style="margin-top:2px;color:var(--text-secondary);">SKPD: ${escapeHtml(it.nama_opd)}</div>` : ""}
+                ${pIndHtml}
               </div>
               <div style="font-size:13px;font-weight:600;line-height:1.38;">${escapeHtml(it.nama)}</div>
               <div class="kpi-grid">
@@ -3743,8 +3766,9 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
                 <span class="bridge-chip">${indCodes.length} Ind</span>
               </div>
             </div>
-            <div class="hs-card-actions" style="margin-top:4px;">
-              <button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:10.5px;" data-hs-detail-json="${itemJson}" data-hs-lvl="${escapeHtml(d.level)}">Detail AI &amp; Indikator</button>
+            <div class="hs-card-actions" style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:10.5px;" data-hs-detail-json="${itemJson}" data-hs-lvl="${escapeHtml(d.level)}">Detail AI</button>
+              <button type="button" class="${evalBtnCls}" data-hs-eval-json="${itemJson}" data-hs-lvl="${escapeHtml(d.level)}" ${readOnlyLvl || st === "ANTRI" || sisaQuota <= 0 ? "disabled" : ""}>${escapeHtml(evalBtnLabel)}</button>
               ${meta.next ? `<button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 9px;font-size:10.5px;margin-left:auto;" data-drill-target="${escapeHtml(meta.next)}" data-drill-json="${drillAttr}">↗ ${escapeHtml(meta.next)}</button>` : ""}
             </div>
           </div>
@@ -3754,6 +3778,15 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       grid.querySelectorAll("[data-hs-detail-json]").forEach(btn => {
         btn.addEventListener("click", () => {
           try { openUnifiedNodeModal_(JSON.parse(btn.dataset.hsDetailJson || "{}"), btn.dataset.hsLvl || d.level, "kinerja"); } catch (e) {}
+        });
+      });
+      grid.querySelectorAll("[data-hs-eval-json]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          try {
+            const obj = JSON.parse(btn.dataset.hsEvalJson || "{}");
+            const force = btn.classList.contains("is-done") || btn.classList.contains("is-review");
+            evaluateExtHierItem_(obj, btn.dataset.hsLvl || d.level, force, btn);
+          } catch (e) {}
         });
       });
       grid.querySelectorAll("[data-drill-target]").forEach(btn => {
@@ -4315,6 +4348,96 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     });
   }
 
+  // === EVALUASI AI LANGSUNG UNTUK LEVEL L3 - L7 ===
+  async function evaluateExtHierItem_(item, levelLabel, forceRefresh, triggerBtn) {
+    if (!item || !item.kode) return;
+    const lvl = String(levelLabel || activeHierarchyLevel || "Program").trim();
+    const pInds = Array.isArray(item.parent_indikators) ? item.parent_indikators : [];
+    const parentKode = lvl === "Bidang Urusan" ? (item.kode_urusan || "")
+      : lvl === "Program" ? (item.kode_bidang || "")
+      : lvl === "Kegiatan" ? (item.kode_program || "")
+      : lvl === "Sub Kegiatan" ? (item.kode_kegiatan || "")
+      : "";
+    const parentNarasi = lvl === "Bidang Urusan" ? (item.nama_urusan || "")
+      : lvl === "Program" ? (item.nama_bidang || "")
+      : lvl === "Kegiatan" ? (item.nama_program || "")
+      : lvl === "Sub Kegiatan" ? (item.nama_kegiatan || "")
+      : "";
+    const indDetails = (item.kode_indikator || item.nama_indikator)
+      ? [{
+          kode_indikator: item.kode_indikator || "",
+          indikator: item.nama_indikator || (item.kode_indikator ? `Indikator #${item.kode_indikator}` : ""),
+          polaritas: item.polaritas_indikator || "Maximize",
+          satuan: item.satuan_indikator || ""
+        }]
+      : [];
+
+    if (!pInds.length && lvl === "Program") {
+      showToast(`Catatan: Program ${item.kode} belum punya Indikator Sasaran di Relasi_Cascading — AI akan memberi catatan pemetaan.`);
+    }
+
+    const prevText = triggerBtn ? triggerBtn.textContent : "";
+    if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = "Menilai..."; }
+    item.status_ai = "ANTRI";
+
+    try {
+      const payload = {
+        action: "evaluate",
+        level: lvl,
+        tahun: activeTahun,
+        kode: item.kode,
+        kode_opd: item.kode_opd || "",
+        parent_kode: parentKode,
+        parent_narasi: parentNarasi,
+        parent_indikators: pInds,
+        rumusan: item.nama || "",
+        indikator_detail: indDetails,
+        sumber_data: `RKPD/APBD ${activeTahun}`,
+        force_refresh: Boolean(forceRefresh),
+      };
+      const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(withAuthBody(payload)),
+      });
+      const data = await parseApiJson(res);
+      if (!res.ok || !data || !data.ok) {
+        throw new Error((data && data.message) || "Evaluasi AI gagal.");
+      }
+
+      item.skor_ai = data.skor_kesesuaian;
+      item.alasan_ai = data.alasan_AI || item.alasan_ai || "";
+      item.ulasan_ai = item.alasan_ai;
+      item.status_ai = normalizeStatus(data.Status_AI || "SELESAI");
+      item.tgl_analisis = data.Tgl_Analisis || new Date().toLocaleDateString("id-ID");
+      item.saran_narasi = data.saran_narasi_sasaran || data.saran_narasi || "";
+      item.saran_indikator = Array.isArray(data.saran_indikator_sasaran) ? data.saran_indikator_sasaran : (Array.isArray(data.saran_indikator) ? data.saran_indikator : []);
+      item.perlu_review = typeof data.Perlu_Review === "boolean" ? data.Perlu_Review : (Number(data.skor_kesesuaian) < 0.8);
+
+      // Update cache item agar re-render kartu langsung sinkron
+      if (hsDataCache && Array.isArray(hsDataCache.items)) {
+        const idx = hsDataCache.items.findIndex(x => String(x.kode) === String(item.kode) && String(x.kode_opd || "") === String(item.kode_opd || ""));
+        if (idx !== -1) Object.assign(hsDataCache.items[idx], item);
+      }
+      if (data.quota) {
+        quota = data.quota;
+        if (typeof renderQuotaBadge === "function") renderQuotaBadge();
+      }
+      showToast(`Evaluasi AI ${lvl} #${item.kode} selesai${data.data && data.data.cached ? " (cache hemat kuota)" : ""}.`);
+      if (typeof renderExtHierGrid_ === "function" && hsDataCache) renderExtHierGrid_();
+      const linBackdrop = document.getElementById("lineageSshBackdrop");
+      if (linBackdrop && linBackdrop.classList.contains("open")) {
+        openUnifiedNodeModal_(item, lvl, "kinerja");
+      }
+    } catch (err) {
+      item.status_ai = "GAGAL";
+      if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = prevText || "Evaluasi AI"; }
+      showToast("Evaluasi AI gagal: " + (err.message || err));
+    }
+  }
+  window.evaluateExtHierItem_ = evaluateExtHierItem_;
+
   // === UNIFIED 2-TAB MODAL: KINERJA & AI | ANGGARAN & SSH ===
   function openUnifiedNodeModal_(item, levelLabel, initialTab) {
     if (!item) return;
@@ -4322,10 +4445,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     const nama = item.nama || kode;
     openLineageSshModal_(kode, "", nama);
 
-    // Inject sleek 2-tab bar inside existing #lineageSshBackdrop modal
     const tlWrap = document.getElementById("linTimelineWrap");
-    const sshWrap = document.getElementById("linSshTableWrap");
-    const recBan = document.getElementById("linReconcileBanner");
     if (!tlWrap || !tlWrap.parentElement) return;
     const bodyEl = tlWrap.parentElement;
 
@@ -4345,23 +4465,73 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     }
 
     const rawAi = item.skor_ai !== null && item.skor_ai !== undefined ? (Number(item.skor_ai) <= 1 ? Math.round(Number(item.skor_ai) * 100) : Math.round(Number(item.skor_ai))) : null;
-    const crumbs = [item.nama_opd, item.nama_urusan, item.nama_bidang, item.nama_program, item.nama_kegiatan].filter(Boolean);
+    const st = normalizeStatus(item.status_ai || (rawAi !== null ? "SELESAI" : "SIAP"));
+    const isRev = Boolean(item.perlu_review) || (rawAi !== null && rawAi < 80);
+    const crumbs = [item.nama_urusan, item.nama_bidang, item.nama_program, item.nama_kegiatan].filter(Boolean);
+    const pIndLabel = item.parent_ind_label || (levelLabel === "Program" ? "Indikator Sasaran" : levelLabel === "Kegiatan" ? "Indikator Program" : levelLabel === "Sub Kegiatan" ? "Indikator Kegiatan" : "Indikator Induk");
+    const pInds = Array.isArray(item.parent_indikators) ? item.parent_indikators : [];
+    const alasanText = item.alasan_ai || item.ulasan_ai || "";
+    const saranNarasi = String(item.saran_narasi || "").trim();
+    const saranInd = Array.isArray(item.saran_indikator) ? item.saran_indikator : [];
+    const fmtRp = (v) => "Rp " + Math.round(Number(v || 0)).toLocaleString("id-ID");
+    const sisaQuota = typeof quota === "object" && quota && typeof quota.remaining === "number" ? quota.remaining : 250;
+
     kinPane.innerHTML = `
-      <div class="hs-bread-box"><strong>${escapeHtml(levelLabel)} • ${escapeHtml(kode)}</strong>${crumbs.length ? `<div style="margin-top:3px;font-size:11px;opacity:0.88;">${escapeHtml(crumbs.join(" › "))}</div>` : ""}</div>
+      <div class="hs-bread-box uni-ai-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div>
+            <strong>${escapeHtml(levelLabel)} • ${escapeHtml(kode)}</strong>
+            ${item.tgl_analisis ? `<span style="margin-left:8px;font-size:11px;color:var(--text-muted);">Analisis: ${escapeHtml(item.tgl_analisis)}</span>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            ${isRev && rawAi !== null ? `<span class="hs-unmapped-pill">Perlu Review</span>` : ""}
+            <span class="status-badge ${statusClass(st)}">${escapeHtml(st)}</span>
+            <button type="button" id="uniModalEvalBtn" class="btn-primary-glass hs-eval-btn" ${sisaQuota <= 0 ? "disabled" : ""}>${rawAi !== null ? "↻ Evaluasi Ulang" : "✦ Evaluasi AI Sekarang"}</button>
+          </div>
+        </div>
+        ${crumbs.length ? `<div style="margin-top:4px;font-size:11px;opacity:0.88;">${escapeHtml(crumbs.join(" › "))}</div>` : ""}
+        ${item.nama_opd ? `<div style="margin-top:4px;font-size:11.5px;color:var(--text-secondary);"><strong>OPD / SKPD:</strong> ${escapeHtml(item.nama_opd)}${item.kode_opd ? ` <span style="opacity:0.75;">(${escapeHtml(item.kode_opd)})</span>` : ""}</div>` : ""}
+      </div>
+
+      <div class="hs-bread-box uni-ai-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <strong>${escapeHtml(pIndLabel)} (Rujukan Induk untuk AI)</strong>
+          ${pInds.length ? `<span class="bridge-chip">${pInds.length} Ind</span>` : `<span class="hs-unmapped-pill">Belum dipetakan</span>`}
+        </div>
+        ${pInds.length
+          ? `<div class="hs-parent-ind-list" style="margin-top:6px;">${pInds.map(pi => `<div class="hs-parent-ind-item">${pi.kode ? `<span class="hs-parent-ind-chip">IND #${escapeHtml(pi.kode)}</span>` : ""}<span><strong>${escapeHtml(pi.nama || "-")}</strong>${pi.polaritas ? ` <span style="opacity:0.72;">(${escapeHtml(pi.polaritas)}${pi.satuan ? " • " + escapeHtml(pi.satuan) : ""})</span>` : ""}</span></div>`).join("")}</div>`
+          : `<div style="margin-top:4px;font-size:11.5px;color:var(--text-muted);">${levelLabel === "Program" ? "Belum ada relasi IND_L2 → L5 di sheet Relasi_Cascading. Evaluasi AI tetap bisa dijalankan, tetapi skor keselarasan akan memberi catatan pemetaan." : "Belum ada indikator induk yang terpetakan pada level di atasnya."}</div>`}
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi-box"><div class="kpi-top"><span>Agregat Capaian ${activeTahun}</span><strong class="${toneByPct(item.capaian_pct)}">${item.capaian_pct !== null && item.capaian_pct !== undefined ? item.capaian_pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, item.capaian_pct || 0)}%;background:${barGradientByPct(item.capaian_pct)};"></div></div></div>
-        <div class="kpi-box"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(rawAi)}">${rawAi !== null ? rawAi + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${rawAi || 0}%;background:${barGradientByPct(rawAi)};"></div></div></div>
+        <div class="kpi-box"><div class="kpi-top"><span>Skor AI (70% Induk / 30% Indikator)</span><strong class="${toneByPct(rawAi)}">${rawAi !== null ? rawAi + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${rawAi || 0}%;background:${barGradientByPct(rawAi)};"></div></div></div>
       </div>
-      <div class="hs-bread-box">
-        <strong>Indikator &amp; Target</strong>
+
+      <div class="hs-bread-box uni-ai-section">
+        <strong>Indikator &amp; Target Level Ini</strong>
         ${(item.kode_indikator || item.nama_indikator)
-          ? `<div style="margin-top:5px;font-size:12px;"><code>${escapeHtml(item.kode_indikator || "-")}</code> — ${escapeHtml(item.nama_indikator || "Indikator terpetakan")}<div style="margin-top:3px;color:var(--text-muted);">Target: <strong>${escapeHtml(item.target_indikator || "-")}</strong> • Realisasi: <strong>${escapeHtml(item.realisasi_indikator || "-")}</strong> ${escapeHtml(item.satuan_indikator || "")}</div></div>`
+          ? `<div style="margin-top:5px;font-size:12px;"><code>${escapeHtml(item.kode_indikator || "-")}</code> — ${escapeHtml(item.nama_indikator || "Indikator terpetakan")}<div style="margin-top:3px;color:var(--text-muted);">Target: <strong>${escapeHtml(item.target_indikator || "-")}</strong> • Realisasi: <strong>${escapeHtml(item.realisasi_indikator || "-")}</strong> ${escapeHtml(item.satuan_indikator || "")}${item.polaritas_indikator ? ` • Polaritas: <strong>${escapeHtml(item.polaritas_indikator)}</strong>` : ""}</div></div>`
           : `<div style="margin-top:4px;font-size:11.5px;color:var(--text-muted);">Belum ada indikator &amp; target terdaftar untuk item ini. Isi kolom <code>Kode_Indikator</code>, <code>Indikator</code>, <code>Target_${activeTahun}</code>, dan <code>Satuan</code> pada sheet <strong>${escapeHtml(levelLabel.replace(/ /g, "_"))}</strong>.</div>`}
       </div>
-      <div class="hs-bread-box">
-        <strong>Ulasan AI</strong>
-        <div style="margin-top:4px;font-size:12px;line-height:1.45;">${item.ulasan_ai ? escapeHtml(item.ulasan_ai) : `<span style="color:var(--text-muted);">Belum ada ulasan AI untuk item ini. Kolom <code>Ulasan_AI</code> siap diisi otomatis saat evaluasi dijalankan.</span>`}</div>
+
+      <div class="hs-bread-box uni-ai-section">
+        <strong>Ulasan &amp; Rincian Skor AI</strong>
+        <div style="margin-top:5px;font-size:12px;line-height:1.5;white-space:pre-line;">${alasanText ? escapeHtml(alasanText) : `<span style="color:var(--text-muted);">Belum ada ulasan AI untuk item ini. Klik <strong>Evaluasi AI Sekarang</strong> di atas untuk menjalankan analisis.</span>`}</div>
+        ${saranNarasi ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(126,34,206,0.22);font-size:12px;"><strong>Saran Perbaikan Narasi:</strong><div style="margin-top:3px;line-height:1.45;">${escapeHtml(saranNarasi)}</div></div>` : ""}
+        ${saranInd.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(126,34,206,0.22);font-size:12px;"><strong>Saran Indikator:</strong><ul class="uni-saran-list">${saranInd.map(si => `<li>${escapeHtml(typeof si === "string" ? si : (si.indikator || si.nama || JSON.stringify(si)))}</li>`).join("")}</ul></div>` : ""}
+      </div>
+
+      <div class="uni-budget-strip">
+        <div><span>Pagu ${activeTahun}</span><strong>${fmtRp(item.pagu)}</strong></div>
+        <div><span>Realisasi</span><strong>${fmtRp(item.realisasi)}</strong></div>
+        <div><span>Serapan</span><strong>${item.serapan_pct !== null && item.serapan_pct !== undefined ? item.serapan_pct + "%" : "N/A"}</strong></div>
+        <div class="uni-budget-note">Konteks pendukung saja (tidak memengaruhi skor keselarasan narasi AI)</div>
       </div>`;
+
+    document.getElementById("uniModalEvalBtn")?.addEventListener("click", (e) => {
+      evaluateExtHierItem_(item, levelLabel, rawAi !== null, e.currentTarget);
+    });
 
     const angChildren = Array.from(bodyEl.children).filter(el => el !== tabBar && el !== kinPane);
     const applyTab = (tab) => {
