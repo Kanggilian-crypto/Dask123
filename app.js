@@ -3769,8 +3769,13 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         const rawAi = it.skor_ai !== null && it.skor_ai !== undefined ? (Number(it.skor_ai) <= 1 ? Math.round(Number(it.skor_ai) * 100) : Math.round(Number(it.skor_ai))) : null;
         const cap = it.capaian_pct;
         const st = normalizeStatus(it.status_ai || (rawAi !== null ? "SELESAI" : "SIAP"));
-        const indTxt = it.nama_indikator || (it.kode_indikator ? `Indikator #${it.kode_indikator}` : "Belum ada indikator");
-        const indCodes = it.kode_indikator ? it.kode_indikator.split(/[;,]+/).map(x => x.trim()).filter(Boolean) : [];
+        const ownIndList = Array.isArray(it.indikators) ? it.indikators : [];
+        const indCodes = it.kode_indikator ? String(it.kode_indikator).split(/[;,]+/).map(x => x.trim()).filter(Boolean) : ownIndList.map(x => x.kode).filter(Boolean);
+        const indTxt = ownIndList.length
+          ? ownIndList.map(x => x.nama ? (x.satuan ? `${x.nama} (${x.satuan})` : x.nama) : `Indikator #${x.kode}`).join("; ")
+          : (it.nama_indikator
+              ? (it.satuan_indikator && !String(it.nama_indikator).includes(`(${it.satuan_indikator})`) ? `${it.nama_indikator} (${it.satuan_indikator})` : it.nama_indikator)
+              : (it.kode_indikator ? `Indikator #${it.kode_indikator}` : "Belum ada indikator"));
         const parentLbl = d.level === "Bidang Urusan" ? `Urusan #${it.kode_urusan}: ${it.nama_urusan || "-"}`
           : d.level === "Program" ? `Bidang #${it.kode_bidang}: ${it.nama_bidang || "-"}`
           : d.level === "Kegiatan" ? `Program #${it.kode_program}: ${it.nama_program || "-"}`
