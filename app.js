@@ -2785,6 +2785,44 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         if (badge) badge.textContent = `${rows.filter(l => l.item_count > 0 || l.anggaran_rows > 0).length}/${rows.length} aktif`;
         wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Level</th><th>Sheet</th><th>Jumlah</th><th>Avg Capaian</th><th>Pagu Aktif</th><th>Realisasi</th><th>Serapan</th><th>Skor AI</th></tr></thead><tbody>` +
           rows.map(l => `<tr><td><strong>${escapeHtml(l.code)}</strong> <span style="color:var(--text-secondary);">${escapeHtml(l.level)}</span></td><td><span class="dash-pill ${l.sheet_exists ? "" : "muted"}">${l.sheet_exists ? "✓ Siap" : "Belum Ada"}</span></td><td><strong>${l.item_count}</strong></td><td>${dtMeterHtml_(l.avg_capaian, gradIndikator_, "%")}</td><td>${l.pagu_aktif > 0 ? `<strong>${fmtRupiahShort_(l.pagu_aktif)}</strong>` : "—"}</td><td>${l.realisasi_anggaran > 0 ? fmtRupiahShort_(l.realisasi_anggaran) : "—"}</td><td>${dtMeterHtml_(l.serapan_pct, gradAnggaran_, "%")}</td><td>${dtMeterHtml_(l.avg_skor_ai, gradAi_, "")}</td></tr>`).join("") + `</tbody></table>`;
+      } else if (execDashTableTab === "audit_ind") {
+        const rows = d.levels || [];
+        const sum = d.audit_indikator_summary || {};
+        const wajibRows = rows.filter(l => l.ind_wajib);
+        const lengkapWajib = typeof sum.lengkap_wajib === "number" ? sum.lengkap_wajib : wajibRows.filter(l => l.audit_status === "LENGKAP").length;
+        const totalWajib = typeof sum.total_wajib === "number" ? sum.total_wajib : wajibRows.length;
+        const brokenTot = typeof sum.total_broken_fk === "number" ? sum.total_broken_fk : rows.reduce((s, l) => s + (Number(l.fk_broken) || 0), 0);
+        if (badge) badge.textContent = `${lengkapWajib}/${totalWajib} wajib lengkap${brokenTot > 0 ? ` · ${brokenTot} FK putus` : ""}`;
+        const viewMap = { L1: "tujuan", L2: "sasaran", L3: "urusan", L4: "bidang_urusan", L5: "program", L6: "kegiatan", L7: "sub_kegiatan" };
+        wrap.innerHTML = `<table class="dash-table"><thead><tr><th>Level</th><th>Sifat</th><th>Terisi</th><th>Kelengkapan</th><th>Cek FK</th><th>Relasi Cascading</th><th>Status Audit</th><th>Aksi</th></tr></thead><tbody>` +
+          rows.map(l => {
+            const pct = typeof l.ind_pct === "number" ? l.ind_pct : (l.item_count > 0 && typeof l.ind_filled === "number" ? Math.round((l.ind_filled / l.item_count) * 1000) / 10 : null);
+            const filledTxt = typeof l.ind_filled === "number" ? `${l.ind_filled} / ${l.item_count}` : `— / ${l.item_count}`;
+            const sifatPill = l.ind_wajib ? `<span class="dash-pill">Wajib</span>` : `<span class="dash-pill muted">Opsional</span>`;
+            const fkBroken = Number(l.fk_broken) || 0;
+            const fkValid = Number(l.fk_valid) || 0;
+            const fkTxt = (fkBroken > 0)
+              ? `<span class="dash-pill warn">⚠ ${fkBroken} putus</span>`
+              : (fkValid > 0 ? `<span class="dash-pill">✓ ${fkValid} valid</span>` : `<span style="color:var(--text-muted);">—</span>`);
+            const relTxt = l.relasi_count > 0
+              ? `<strong>${l.relasi_count}</strong> <span style="color:var(--text-muted);font-size:11px;">(${escapeHtml(l.relasi_label || "")})</span>`
+              : (l.relasi_label ? `<span style="color:var(--text-muted);font-size:11px;">0 (${escapeHtml(l.relasi_label)})</span>` : `<span style="color:var(--text-muted);">—</span>`);
+            const st = l.audit_status || (pct === 100 ? "LENGKAP" : (l.ind_wajib ? "PRIORITAS" : "OPSIONAL"));
+            const stPill = st === "LENGKAP" ? `<span class="dash-pill">✓ Lengkap</span>`
+              : st === "BROKEN_FK" ? `<span class="dash-pill warn">⚠ Cek FK</span>`
+              : st === "PRIORITAS" ? `<span class="dash-pill warn">⚠ Prioritas</span>`
+              : `<span class="dash-pill muted">○ Opsional</span>`;
+            const targetView = viewMap[l.code] || "";
+            const btn = targetView ? `<button type="button" class="btn-secondary-glass dash-audit-jump" data-jump-level="${escapeHtml(targetView)}" style="padding:4px 10px;font-size:11px;white-space:nowrap;">Buka ${escapeHtml(l.code)}</button>` : "—";
+            return `<tr><td><strong>${escapeHtml(l.code)}</strong> <span style="color:var(--text-secondary);">${escapeHtml(l.level)}</span></td><td>${sifatPill}</td><td><strong>${escapeHtml(filledTxt)}</strong></td><td>${dtMeterHtml_(pct, st === "LENGKAP" ? gradIndikator_ : gradAi_, "%")}</td><td>${fkTxt}</td><td>${relTxt}</td><td>${stPill}</td><td>${btn}</td></tr>`;
+          }).join("") + `</tbody></table>`;
+        wrap.querySelectorAll(".dash-audit-jump").forEach(btn => btn.addEventListener("click", () => {
+          const lv = btn.dataset.jumpLevel;
+          if (!lv) return;
+          const navBtn = document.querySelector(`[data-plan-tab="${lv}"], [data-tab="${lv}"], [data-subtab="${lv}"]`);
+          if (navBtn) { navBtn.click(); }
+          else if (typeof switchMainTab === "function") { switchMainTab("perencanaan"); }
+        }));
       } else {
         const rows = d.anggaran_sample || [];
         if (badge) badge.textContent = `${rows.length} baris`;
