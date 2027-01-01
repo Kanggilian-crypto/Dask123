@@ -2296,3 +2296,45 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* === NAV SHORTCUTS (UPLINE / DOWNLINE / BACK) & L2 AI ACTIONS === */
+.nav-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  border-color: rgba(79, 70, 229, 0.28);
+  color: var(--accent-primary, #4f46e5);
+}
+.nav-shortcut-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  min-height: 24px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid rgba(79, 70, 229, 0.24);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--accent-primary, #4f46e5);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.nav-shortcut-pill:hover {
+  background: rgba(79, 70, 229, 0.10);
+  border-color: rgba(79, 70, 229, 0.45);
+}
+[data-theme="dark"] .nav-shortcut-pill {
+  background: rgba(30, 41, 59, 0.7);
+  color: #a5b4fc;
+  border-color: rgba(129, 140, 248, 0.35);
+}
+.ro-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}

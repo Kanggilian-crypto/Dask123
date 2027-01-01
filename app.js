@@ -821,7 +821,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           const parentIndHtml = parentIndCodes.length
             ? parentIndCodes.map(c => { const nm = (parentIndLookup.get(normCode(c)) || {}).indikator || `Indikator #${c}`; return `<span class="sasaran-parent-ind-chip" title="${escapeHtml(nm)}">↳ IND #${escapeHtml(c)}</span><span style="color:var(--text-secondary);">${escapeHtml(nm)}</span>`; }).join("")
             : `<span class="sasaran-parent-ind-chip is-unmapped">↳ Belum dipetakan ke Indikator Tujuan</span>`;
-          return `<article class="stage-card is-sasaran-card" data-kode="${escapeHtml(kode)}"><div class="card-body" style="height:100%;justify-content:space-between;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="card-head"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><h2 class="font-display" style="margin:0;font-size:16px;"># Sasaran ${escapeHtml(kode)}</h2><span class="sasaran-cursor-pill">⌖ Fokus Sasaran</span></div><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div>${(() => { const _km = String(item.Kode_Misi || parentTujuanObj?.Kode_Misi || "").trim(); const _mRef = getMisiRef(_km); const _mText = String(item.Misi_Narasi || _mRef?.misi || "").trim(); return _km ? `<div class="misi-inline-strip" title="Misi #${escapeHtml(_km)}: ${escapeHtml(_mText)}"><span class="misi-inline-badge">Misi #${escapeHtml(_km)}</span><span class="misi-inline-text">${escapeHtml(_mText)}</span></div>` : ""; })()}<div class="misi-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div><strong>Tujuan #${escapeHtml(parentTujuanCode || "-")}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div><button type="button" class="btn-secondary-glass" style="padding:3px 8px;min-height:26px;font-size:10px;flex-shrink:0;" data-act="cascade-parent" data-tujuan="${escapeHtml(parentTujuanCode)}">Node ↗</button></div><div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Tujuan:</span>${parentIndHtml}</div></div><div style="font-size:13px;font-weight:500;">${escapeHtml(item.Sasaran || item.Tujuan || "-")}</div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div></div><div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="bridge-chip">${sibCount} Saudara</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" data-act="acc" data-idx="${idx}">Detail (${details.length})</button>` : ""}</div></div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div></div><div class="card-actions" style="margin-top:4px;">${actionButtons}</div></div></article>`;
+          return `<article class="stage-card is-sasaran-card" data-kode="${escapeHtml(kode)}"><div class="card-body" style="height:100%;justify-content:space-between;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="card-head"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><h2 class="font-display" style="margin:0;font-size:16px;"># Sasaran ${escapeHtml(kode)}</h2><span class="sasaran-cursor-pill">⌖ Fokus Sasaran</span></div><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div>${(() => { const _km = String(item.Kode_Misi || parentTujuanObj?.Kode_Misi || "").trim(); const _mRef = getMisiRef(_km); const _mText = String(item.Misi_Narasi || _mRef?.misi || "").trim(); return _km ? `<div class="misi-inline-strip" title="Misi #${escapeHtml(_km)}: ${escapeHtml(_mText)}"><span class="misi-inline-badge">Misi #${escapeHtml(_km)}</span><span class="misi-inline-text">${escapeHtml(_mText)}</span></div>` : ""; })()}<div class="misi-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div><strong>Tujuan #${escapeHtml(parentTujuanCode || "-")}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div><button type="button" class="btn-secondary-glass" style="padding:3px 8px;min-height:26px;font-size:10px;flex-shrink:0;" data-act="cascade-parent" data-tujuan="${escapeHtml(parentTujuanCode)}">Node ↗</button></div><div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Tujuan:</span>${parentIndHtml}</div></div><div style="font-size:13px;font-weight:500;">${escapeHtml(item.Sasaran || item.Tujuan || "-")}</div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div></div><div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="bridge-chip">${sibCount} Saudara</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" data-act="acc" data-idx="${idx}">Detail (${details.length})</button>` : ""}</div></div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div></div><div class="card-actions" style="margin-top:4px;">${actionButtons}<button type="button" class="nav-shortcut-pill" style="margin-left:auto;" data-act="jump-renstra" data-sasaran="${escapeHtml(kode)}" title="Lihat Renstra OPD (L2) turunan Sasaran #${escapeHtml(kode)}">↗ Renstra L2</button></div></div></article>`;
         }
         const mRef = getMisiRef(item.Kode_Misi), candidates = getTujuanImageCandidates(item, kode), tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
         return `<article class="stage-card" data-kode="${escapeHtml(kode)}"><div class="card-cover"><img src="${escapeHtml(candidates[0] || "")}" data-candidates='${escapeHtml(JSON.stringify(candidates))}' data-idx="0" loading="lazy" decoding="async" alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" onerror="handleCoverError(this);" /></div><div class="card-body"><div class="card-head"><h2 class="font-display" style="margin:0;font-size:17px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}</h2><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div><div class="misi-box"><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div><div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div></div><div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" data-act="acc" data-idx="${idx}">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div><div class="card-actions">${actionButtons}</div></div></article>`;
@@ -4015,6 +4015,13 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
               })() : ""}
             </div>
             <div class="hs-card-actions" style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${(() => {
+                if (d.level === "Bidang Urusan") return `<button type="button" class="nav-shortcut-pill" data-hs-upline="RPJMD">↖ RPJMD L1</button>`;
+                if (d.level === "Program") return `<button type="button" class="nav-shortcut-pill" data-hs-upline="Renstra OPD" data-hs-up-opd="${escapeHtml(it.nama_opd || "")}">↖ Renstra L2</button>`;
+                if (d.level === "Kegiatan") return `<button type="button" class="nav-shortcut-pill" data-hs-upline="Program" data-hs-up-code="${escapeHtml(it.kode_program || "")}">↖ Program</button>`;
+                if (d.level === "Sub Kegiatan") return `<button type="button" class="nav-shortcut-pill" data-hs-upline="Kegiatan" data-hs-up-code="${escapeHtml(it.kode_kegiatan || "")}">↖ Kegiatan</button>`;
+                return "";
+              })()}
               <button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:10.5px;" data-hs-detail-json="${itemJson}" data-hs-lvl="${escapeHtml(d.level)}">Detail AI</button>
               <button type="button" class="${evalBtnCls}" data-hs-eval-json="${itemJson}" data-hs-lvl="${escapeHtml(d.level)}" ${readOnlyLvl || st === "ANTRI" || sisaQuota <= 0 ? "disabled" : ""}>${escapeHtml(evalBtnLabel)}</button>
               ${meta.next ? `<button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 9px;font-size:10.5px;margin-left:auto;" data-drill-target="${escapeHtml(meta.next)}" data-drill-json="${drillAttr}">↗ ${escapeHtml(meta.next)}</button>` : ""}
@@ -4037,9 +4044,22 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           } catch (e) {}
         });
       });
+      grid.querySelectorAll("[data-hs-upline]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.hsUpline;
+          pushNavSnapshot_(d.level, Object.assign({}, hsFilterState));
+          if (target === "RPJMD") { jumpToRpjmdL1_(""); return; }
+          if (target === "Renstra OPD") { jumpToRenstraOpd_({ opd: btn.dataset.hsUpOpd || "" }); return; }
+          if (target === "Program") { drillDownExtHier_("Program", { search: btn.dataset.hsUpCode || "" }); return; }
+          if (target === "Kegiatan") { drillDownExtHier_("Kegiatan", { search: btn.dataset.hsUpCode || "" }); return; }
+        });
+      });
       grid.querySelectorAll("[data-drill-target]").forEach(btn => {
         btn.addEventListener("click", () => {
-          try { drillDownExtHier_(btn.dataset.drillTarget, JSON.parse(btn.dataset.drillJson || "{}")); } catch (e) {}
+          try {
+            pushNavSnapshot_(d.level, Object.assign({}, hsFilterState));
+            drillDownExtHier_(btn.dataset.drillTarget, JSON.parse(btn.dataset.drillJson || "{}"));
+          } catch (e) {}
         });
       });
 
@@ -5517,6 +5537,129 @@ function populateRenstraOpdFilters_(data) {
   }
 }
 
+// === GLOBAL NAVIGASI BACK / SHORTCUT LINTAS LEVEL (L1-L7) ===
+window.__navBackStack = window.__navBackStack || [];
+function pushNavSnapshot_(fromLevel, filters) {
+  window.__navBackStack.push({ level: fromLevel, filters: Object.assign({}, filters || {}) });
+  if (window.__navBackStack.length > 20) window.__navBackStack.shift();
+}
+function jumpToRenstraOpd_(opts) {
+  const o = opts || {};
+  if (typeof setHierarchyLevel === "function") setHierarchyLevel("Renstra OPD", true);
+  setTimeout(() => {
+    const opdSel = document.getElementById("roOpdSelect");
+    const sasSel = document.getElementById("roSasaranSelect");
+    const srch = document.getElementById("roSearchInput");
+    if (opdSel) {
+      if (o.opd && o.opd !== "ALL") {
+        const want = String(o.opd).trim().toLowerCase();
+        const match = Array.from(opdSel.options).find(opt =>
+          String(opt.value).toLowerCase() === want ||
+          String(opt.textContent || "").toLowerCase().includes(want)
+        );
+        opdSel.value = match ? match.value : "ALL";
+      } else opdSel.value = "ALL";
+    }
+    if (sasSel) sasSel.value = o.sasaran ? String(o.sasaran) : "ALL";
+    if (srch) srch.value = o.search ? String(o.search) : "";
+    if (typeof renderRenstraOpdGrid_ === "function") renderRenstraOpdGrid_();
+  }, 180);
+}
+window.jumpToRenstraOpd_ = jumpToRenstraOpd_;
+
+function jumpToRpjmdL1_(searchKode) {
+  if (typeof setHierarchyLevel === "function") setHierarchyLevel("Sasaran", true);
+  setTimeout(() => {
+    const si = document.getElementById("searchInput") || document.querySelector('#stageToolbar input[type="search"]');
+    if (si) {
+      si.value = searchKode ? String(searchKode) : "";
+      si.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }, 180);
+}
+window.jumpToRpjmdL1_ = jumpToRpjmdL1_;
+
+function handleContextualBack_(currentLevel) {
+  const prev = window.__navBackStack.pop();
+  if (prev && prev.level) {
+    if (prev.level === "Renstra OPD") {
+      jumpToRenstraOpd_(prev.filters);
+      return;
+    }
+    if (prev.level === "Sasaran" || prev.level === "RPJMD") {
+      jumpToRpjmdL1_(prev.filters.search || "");
+      return;
+    }
+    if (typeof drillDownExtHier_ === "function") {
+      drillDownExtHier_(prev.level, prev.filters || {});
+      return;
+    }
+  }
+  // Fallback: Reset filter pada level aktif saat ini
+  if (currentLevel === "Renstra OPD") {
+    document.getElementById("roResetFilterBtn")?.click();
+  } else if (currentLevel === "Sasaran" || currentLevel === "RPJMD") {
+    const rst = document.querySelector('#stageToolbar [id*="Reset" i], #stageToolbar [id*="reset" i]');
+    if (rst) rst.click();
+    else {
+      const si = document.getElementById("searchInput");
+      if (si) { si.value = ""; si.dispatchEvent(new Event("input", { bubbles: true })); }
+    }
+  } else {
+    document.getElementById("hsResetFilterBtn")?.click();
+  }
+}
+window.handleContextualBack_ = handleContextualBack_;
+
+async function evaluateRenstraOpdItem_(it, forceRefresh, triggerBtn) {
+  if (!it || !it.kode) return;
+  const origTxt = triggerBtn ? triggerBtn.textContent : "";
+  if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = "Menilai..."; }
+  try {
+    const parentInds = (it.indikator_rpjmd || []).map(r => ({
+      kode_indikator: r.kode_indikator,
+      indikator: r.indikator,
+      satuan: r.satuan || "",
+    }));
+    const indPayload = (it.indikator_detail || []).map(d => ({
+      kode_indikator: d.kode_indikator,
+      indikator: d.indikator,
+      polaritas: d.polaritas || "Maximize",
+      satuan: d.satuan || "",
+    }));
+    const body = {
+      action: "evaluate_item",
+      level: "SASARAN_RENSTRA",
+      kode: it.kode,
+      kode_opd: it.kode_skpd || "",
+      parent_kode: it.kode_sasaran_rpjmd || "",
+      parent_narasi: it.sasaran_rpjmd || "",
+      parent_indikators: parentInds,
+      rumusan: it.sasaran_renstra || "",
+      indikators: indPayload,
+      sibling_indikator: Array.isArray(it.sibling_indikator) ? it.sibling_indikator : [],
+      sumber_data: it.sumber_data || "Renstra OPD 2025-2029",
+      force_refresh: Boolean(forceRefresh),
+      tahun: typeof activeTahun !== "undefined" ? activeTahun : "2025",
+    };
+    const res = await apiPost(body);
+    if (!res || !res.ok) throw new Error((res && res.message) || "Evaluasi AI gagal.");
+    const d = res.data || res;
+    it.skor_kesesuaian = d.skor_keselarasan ?? d.skor_kesesuaian ?? it.skor_kesesuaian;
+    it.status_ai = d.status_evaluasi || d.status_ai || "SELESAI";
+    it.alasan_ai = d.rekomendasi || d.alasan_ai || it.alasan_ai;
+    it.saran_narasi = d.saran_narasi_sasaran || it.saran_narasi || "";
+    it.saran_indikator = Array.isArray(d.saran_indikator_sasaran) ? JSON.stringify(d.saran_indikator_sasaran) : (it.saran_indikator || "");
+    it.perlu_review = (typeof it.skor_kesesuaian === "number") ? (it.skor_kesesuaian < 0.8) : it.perlu_review;
+    if (typeof showToast === "function") showToast(`Evaluasi AI ${it.kode} selesai (${Math.round((Number(it.skor_kesesuaian) || 0) * 100)}%).`, "ok");
+    if (typeof renderRenstraOpdGrid_ === "function") renderRenstraOpdGrid_();
+  } catch (err) {
+    if (typeof showToast === "function") showToast(err.message || "Gagal menjalankan Evaluasi AI.", "err");
+  } finally {
+    if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = origTxt || "Evaluasi AI"; }
+  }
+}
+
 function formatRoProgramCode_(raw) {
   if (raw === null || raw === undefined) return "";
   const s = String(raw).trim();
@@ -5619,15 +5762,31 @@ function renderRenstraOpdGrid_() {
             <span class="misi-inline-text">${escapeHtml(it.nama_skpd)}</span>
           </div>
           <div class="misi-box" style="font-size:11.5px;">
-            <div><strong>Sasaran RPJMD #${escapeHtml(it.kode_sasaran_rpjmd || "-")}:</strong> ${escapeHtml(it.sasaran_rpjmd || "-")}</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+              <div><strong>Sasaran RPJMD #${escapeHtml(it.kode_sasaran_rpjmd || "-")}:</strong> ${escapeHtml(it.sasaran_rpjmd || "-")}</div>
+              <button type="button" class="nav-shortcut-pill" data-ro-upline="${escapeHtml(it.kode_sasaran_rpjmd || "")}" title="Lihat Sasaran RPJMD #${escapeHtml(it.kode_sasaran_rpjmd || "")} di L1">↖ RPJMD L1</button>
+            </div>
             <div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Indikator RPJMD:</span>${indRpjmdHtml}</div>
           </div>
           <div style="font-size:13.5px;font-weight:600;line-height:1.35;">${escapeHtml(it.sasaran_renstra || "-")}</div>
+          ${(() => {
+            const scNum = (it.skor_kesesuaian !== null && it.skor_kesesuaian !== undefined && it.skor_kesesuaian !== "") ? Number(it.skor_kesesuaian) : null;
+            const scPct = scNum !== null && !isNaN(scNum) ? Math.max(0, Math.min(100, Math.round(scNum <= 1 ? scNum * 100 : scNum))) : null;
+            return `<div class="kpi-box" style="padding:7px 9px;">
+              <div class="kpi-top"><span>Skor AI (Proporsional 50/50)</span><strong class="${typeof toneByPct === "function" ? toneByPct(scPct) : ""}">${scPct !== null ? scPct + "%" : "N/A"}</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${scPct ?? 0}%;background:${typeof barGradientByPct === "function" ? barGradientByPct(scPct) : "linear-gradient(90deg,#4f46e5,#818cf8)"};"></div></div>
+            </div>`;
+          })()}
           <div style="display:flex;flex-direction:column;gap:2px;">${indRowsHtml}</div>
           ${auditNote}
         </div>
-        <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+        <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
           <div style="display:flex;flex-wrap:wrap;gap:5px;">${progChips || `<span style="font-size:11px;color:var(--text-muted);">Belum ada program tertaut</span>`}</div>
+          <div class="ro-card-actions">
+            <button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:10.5px;" data-ro-detail="${escapeHtml(it.kode)}">Detail AI</button>
+            <button type="button" class="${it.status_ai === "SELESAI" ? "btn-secondary-glass" : "btn-primary-glass"}" style="min-height:28px;padding:3px 10px;font-size:10.5px;" data-ro-eval="${escapeHtml(it.kode)}">${it.status_ai === "SELESAI" ? "↻ Review AI" : "Evaluasi AI"}</button>
+            <button type="button" class="nav-shortcut-pill" style="margin-left:auto;" data-ro-downline-opd="${escapeHtml(it.nama_skpd || "")}" title="Lihat Program (L5) milik OPD ini">↗ Program</button>
+          </div>
         </div>
       </div>
     </article>`;
@@ -5636,9 +5795,68 @@ function renderRenstraOpdGrid_() {
   grid.querySelectorAll("[data-ro-prog]").forEach(btn => {
     btn.addEventListener("click", () => {
       const pCode = btn.dataset.roProg;
+      pushNavSnapshot_("Renstra OPD", {
+        opd: document.getElementById("roOpdSelect")?.value || "ALL",
+        sasaran: document.getElementById("roSasaranSelect")?.value || "ALL",
+        search: document.getElementById("roSearchInput")?.value || "",
+      });
       if (typeof drillDownExtHier_ === "function") {
         drillDownExtHier_("Program", { search: pCode });
       }
     });
   });
+  grid.querySelectorAll("[data-ro-downline-opd]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      pushNavSnapshot_("Renstra OPD", {
+        opd: document.getElementById("roOpdSelect")?.value || "ALL",
+        sasaran: document.getElementById("roSasaranSelect")?.value || "ALL",
+        search: document.getElementById("roSearchInput")?.value || "",
+      });
+      if (typeof drillDownExtHier_ === "function") {
+        drillDownExtHier_("Program", { opd: btn.dataset.roDownlineOpd || "" });
+      }
+    });
+  });
+  grid.querySelectorAll("[data-ro-upline]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      pushNavSnapshot_("Renstra OPD", {
+        opd: document.getElementById("roOpdSelect")?.value || "ALL",
+        sasaran: document.getElementById("roSasaranSelect")?.value || "ALL",
+        search: document.getElementById("roSearchInput")?.value || "",
+      });
+      jumpToRpjmdL1_(btn.dataset.roUpline || "");
+    });
+  });
+  grid.querySelectorAll("[data-ro-detail]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const it = filtered.find(x => x.kode === btn.dataset.roDetail);
+      if (!it || typeof openUnifiedNodeModal_ !== "function") return;
+      openUnifiedNodeModal_({
+        kode: it.kode,
+        uraian: it.sasaran_renstra,
+        nama: it.sasaran_renstra,
+        nama_opd: it.nama_skpd,
+        kode_indikator: (it.kode_indikator || []).join(", "),
+        nama_indikator: (it.indikator_detail || []).map(d => `#${d.kode_indikator} ${d.indikator}`).join("; "),
+        skor_kesesuaian: it.skor_kesesuaian,
+        status_ai: it.status_ai,
+        alasan_ai: it.alasan_ai || it.catatan_audit || "Belum dievaluasi AI.",
+        saran_narasi: it.saran_narasi || "",
+        saran_indikator: it.saran_indikator || "",
+        sumber_data: it.sumber_data || "Renstra OPD 2025-2029",
+        parent_indikators: it.indikator_rpjmd || [],
+      }, "Renstra OPD", "kinerja");
+    });
+  });
+  grid.querySelectorAll("[data-ro-eval]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const it = filtered.find(x => x.kode === btn.dataset.roEval);
+      if (!it) return;
+      evaluateRenstraOpdItem_(it, it.status_ai === "SELESAI", btn);
+    });
+  });
 }
+
+document.getElementById("roBackBtn")?.addEventListener("click", () => handleContextualBack_("Renstra OPD"));
+document.getElementById("hsBackBtn")?.addEventListener("click", () => handleContextualBack_(typeof activeHierarchyLevel !== "undefined" ? activeHierarchyLevel : "Program"));
+document.getElementById("stageBackBtn")?.addEventListener("click", () => handleContextualBack_("Sasaran"));
