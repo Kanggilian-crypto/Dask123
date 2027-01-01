@@ -5517,6 +5517,23 @@ function populateRenstraOpdFilters_(data) {
   }
 }
 
+function formatRoProgramCode_(raw) {
+  if (raw === null || raw === undefined) return "";
+  const s = String(raw).trim();
+  if (!s) return "";
+  // Tangani auto-parse tanggal dari Google Sheets (mis. "2.07.05" -> "Sat Jul 02 2005 00:00:00 GMT+0800")
+  if (/\bGMT[+-]\d{4}\b/i.test(s) || /^\d{4}-\d{2}-\d{2}T/.test(s)) {
+    const dt = new Date(s);
+    if (!isNaN(dt.getTime())) {
+      const d = dt.getDate();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const y = String(dt.getFullYear()).slice(-2);
+      return `${d}.${m}.${y}`;
+    }
+  }
+  return s;
+}
+
 function renderRenstraOpdGrid_() {
   const grid = document.getElementById("roGrid");
   if (!grid || !roDataCache) return;
@@ -5554,7 +5571,7 @@ function renderRenstraOpdGrid_() {
 
   if (!filtered.length) {
     const msg = opdF !== "ALL"
-      ? `Data Renstra untuk OPD terpilih belum diunggah ke sheet <strong>Sasaran_Renstra_OPD</strong>.<br/><span style="font-size:11.5px;color:var(--text-muted);">Saat ini pilot project yang aktif adalah <strong>Dinas Ketenagakerjaan dan Transmigrasi</strong> (4 Sasaran Renstra).</span>`
+      ? `Data Renstra untuk OPD terpilih belum diunggah ke sheet <strong>Sasaran_Renstra_OPD</strong>.<br/><span style="font-size:11.5px;color:var(--text-muted);">Unggah dokumen Renstra OPD ke sheet <strong>Sasaran_Renstra_OPD</strong> agar muncul di panel ini.</span>`
       : `Tidak ada Sasaran Renstra OPD yang cocok dengan filter saat ini.`;
     grid.innerHTML = `<div class="dash-empty ro-empty-state" style="grid-column:1 / -1;">${msg}</div>`;
     return;
@@ -5574,9 +5591,10 @@ function renderRenstraOpdGrid_() {
       </div>`;
     }).join("") || `<div style="font-size:11px;color:var(--text-muted);">Belum ada indikator terdaftar.</div>`;
 
-    const progChips = (it.program_terkait || []).map(p =>
-      `<button type="button" class="ro-program-chip" data-ro-prog="${escapeHtml(p)}" title="Lihat Program ${escapeHtml(p)} di L5">Program ${escapeHtml(p)} ↗</button>`
-    ).join("");
+    const progChips = (it.program_terkait || []).map(p => {
+      const pc = formatRoProgramCode_(p);
+      return `<button type="button" class="ro-program-chip" data-ro-prog="${escapeHtml(pc)}" title="Lihat Program ${escapeHtml(pc)} di L5">Program ${escapeHtml(pc)} ↗</button>`;
+    }).join("");
 
     const revBadge = it.perlu_review
       ? `<span class="status-badge is-warn" title="${escapeHtml(it.catatan_audit || "Perlu review manual")}">PERLU REVIEW</span>`

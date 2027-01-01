@@ -2246,3 +2246,53 @@
   padding: 28px 18px !important;
   line-height: 1.6;
 }
+
+/* === RENSTRA OPD L2 LAYOUT FIX === */
+#renstraOpdPanel {
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+#renstraOpdPanel .dash-topbar,
+#renstraOpdPanel .hs-filter-bar,
+#renstraOpdPanel .hs-kpi-strip,
+#renstraOpdPanel #roGrid {
+  width: 100%;
+  box-sizing: border-box;
+}
+#renstraOpdPanel .hs-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+#renstraOpdPanel .hs-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#renstraOpdPanel #roGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 1280px) {
+  #renstraOpdPanel #roGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  #renstraOpdPanel .hs-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #renstraOpdPanel #roGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  #renstraOpdPanel #roGrid {
+    grid-template-columns: 1fr;
+  }
+}
