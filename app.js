@@ -2594,8 +2594,12 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       // KPI 5: Kesiapan L1-L7
       const lvEl = document.getElementById("dashKpiLevels"), lvMeta = document.getElementById("dashKpiLevelsMeta"), lvBar = document.getElementById("dashKpiLevelsBar");
       if (lvEl) lvEl.textContent = `${k.active_levels || 0}/${k.total_levels || 7}`;
-      if (lvMeta) lvMeta.innerHTML = `<span>${k.filled_ind || 0}/${k.total_ind || 0} Indikator berdata</span>`;
-      if (lvBar) lvBar.style.width = `${Math.round(((k.active_levels || 0) / (k.total_levels || 7)) * 100)}%`;
+      const audSum = d.audit_indikator_summary || {};
+      const wajibOk = typeof audSum.lengkap_wajib === "number" ? audSum.lengkap_wajib : null;
+      const wajibTot = typeof audSum.total_wajib === "number" ? audSum.total_wajib : 5;
+      if (lvEl && wajibOk !== null) lvEl.textContent = `${wajibOk}/${wajibTot} Wajib`;
+      if (lvMeta) lvMeta.innerHTML = `<span>${k.filled_ind || 0}/${k.total_ind || 0} indikator berdata capaian</span>`;
+      if (lvBar) lvBar.style.width = `${wajibOk !== null ? Math.round((wajibOk / (wajibTot || 5)) * 100) : Math.round(((k.active_levels || 0) / (k.total_levels || 7)) * 100)}%`;
 
       renderDashDrilldown_(d);
       renderDashScatter_(d);
@@ -2709,7 +2713,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       const useBudget = Boolean(d.has_budget_scatter);
       const pts = (d.scatter || []).filter(p => useBudget ? (p.serapan_pct !== null && p.capaian_pct !== null) : (p.skor_ai !== null && p.capaian_pct !== null));
       if (title) title.textContent = useBudget ? "Kuadran Capaian vs Serapan Anggaran" : "Kuadran Capaian vs Skor AI";
-      if (sub) sub.textContent = useBudget ? "Sumbu X: Serapan (%) • Sumbu Y: Capaian Indikator (%)" : "Data Anggaran kosong • Otomatis tampil Capaian vs Skor AI";
+      if (sub) sub.textContent = useBudget ? "Sumbu X: Serapan (%) • Sumbu Y: Capaian Indikator (%)" : "Sumbu X: Skor Kesesuaian AI (%) • Sumbu Y: Capaian Indikator (%)";
       if (badge) { badge.textContent = useBudget ? "Anggaran + Kinerja" : "Mode AI"; badge.className = "dash-pill " + (useBudget ? "" : "muted"); }
 
       if (!pts.length) {
@@ -3874,9 +3878,9 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
                 <div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(cap)}">${cap !== null ? cap + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, cap ?? 0)}%;background:${barGradientByPct(cap)};"></div></div></div>
                 <div class="kpi-box"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(rawAi)}">${rawAi !== null ? rawAi + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${rawAi ?? 0}%;background:${barGradientByPct(rawAi)};"></div></div></div>
               </div>
-              <div style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                <span><strong>Indikator:</strong> ${escapeHtml(indTxt)}</span>
-                <span class="bridge-chip">${indCodes.length} Ind</span>
+              <div style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:nowrap;">
+                <span style="min-width:0;flex:1 1 auto;line-height:1.4;"><strong>Indikator:</strong> ${escapeHtml(indTxt)}</span>
+                <span class="bridge-chip" style="flex-shrink:0;white-space:nowrap;">${indCodes.length} Ind</span>
               </div>
             </div>
             <div class="hs-card-actions" style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
