@@ -3882,6 +3882,24 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
                 <span style="min-width:0;flex:1 1 auto;line-height:1.4;"><strong>Indikator:</strong> ${escapeHtml(indTxt)}</span>
                 <span class="bridge-chip" style="flex-shrink:0;white-space:nowrap;">${indCodes.length} Ind</span>
               </div>
+              ${canTrace ? (() => {
+                const rawTgt = it.target_indikator !== undefined && it.target_indikator !== null && String(it.target_indikator).trim() !== ""
+                  ? String(it.target_indikator).trim()
+                  : ((ownIndList.find(x => x.target) || {}).target || "");
+                const unitTgt = it.satuan_indikator || ((ownIndList[0] || {}).satuan || "");
+                const tgtLabel = rawTgt
+                  ? (unitTgt && !rawTgt.toLowerCase().includes(unitTgt.toLowerCase()) ? `${rawTgt} ${unitTgt}` : rawTgt)
+                  : "";
+                const srcTitle = it.target_sumber ? ` title="${escapeHtml(it.target_sumber)}"` : "";
+                return tgtLabel
+                  ? `<div style="font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.22);color:var(--text-primary);"${srcTitle}>
+                      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>Target ${activeTahun}:</strong> ${escapeHtml(tgtLabel)}</span>
+                      <span style="font-size:9.5px;font-weight:700;color:#059669;flex-shrink:0;white-space:nowrap;">Sesudah</span>
+                    </div>`
+                  : (indCodes.length
+                      ? `<div style="font-size:10.5px;color:var(--text-muted);opacity:0.75;padding:1px 2px;">Target ${activeTahun}: —</div>`
+                      : "");
+              })() : ""}
             </div>
             <div class="hs-card-actions" style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn-secondary-glass" style="min-height:28px;padding:3px 10px;font-size:10.5px;" data-hs-detail-json="${itemJson}" data-hs-lvl="${escapeHtml(d.level)}">Detail AI</button>
