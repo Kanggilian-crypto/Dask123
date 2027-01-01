@@ -2817,7 +2817,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
               : st === "PRIORITAS" ? `<span class="dash-pill warn">⚠ Prioritas</span>`
               : `<span class="dash-pill muted">○ Opsional</span>`;
             const targetView = viewMap[l.code] || "";
-            const btn = targetView ? `<button type="button" class="btn-secondary-glass dash-audit-jump" data-jump-level="${escapeHtml(targetView)}" style="padding:4px 10px;font-size:11px;white-space:nowrap;">Buka ${escapeHtml(l.code)}</button>` : "—";
+            const btn = l.code === "L3" ? `<span class="dash-pill muted" title="Tab L3 disembunyikan dari navigasi Perencanaan">Disembunyikan</span>` : (targetView ? `<button type="button" class="btn-secondary-glass dash-audit-jump" data-jump-level="${escapeHtml(targetView)}" style="padding:4px 10px;font-size:11px;white-space:nowrap;">Buka ${escapeHtml(l.code)}</button>` : "—");
             return `<tr><td><strong>${escapeHtml(l.code)}</strong> <span style="color:var(--text-secondary);">${escapeHtml(l.level)}</span></td><td>${sifatPill}</td><td><strong>${escapeHtml(filledTxt)}</strong></td><td>${dtMeterHtml_(pct, st === "LENGKAP" ? gradIndikator_ : gradAi_, "%")}</td><td>${fkTxt}</td><td>${relTxt}</td><td>${stPill}</td><td>${btn}</td></tr>`;
           }).join("") + `</tbody></table>`;
         wrap.querySelectorAll(".dash-audit-jump").forEach(btn => btn.addEventListener("click", () => {
