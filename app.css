@@ -2170,3 +2170,27 @@
     animation: none !important;
   }
 }
+
+
+/* === HS AUDIT FILTERS (L5-L7) === */
+#hsCascadingFilters {
+  flex-direction: column;
+  gap: 8px;
+}
+.hs-parent-row,
+.hs-audit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  align-items: flex-end;
+}
+.hs-audit-row {
+  padding-top: 8px;
+  border-top: 1px dashed rgba(100, 116, 139, 0.25);
+}
+.hs-casc-sel.is-active-filter {
+  border-color: rgba(99, 102, 241, 0.65) !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+  font-weight: 600;
+}

@@ -3559,7 +3559,47 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
 
     let hsDataCache = null;
     let hsPage = 1;
-    let hsFilterState = { opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" };
+    const HS_AUDIT_LEVELS = new Set(["Program", "Kegiatan", "Sub Kegiatan"]);
+    function defaultHsFilterState_() {
+      return {
+        opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL",
+        indStatus: "ALL", realStatus: "ALL", uplineStatus: "ALL",
+      };
+    }
+    function hsItemHasInd_(it) {
+      return Boolean(it.kode_indikator || it.nama_indikator || (Array.isArray(it.indikators) && it.indikators.length > 0));
+    }
+    function hsItemHasTarget_(it) {
+      if (it.target_indikator !== undefined && it.target_indikator !== null && String(it.target_indikator).trim() !== "") return true;
+      return Array.isArray(it.indikators) && it.indikators.some(x => x && x.target !== undefined && x.target !== null && String(x.target).trim() !== "");
+    }
+    function hsItemHasRealAng_(it) {
+      return Number(it.realisasi || 0) > 0;
+    }
+    function hsItemHasRealKin_(it) {
+      return Boolean(it.realisasi_indikator !== undefined && it.realisasi_indikator !== null && String(it.realisasi_indikator).trim() !== "");
+    }
+    function hsItemHasUpline_(it) {
+      return Array.isArray(it.parent_indikators) && it.parent_indikators.length > 0;
+    }
+    function hsMatchAuditFilters_(it, state) {
+      const fInd = state.indStatus || "ALL";
+      if (fInd === "HAS" && !hsItemHasInd_(it)) return false;
+      if (fInd === "EMPTY" && hsItemHasInd_(it)) return false;
+      if (fInd === "NO_TARGET" && !(hsItemHasInd_(it) && !hsItemHasTarget_(it))) return false;
+      const fReal = state.realStatus || "ALL";
+      const hAng = hsItemHasRealAng_(it);
+      const hKin = hsItemHasRealKin_(it);
+      if (fReal === "HAS_REAL" && !(hAng || hKin)) return false;
+      if (fReal === "REAL_ANG" && !hAng) return false;
+      if (fReal === "REAL_KIN" && !hKin) return false;
+      if (fReal === "NO_REAL" && (hAng || hKin)) return false;
+      const fUp = state.uplineStatus || "ALL";
+      if (fUp === "HAS" && !hsItemHasUpline_(it)) return false;
+      if (fUp === "EMPTY" && hsItemHasUpline_(it)) return false;
+      return true;
+    }
+    let hsFilterState = defaultHsFilterState_();
     let hsPendingFilters = null;
     const HS_PAGE_SIZE = 24;
 
@@ -3573,7 +3613,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     }
 
     function drillDownExtHier_(targetLevel, presetFilters) {
-      hsPendingFilters = Object.assign({ opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" }, presetFilters || {});
+      hsPendingFilters = Object.assign(defaultHsFilterState_(), presetFilters || {});
       setHierarchyLevel(targetLevel, true);
     }
     window.drillDownExtHier_ = drillDownExtHier_;
@@ -3602,7 +3642,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         localHeaderBarEl.style.display = "none";
         if (hsP) hsP.style.display = "flex";
         hsPage = 1;
-        hsFilterState = hsPendingFilters || { opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" };
+        hsFilterState = hsPendingFilters || defaultHsFilterState_();
         hsPendingFilters = null;
         loadExtHierPanel_(level);
         if (typeof syncMobileMenuState === "function") syncMobileMenuState();
@@ -3750,8 +3790,65 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         return `<div class="hs-filter-field"><label>${escapeHtml(p.label)}</label><select class="glass-input hs-casc-sel" data-fkey="${escapeHtml(p.key)}">${optHtml}</select></div>`;
       }).join("");
 
-      bar.innerHTML = htmlFields;
-      bar.querySelectorAll(".hs-casc-sel").forEach(sel => {
+      let auditHtml = "";
+      if (HS_AUDIT_LEVELS.has(d.level)) {
+        const qNow = (document.getElementById("hsSearchInput")?.value || "").trim().toLowerCase();
+        const baseSubset = allItems.filter(it => {
+          for (const p of meta.parents) {
+            const fv = hsFilterState[p.key] || "ALL";
+            if (fv !== "ALL" && String(it[p.kodeField] || "") !== fv) return false;
+          }
+          if (qNow && !`${it.kode} ${it.nama} ${it.nama_opd} ${it.nama_urusan || ""} ${it.nama_bidang || ""} ${it.nama_program || ""} ${it.nama_kegiatan || ""}`.toLowerCase().includes(qNow)) return false;
+          return true;
+        });
+        const cntIndHas = baseSubset.filter(hsItemHasInd_).length;
+        const cntIndEmpty = baseSubset.length - cntIndHas;
+        const cntNoTgt = baseSubset.filter(it => hsItemHasInd_(it) && !hsItemHasTarget_(it)).length;
+        const cntRealAny = baseSubset.filter(it => hsItemHasRealAng_(it) || hsItemHasRealKin_(it)).length;
+        const cntRealAng = baseSubset.filter(hsItemHasRealAng_).length;
+        const cntRealKin = baseSubset.filter(hsItemHasRealKin_).length;
+        const cntRealNone = baseSubset.length - cntRealAny;
+        const cntUpHas = baseSubset.filter(hsItemHasUpline_).length;
+        const cntUpEmpty = baseSubset.length - cntUpHas;
+        const upLvlName = d.level === "Program" ? "Sasaran" : (d.level === "Kegiatan" ? "Program" : "Kegiatan");
+        const vInd = hsFilterState.indStatus || "ALL";
+        const vReal = hsFilterState.realStatus || "ALL";
+        const vUp = hsFilterState.uplineStatus || "ALL";
+        const cls = (v) => v !== "ALL" ? "glass-input hs-casc-sel hs-audit-sel is-active-filter" : "glass-input hs-casc-sel hs-audit-sel";
+        auditHtml = `
+          <div class="hs-audit-row">
+            <div class="hs-filter-field">
+              <label>Status Indikator</label>
+              <select class="${cls(vInd)}" data-audit-key="indStatus">
+                <option value="ALL" ${vInd === "ALL" ? "selected" : ""}>Semua (${baseSubset.length})</option>
+                <option value="HAS" ${vInd === "HAS" ? "selected" : ""}>Ada Indikator (${cntIndHas})</option>
+                <option value="EMPTY" ${vInd === "EMPTY" ? "selected" : ""}>Belum Ada Indikator (${cntIndEmpty})</option>
+                <option value="NO_TARGET" ${vInd === "NO_TARGET" ? "selected" : ""}>Ada Ind, Target Kosong (${cntNoTgt})</option>
+              </select>
+            </div>
+            <div class="hs-filter-field">
+              <label>Keterisian Realisasi</label>
+              <select class="${cls(vReal)}" data-audit-key="realStatus">
+                <option value="ALL" ${vReal === "ALL" ? "selected" : ""}>Semua (${baseSubset.length})</option>
+                <option value="HAS_REAL" ${vReal === "HAS_REAL" ? "selected" : ""}>Terisi (Angg. / Kinerja) (${cntRealAny})</option>
+                <option value="REAL_ANG" ${vReal === "REAL_ANG" ? "selected" : ""}>Realisasi Anggaran &gt; 0 (${cntRealAng})</option>
+                <option value="REAL_KIN" ${vReal === "REAL_KIN" ? "selected" : ""}>Realisasi Kinerja Terisi (${cntRealKin})</option>
+                <option value="NO_REAL" ${vReal === "NO_REAL" ? "selected" : ""}>Belum Ada Realisasi (${cntRealNone})</option>
+              </select>
+            </div>
+            <div class="hs-filter-field">
+              <label>Indikator Upline (${escapeHtml(upLvlName)})</label>
+              <select class="${cls(vUp)}" data-audit-key="uplineStatus">
+                <option value="ALL" ${vUp === "ALL" ? "selected" : ""}>Semua (${baseSubset.length})</option>
+                <option value="HAS" ${vUp === "HAS" ? "selected" : ""}>Upline Dipetakan (${cntUpHas})</option>
+                <option value="EMPTY" ${vUp === "EMPTY" ? "selected" : ""}>Upline Belum Dipetakan (${cntUpEmpty})</option>
+              </select>
+            </div>
+          </div>`;
+      }
+
+      bar.innerHTML = `<div class="hs-parent-row">${htmlFields}</div>${auditHtml}`;
+      bar.querySelectorAll("[data-fkey]").forEach(sel => {
         sel.addEventListener("change", () => {
           const fk = sel.dataset.fkey;
           hsFilterState[fk] = sel.value || "ALL";
@@ -3762,8 +3859,21 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           renderHsFilterPulse_(() => renderExtHierGrid_());
         });
       });
+      bar.querySelectorAll("[data-audit-key]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const ak = sel.dataset.auditKey;
+          hsFilterState[ak] = sel.value || "ALL";
+          hsPage = 1;
+          renderHsFilterPulse_(() => renderExtHierGrid_());
+        });
+      });
 
-      const anyActive = meta.parents.some(p => (hsFilterState[p.key] || "ALL") !== "ALL") || Boolean((document.getElementById("hsSearchInput")?.value || "").trim());
+      const anyAuditActive = HS_AUDIT_LEVELS.has(d.level) && (
+        (hsFilterState.indStatus || "ALL") !== "ALL" ||
+        (hsFilterState.realStatus || "ALL") !== "ALL" ||
+        (hsFilterState.uplineStatus || "ALL") !== "ALL"
+      );
+      const anyActive = meta.parents.some(p => (hsFilterState[p.key] || "ALL") !== "ALL") || anyAuditActive || Boolean((document.getElementById("hsSearchInput")?.value || "").trim());
       if (resetBtn) resetBtn.style.display = anyActive ? "" : "none";
     }
 
@@ -3778,6 +3888,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           if (fv !== "ALL" && String(it[p.kodeField] || "") !== fv) return false;
         }
         if (q && !`${it.kode} ${it.nama} ${it.nama_opd} ${it.nama_urusan || ""} ${it.nama_bidang || ""} ${it.nama_program || ""} ${it.nama_kegiatan || ""}`.toLowerCase().includes(q)) return false;
+        if (HS_AUDIT_LEVELS.has(d.level) && !hsMatchAuditFilters_(it, hsFilterState)) return false;
         return true;
       });
       const sumPagu = filtered.reduce((s, x) => s + (x.pagu || 0), 0);
@@ -3946,7 +4057,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       _hsSearchTimer = setTimeout(() => { hsPage = 1; renderHsFilterPulse_(() => renderExtHierGrid_()); }, 140);
     });
     document.getElementById("hsResetFilterBtn")?.addEventListener("click", () => {
-      hsFilterState = { opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" };
+      hsFilterState = defaultHsFilterState_();
       const si = document.getElementById("hsSearchInput"); if (si) si.value = "";
       hsPage = 1; renderHsFilterPulse_(() => renderExtHierGrid_());
     });
