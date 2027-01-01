@@ -821,7 +821,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           const parentIndHtml = parentIndCodes.length
             ? parentIndCodes.map(c => { const nm = (parentIndLookup.get(normCode(c)) || {}).indikator || `Indikator #${c}`; return `<span class="sasaran-parent-ind-chip" title="${escapeHtml(nm)}">↳ IND #${escapeHtml(c)}</span><span style="color:var(--text-secondary);">${escapeHtml(nm)}</span>`; }).join("")
             : `<span class="sasaran-parent-ind-chip is-unmapped">↳ Belum dipetakan ke Indikator Tujuan</span>`;
-          return `<article class="stage-card is-sasaran-card" data-kode="${escapeHtml(kode)}"><div class="card-body" style="height:100%;justify-content:space-between;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="card-head"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><h2 class="font-display" style="margin:0;font-size:16px;"># Sasaran ${escapeHtml(kode)}</h2><span class="sasaran-cursor-pill">⌖ Fokus Sasaran</span></div><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div><div class="misi-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div><strong>Tujuan #${escapeHtml(parentTujuanCode || "-")}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div><button type="button" class="btn-secondary-glass" style="padding:3px 8px;min-height:26px;font-size:10px;flex-shrink:0;" data-act="cascade-parent" data-tujuan="${escapeHtml(parentTujuanCode)}">Node ↗</button></div><div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Tujuan:</span>${parentIndHtml}</div></div><div style="font-size:13px;font-weight:500;">${escapeHtml(item.Sasaran || item.Tujuan || "-")}</div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div></div><div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="bridge-chip">${sibCount} Saudara</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" data-act="acc" data-idx="${idx}">Detail (${details.length})</button>` : ""}</div></div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div></div><div class="card-actions" style="margin-top:4px;">${actionButtons}</div></div></article>`;
+          return `<article class="stage-card is-sasaran-card" data-kode="${escapeHtml(kode)}"><div class="card-body" style="height:100%;justify-content:space-between;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="card-head"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><h2 class="font-display" style="margin:0;font-size:16px;"># Sasaran ${escapeHtml(kode)}</h2><span class="sasaran-cursor-pill">⌖ Fokus Sasaran</span></div><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div>${(() => { const _km = String(item.Kode_Misi || parentTujuanObj?.Kode_Misi || "").trim(); const _mRef = getMisiRef(_km); const _mText = String(item.Misi_Narasi || _mRef?.misi || "").trim(); return _km ? `<div class="misi-inline-strip" title="Misi #${escapeHtml(_km)}: ${escapeHtml(_mText)}"><span class="misi-inline-badge">Misi #${escapeHtml(_km)}</span><span class="misi-inline-text">${escapeHtml(_mText)}</span></div>` : ""; })()}<div class="misi-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div><strong>Tujuan #${escapeHtml(parentTujuanCode || "-")}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div><button type="button" class="btn-secondary-glass" style="padding:3px 8px;min-height:26px;font-size:10px;flex-shrink:0;" data-act="cascade-parent" data-tujuan="${escapeHtml(parentTujuanCode)}">Node ↗</button></div><div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Tujuan:</span>${parentIndHtml}</div></div><div style="font-size:13px;font-weight:500;">${escapeHtml(item.Sasaran || item.Tujuan || "-")}</div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div></div><div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;"><span><strong>Indikator Sasaran:</strong> ${escapeHtml(indNarasi)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="bridge-chip">${sibCount} Saudara</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" data-act="acc" data-idx="${idx}">Detail (${details.length})</button>` : ""}</div></div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div></div><div class="card-actions" style="margin-top:4px;">${actionButtons}</div></div></article>`;
         }
         const mRef = getMisiRef(item.Kode_Misi), candidates = getTujuanImageCandidates(item, kode), tujuanIndNarasi = resolveIndNames(getTujuanIndikatorCodes(item), item.Indikator);
         return `<article class="stage-card" data-kode="${escapeHtml(kode)}"><div class="card-cover"><img src="${escapeHtml(candidates[0] || "")}" data-candidates='${escapeHtml(JSON.stringify(candidates))}' data-idx="0" loading="lazy" decoding="async" alt="${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}" onerror="handleCoverError(this);" /></div><div class="card-body"><div class="card-head"><h2 class="font-display" style="margin:0;font-size:17px;"># ${escapeHtml(activeHierarchyLevel)} ${escapeHtml(kode)}</h2><div class="card-head-right"><span class="source-pill">Sumber Data : ${escapeHtml(sumber)}</span><span class="status-badge ${statusClass(st)}">${st}</span></div></div><div class="misi-box"><strong>Ref Misi #${escapeHtml(mRef.kode_misi)}:</strong> ${escapeHtml(mRef.misi)}</div><div style="font-size:13px;font-weight:500;">${escapeHtml(item.Tujuan || "-")}</div><div class="kpi-grid"><div class="kpi-box"><div class="kpi-top"><span>Agregat ${activeTahun}</span><strong class="${toneByPct(aggNum)}">${aggNum !== null ? aggNum + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, aggNum ?? 0)}%;background:${barGradientByPct(aggNum)};"></div></div></div><div class="kpi-box score-bar-trigger" data-kode="${escapeHtml(kode)}" style="cursor:pointer;"><div class="kpi-top"><span>Skor AI</span><strong class="${toneByPct(pct)}">${pct !== null ? pct + "%" : "N/A"}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct ?? 0}%;background:${barGradientByPct(pct)};"></div></div></div></div><div style="font-size:12px;color:var(--text-muted);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><strong>Indikator:</strong> ${escapeHtml(tujuanIndNarasi)}</span>${details.length ? `<button type="button" class="btn-secondary-glass" style="padding:4px 9px;font-size:10px;min-height:30px;" data-act="acc" data-idx="${idx}">Detail (${details.length})</button>` : ""}</div>${rows ? `<div id="ind-acc-${idx}" class="ind-accordion">${rows}</div>` : ""}</div><div class="card-actions">${actionButtons}</div></div></article>`;
@@ -1031,7 +1031,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         const indLookupEval = sasaranMode ? buildIndikatorLookup() : null;
         const parentIndDetail = parentIndCodes.map(c => { const m = indLookupEval.get(normCode(c)) || {}; return { kode_indikator: c, indikator: m.indikator || `Indikator #${c}`, polaritas: m.polaritas || "Maximize", satuan: m.satuan || "" }; });
         const payload = sasaranMode
-          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", kode_indikator_tujuan: parentIndCodes, indikator_tujuan_detail: parentIndDetail, sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) }
+          ? { action: "evaluate", level: "Sasaran", tahun: activeTahun, kode, kode_sasaran: kode, kode_misi: String(item.Kode_Misi || parentTujuanObj?.Kode_Misi || ""), misi: String(item.Misi_Narasi || getMisiRef(item.Kode_Misi || parentTujuanObj?.Kode_Misi || "").misi || ""), kode_tujuan: String(item.Kode_Tujuan ?? ""), tujuan_narasi: item.Tujuan_Narasi || "", kode_indikator_tujuan: parentIndCodes, indikator_tujuan_detail: parentIndDetail, sasaran: item.Sasaran || item.Tujuan || "", kode_indikator_sasaran: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) }
           : { action: "evaluate", level: activeHierarchyLevel, tahun: activeTahun, kode, kode_misi: item.Kode_Misi, misi: getMisiRef(item.Kode_Misi).misi, tujuan: item.Tujuan, kode_indikator: indCodes, indikator_detail: getNormalizedDetails(item, kode), sumber_data: getSumberData(item), force_refresh: Boolean(forceRefresh || item._forceRefreshNext) };
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(withAuthBody(payload)) });
         const data = await parseApiJson(res);
@@ -1074,8 +1074,10 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         const parentIndModalHtml = parentIndCodesModal.length
           ? parentIndCodesModal.map(c => { const nm = (parentIndLookupModal.get(normCode(c)) || {}).indikator || `Indikator #${c}`; return `<span class="sasaran-parent-ind-chip" title="${escapeHtml(nm)}">↳ IND #${escapeHtml(c)}</span><span style="color:var(--text-secondary);">${escapeHtml(nm)}</span>`; }).join("")
           : `<span class="sasaran-parent-ind-chip is-unmapped">↳ Belum dipetakan ke Indikator Tujuan</span>`;
-        document.getElementById("detailAiParentLabel").textContent = "TUJUAN INDUK & INDIKATOR TUJUAN";
-        document.getElementById("detailAiMisi").innerHTML = `<div><strong>Tujuan #${escapeHtml(String(item.Kode_Tujuan ?? "-"))}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div><div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Tujuan:</span>${parentIndModalHtml}</div>`;
+        const _modalKm = String(item.Kode_Misi || parentTujuanModal?.Kode_Misi || "").trim();
+        const _modalMisiText = String(item.Misi_Narasi || getMisiRef(_modalKm).misi || "").trim();
+        document.getElementById("detailAiParentLabel").textContent = "MISI, TUJUAN INDUK & INDIKATOR TUJUAN";
+        document.getElementById("detailAiMisi").innerHTML = `${_modalKm ? `<div class="misi-inline-strip" style="margin-bottom:6px;" title="Misi #${escapeHtml(_modalKm)}: ${escapeHtml(_modalMisiText)}"><span class="misi-inline-badge">Misi #${escapeHtml(_modalKm)}</span><span class="misi-inline-text">${escapeHtml(_modalMisiText)}</span></div>` : ""}<div><strong>Tujuan #${escapeHtml(String(item.Kode_Tujuan ?? "-"))}:</strong> ${escapeHtml(item.Tujuan_Narasi || "-")}</div><div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">Indikator Tujuan:</span>${parentIndModalHtml}</div>`;
         document.getElementById("detailAiMainLabel").textContent = "NARASI SASARAN"; document.getElementById("detailAiTujuan").textContent = item.Sasaran || item.Tujuan || "-";
         sasaranAiSection.style.display = "flex";
         document.getElementById("detailAiDistribusi").parentElement.style.display = "";
@@ -4221,9 +4223,8 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       { id: "apbd", label: "Struktur APBD" },
     ],
     perencanaan: [
-      { id: "Tujuan", label: "Tujuan", tag: "L1" },
-      { id: "Sasaran", label: "Sasaran", tag: "L2" },
-      { id: "Urusan", label: "Urusan", tag: "L3" },
+      { id: "Sasaran", label: "RPJMD", tag: "L1" },
+      { id: "Renstra OPD", label: "Renstra OPD", tag: "L2" },
       { id: "Bidang Urusan", label: "Bidang Urusan", tag: "L4" },
       { id: "Program", label: "Program", tag: "L5" },
       { id: "Kegiatan", label: "Kegiatan", tag: "L6" },
@@ -4247,14 +4248,14 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
   };
 
   function hideAllV34Panels_() {
-    ["anggaranMatrixPanel", "realisasiOpdPanel", "placeholderEvalPanel", "inputHubPanel"].forEach(id => {
+    ["anggaranMatrixPanel", "realisasiOpdPanel", "placeholderEvalPanel", "inputHubPanel", "renstraOpdPanel"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
     });
   }
 
   function hideAllCorePanels_() {
-    ["dashboardPanel", "hierarchyStagePanel", "opdPanel", "benchmarkPanel", "adminPanel"].forEach(id => {
+    ["dashboardPanel", "hierarchyStagePanel", "renstraOpdPanel", "opdPanel", "benchmarkPanel", "adminPanel"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
     });
@@ -4310,6 +4311,11 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       if (v34Sub === "cascading") {
         setActiveModule("evaluasi", false);
         setViewMode("cascading", true);
+      } else if (v34Sub === "Renstra OPD") {
+        hideAllCorePanels_();
+        const rp = document.getElementById("renstraOpdPanel");
+        if (rp) rp.style.display = "flex";
+        if (typeof loadRenstraOpdPanel_ === "function") loadRenstraOpdPanel_(false);
       } else {
         setActiveModule("evaluasi", false);
         setHierarchyLevel(v34Sub, true);
@@ -5426,3 +5432,195 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
     });
   };
 })();
+
+
+// ============================================================================
+// RENSTRA OPD (L2) PANEL — PILOT & SCALABLE MULTI-OPD VIEW
+// ============================================================================
+let roDataCache = null;
+let roLoading = false;
+let roEventsBound = false;
+
+function bindRenstraOpdEvents_() {
+  if (roEventsBound) return;
+  roEventsBound = true;
+  document.getElementById("roSearchInput")?.addEventListener("input", () => renderRenstraOpdGrid_());
+  document.getElementById("roOpdSelect")?.addEventListener("change", () => renderRenstraOpdGrid_());
+  document.getElementById("roSasaranSelect")?.addEventListener("change", () => renderRenstraOpdGrid_());
+  document.getElementById("roReviewSelect")?.addEventListener("change", () => renderRenstraOpdGrid_());
+  document.getElementById("roResetFilterBtn")?.addEventListener("click", () => {
+    const s = document.getElementById("roSearchInput"); if (s) s.value = "";
+    const o = document.getElementById("roOpdSelect"); if (o) o.value = "ALL";
+    const sr = document.getElementById("roSasaranSelect"); if (sr) sr.value = "ALL";
+    const rv = document.getElementById("roReviewSelect"); if (rv) rv.value = "ALL";
+    renderRenstraOpdGrid_();
+  });
+  document.getElementById("roRefreshBtn")?.addEventListener("click", () => loadRenstraOpdPanel_(true));
+}
+
+async function loadRenstraOpdPanel_(force = false) {
+  bindRenstraOpdEvents_();
+  const yrBadge = document.getElementById("roYearBadge");
+  if (yrBadge) yrBadge.textContent = String(activeTahun);
+  const grid = document.getElementById("roGrid");
+  if (!force && roDataCache && String(roDataCache.tahun) === String(activeTahun)) {
+    populateRenstraOpdFilters_(roDataCache);
+    renderRenstraOpdGrid_();
+    return;
+  }
+  if (roLoading) return;
+  roLoading = true;
+  if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Memuat data Renstra OPD ${escapeHtml(activeTahun)}...</div>`;
+  try {
+    const url = new URL(APPS_SCRIPT_WEB_APP_URL);
+    url.searchParams.set("action", "get_renstra_opd");
+    url.searchParams.set("tahun", String(activeTahun));
+    if (daskSession?.token) url.searchParams.set("token", daskSession.token);
+    const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+    const data = await parseApiJson(res);
+    if (res.ok && data.ok) {
+      roDataCache = data;
+      populateRenstraOpdFilters_(data);
+      renderRenstraOpdGrid_();
+    } else {
+      if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Gagal memuat Renstra OPD: ${escapeHtml(data.message || "Error")}</div>`;
+    }
+  } catch (err) {
+    if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Koneksi gagal: ${escapeHtml(err.message)}</div>`;
+  } finally {
+    roLoading = false;
+  }
+}
+
+function populateRenstraOpdFilters_(data) {
+  const opdSel = document.getElementById("roOpdSelect");
+  if (opdSel) {
+    const prev = opdSel.value || "ALL";
+    const opts = [`<option value="ALL">Semua OPD</option>`];
+    (data.opd_options || []).forEach(o => {
+      const mark = o.has_data ? "✓ " : "○ ";
+      opts.push(`<option value="${escapeHtml(o.kode)}">${mark}${escapeHtml(o.nama)}${o.has_data ? "" : " (belum ada Renstra)"}</option>`);
+    });
+    opdSel.innerHTML = opts.join("");
+    opdSel.value = [...opdSel.options].some(x => x.value === prev) ? prev : "ALL";
+  }
+  const sasSel = document.getElementById("roSasaranSelect");
+  if (sasSel) {
+    const prev = sasSel.value || "ALL";
+    const opts = [`<option value="ALL">Semua Sasaran RPJMD</option>`];
+    (data.sasaran_rpjmd_options || []).forEach(s => {
+      const short = s.nama.length > 60 ? s.nama.slice(0, 60) + "…" : s.nama;
+      opts.push(`<option value="${escapeHtml(s.kode)}">Sasaran #${escapeHtml(s.kode)}: ${escapeHtml(short)}</option>`);
+    });
+    sasSel.innerHTML = opts.join("");
+    sasSel.value = [...sasSel.options].some(x => x.value === prev) ? prev : "ALL";
+  }
+}
+
+function renderRenstraOpdGrid_() {
+  const grid = document.getElementById("roGrid");
+  if (!grid || !roDataCache) return;
+  const q = (document.getElementById("roSearchInput")?.value || "").trim().toLowerCase();
+  const opdF = document.getElementById("roOpdSelect")?.value || "ALL";
+  const sasF = document.getElementById("roSasaranSelect")?.value || "ALL";
+  const revF = document.getElementById("roReviewSelect")?.value || "ALL";
+
+  const allItems = roDataCache.items || [];
+  const filtered = allItems.filter(it => {
+    if (opdF !== "ALL" && it.kode_skpd !== opdF) return false;
+    if (sasF !== "ALL" && String(it.kode_sasaran_rpjmd) !== String(sasF)) return false;
+    if (revF === "REVIEW" && !it.perlu_review) return false;
+    if (revF === "OK" && it.perlu_review) return false;
+    if (q) {
+      const hay = [
+        it.kode, it.nama_skpd, it.sasaran_renstra, it.sasaran_rpjmd,
+        (it.indikator_detail || []).map(d => d.indikator).join(" "),
+        (it.program_terkait || []).join(" "),
+        it.catatan_audit
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Update KPIs
+  const opdSet = new Set(filtered.map(it => it.kode_skpd).filter(Boolean));
+  const indCount = filtered.reduce((acc, it) => acc + ((it.indikator_detail || []).length), 0);
+  const revCount = filtered.filter(it => it.perlu_review).length;
+  const elCnt = document.getElementById("roKpiCount"); if (elCnt) elCnt.textContent = String(filtered.length);
+  const elOpd = document.getElementById("roKpiOpd"); if (elOpd) elOpd.textContent = String(opdSet.size);
+  const elInd = document.getElementById("roKpiInd"); if (elInd) elInd.textContent = String(indCount);
+  const elRev = document.getElementById("roKpiReview"); if (elRev) elRev.textContent = String(revCount);
+
+  if (!filtered.length) {
+    const msg = opdF !== "ALL"
+      ? `Data Renstra untuk OPD terpilih belum diunggah ke sheet <strong>Sasaran_Renstra_OPD</strong>.<br/><span style="font-size:11.5px;color:var(--text-muted);">Saat ini pilot project yang aktif adalah <strong>Dinas Ketenagakerjaan dan Transmigrasi</strong> (4 Sasaran Renstra).</span>`
+      : `Tidak ada Sasaran Renstra OPD yang cocok dengan filter saat ini.`;
+    grid.innerHTML = `<div class="dash-empty ro-empty-state" style="grid-column:1 / -1;">${msg}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(it => {
+    const indRpjmdHtml = (it.indikator_rpjmd || []).length
+      ? it.indikator_rpjmd.map(r => `<span class="sasaran-parent-ind-chip" title="${escapeHtml(r.indikator)}">↳ IND #${escapeHtml(r.kode_indikator)}</span><span style="color:var(--text-secondary);font-size:11px;">${escapeHtml(r.indikator)}</span>`).join("")
+      : `<span class="sasaran-parent-ind-chip is-unmapped">Belum dipetakan</span>`;
+
+    const indRowsHtml = (it.indikator_detail || []).map(d => {
+      const tVal = d.target ? `${escapeHtml(d.target)}` : `<span style="color:var(--text-muted);">—</span>`;
+      const unitTxt = d.satuan ? ` (${escapeHtml(d.satuan)})` : "";
+      return `<div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:4px 0;border-bottom:1px dashed rgba(148,163,184,0.22);">
+        <span><strong>#${escapeHtml(d.kode_indikator)}</strong> ${escapeHtml(d.indikator)}${unitTxt}</span>
+        <span style="white-space:nowrap;font-weight:700;color:var(--accent-primary,#4f46e5);">Target ${escapeHtml(activeTahun)}: ${tVal}</span>
+      </div>`;
+    }).join("") || `<div style="font-size:11px;color:var(--text-muted);">Belum ada indikator terdaftar.</div>`;
+
+    const progChips = (it.program_terkait || []).map(p =>
+      `<button type="button" class="ro-program-chip" data-ro-prog="${escapeHtml(p)}" title="Lihat Program ${escapeHtml(p)} di L5">Program ${escapeHtml(p)} ↗</button>`
+    ).join("");
+
+    const revBadge = it.perlu_review
+      ? `<span class="status-badge is-warn" title="${escapeHtml(it.catatan_audit || "Perlu review manual")}">PERLU REVIEW</span>`
+      : `<span class="status-badge is-ok">PILOT</span>`;
+
+    const auditNote = it.catatan_audit
+      ? `<div style="font-size:10.5px;color:${it.perlu_review ? "#b45309" : "var(--text-muted)"};background:${it.perlu_review ? "rgba(245,158,11,0.10)" : "rgba(148,163,184,0.08)"};padding:5px 8px;border-radius:8px;line-height:1.35;">${escapeHtml(it.catatan_audit)}${it.halaman_pdf ? ` <span style="opacity:0.75;">(hlm. ${escapeHtml(it.halaman_pdf)})</span>` : ""}</div>`
+      : "";
+
+    return `<article class="stage-card is-sasaran-card" style="width:100%;max-width:none;min-height:auto;position:relative;transform:none;opacity:1;">
+      <div class="card-body" style="gap:9px;height:100%;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="card-head">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <h2 class="font-display" style="margin:0;font-size:15px;"># ${escapeHtml(it.kode)}</h2>
+              <span class="sasaran-cursor-pill">Renstra L2</span>
+            </div>
+            <div class="card-head-right">${revBadge}</div>
+          </div>
+          <div class="misi-inline-strip" title="${escapeHtml(it.nama_skpd)}">
+            <span class="misi-inline-badge">SKPD</span>
+            <span class="misi-inline-text">${escapeHtml(it.nama_skpd)}</span>
+          </div>
+          <div class="misi-box" style="font-size:11.5px;">
+            <div><strong>Sasaran RPJMD #${escapeHtml(it.kode_sasaran_rpjmd || "-")}:</strong> ${escapeHtml(it.sasaran_rpjmd || "-")}</div>
+            <div class="sasaran-parent-ind-row"><span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Indikator RPJMD:</span>${indRpjmdHtml}</div>
+          </div>
+          <div style="font-size:13.5px;font-weight:600;line-height:1.35;">${escapeHtml(it.sasaran_renstra || "-")}</div>
+          <div style="display:flex;flex-direction:column;gap:2px;">${indRowsHtml}</div>
+          ${auditNote}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">${progChips || `<span style="font-size:11px;color:var(--text-muted);">Belum ada program tertaut</span>`}</div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-ro-prog]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const pCode = btn.dataset.roProg;
+      if (typeof drillDownExtHier_ === "function") {
+        drillDownExtHier_("Program", { search: pCode });
+      }
+    });
+  });
+}

@@ -109,8 +109,8 @@
       <div class="toolbar-row">
         <span class="tab-pill" id="activeStageLevelText">Tab Tujuan</span>
         <div class="tab-switcher" role="tablist" aria-label="Pilih Tab Evaluasi">
-          <button type="button" id="tabBtnTujuan" class="tab-switch-btn is-active" data-tab-level="Tujuan" role="tab" aria-selected="true">Tujuan</button>
-          <button type="button" id="tabBtnSasaran" class="tab-switch-btn" data-tab-level="Sasaran" role="tab" aria-selected="false">Sasaran</button>
+          <button type="button" id="tabBtnTujuan" class="tab-switch-btn" data-tab-level="Tujuan" role="tab" aria-selected="false" style="display:none;" aria-hidden="true">Tujuan</button>
+          <button type="button" id="tabBtnSasaran" class="tab-switch-btn" data-tab-level="Sasaran" role="tab" aria-selected="false">RPJMD L1</button>
           <button type="button" id="tabBtnCapaian" class="tab-switch-btn" data-view-mode="capaian" role="tab" aria-selected="false">Capaian</button>
           <button type="button" id="tabBtnCascading" class="tab-switch-btn" data-view-mode="cascading" role="tab" aria-selected="false">Cascading 3-Node</button>
         </div>
@@ -376,6 +376,47 @@
       <div id="hsGrid" class="hs-grid"><div class="dash-empty" style="grid-column:1 / -1;">Memuat data...</div></div>
       <div id="hsPager" class="hs-pager"></div>
     </section>
+
+    <!-- === PANEL RENSTRA OPD L2 (DOWNLINE SASARAN RPJMD -> PROGRAM L5) === -->
+    <section id="renstraOpdPanel" class="glass-panel" style="display:none;" aria-label="Renstra OPD L2">
+      <div class="dash-topbar">
+        <div class="dash-title-wrap">
+          <div class="dash-title font-display"><span>Renstra OPD</span><span class="dash-pill">L2</span><span id="roYearBadge" class="dash-pill muted">2025</span></div>
+          <div class="dash-sub">Sasaran &amp; indikator Renstra perangkat daerah sebagai jembatan dari Sasaran RPJMD (L1) ke Program (L5)</div>
+        </div>
+        <div class="dash-controls">
+          <input id="roSearchInput" type="search" class="glass-input" placeholder="Cari sasaran, indikator, program..." style="min-height:34px;font-size:11.5px;width:220px;" />
+          <button type="button" id="roResetFilterBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↺ Reset Filter</button>
+          <button type="button" id="roRefreshBtn" class="btn-secondary-glass" style="min-height:34px;padding:5px 10px;font-size:11.5px;">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="hs-filter-bar" style="display:flex;">
+        <div class="hs-filter-field">
+          <label for="roOpdSelect">OPD / SKPD</label>
+          <select id="roOpdSelect" class="glass-input"><option value="ALL">Semua OPD</option></select>
+        </div>
+        <div class="hs-filter-field">
+          <label for="roSasaranSelect">Sasaran RPJMD (L1)</label>
+          <select id="roSasaranSelect" class="glass-input"><option value="ALL">Semua Sasaran RPJMD</option></select>
+        </div>
+        <div class="hs-filter-field">
+          <label for="roReviewSelect">Status Audit</label>
+          <select id="roReviewSelect" class="glass-input">
+            <option value="ALL">Semua Status</option>
+            <option value="OK">Selaras / Lengkap</option>
+            <option value="REVIEW">Perlu Review</option>
+          </select>
+        </div>
+      </div>
+      <div class="hs-kpi-strip">
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#4f46e5,#818cf8);"><div class="dash-kpi-top"><span>Sasaran Renstra</span><span>🎯</span></div><div class="dash-kpi-val" id="roKpiCount">0</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0f766e,#14b8a6);"><div class="dash-kpi-top"><span>OPD Terisi</span><span>🏛️</span></div><div class="dash-kpi-val" id="roKpiOpd">0</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#0369a1,#38bdf8);"><div class="dash-kpi-top"><span>Total Indikator</span><span>📏</span></div><div class="dash-kpi-val" id="roKpiInd">0</div></div>
+        <div class="dash-kpi-card" style="--kpi-accent:linear-gradient(90deg,#d97706,#fbbf24);"><div class="dash-kpi-top"><span>Perlu Review</span><span>⚠️</span></div><div class="dash-kpi-val" id="roKpiReview">0</div></div>
+      </div>
+      <div id="roGrid" class="hs-grid"><div class="dash-empty" style="grid-column:1 / -1;">Memuat data Renstra OPD...</div></div>
+    </section>
+
 
 
     <!-- === V34: ANGGARAN -> SKPD (MATRIKS EXPAND / COLLAPSE) === -->
