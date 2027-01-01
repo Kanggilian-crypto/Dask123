@@ -3572,15 +3572,83 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
 
     const _origSetActiveMod_v32 = setActiveModule;
     setActiveModule = function(modName, sync = false) {
+      if (typeof startTopProgress_ === 'function') { startTopProgress_(); setTimeout(() => stopTopProgress_(), 260); }
       hideAllExtHierIfNeeded_();
       _origSetActiveMod_v32(modName, sync);
     };
+
+    function ensureTopProgressBar_() {
+      let bar = document.getElementById("appTopProgress");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "appTopProgress";
+        bar.className = "app-top-progress";
+        bar.innerHTML = `<div class="app-top-progress-inner"></div>`;
+        document.body.appendChild(bar);
+      }
+      return bar;
+    }
+    let _topProgTimer = null;
+    function startTopProgress_() {
+      const bar = ensureTopProgressBar_();
+      clearTimeout(_topProgTimer);
+      bar.classList.remove("is-done");
+      bar.classList.add("is-active");
+    }
+    function stopTopProgress_() {
+      const bar = document.getElementById("appTopProgress");
+      if (!bar) return;
+      bar.classList.add("is-done");
+      clearTimeout(_topProgTimer);
+      _topProgTimer = setTimeout(() => { bar.classList.remove("is-active", "is-done"); }, 280);
+    }
+    function buildHsSkeletonHtml_(count) {
+      return Array.from({ length: count || 8 }).map(() => `
+        <div class="hs-skeleton-card" aria-hidden="true">
+          <div class="hs-skel-row"><span class="hs-skel-line w-45"></span><span class="hs-skel-pill"></span></div>
+          <div class="hs-skel-box"><span class="hs-skel-line w-85"></span><span class="hs-skel-line w-65"></span><span class="hs-skel-line w-75"></span></div>
+          <span class="hs-skel-line w-90"></span>
+          <div class="hs-skel-row"><span class="hs-skel-bar"></span><span class="hs-skel-bar"></span></div>
+          <div class="hs-skel-row"><span class="hs-skel-btn"></span><span class="hs-skel-btn"></span></div>
+        </div>`).join("");
+    }
+    function formatIndChipCode_(rawKode) {
+      const k = String(rawKode || "").trim();
+      if (!k) return "";
+      if (/^IND[\s_#-]/i.test(k)) return k;
+      return "IND #" + k;
+    }
+    function renderHsFilterPulse_(cb) {
+      const grid = document.getElementById("hsGrid");
+      const subEl = document.getElementById("hsSub");
+      startTopProgress_();
+      if (grid) grid.classList.add("is-filtering");
+      if (subEl && !document.getElementById("hsProcPill")) {
+        const pill = document.createElement("span");
+        pill.id = "hsProcPill";
+        pill.className = "hs-proc-pill";
+        pill.innerHTML = `<span class="hs-mini-spin"></span> Memproses...`;
+        subEl.appendChild(pill);
+      }
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          try { cb(); } finally {
+            if (grid) grid.classList.remove("is-filtering");
+            document.getElementById("hsProcPill")?.remove();
+            stopTopProgress_();
+          }
+        }, 70);
+      });
+    }
+    window.startTopProgress_ = startTopProgress_;
+    window.stopTopProgress_ = stopTopProgress_;
 
     async function loadExtHierPanel_(level) {
       const grid = document.getElementById("hsGrid");
       document.getElementById("hsTitle").textContent = level;
       document.getElementById("hsYearBadge").textContent = String(activeTahun);
-      if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Memuat ${escapeHtml(level)}...</div>`;
+      startTopProgress_();
+      if (grid) grid.innerHTML = buildHsSkeletonHtml_(8);
       try {
         const u = new URL(APPS_SCRIPT_WEB_APP_URL);
         u.searchParams.set("action", "get_hierarchy_level");
@@ -3594,6 +3662,8 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         renderExtHierGrid_();
       } catch (err) {
         if (grid) grid.innerHTML = `<div class="dash-empty" style="grid-column:1 / -1;">Gagal memuat: ${escapeHtml(err.message || err)}</div>`;
+      } finally {
+        stopTopProgress_();
       }
     }
 
@@ -3647,7 +3717,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           const idx = meta.parents.findIndex(x => x.key === fk);
           for (let j = idx + 1; j < meta.parents.length; j++) hsFilterState[meta.parents[j].key] = "ALL";
           hsPage = 1;
-          renderExtHierGrid_();
+          renderHsFilterPulse_(() => renderExtHierGrid_());
         });
       });
 
@@ -3731,7 +3801,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
                   : `<span class="hs-unmapped-pill">Belum dipetakan</span>`}
               </div>
               ${pInds.length
-                ? `<div class="hs-parent-ind-list">${pInds.map(pi => `<div class="hs-parent-ind-item">${pi.kode ? `<span class="hs-parent-ind-chip">IND #${escapeHtml(pi.kode)}</span>` : ""}<span>${escapeHtml(pi.nama || ("Indikator #" + (pi.kode || "-")))}</span></div>`).join("")}</div>`
+                ? `<div class="hs-parent-ind-list">${pInds.map(pi => `<div class="hs-parent-ind-item">${pi.kode ? `<span class="hs-parent-ind-chip">${escapeHtml(formatIndChipCode_(pi.kode))}</span>` : ""}<span class="hs-parent-ind-text">${pi.nama ? escapeHtml(pi.nama) : `<em style="opacity:0.65;">Narasi belum ada di Master_Node/Indikator</em>`}</span></div>`).join("")}</div>`
                 : `<div class="hs-parent-ind-empty">${d.level === "Program" ? "Hubungkan di sheet Relasi_Cascading (IND_L2 → L5)" : "Isi indikator pada level induk"}</div>`}
             </div>`
           : "";
@@ -3742,7 +3812,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
         const evalBtnCls = isDoneEval ? (isRev ? "btn-primary-glass hs-eval-btn is-review" : "btn-primary-glass hs-eval-btn is-done") : "btn-primary-glass hs-eval-btn";
         const readOnlyLvl = typeof isReadOnlyLevel === "function" ? isReadOnlyLevel(d.level) : false;
 
-        return `<article class="stage-card is-sasaran-card" style="padding:14px;">
+        return `<article class="stage-card is-sasaran-card hs-card-enter" style="padding:14px;">
           <div class="card-body" style="height:100%;justify-content:space-between;gap:9px;">
             <div style="display:flex;flex-direction:column;gap:8px;">
               <div class="card-head">
@@ -3804,11 +3874,16 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
       document.getElementById("hsNextBtn")?.addEventListener("click", () => { if (hsPage < totalPages) { hsPage++; renderExtHierGrid_(); } });
     }
 
-    document.getElementById("hsSearchInput")?.addEventListener("input", () => { hsPage = 1; renderExtHierGrid_(); });
+    let _hsSearchTimer = null;
+    document.getElementById("hsSearchInput")?.addEventListener("input", () => {
+      clearTimeout(_hsSearchTimer);
+      startTopProgress_();
+      _hsSearchTimer = setTimeout(() => { hsPage = 1; renderHsFilterPulse_(() => renderExtHierGrid_()); }, 140);
+    });
     document.getElementById("hsResetFilterBtn")?.addEventListener("click", () => {
       hsFilterState = { opd: "ALL", urusan: "ALL", bidang: "ALL", program: "ALL", kegiatan: "ALL" };
       const si = document.getElementById("hsSearchInput"); if (si) si.value = "";
-      hsPage = 1; renderExtHierGrid_();
+      hsPage = 1; renderHsFilterPulse_(() => renderExtHierGrid_());
     });
     document.getElementById("hsRefreshBtn")?.addEventListener("click", () => loadExtHierPanel_(activeHierarchyLevel));
 
@@ -4499,7 +4574,7 @@ const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxxB3KM
           ${pInds.length ? `<span class="bridge-chip">${pInds.length} Ind</span>` : `<span class="hs-unmapped-pill">Belum dipetakan</span>`}
         </div>
         ${pInds.length
-          ? `<div class="hs-parent-ind-list" style="margin-top:6px;">${pInds.map(pi => `<div class="hs-parent-ind-item">${pi.kode ? `<span class="hs-parent-ind-chip">IND #${escapeHtml(pi.kode)}</span>` : ""}<span><strong>${escapeHtml(pi.nama || "-")}</strong>${pi.polaritas ? ` <span style="opacity:0.72;">(${escapeHtml(pi.polaritas)}${pi.satuan ? " • " + escapeHtml(pi.satuan) : ""})</span>` : ""}</span></div>`).join("")}</div>`
+          ? `<div class="hs-parent-ind-list" style="margin-top:6px;">${pInds.map(pi => `<div class="hs-parent-ind-item">${pi.kode ? `<span class="hs-parent-ind-chip">${escapeHtml(formatIndChipCode_(pi.kode))}</span>` : ""}<span class="hs-parent-ind-text">${pi.nama ? `<strong>${escapeHtml(pi.nama)}</strong>` : `<em style="opacity:0.68;">Narasi belum tersedia di Master_Node / Indikator</em>`}${pi.polaritas ? ` <span style="opacity:0.72;">(${escapeHtml(pi.polaritas)}${pi.satuan ? " • " + escapeHtml(pi.satuan) : ""})</span>` : ""}</span></div>`).join("")}</div>`
           : `<div style="margin-top:4px;font-size:11.5px;color:var(--text-muted);">${levelLabel === "Program" ? "Belum ada relasi IND_L2 → L5 di sheet Relasi_Cascading. Evaluasi AI tetap bisa dijalankan, tetapi skor keselarasan akan memberi catatan pemetaan." : "Belum ada indikator induk yang terpetakan pada level di atasnya."}</div>`}
       </div>
 
